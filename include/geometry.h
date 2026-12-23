@@ -93,7 +93,7 @@ MATRIX *RotMatrixZ(s32 angle, MATRIX *m);                   // 0x00449760
 MATRIX *ScaleMatrix(MATRIX *m, VECTOR *scale);              // 0x00449870
 MATRIX *MulMatrix(MATRIX *a, MATRIX *b);                    // 0x00449940 a = a * b
 MATRIX *MulMatrix2(MATRIX *a, MATRIX *b);                   // 0x00449b00 b = a * b
-MATRIX *MulMatrix0(MATRIX *a, MATRIX *b, MATRIX *out);         // 0x00449cd0
+MATRIX *MulMatrix0(MATRIX *a, MATRIX *b, MATRIX *out);      // 0x00449cd0
 void InitClip(EVECTOR *work, s32 width, s32 height, s32 h, s32 nearZ, s32 farZ);    // 0x00449eb0
 s32 Clip4F(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, EVECTOR **out);  // 0x00449f30
 s32 sub_449fa0(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, EVECTOR **out);
