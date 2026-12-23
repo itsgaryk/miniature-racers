@@ -73,19 +73,32 @@ static LONG WINAPI Crashed(EXCEPTION_POINTERS *info)
     return EXCEPTION_CONTINUE_SEARCH;
 }
 
+/* Leaves the error as it was, since the program may ask for it. */
+static void LogMissing(LPCSTR name)
+{
+    static LONG count;
+    const DWORD error = GetLastError();
+    if (InterlockedIncrement(&count) <= 100)        /* a file may be tried again and again */
+        Log("Could not open %s (Windows error %lu)", name, error);
+    SetLastError(error);
+}
+
 static HANDLE WINAPI OpenFileLogged(LPCSTR name, DWORD access, DWORD share, LPSECURITY_ATTRIBUTES security,
                                     DWORD creation, DWORD flags, HANDLE other)
 {
-    static LONG missing;
     HANDLE file = CreateFileA(name, access, share, security, creation, flags, other);
     if (file == INVALID_HANDLE_VALUE)
-    {
-        const DWORD error = GetLastError();
-        if (InterlockedIncrement(&missing) <= 100)      /* a file may be tried again and again */
-            Log("Could not open %s (Windows error %lu)", name, error);
-        SetLastError(error);
-    }
+        LogMissing(name);
     return file;
+}
+
+/* The game looks for a file this way before it opens it. */
+static HANDLE WINAPI FindFileLogged(LPCSTR name, LPWIN32_FIND_DATAA found)
+{
+    HANDLE search = FindFirstFileA(name, found);
+    if (search == INVALID_HANDLE_VALUE)
+        LogMissing(name);
+    return search;
 }
 
 static void WINAPI ExitLogged(UINT code)
@@ -98,6 +111,7 @@ static void WINAPI ExitLogged(UINT code)
 void WatchProgram()
 {
     ReplaceImport("kernel32.dll", "CreateFileA", (void *)OpenFileLogged);
+    ReplaceImport("kernel32.dll", "FindFirstFileA", (void *)FindFileLogged);
     ReplaceImport("kernel32.dll", "ExitProcess", (void *)ExitLogged);
 }
 
