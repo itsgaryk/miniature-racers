@@ -567,13 +567,14 @@ void sub_42d890(car_t *car)
     s32 y = mallet->headY;
     s32 z = mallet->headZ;
     s32 i;
+    car_t *cars = g_cars;
 
     for (i = 0; i < g_race.carCount; i++)
     {
-        if (&g_cars[i] != car && abs(z - g_cars[i].world.vz) < 30)
+        if (&cars[i] != car && abs(z - cars[i].world.vz) < 30)
         {
-            s32 dx = x - g_cars[i].world.vx;
-            s32 dy = y - g_cars[i].world.vy;
+            s32 dx = x - cars[i].world.vx;
+            s32 dy = y - cars[i].world.vy;
 
             if (SumOfSquares(dx, dy) < 1500)
                 car->weaponState.mallet.victim = i;

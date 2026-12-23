@@ -187,7 +187,7 @@ s32 sub_433ca0(s32 refresh)
     return 1;
 }
 
-// STUB: 0x00433e20
+// FUNCTION: 0x00433e20
 s32 sub_433e20(s32 group, s32 index)
 {
     s32 i, sum;
@@ -195,7 +195,8 @@ s32 sub_433e20(s32 group, s32 index)
     sum = 0;
     for (i = 0; i < group; i++)
         sum += g_519b2a[i];
-    return sub_404d20(g_519b32[sum + index]);
+    sum += index;
+    return sub_404d20(g_519b32[sum]);
 }
 
 /* Not matched yet: the on-mask pointer is not kept in a register and the byte locals get
