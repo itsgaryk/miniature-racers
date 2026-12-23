@@ -27,7 +27,8 @@ typedef struct
 /* A player's character and career. Not all members are aligned. sub_409340 resets one. */
 typedef struct
 {
-    char        name[10];           /* 0x000 the length is a guess */
+    u8          unk_0;              /* 0x000 */
+    char        name[9];            /* 0x001 */
     u8          unk_a;              /* 0x00a the car it drives, or its character number */
     u8          unk_b;              /* 0x00b */
     s32         times[4][TRACK_COUNT];  /* 0x00c NO_TIME if none */
@@ -62,8 +63,8 @@ typedef struct
 
 typedef struct
 {
-    s32         unk_0;              /* 0x0 */
-    u8          unk_4[12];          /* 0x4 */
+    s32         time;               /* 0x0 */
+    char        name[12];           /* 0x4 */
 } record_t;                         /* 0x10 */
 
 typedef struct
@@ -76,7 +77,8 @@ typedef struct
     u8          unk_f[0x34];        /* 0x00f */
     u8          unk_43;             /* 0x043 */
     u8          unk_44[0x20];       /* 0x044 */
-    u8          unk_64[6];          /* 0x064 */
+    u8          unk_64;             /* 0x064 */
+    u8          unk_65[5];          /* 0x065 cheats, switched on and off by a name in g_470420 */
     s8          playerCount;        /* 0x06a */
     u8          unk_6b;             /* 0x06b */
     s8          gameType;           /* 0x06c 2 to 11; see sub_409b40 */
@@ -89,13 +91,11 @@ typedef struct
     u8          unk_73;             /* 0x073 */
     u8          unk_74;             /* 0x074 */
     s8          unk_75;             /* 0x075 */
-    u8          unk_76;             /* 0x076 */
-    u8          unk_77[0x3];        /* 0x077 */
+    u8          unk_76[4];          /* 0x076 car chosen by each player */
     char        unk_7a[13];         /* 0x07a */
     u8          unk_87[0x2];        /* 0x087 */
     u8          unk_89;             /* 0x089 */
-    u8          unk_8a;             /* 0x08a */
-    u8          unk_8b[0x3];        /* 0x08b */
+    u8          controllers[4];     /* 0x08a pad of each player, from sub_450f80 */
     s16         unk_8e;             /* 0x08e */
     s16         unk_90;             /* 0x090 */
     s16         unk_92;             /* 0x092 */
@@ -107,25 +107,20 @@ typedef struct
     u8          unk_9d;             /* 0x09d */
     u8          unk_9e;             /* 0x09e */
     u8          unk_9f[0x8];        /* 0x09f */
-    u8          unk_a7;             /* 0x0a7 */
-    u8          unk_a8[0xf];        /* 0x0a8 */
+    u8          unk_a7[16];         /* 0x0a7 list of characters, 0x80 set for a new one */
     u8          unk_b7;             /* 0x0b7 */
     u8          unk_b8;             /* 0x0b8 */
-    u8          unk_b9;             /* 0x0b9 */
-    u8          unk_ba[0x6];        /* 0x0ba */
-    u8          unk_c0;             /* 0x0c0 */
-    u8          unk_c1;             /* 0x0c1 */
-    u8          unk_c2[0xa];        /* 0x0c2 */
+    u8          unk_b9[8];          /* 0x0b9 */
+    u8          unk_c1[11];         /* 0x0c1 */
     character_t characters[8];      /* 0x0cc */
     u8          unk_294c[0x28];     /* 0x294c */
     u8          unk_2974;           /* 0x2974 */
     u8          unk_2975;           /* 0x2975 */
     u8          unk_2976;           /* 0x2976 */
     u8          unk_2977;           /* 0x2977 */
-    u8          unk_2978;           /* 0x2978 */
-    u8          unk_2979[0x3];      /* 0x2979 */
+    u8          unk_2978[4];        /* 0x2978 */
     s16         unk_297c;           /* 0x297c */
-    u16         unk_297e[4];        /* 0x297e a count for each pair of characters */
+    u16         teamWins[4];        /* 0x297e */
     u8          unk_2986;           /* 0x2986 */
     u8          unk_2987;           /* 0x2987 */
     u8          unk_2988[8];        /* 0x2988 player character by slot */
@@ -140,14 +135,12 @@ typedef struct
     u8          unk_29a3;           /* 0x29a3 */
     s32         unk_29a4;           /* 0x29a4 a time */
     player_t    players[8];         /* 0x29a8 */
-    record_t    records[1][4];      /* 0x2a28 indexed by unk_72; the first length is not proven */
-} gameState_t;                      /* 0x2a68 */
+    record_t    records[TRACK_COUNT][4];    /* 0x2a28 0 and 1 time trial, 2 and 3 test drive */
+} gameState_t;                      /* 0x34e8 */
 
 extern gameState_t *g_game;                     // 0x00473580 always &g_gameState, as far as seen
 extern s32 g_netActive;                         // 0x0046e658
-extern s32 g_4734c8;
 extern s32 g_516840;
-extern s32 g_58f864;                /* time of the last network update */
 extern s16 g_592e00;
 extern gameState_t g_gameState;                 // 0x005367a0
 

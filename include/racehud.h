@@ -6,6 +6,7 @@
 #include "car.h"
 #include "draw2d.h"
 #include "game.h"
+#include "geometry.h"
 #include "race.h"
 #include "overlay.h"
 #include "raster.h"
@@ -52,8 +53,8 @@ void sub_4207f0(car_t *car);
 void sub_420a80(car_t *car, s32 value);
 void sub_420a40(s32 player, s32 length, s32 value, s32 style);
 void sub_420ad0(char *text, s32 x, s32 y, s32 unk);
-icon_t *sub_420cd0(s16 frame, iconPos_t *pos, s16 flags);
-void sub_420e30(icon_t *icon, iconPos_t *pos);
+icon_t *sub_420cd0(s16 frame, screenPoint_t *pos, s16 flags);
+void sub_420e30(icon_t *icon, screenPoint_t *pos);
 void sub_420e40(icon_t *icon, s32 x, s32 y);
 void sub_420eb0(icon_t *icon);
 

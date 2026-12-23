@@ -9,6 +9,8 @@
 
 #include "music.h"
 #include "netgame.h"
+#include "racecamera.h"
+#include "tween.h"
 
 // FUNCTION: 0x00424660
 void sub_424660(s32 a1, s32 a2, u8 a3)
@@ -614,7 +616,7 @@ void sub_425a80(s32 player)
 // FUNCTION: 0x00425ae0
 void sub_425ae0(task_t *task)
 {
-    iconPos_t pos;
+    screenPoint_t pos;
     s32 timer;
     s32 y;
 
@@ -682,7 +684,7 @@ void sub_425ae0(task_t *task)
 // FUNCTION: 0x00425c70
 void sub_425c70(s32 player)
 {
-    iconPos_t pos = { 320, 152 };
+    screenPoint_t pos = { 320, 152 };
     task_t *task;
     s16 frame;
 
@@ -710,7 +712,7 @@ void sub_425c70(s32 player)
 // FUNCTION: 0x00425d30
 void sub_425d30(task_t *task)
 {
-    iconPos_t pos;
+    screenPoint_t pos;
     s32 timer;
     s32 y;
 
@@ -869,7 +871,7 @@ void sub_425f00(void)
 // FUNCTION: 0x00426080
 void sub_426080(s32 player)
 {
-    iconPos_t pos = { 104, -70 };
+    screenPoint_t pos = { 104, -70 };
     task_t *task;
     s16 frame;
 
@@ -986,7 +988,7 @@ void sub_426350(s32 follow)
 // FUNCTION: 0x004263f0
 void sub_4263f0(task_t *task)
 {
-    iconPos_t pos;
+    screenPoint_t pos;
     s32 timer;
 
     if (g_4734cc)
@@ -1058,7 +1060,7 @@ void sub_4263f0(task_t *task)
 // FUNCTION: 0x004265a0
 void sub_4265a0(void)
 {
-    iconPos_t pos = { 104, -70 };
+    screenPoint_t pos = { 104, -70 };
     task_t *task;
     s16 frame;
 
@@ -1084,7 +1086,7 @@ void sub_4265a0(void)
 // FUNCTION: 0x00426650
 void sub_426650(task_t *task)
 {
-    iconPos_t pos;
+    screenPoint_t pos;
     s32 timer;
 
     if (g_4734cc)
@@ -1160,7 +1162,7 @@ void sub_426650(task_t *task)
 // FUNCTION: 0x00426810
 void sub_426810(void)
 {
-    iconPos_t pos = { 104, -70 };
+    screenPoint_t pos = { 104, -70 };
     task_t *task;
 
     task = sub_424740();

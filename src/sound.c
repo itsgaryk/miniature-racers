@@ -56,7 +56,7 @@ void sub_41c470(void)
     g_race.unk_2f8.m[2][1] = dir.vy;
     g_race.unk_2f8.m[2][2] = dir.vz;
 
-    sub_41c630(&g_race.unk_2b8, g_race.unk_3e8);
+    sub_41c630(&g_race.unk_2b8, g_race.unk_3e8[0]);
     sub_41c630(&g_race.unk_2d8, g_46de40);
 }
 
@@ -266,7 +266,7 @@ void sub_41ca10(void)
 void sub_41ca60(object_t *object)
 {
     model_t *model = g_5934e8[object->model];
-    modelFace_t *face;
+    poly_t *poly;
     s32 count;
     s32 i;
 
@@ -277,16 +277,16 @@ void sub_41ca60(object_t *object)
             free(object->unk_78);
             object->unk_78 = NULL;
         }
-        face = model->faces;
+        poly = model->polygons;
         count = 0;
-        for (i = 0; i < model->faceCount; i++)
+        for (i = 0; i < model->polygonCount; i++)
         {
-            count += face->vertices;
-            if (face->flags & FACE_DOUBLE)
+            count += poly->cornerCount;
+            if (poly->corners[0].texture & POLY_TEXTURED)
             {
-                count += face->vertices;
+                count += poly->cornerCount;
             }
-            face = (modelFace_t *)((u8 *)face + face->size);
+            poly = (poly_t *)((u8 *)poly + poly->size);
         }
         object->unk_78 = malloc(count * sizeof(u32));
         memset(object->unk_78, 0, count * sizeof(u32));
@@ -688,7 +688,7 @@ void sub_41d3b0(s16 sample, s32 handle)
                g_46e170[sample].volume - 10, 0);
 }
 
-// FUNCTION: 0x0041d3f0
+// STUB: 0x0041d3f0
 void sub_41d3f0(void)
 {
     s32 i;
@@ -703,11 +703,11 @@ void sub_41d3f0(void)
         sub_41d4b0(g_593ce8[g_race.collision.maps], &g_50ca30[g_race.collision.maps]);
         g_race.collision.maps++;
     }
-    if (g_5930e0.unk_0 == 15)
+    if (g_5930e0 == 15)
     {
         g_50ca30[10].counts = NULL;
     }
-    if (g_5930e0.unk_0 == 11)
+    if (g_5930e0 == 11)
     {
         g_50ca30[10].counts = NULL;
     }

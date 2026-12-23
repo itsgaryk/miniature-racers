@@ -6,7 +6,9 @@
 #include "gamemath.h"
 #include "geometry.h"
 #include "race.h"
+#include "loader.h"
 #include "object.h"
+#include "raster.h"
 #include "sheet.h"
 
 /* An object that moves, linked by index into the list of used or free ones */
@@ -25,27 +27,8 @@ typedef struct
     sheet_t     *owner;             /* 0x64 */
     s32         next;               /* 0x68 */
     s32         unk_6c;             /* 0x6c */
-    u32         *colours;           /* 0x70 */
+    s32         *colours;           /* 0x70 */
 } worldObject_t;                    /* 0x74 */
-
-/* One face of a model, followed by its vertices */
-typedef struct
-{
-    u16         size;               /* 0x0 bytes from this face to the next */
-    u16         vertices;           /* 0x2 */
-    u16         unk_4;              /* 0x4 */
-    u16         flags;              /* 0x6 */
-} modelFace_t;
-
-#define FACE_DOUBLE     0x8000      /* needs two sets of colours; the name is a guess */
-
-typedef struct
-{
-    s32         unk_0;              /* 0x00 */
-    s32         faceCount;          /* 0x04 */
-    u8          unk_8[0xc];         /* 0x08 */
-    modelFace_t      *faces;             /* 0x14 */
-} model_t;
 
 typedef struct
 {
@@ -77,12 +60,6 @@ typedef struct
     u8          *counts;            /* 0x14 the number of lines in each square; NULL if no map */
 } collisionMap_t;                   /* 0x18 */
 
-/* Only the first member is known. The code shows that it is part of a larger struct. */
-typedef struct
-{
-    s32         unk_0;              /* 0x0 */
-} raceSetup_t;
-
 typedef struct
 {
     s16         id;                 /* 0x0 */
@@ -113,19 +90,15 @@ extern collisionLine_t *g_4d1e00[];
 extern collisionMap_t g_50ca30[MAX_COLLISION_MAPS];
 extern collisionLine_t g_53b610[];
 extern u8 g_542b40[];
-extern raceSetup_t g_5930e0;
-extern model_t *g_5934e8[];
 extern u8 *g_593ce8[];
 
-void sub_40adb0(model_t *model, s32 arg2, u32 *colours);
 void sub_41b8b0(void);
-void sub_41bce0(s32 model, u32 *colours, MATRIX *m, s32 arg4);
+void sub_41bce0(s32 model, s32 *colours, MATRIX *m, s32 arg4);
 s32 sub_429610(s32 angle);
 void sub_444320(s32 sample, s32 handle, s32 pitch, s32 volume, s32 flags);
 void sub_444450(s32 sample, s32 handle);
 void sub_444490(s32 sample, s32 handle, s32 volume);
 void sub_4444f0(s32 sample, s32 handle, s32 pitch);
-s32 sub_449410(SVECTOR *v, MATRIX *m, s32 radius);
 MATRIX *sub_449760(s32 angle, MATRIX *m);
 MATRIX *sub_449940(MATRIX *m0, MATRIX *m1);
 

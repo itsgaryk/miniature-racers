@@ -5,16 +5,21 @@
 
 #include <windows.h>
 
+#include "directx.h"
 #include "draw2d.h"
 #include "game.h"
+#include "loader.h"
 #include "sound.h"
 #include "sprite.h"
-#include "gametype.h"
-#include "lapmenu.h"
+#include "stats.h"
+#include "memcard.h"
+#include "menu.h"
+#include "nameentry.h"
 #include "option.h"
-#include "players.h"
-#include "powerups.h"
-#include "raster.h"
+#include "panel.h"
+#include "scene.h"
+#include "titlebar.h"
+#include "tween.h"
 
 /* smackw32.dll, which the game imports by ordinal */
 typedef struct SmackTag
@@ -85,19 +90,13 @@ typedef struct
     s32         slideOffset;        /* 0x54 */
     u16         bobStep;            /* 0x58 */
     u16         activeStep;         /* 0x5a */
-} face_t;                           /* 0x5c */
+} portrait_t;                           /* 0x5c */
 
 typedef struct
 {
     u8          character;          /* 0x00 */
     u8          unk_1[0xdf];        /* 0x01 */
 } entrant_t;                        /* 0xe0 */
-
-typedef struct
-{
-    s32         unk_0;              /* 0x0 */
-    u8          unk_4[0x10];        /* 0x4 */
-} trackInfo_t;                      /* 0x14 */
 
 void sub_45bee0(u32 *out);
 void sub_45bf30(faceAnim_t *anim, int frame);
@@ -140,15 +139,11 @@ int sub_45d060(void *directSound);
 void sub_45d090(void);
 
 /* Functions of other units, to move to their owners' headers */
-int sub_404d20(int id);
 void sub_4133f0(char *tunePath, char *streamPath);
-void sub_431c70(void);
-void sub_432320(gameWidget_t *item, u8 shade);
 void sub_443170(s32 page);
 int sub_444710(void);
 u16 sub_445cc0(u8 character);
 
-extern trackInfo_t g_46c5f0[];
 extern s32 g_4739e0[];
 extern u8 g_473f88[];
 extern s32 g_473f70[];
@@ -172,22 +167,21 @@ extern s32 g_4cd874;                /* Smacker sound goes through DirectSound */
 extern s32 g_4cd878;                /* the phrase has reached its last frame */
 extern s32 g_4cd87c;                /* frame to stop at */
 extern u8 g_4cd880[256];            /* texture pages to upload again */
-extern face_t g_4d5340[];
+extern portrait_t g_4d5340[];
 extern faceImage_t *g_5171a0;
-extern gameWidget_t g_5176dc;
-extern gameWidget_t g_51771c;
-extern gameWidget_t g_51775c;
-extern gameWidget_t g_51779c;
-extern u16 g_5177dc;
-extern u16 g_5177de;                /* choice on the network screen */
-extern u8 g_5177e0[];
+extern textBox_t g_video_5176b8;
+extern panel_t g_video_5176dc;
+extern panel_t g_video_51771c;
+extern panel_t g_video_51775c;
+extern panel_t g_video_51779c;
+extern u16 g_video_5177dc;
+extern u16 g_video_5177de;                /* choice on the network screen */
+extern u8 g_video_5177e0[];
 extern faceAnim_t **g_519238;
 extern faceAnim_t **g_51923c;
 extern entrant_t g_519258[];
 extern u16 g_519234;                /* current entrant */
 extern u16 g_519b08;                /* number of entrants */
-extern u8 *g_5930e4[];
-extern u32 *g_5940e8;
 extern faceAnim_t *g_594100[];
 extern faceAnim_t *g_594154[];
 extern s32 g_592658;

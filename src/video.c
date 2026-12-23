@@ -139,7 +139,7 @@ void sub_45c200(u8 character)
 void sub_45c300(void)
 {
     u16 i;
-    face_t *face;
+    portrait_t *face;
 
     if (g_474d48 > 0)
     {
@@ -182,8 +182,8 @@ void sub_45c3b0(void)
 {
     u16 i;
     u16 current;
-    face_t *face;
-    face_t *bob;
+    portrait_t *face;
+    portrait_t *bob;
 
     if (g_474d4c > 1)
     {
@@ -329,7 +329,7 @@ void sub_45c630(void)
 // FUNCTION: 0x0045c660
 void sub_45c660(u16 face, u16 slot, int active)
 {
-    face_t *f;
+    portrait_t *f;
 
     if (face >= 1 && face <= 0x1b)
     {
@@ -421,7 +421,7 @@ int sub_45c8b0(void)
     group = g_game->unk_2974;
     if (group == 6)
     {
-        return sub_404d20((&g_game->unk_2978)[g_game->unk_2975]);
+        return sub_404d20(g_game->unk_2978[g_game->unk_2975]);
     }
     race = sub_45c870(group, g_game->unk_2975);
     if (g_game->mode == 4 && g_game->unk_6e == 1)
@@ -556,7 +556,7 @@ s32 sub_45cc20(int group, int track)
     u8 race = sub_45c870(group, track);
     u8 name = sub_404d20(g_473f90[race]);
 
-    return g_46c5f0[name].unk_0;
+    return g_46c5e0[name].unk_4[3];
 }
 
 // FUNCTION: 0x0045cc50
@@ -693,11 +693,11 @@ void sub_45ce60(int stream)
             {
                 if (stream == 100)
                 {
-                    rect = &g_5934e4[g_5940fc->unk_2c + 1];
+                    rect = &g_5934e4[g_5940fc->first[11] + 1];
                 }
                 else
                 {
-                    rect = &g_5934e4[g_5940fc->unk_5c];
+                    rect = &g_5934e4[g_5940fc->first[23]];
                 }
                 g_4cd878 = 0;
                 rect->size.w = g_475468->Width;
@@ -754,25 +754,25 @@ void sub_45d090(void)
     sub_43c700(0xa0, 0x78);
     g_4cd870 = 0;
     sub_4557c0(5, 3);
-    sub_4323f0(&g_5176dc, &g_51763c, -32, 48, 56, 24);
-    sub_4323f0(&g_51771c, &g_51763c, 32, 48, 56, 24);
-    sub_4323f0(&g_51775c, &g_51763c, 0, -8, 100, 16);
-    sub_4323f0(&g_51779c, &g_51763c, 0, 12, 100, 16);
-    sub_432320(&g_51775c, (g_591e3c & 1) ? 0x80 : 0x40);
-    sub_432320(&g_51779c, (g_591e3c & 2) ? 0x80 : 0x40);
+    sub_4323f0(&g_video_5176dc, &g_51763c, -32, 48, 56, 24);
+    sub_4323f0(&g_video_51771c, &g_51763c, 32, 48, 56, 24);
+    sub_4323f0(&g_video_51775c, &g_51763c, 0, -8, 100, 16);
+    sub_4323f0(&g_video_51779c, &g_51763c, 0, 12, 100, 16);
+    sub_432320(&g_video_51775c, (g_591e3c & 1) ? 0x80 : 0x40);
+    sub_432320(&g_video_51779c, (g_591e3c & 2) ? 0x80 : 0x40);
     sub_40cd30(&g_517694, &g_517650, 1, 1, -160, -44, 320, 32);
-    sub_40cd30((rasterWidget_t *)&g_5176b8, &g_517650, 1, 1, -160, -20, 320, 40);
-    g_5177dc = 0;
-    sub_458210(g_5177e0, 2, 12, 0, 320, 0, 1);
+    sub_40cd30(&g_video_5176b8, &g_517650, 1, 1, -160, -20, 320, 40);
+    g_video_5177dc = 0;
+    sub_458210(g_video_5177e0, 2, 12, 0, 320, 0, 1);
     sub_41d3b0(9, 0);
     sub_455190("NETWORK", 21, 0);
     sub_431c70();
-    g_5177de = 0;
+    g_video_5177de = 0;
     for (i = 1; i >= 0; i--)
     {
         if (g_591e3c & (1 << i))
         {
-            g_5177de = i;
+            g_video_5177de = i;
         }
     }
 }

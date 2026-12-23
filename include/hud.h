@@ -11,6 +11,7 @@
 #include "car.h"
 #include "draw2d.h"
 #include "game.h"
+#include "directx.h"
 #include "effect.h"
 #include "race.h"
 #include "object.h"
@@ -18,7 +19,7 @@
 #include "sndevent.h"
 #include "geometry.h"
 #include "option.h"
-#include "results.h"
+#include "menumodel.h"
 
 /* where sub_4576c0 says a camera is */
 typedef struct viewpoint_t
@@ -109,7 +110,6 @@ void sub_4456c0(car_t *car, SVECTOR *at, s32 a, s32 b);
 s32 sub_448f40(s32 value);
 void sub_4494f0(MATRIX *m, VECTOR *v);                  /* set the translation */
 void sub_4576c0(camera_t *camera, viewpoint_t *out);
-s32 sub_449250(SVECTOR *in, MATRIX *m, iconPos_t *out, s32 *z);
 
 /* this unit */
 void sub_40cff0(void);

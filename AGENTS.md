@@ -65,6 +65,9 @@ struct changes the code: after a store to one member through an index, the compi
 members again, which it does not do for separate variables. If the original reads a global again
 for no visible reason, look for a struct that holds both. `disasm` shows members as `g_race+0xf0`.
 
+The menu screens reuse the memory from 0x005176b8 to 0x005179ff, each with its own layout. Name those
+variables `g_<unit>_<address>`, in the header of the unit that uses them, so that each layout stays apart.
+
 ## Names
 
 - Unknown things carry their address: `sub_41f1e0`, `g_50d2b4`, and `unk_1c` for a struct member at
@@ -98,7 +101,8 @@ style from, so this is our choice.
   about every 17. The tool therefore compiles each unit with 0 to 39 extra declarations in front
   and accepts a function that one of these contexts makes exact (`context 4` in the output). A
   `FUNCTION` that is still inexact is also tried with up to 144 declarations between the last
-  `#include` and the code, shown as `context 1000` and up. So
+  `#include` and the code, shown as `context 1001` and up, and
+  after that with up to 127 in front. So
   adding to a header does not break finished functions, and you should never add or reorder
   declarations to fix a mismatch.
 - `D:\prog\micro_sdk\directx.cpp` and `comm.c` pass `__FILE__` and `__LINE__` to error handlers.
@@ -112,7 +116,8 @@ style from, so this is our choice.
 - Typed members, never an offset added to a byte pointer.
 - No tricks to steer the compiler: `volatile`, empty blocks, `do { } while (0)` outside macros,
   dummy variables, `+ 0`. A trick that works is a hint about the real source.
-- No inline assembly, unless the evidence shows the original function was assembly.
+- No inline assembly, unless the evidence shows that the original was assembly. Say what the
+  evidence is on the line of the `__asm`: `__asm   // asm: <evidence>`.
 - Keep the original's bugs and label them: `/* BUG: ... */`.
 
 Local variables have one meaning each and a name that says it. The checker cannot see that.

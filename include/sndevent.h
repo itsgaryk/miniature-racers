@@ -4,7 +4,13 @@
 #define SNDEVENT_H
 
 #include "game.h"
+#include "directx.h"
+#include "menu.h"
+#include "option.h"
+#include "raster.h"
+#include "scene.h"
 #include "sprite.h"
+#include "weapon.h"
 #include "sound.h"
 #include "video.h"
 
@@ -32,14 +38,11 @@ typedef struct
 #define NET_EVENT_TYPES     17
 #define MODE_NETWORK        4       /* gameState_t.mode */
 
-extern s32 g_46cdf0;
 extern s32 g_470928[NET_EVENT_TYPES];
 extern s32 g_470970[];
 extern s32 g_470998[];
-extern s32 g_4734f0;
 extern s32 g_5171b0;
 extern u16 g_5171b4;
-extern s32 g_5191cc;
 extern s16 g_5200c8;
 extern menuLine_t g_539d90[];
 extern s16 g_58f888;
@@ -48,9 +51,7 @@ extern s16 g_58f8c4;
 extern netMsg_t g_58f8d0[];
 extern netMsg_t *g_58fcd4;
 
-void sub_408f90(void);
 void sub_409400(s32 arg1);
-void sub_42f940(void);
 void sub_450020(void);
 void sub_450ce0(void);
 s32 sub_450ed0(s32 arg1);

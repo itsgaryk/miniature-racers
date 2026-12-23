@@ -182,7 +182,7 @@ s32 sub_43bd80(void)
     sub_409400(0);
     sub_41d040();
     sub_450ce0();
-    if (g_game->unk_64[0] != 0 || g_game->gameType == 7 || sub_450ed0(0) < g_game->playerCount)
+    if (g_game->unk_64 != 0 || g_game->gameType == 7 || sub_450ed0(0) < g_game->playerCount)
     {
         g_game->unk_b7 = 1;
     }

@@ -11,13 +11,6 @@
 #define IMAGE_FLAG_1000 0x1000     /* selects the alternative blitter */
 #define IMAGE_FLAG_8000 0x8000     /* copied out by sub_43c780 */
 
-/* A position on the screen */
-typedef struct
-{
-    s16 x;
-    s16 y;
-} iconPos_t;
-
 typedef struct
 {
     u8 w;
@@ -73,22 +66,16 @@ typedef struct
 {
     s32 w;
     s32 h;
-    u8 unk_8;
-    u8 unk_9;
-    u8 unk_a;
+    u8 color[3];
     u8 unk_b;                   /* non-zero: the flags are replaced by 0x2400 */
     u32 flags;
 } spriteDef_t;
 
+/* First image of each group of menu pictures in g_5934e4 */
 typedef struct
 {
-    u8 unk_0[0x2c];
-    s32 unk_2c;                 /* 0x2c image a video stream is shown with */
-    u8 unk_30[0xc];             /* 0x30 */
-    s32 unk_3c;                 /* 0x3c first sprite of the panel drawn by sub_43c240 */
-    u8 unk_40[0x1c];            /* 0x40 */
-    s32 unk_5c;                 /* 0x5c */
-} unk5940fc_t;
+    s32 first[24];              /* 0x00 the length is a guess */
+} imageGroups_t;
 
 extern s32 g_51b86c;            /* draw offset x */
 extern s32 g_51b870;            /* draw offset y */
@@ -104,7 +91,7 @@ extern image_t *g_52007c;      /* next free one-off sprite */
 extern prim_t *g_543570[DEPTH_MAX + 1];
 extern image_t *g_5934e4;       /* image table */
 extern imageBases_t *g_5940f8;
-extern unk5940fc_t *g_5940fc;
+extern imageGroups_t *g_5940fc;
 
 void sub_43c1b0(image_t *spr, s32 depth, s32 x, s32 y);
 void sub_43c240(s32 depth, s32 x, s32 y, s32 frame);

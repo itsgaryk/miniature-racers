@@ -6,6 +6,7 @@
 #include <stdlib.h>
 
 #include "car.h"
+#include "comm.h"
 #include "game.h"
 #include "sheet.h"
 #include "sprite.h"
@@ -13,6 +14,8 @@
 #include "sndevent.h"
 #include "sound.h"
 #include "race.h"
+#include "raster.h"
+#include "scene.h"
 #include "lapmenu.h"
 #include "racehud.h"
 #include "carfx.h"
@@ -41,7 +44,7 @@ typedef struct
     u8          unk_4[0x1c];        /* 0x4 */
 } gridEntry_t;                      /* 0x20 */
 
-extern s32 g_471de0;
+extern s32 g_58f864;                    /* time of the last network update */
 extern char *g_473588[];
 extern gridEntry_t g_4f7214[];
 extern s32 g_516838;
@@ -50,11 +53,9 @@ extern s32 g_516844;  /* frames the task list has run */
 extern s32 g_51684c;  /* which banner is on screen, 0 = none */
 extern u8 g_519b0a;
 extern u8 g_519b0b;
-extern s32 g_590e24;
 
 /* Functions of other units */
 char *sub_4097e0(s32 player);
-s32 sub_40c8d0(s32 x, s32 y, s32 angle);
 void sub_410870(car_t *car);
 void sub_4117b0(void);
 s32 sub_412830(car_t *car, car_t *other);
@@ -66,7 +67,6 @@ s32 sub_420010(s32 player, s32 place);
 void sub_420bd0(char *text, s32 y, s32 player);
 void sub_420c50(void);
 void sub_423000(s32 event);
-void sub_423040(void);
 void sub_423270(void);
 void sub_423c20(void);
 s32 sub_423cb0(s32 timeout);

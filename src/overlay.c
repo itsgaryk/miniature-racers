@@ -183,7 +183,7 @@ void sub_454400(overlay_t *overlay, MATRIX *camera)
     union
     {
         SVECTOR eye;            /* camera position */
-        iconPos_t screen;      /* then the car's screen position */
+        screenPoint_t screen;      /* then the car's screen position */
     } u;
     SVECTOR position;
     MATRIX m;

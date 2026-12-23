@@ -140,7 +140,7 @@ void sub_41fcd0(s32 used)
 // FUNCTION: 0x0041fd20
 void sub_41fd20(void)
 {
-    iconPos_t pos;
+    screenPoint_t pos;
     s32 first;
     s32 i;
 

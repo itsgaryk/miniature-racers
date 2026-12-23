@@ -298,7 +298,7 @@ void sub_420430(void)
     s32 i;
     s32 j;
     s32 frame;
-    iconPos_t pos;
+    screenPoint_t pos;
 
     if (g_race.unk_444 < 4)
     {
@@ -381,7 +381,7 @@ void sub_420600(void)
 {
     s32 i;
     s32 frame;
-    iconPos_t pos;
+    screenPoint_t pos;
 
     pos.x = 14;
     pos.y = 20;
@@ -427,7 +427,7 @@ void sub_420710(void)
     s32 i;
     s32 k;
     s32 frame;
-    iconPos_t pos;
+    screenPoint_t pos;
 
     pos.x = 14;
     pos.y = 20;
@@ -453,6 +453,57 @@ void sub_420710(void)
     else
     {
         g_cars[i].unk_27c = sub_420cd0(frame, &pos, ICON_VISIBLE);
+    }
+}
+
+/* Refresh a car's HUD icon and energy bar after its state changes. */
+// FUNCTION: 0x004207f0
+void sub_4207f0(car_t *car)
+{
+    u16 frames[15] = { 0, 5, 8, 3, 9, 1, 6, 7, 3, 2, 4, 10, 12, 12, 12 };
+
+    if (car->index < g_race.unk_158 && !g_race.unk_134)
+    {
+        if (car->unk_27c)
+        {
+            car->unk_27c->u.gfx = &g_5934e4[frames[(u16)car->weapon] + g_5940f8->unk_24];
+        }
+        switch ((u16)car->weapon)
+        {
+        case 0:
+            sub_420a40(car->index, 0, 0, 0);
+            break;
+        case 1:
+            sub_420a40(car->index, 5, 5, 1);
+            break;
+        case 2:
+            sub_420a40(car->index, 11, 3, 1);
+            break;
+        case 5:
+            sub_420a40(car->index, 16, 16, 0);
+            break;
+        case 6:
+            sub_420a40(car->index, 16, 16, 0);
+            break;
+        case 7:
+            sub_420a40(car->index, 5, 5, 1);
+            break;
+        case 8:
+            sub_420a40(car->index, 6, 6, 1);
+            break;
+        case 9:
+            sub_420a40(car->index, 16, 16, 0);
+            break;
+        case 10:
+            sub_420a40(car->index, 3, 3, 1);
+            break;
+        case 11:
+            sub_420a40(car->index, 3, 3, 1);
+            break;
+        case 12:
+            sub_420a40(car->index, 16, 16, 0);
+            break;
+        }
     }
 }
 
@@ -511,7 +562,7 @@ void sub_420ad0(char *text, s32 x, s32 y, s32 unk)
 {
     s32 c;
     s32 space;
-    iconPos_t pos;
+    screenPoint_t pos;
 
     while ((c = *text++) != 0)
     {
@@ -626,7 +677,7 @@ void sub_420c90(void)
 
 /* Allocate an icon showing graphic number frame. */
 // FUNCTION: 0x00420cd0
-icon_t *sub_420cd0(s16 frame, iconPos_t *pos, s16 flags)
+icon_t *sub_420cd0(s16 frame, screenPoint_t *pos, s16 flags)
 {
     icon_t *icon;
 
@@ -647,7 +698,7 @@ icon_t *sub_420cd0(s16 frame, iconPos_t *pos, s16 flags)
 
 /* Allocate a box icon. */
 // FUNCTION: 0x00420d40
-icon_t *sub_420d40(u16 attr, iconPos_t *pos, s16 flags,
+icon_t *sub_420d40(u16 attr, screenPoint_t *pos, s16 flags,
                  u8 w, u8 h)
 {
     icon_t *icon;
@@ -669,8 +720,33 @@ icon_t *sub_420d40(u16 attr, iconPos_t *pos, s16 flags,
     return icon;
 }
 
+/* Draw all visible icons. */
+// FUNCTION: 0x00420db0
+void sub_420db0(void)
+{
+    image_t box = { { 0 }, 0, 0, { 0, 0 } };
+    icon_t *icon;
+
+    for (icon = g_race.unk_44c; icon; icon = icon->next)
+    {
+        if (icon->flags & ICON_VISIBLE)
+        {
+            if (icon->flags & ICON_BOX)
+            {
+                box.size = icon->u.box.size;
+                box.flags.colour = icon->u.box.attr;
+                sub_40c4e0(&box, icon->x, icon->y, 1);
+            }
+            else
+            {
+                sub_40c4e0(icon->u.gfx, icon->x, icon->y, 1);
+            }
+        }
+    }
+}
+
 // FUNCTION: 0x00420e30
-void sub_420e30(icon_t *icon, iconPos_t *pos)
+void sub_420e30(icon_t *icon, screenPoint_t *pos)
 {
     icon->x = pos->x;
     icon->y = pos->y;

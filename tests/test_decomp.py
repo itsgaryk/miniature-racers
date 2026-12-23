@@ -92,6 +92,10 @@ class RulesTest(Tree):
     def test_clean_code_passes(self):
         self.assertEqual(self.rules("    while (*p++) ;\n    x = y * 10 + 0x20;\n    if (a) b = 1; /* volatile */"), [])
 
+    def test_original_assembly_needs_a_note(self):
+        self.assertEqual(self.rules("    __asm nop"), ["R18"])
+        self.assertEqual(self.rules("    __asm nop   // asm: adc chain"), [])
+
     def test_tricks_are_found(self):
         for body, rule in {
                 "    x = *(int *)((char *)car + 0x104);": "R4",

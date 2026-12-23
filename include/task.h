@@ -39,7 +39,7 @@ typedef struct task_s
         } count;
         struct                      /* TASK_OUT, TASK_WIN, TASK_BANNER_7, TASK_BANNER_24 */
         {
-            iconPos_t pos;        /* 0x0c */
+            screenPoint_t pos;        /* 0x0c */
             s16     velX;           /* 0x10 256 = one pixel a frame, until the banner leaves */
             s16     velY;           /* 0x12 */
             icon_t  *sprite;        /* 0x14 */

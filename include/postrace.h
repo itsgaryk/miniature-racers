@@ -4,9 +4,10 @@
 #define POSTRACE_H
 
 #include "netgame.h"
-#include "raster.h"
+#include "text.h"
 #include "table.h"
-#include "powerups.h"
+#include "menu.h"
+#include "menumodel.h"
 #include "option.h"
 
 /* A pair of objects on a results screen */
@@ -25,7 +26,7 @@ extern u8 g_51a1ce;
 extern objectSlot_t g_51a1d0[2];
 extern s16 g_51a1e0;
 extern s8 g_51a210;
-extern rasterWidget_t g_51a234;
+extern textBox_t g_51a234;
 extern s32 g_51a29c[4];
 extern s32 g_51a2ac;
 extern s32 g_51a2b0;

@@ -287,7 +287,8 @@ class Source:
             else:
                 count = 1
             address = self.address_of(name)
-            if kind in sizes and count and address is not None:
+            overlay = re.fullmatch(r"g_[a-z]\w*_[0-9a-f]{6}", name)     # one screen's use of shared memory
+            if kind in sizes and count and address is not None and not overlay:
                 self.objects.append((address, address + sizes[kind] * count, name))
 
     def inside(self, address):
@@ -354,6 +355,7 @@ class Source:
 # contexts reproduces it. Operand order was measured to repeat about every 17 declarations and
 # register choice about every 32.
 CONTEXTS = 40
+MORE_CONTEXTS = 128      # tried only when a finished function still differs in all other contexts
 # The distance between a global and a function's locals matters too, which declarations in front of
 # everything leave unchanged. So a finished function that is still inexact is also compiled with
 # 1, 2, 3... declarations between the last #include and the code. Those contexts count from LATE.
@@ -579,14 +581,15 @@ def compare_unit(image, source, unit):
         return None, messages
     if not all(result.exact for result in best.values()):
         attempt(range(1, CONTEXTS))
-    for start in range(LATE + 1, LATE + LATE_CONTEXTS, LATE_CONTEXTS // 4):
+    step = LATE_CONTEXTS // 4
+    chunks = [range(start, start + step) for start in range(LATE + 1, LATE + LATE_CONTEXTS, step)]
+    for contexts in chunks + [range(CONTEXTS, MORE_CONTEXTS)]:
         if not any(marked.kind == "FUNCTION" and not result.exact for marked, result in best.items()):
             break
         # The compiler is single-threaded, so share these contexts between processes.
-        late = range(start, start + LATE_CONTEXTS // 4)
         workers = os.cpu_count() or 1
         with ThreadPoolExecutor(workers) as pool:
-            compiled = list(pool.map(lambda n: compile_unit(source, unit, late[n::workers]), range(workers)))
+            compiled = list(pool.map(lambda n: compile_unit(source, unit, contexts[n::workers]), range(workers)))
         for objects, _ in compiled:
             consider(objects)
     return list(best.values()), messages
@@ -597,6 +600,9 @@ def compare_unit(image, source, unit):
 # ---------------------------------------------------------------------------------------------
 
 BYTE = r"(?:const\s+)?(?:unsigned\s+|signed\s+)?(?:char|u8|s8|BYTE|UCHAR)"
+# A balanced pair of parentheses, up to three levels deep
+PARENS = r"\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)"
+
 RULES = [
     ("R4", "offset cast; use a typed member", re.compile(
         r"\*\s*\(\s*[\w\s]+\*+\s*\)\s*\(\s*\(\s*" + BYTE + r"\s*\*\s*\)[^;]*?\+")),
@@ -605,12 +611,12 @@ RULES = [
     ("R4", "offset arithmetic on this", re.compile(r"\)\s*this\s*\+")),
     ("R17", "volatile without a '// volatile: <evidence>' note", re.compile(r"\bvolatile\b")),
     ("R17", "do { } while ( 0 ) outside a macro", re.compile(r"\bwhile\s*\(\s*0\s*\)")),
-    ("R17", "empty block", re.compile(r"\b(?:if\s*\([^;{}]*\)|else)\s*(?:\{\s*\}|;)")),
+    ("R17", "empty block", re.compile(r"\b(?:if\s*" + PARENS + r"|else)\s*(?:\{\s*\}|;)")),
     ("R17", "constant condition", re.compile(r"\bif\s*\(\s*[01]\s*\)")),
-    ("R17", "empty statement", re.compile(r"[;{]\s*;")),
+    ("R17", "empty statement", re.compile(r"(?<!for \()[;{]\s*;")),
     ("R17", "self-assignment", re.compile(r"(?<![\w.>\]])(\w+)\s*=\s*\1\s*;")),
     ("R17", "+ 0 or * 1", re.compile(r"\+\s*0\b(?![.x])|\*\s*1\b(?![.x])")),
-    ("R18", "assembly", re.compile(r"\b_?_asm\b|\b_?_emit\b")),
+    ("R18", "assembly without an '// asm: <evidence>' note", re.compile(r"\b_?_asm\b|\b_?_emit\b")),
 ]
 PAD_MEMBER = re.compile(r"\b_?pad\d*\s*(?:\[[^\]]*\]\s*)?;")
 TYPE = re.compile(r"\btypedef\s+(?:struct|union|enum)\b[^{;]*\{|\b(?:struct|union|enum|class)\s+(\w+)[^;{()]*\{")
@@ -650,6 +656,8 @@ def check_rules(source, units):
             for match in pattern.finditer(body):
                 line = body.count("\n", 0, match.start()) + 1
                 if "volatile" in message and "volatile:" in raw[line - 1]:
+                    continue
+                if rule == "R18" and "asm:" in raw[line - 1]:
                     continue
                 add(rule, message, match.start())
         for match in PAD_MEMBER.finditer(body):
