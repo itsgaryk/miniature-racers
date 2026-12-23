@@ -10,22 +10,22 @@ void sub_41fe20(int ticks)
     int n;
     int left;
 
-    if (g_50d61c) {
-        g_50d63c[7] += ticks;
+    if (g_50d2ac.unk_370) {
+        g_50d2ac.unk_390[7] += ticks;
         i = 7;
-        while (g_50d63c[i] > g_473560[i] + 0x2f) {
-            n = g_50d63c[i] - '0';
-            g_50d63c[i] = n % g_473560[i] + '0';
-            if (!g_50d63c[i - 1])
-                g_50d63c[i - 1] = '0';
-            g_50d63c[i - 1] += n / g_473560[i];
+        while (g_50d2ac.unk_390[i] > g_473560[i] + 0x2f) {
+            n = g_50d2ac.unk_390[i] - '0';
+            g_50d2ac.unk_390[i] = n % g_473560[i] + '0';
+            if (!g_50d2ac.unk_390[i - 1])
+                g_50d2ac.unk_390[i - 1] = '0';
+            g_50d2ac.unk_390[i - 1] += n / g_473560[i];
             i--;
         }
     }
-    if (g_50d620) {
-        g_50d628 += ticks;
-        if (g_50d61c && g_50d2ac && g_50d630 != 0x7fffffff) {
-            left = g_50d630 - g_50d628;
+    if (g_50d2ac.unk_374) {
+        g_50d2ac.unk_37c += ticks;
+        if (g_50d2ac.unk_370 && g_50d2ac.unk_000 && g_50d2ac.unk_384 != 0x7fffffff) {
+            left = g_50d2ac.unk_384 - g_50d2ac.unk_37c;
             if (left >= 0 && left <= 1000) {
                 left &= ~1;
                 if (left % 100u == 0) {
@@ -50,23 +50,24 @@ void sub_41ff50(void)
 
     borrow = 0;
     i = 7;
-    while (g_50d63c[i]) {
-        if (!g_50d64c[i])
-            g_50d64c[i] = '0';
-        digit = g_50d63c[i] - g_50d64c[i] - borrow + '0';
-        borrow = 0;
+    while (g_50d2ac.unk_390[i]) {
+        if (!g_50d2ac.unk_3a0[i])
+            g_50d2ac.unk_3a0[i] = '0';
+        digit = g_50d2ac.unk_390[i] - g_50d2ac.unk_3a0[i] - borrow + '0';
         if (digit < '0') {
             borrow = 1;
             digit += g_473560[i];
+        } else {
+            borrow = 0;
         }
-        g_50d644[i] = digit;
-        g_50d64c[i] = g_50d63c[i];
+        g_50d2ac.unk_398[i] = digit;
+        g_50d2ac.unk_3a0[i] = g_50d2ac.unk_390[i];
         i--;
     }
     for (i = 0; i < 3; i++) {
-        if (g_50d644[i] && g_50d644[i] != '0')
+        if (g_50d2ac.unk_398[i] && g_50d2ac.unk_398[i] != '0')
             break;
-        g_50d644[i] = 0;
+        g_50d2ac.unk_398[i] = 0;
     }
 }
 
@@ -83,48 +84,48 @@ int sub_420010(int side, int points)
     int max;
     int i;
 
-    if (g_50d2f8)
+    if (g_50d2ac.unk_04c)
         side >>= 1;
-    if (g_50d608 == 2) {
+    if (g_50d2ac.unk_35c == 2) {
         if (g_473580->unk_6d == 4 && !g_46e658) {
             if (points < 0)
                 return 0;
-            g_50d7c0[side] += points;
-            g_50d7c0[side ^ 1] -= points;
+            g_50d2ac.unk_514[side] += points;
+            g_50d2ac.unk_514[side ^ 1] -= points;
         } else {
-            g_50d7c0[side]++;
-            g_50d7c0[side ^ 1]--;
+            g_50d2ac.unk_514[side]++;
+            g_50d2ac.unk_514[side ^ 1]--;
         }
         a = g_473580->unk_29b0[0].unk_03;
-        if (g_50d2f8)
+        if (g_50d2ac.unk_04c)
             b = g_473580->unk_29b0[2].unk_03;
         else
             b = g_473580->unk_29b0[1].unk_03;
         if (side == 0)
-            sub_4269c0(a, b, g_50d6bc[g_50d7c0[0] - 1], 0);
+            sub_4269c0(a, b, g_50d2ac.unk_410[g_50d2ac.unk_514[0] - 1], 0);
         else
-            sub_4269c0(b, a, g_50d6bc[8 - g_50d7c0[1]], 0);
+            sub_4269c0(b, a, g_50d2ac.unk_410[8 - g_50d2ac.unk_514[1]], 0);
     } else {
-        max = g_50d7d0;
-        if (g_50d608 / 2 != points)
+        max = g_50d2ac.unk_524;
+        if (g_50d2ac.unk_35c / 2 != points)
             max--;
         for (i = 0; i < abs(points); i++) {
             if (points > 0) {
-                if (g_50d7c0[side] < max) {
-                    sub_420410(g_50d7c0[side], side, 0);
-                    sub_426a60(g_50d7c0[side], side, 0);
-                    g_50d7c0[side]++;
+                if (g_50d2ac.unk_514[side] < max) {
+                    sub_420410(g_50d2ac.unk_514[side], side, 0);
+                    sub_426a60(g_50d2ac.unk_514[side], side, 0);
+                    g_50d2ac.unk_514[side]++;
                 }
             } else {
-                if (g_50d7c0[side] > 0) {
-                    g_50d7c0[side]--;
-                    sub_420410(g_50d7c0[side], side, 1);
-                    sub_426a60(g_50d7c0[side], side, 1);
+                if (g_50d2ac.unk_514[side] > 0) {
+                    g_50d2ac.unk_514[side]--;
+                    sub_420410(g_50d2ac.unk_514[side], side, 1);
+                    sub_426a60(g_50d2ac.unk_514[side], side, 1);
                 }
             }
         }
     }
-    return g_50d7c0[side];
+    return g_50d2ac.unk_514[side];
 }
 
 /* Set up the pip scores: everyone starts half way to winning. */
@@ -132,26 +133,26 @@ void sub_420190(void)
 {
     int i;
 
-    if (g_50d608 > 1)
-        g_50d7d0 = ((g_50d608 - 2) & 0x7f) * 2 + 8;
+    if (g_50d2ac.unk_35c > 1)
+        g_50d2ac.unk_524 = ((g_50d2ac.unk_35c - 2) & 0x7f) * 2 + 8;
     else
-        g_50d7d0 = 8;
-    if (g_50d7d0 > 24)
+        g_50d2ac.unk_524 = 8;
+    if (g_50d2ac.unk_524 > 24)
         sub_462a20(1);
-    for (i = 0; i < g_50d608; i++)
-        g_50d7c0[i] = g_50d7d0 / 2;
-    if (g_50d2f8)
-        g_50d7d4 = -(g_50d31c / 4);
+    for (i = 0; i < g_50d2ac.unk_35c; i++)
+        g_50d2ac.unk_514[i] = g_50d2ac.unk_524 / 2;
+    if (g_50d2ac.unk_04c)
+        g_50d2ac.unk_528 = -(g_50d2ac.unk_070 / 4);
     else
-        g_50d7d4 = -(g_50d31c / 2);
+        g_50d2ac.unk_528 = -(g_50d2ac.unk_070 / 2);
 }
 
 void sub_420230(void)
 {
     int i;
 
-    for (i = 0; i < g_50d2b4; i++)
-        g_50d7e0[i] = i;
+    for (i = 0; g_50d2ac.unk_008 > i; i++)
+        g_50d2ac.unk_534[i] = i;
 }
 
 /* Sort the cars into ranking order and update the ranking icons. */
@@ -167,33 +168,33 @@ void sub_420250(void)
 
     do {
         swapped = 0;
-        for (i = 0; i < g_50d2b4 - 1; i++) {
-            a = g_50d7e0[i];
-            b = g_50d7e0[i + 1];
+        for (i = 0; i < g_50d2ac.unk_008 - 1; i++) {
+            a = g_50d2ac.unk_534[i];
+            b = g_50d2ac.unk_534[i + 1];
             if (!g_522b60[a].unk_158 && !g_522b60[b].unk_158 &&
                 (g_522b60[a].unk_16e > g_522b60[b].unk_16e ||
                  (g_522b60[a].unk_16e == g_522b60[b].unk_16e &&
                   g_522b60[a].unk_172 > g_522b60[b].unk_172))) {
                 swapped = 1;
-                g_50d7e0[i] = b;
-                g_50d7e0[i + 1] = a;
+                g_50d2ac.unk_534[i] = b;
+                g_50d2ac.unk_534[i + 1] = a;
             }
         }
     } while (swapped);
-    if (!g_50d2ac && !g_50d2cc) {
+    if (!g_50d2ac.unk_000 && !g_50d2ac.unk_020) {
         if (g_473580->unk_6d == 4)
             me = g_592df8;
         else
             me = 0;
         y = 32;
-        for (i = 0; i < g_50d2b4; i++) {
-            j = g_50d2b4 - i - 1;
-            if (g_50d7e0[j] == me) {
-                g_50d7bc->u.gfx = &g_5934e4[g_5940f8->unk_20 + 25];
-                sub_420e40(g_50d7bc, 18, y);
+        for (i = 0; i < g_50d2ac.unk_008; i++) {
+            j = g_50d2ac.unk_008 - i - 1;
+            if (g_50d2ac.unk_534[j] == me) {
+                g_50d2ac.unk_510->u.gfx = &g_5934e4[g_5940f8->unk_20 + 25];
+                sub_420e40(g_50d2ac.unk_510, 18, y);
             }
-            g_50d6bc[i]->u.gfx = &g_5934e4[g_473580->unk_29b0[g_50d7e0[j]].unk_03 + g_5940f8->unk_54];
-            sub_420e40(g_50d6bc[i], 20, y + 2);
+            g_50d2ac.unk_410[i]->u.gfx = &g_5934e4[g_473580->unk_29b0[g_50d2ac.unk_534[j]].unk_03 + g_5940f8->unk_54];
+            sub_420e40(g_50d2ac.unk_410[i], 20, y + 2);
             y += 14;
         }
     }
@@ -201,7 +202,7 @@ void sub_420250(void)
 
 void sub_420410(int pip, int side, int state)
 {
-    g_50d7f0[side][pip] = state;
+    g_50d2ac.unk_544[side][pip] = state;
 }
 
 /* Lay out the pip-score HUD: pips, energy bars and player icons. */
@@ -212,42 +213,42 @@ void sub_420430(void)
     int frame;
     Pos pos;
 
-    if (g_50d608 < 4) {
-        for (i = 0; i < g_50d608; i++)
-            g_50daf0[i] = 0;
+    if (g_50d2ac.unk_35c < 4) {
+        for (i = 0; i < g_50d2ac.unk_35c; i++)
+            g_50d2ac.unk_844[i] = 0;
     } else {
-        for (i = 0; i < g_50d608; i++) {
-            g_50daf0[i] = 0;
+        for (i = 0; i < g_50d2ac.unk_35c; i++) {
+            g_50d2ac.unk_844[i] = 0;
             if (i & 1)
-                g_50daf0[i] = 1;
+                g_50d2ac.unk_844[i] = 1;
         }
     }
     if (g_4734cc) {
-        g_50d7d8 = 8;
+        g_50d2ac.unk_52c = 8;
     } else {
-        g_50d7d8 = 8;
-        if (g_50d7d0 > 14)
-            g_50d7d8 = 4;
+        g_50d2ac.unk_52c = 8;
+        if (g_50d2ac.unk_524 > 14)
+            g_50d2ac.unk_52c = 4;
     }
-    for (i = 0; i < g_50d608; i++)
-        for (j = 0; j < g_50d7d0; j++)
-            sub_420410(j, i, j < g_50d7d0 / 2 ? 0 : 1);
-    for (i = 0; i < g_50d608; i++)
+    for (i = 0; i < g_50d2ac.unk_35c; i++)
+        for (j = 0; j < g_50d2ac.unk_524; j++)
+            sub_420410(j, i, j < g_50d2ac.unk_524 / 2 ? 0 : 1);
+    for (i = 0; i < g_50d2ac.unk_35c; i++)
         sub_420a40(i, 0, 0, 0);
     pos.y = g_4734dc - 32;
-    for (i = 0; i < g_50d608; i++) {
-        if (g_50daf0[i])
+    for (i = 0; i < g_50d2ac.unk_35c; i++) {
+        if (g_50d2ac.unk_844[i])
             pos.x = g_4734d8 - 25;
         else
             pos.x = 10;
         frame = g_5940f8->unk_24;
-        if (g_50d2f8)
+        if (g_50d2ac.unk_04c)
             frame += 11;
         if (g_473580->unk_6d == 4 && !g_46e658)
             g_543b54[i].unk_00 = sub_420cd0(frame, &pos, ICON_VISIBLE);
         else
             g_522b60[i].unk_27c = sub_420cd0(frame, &pos, ICON_VISIBLE);
-        if (g_50d608 < 4 || (i & 1))
+        if (g_50d2ac.unk_35c < 4 || (i & 1))
             pos.y -= 13;
     }
 }
@@ -275,7 +276,7 @@ void sub_420600(void)
             pos.y = 125;
         }
         frame = g_5940f8->unk_24;
-        if (g_50d2f8)
+        if (g_50d2ac.unk_04c)
             frame += 11;
         if (g_473580->unk_6d == 4 && !g_46e658)
             g_543b54[i].unk_00 = sub_420cd0(frame, &pos, ICON_VISIBLE);
@@ -317,7 +318,7 @@ void sub_4207f0(Car *car)
 {
     unsigned short frames[15] = { 0, 5, 8, 3, 9, 1, 6, 7, 3, 2, 4, 10, 12, 12, 12 };
 
-    if (car->unk_23e < g_50d31c && !g_50d2f8) {
+    if (car->unk_23e < g_50d2ac.unk_070 && !g_50d2ac.unk_04c) {
         if (car->unk_27c)
             car->unk_27c->u.gfx = &g_5934e4[frames[car->unk_280] + g_5940f8->unk_24];
         switch (car->unk_280) {
@@ -363,29 +364,32 @@ void sub_420a40(int player, int length, int value, int style)
 {
     if (length > 15)
         length = 15;
-    g_50db20[player] = length;
+    g_50d2ac.unk_874[player] = length;
     if (value > length)
         value = length;
-    g_50db10[player] = value;
-    g_50db30[player] = style;
+    g_50d2ac.unk_864[player] = value;
+    g_50d2ac.unk_884[player] = style;
 }
 
 /* Change the value shown on a car's energy bar. */
+/* NOT MATCHING: the shown value is loaded before the bar length. */
 void sub_420a80(Car *car, int value)
 {
     short player;
+    short shown;
 
     player = car->unk_23e;
     if (value > 14)
         value = 14;
     if (value < 0)
         value = 0;
-    if (value > g_50db20[player])
-        value = g_50db20[player];
+    shown = g_50d2ac.unk_864[player];
+    if (value > g_50d2ac.unk_874[player])
+        value = g_50d2ac.unk_874[player];
     if (value < 0)
         value = 0;
-    if (g_50db10[player] != value)
-        g_50db10[player] = value;
+    if (shown != value)
+        g_50d2ac.unk_864[player] = value;
 }
 
 /* Put a string on screen as one icon per glyph. */
@@ -396,7 +400,7 @@ void sub_420ad0(char *text, short x, short y, int unk)
     Pos pos;
 
     while ((c = *text++) != 0) {
-        if (g_50db40 >= 60)
+        if (g_50d2ac.unk_894 >= 60)
             break;
         space = 0;
         if (c == '.') {
@@ -417,7 +421,7 @@ void sub_420ad0(char *text, short x, short y, int unk)
         if (!space) {
             pos.x = x;
             pos.y = y;
-            g_543970[g_50db40++] = sub_420cd0(c, &pos, ICON_VISIBLE);
+            g_543970[g_50d2ac.unk_894++] = sub_420cd0(c, &pos, ICON_VISIBLE);
         }
         x += g_46e4d0[c - g_5940f8->unk_40];
     }
@@ -456,9 +460,9 @@ void sub_420c50(void)
 {
     int i;
 
-    for (i = 0; i < g_50db40; i++)
+    for (i = 0; i < g_50d2ac.unk_894; i++)
         sub_420eb0(g_543970[i]);
-    g_50db40 = 0;
+    g_50d2ac.unk_894 = 0;
 }
 
 /* Put every icon on the free list. */
@@ -468,10 +472,10 @@ void sub_420c90(void)
 
     for (i = 0; i < ICON_COUNT - 1; i++)
         g_4d0a00[i].next = &g_4d0a00[i + 1];
-    g_50d60c = g_4d0a00;
-    g_50d614 = ICON_COUNT;
+    g_50d2ac.unk_360 = g_4d0a00;
+    g_50d2ac.unk_368 = ICON_COUNT;
     g_4d0a00[ICON_COUNT - 1].next = 0;
-    g_50d610 = 0;
+    g_50d2ac.unk_364 = 0;
 }
 
 /* Allocate an icon showing graphic number frame. */
@@ -479,12 +483,12 @@ Icon *sub_420cd0(unsigned short frame, Pos *pos, unsigned short flags)
 {
     Icon *icon;
 
-    icon = g_50d60c;
+    icon = g_50d2ac.unk_360;
     if (icon) {
-        g_50d60c = icon->next;
-        icon->next = g_50d610;
-        g_50d610 = icon;
-        g_50d614--;
+        g_50d2ac.unk_360 = icon->next;
+        icon->next = g_50d2ac.unk_364;
+        g_50d2ac.unk_364 = icon;
+        g_50d2ac.unk_368--;
         icon->x = pos->x;
         icon->y = pos->y;
         icon->flags = flags;
@@ -499,12 +503,12 @@ Icon *sub_420d40(unsigned short attr, Pos *pos, unsigned short flags,
 {
     Icon *icon;
 
-    icon = g_50d60c;
+    icon = g_50d2ac.unk_360;
     if (icon) {
-        g_50d60c = icon->next;
-        icon->next = g_50d610;
-        g_50d610 = icon;
-        g_50d614--;
+        g_50d2ac.unk_360 = icon->next;
+        icon->next = g_50d2ac.unk_364;
+        g_50d2ac.unk_364 = icon;
+        g_50d2ac.unk_368--;
         icon->x = pos->x;
         icon->y = pos->y;
         icon->flags = flags | ICON_BOX;
@@ -518,14 +522,14 @@ Icon *sub_420d40(unsigned short attr, Pos *pos, unsigned short flags,
 /* Draw all visible icons. */
 void sub_420db0(void)
 {
-    Gfx box = { 0 };
+    Gfx box = { { 0 }, 0, 0, { 0, 0 } };
     Icon *icon;
 
-    for (icon = g_50d610; icon; icon = icon->next) {
+    for (icon = g_50d2ac.unk_364; icon; icon = icon->next) {
         if (icon->flags & ICON_VISIBLE) {
             if (icon->flags & ICON_BOX) {
-                box.attr = icon->u.box.attr;
                 box.size = icon->u.box.size;
+                box.attr.colour = icon->u.box.attr;
                 sub_40c4e0(&box, icon->x, icon->y, 1);
             } else {
                 sub_40c4e0(icon->u.gfx, icon->x, icon->y, 1);
@@ -540,7 +544,7 @@ void sub_420e30(Icon *icon, Pos *pos)
     icon->y = pos->y;
 }
 
-void sub_420e40(Icon *icon, short x, short y)
+void sub_420e40(Icon *icon, int x, int y)
 {
     icon->x = x;
     icon->y = y;
@@ -551,7 +555,7 @@ void sub_420e50(void)
 {
     Icon *icon;
 
-    for (icon = g_50d610; icon; icon = icon->next) {
+    for (icon = g_50d2ac.unk_364; icon; icon = icon->next) {
         if (g_4734cc) {
             if (icon->x >= 160)
                 icon->x += 320;
@@ -571,16 +575,16 @@ void sub_420eb0(Icon *icon)
 {
     Icon *p;
 
-    p = g_50d610;
+    p = g_50d2ac.unk_364;
     if (p == icon) {
-        g_50d610 = p->next;
+        g_50d2ac.unk_364 = p->next;
     } else {
         while (p->next != icon && p)
             p = p->next;
         if (p)
             p->next = icon->next;
     }
-    icon->next = g_50d60c;
-    g_50d60c = icon;
-    g_50d614++;
+    icon->next = g_50d2ac.unk_360;
+    g_50d2ac.unk_360 = icon;
+    g_50d2ac.unk_368++;
 }

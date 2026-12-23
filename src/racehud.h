@@ -7,10 +7,13 @@ typedef struct Size {
     unsigned char h;
 } Size;
 
-/* 8-byte graphic descriptor, as drawn by sub_40c4e0. */
+/* 8-byte graphic descriptor, as drawn by sub_40c4e0. A box sets only the low
+   half (the colour) of attr. */
 typedef struct Gfx {
-    unsigned short attr;
-    unsigned short unk_02;
+    union {
+        unsigned int all;
+        unsigned short colour;
+    } attr;
     unsigned char u;
     unsigned char v;
     Size size;
@@ -100,42 +103,62 @@ extern int g_4734d8;                /* screen width */
 extern int g_4734dc;                /* screen height */
 
 extern Icon g_4d0a00[ICON_COUNT];
-extern int g_50d2ac;
-extern int g_50d2b4;                /* number of cars */
-extern int g_50d2cc;
-extern int g_50d2f8;                /* non-zero for team play */
-extern int g_50d31c;                /* number of players */
-extern int g_50d608;                /* number of sides shown on the HUD */
-extern Icon *g_50d60c;              /* free icons */
-extern Icon *g_50d610;              /* icons in use */
-extern int g_50d614;                /* number of free icons */
-extern int g_50d61c;                /* clock is running */
-extern int g_50d620;                /* countdown is running */
-extern int g_50d628;                /* countdown elapsed time */
-extern int g_50d630;                /* countdown limit, 0x7fffffff if none */
-extern unsigned char g_50d63c[8];   /* clock digits, as ASCII */
-extern unsigned char g_50d644[8];   /* split time digits */
-extern unsigned char g_50d64c[8];   /* clock digits at the previous split */
-extern Icon *g_50d6bc[8];           /* score pips / ranking icons */
-extern Icon *g_50d7bc;              /* "this is you" ranking marker */
-extern short g_50d7c0[8];           /* score of each side */
-extern int g_50d7d0;                /* pips needed to win */
-extern int g_50d7d4;
-extern int g_50d7d8;
-extern short g_50d7e0[8];           /* car numbers in ranking order */
-extern int g_50d7f0[8][24];         /* state of each side's pips */
-extern int g_50daf0[8];             /* side's panel is on the right */
-extern short g_50db10[8];           /* energy bar: shown value */
-extern short g_50db20[8];           /* energy bar: length */
-extern short g_50db30[8];           /* energy bar: style */
-extern int g_50db40;                /* number of glyph icons */
+/* The game's globals from 0x50d2ac on behave as one object: the compiler
+   reloads a count after storing to an array element (sub_420230, sub_420190,
+   sub_420250), which it does not do for separate variables. The start and the
+   end of the object are not known yet. */
+typedef struct HudState {
+    int unk_000;
+    unsigned char pad_004[0x4];
+    int unk_008;                        /* number of cars */
+    unsigned char pad_00c[0x14];
+    int unk_020;
+    unsigned char pad_024[0x28];
+    int unk_04c;                        /* non-zero for team play */
+    unsigned char pad_050[0x20];
+    int unk_070;                        /* number of players */
+    unsigned char pad_074[0x2e8];
+    int unk_35c;                        /* number of sides shown on the HUD */
+    Icon *unk_360;                      /* free icons */
+    Icon *unk_364;                      /* icons in use */
+    int unk_368;                        /* number of free icons */
+    unsigned char pad_36c[0x4];
+    int unk_370;                        /* clock is running */
+    int unk_374;                        /* countdown is running */
+    unsigned char pad_378[0x4];
+    int unk_37c;                        /* countdown elapsed time */
+    unsigned char pad_380[0x4];
+    int unk_384;                        /* countdown limit, 0x7fffffff if none */
+    unsigned char pad_388[0x8];
+    unsigned char unk_390[8];           /* clock digits, as ASCII */
+    unsigned char unk_398[8];           /* split time digits */
+    unsigned char unk_3a0[8];           /* clock digits at the previous split */
+    unsigned char pad_3a8[0x68];
+    Icon *unk_410[8];                   /* score pips / ranking icons */
+    unsigned char pad_430[0xe0];
+    Icon *unk_510;                      /* "this is you" ranking marker */
+    short unk_514[8];                   /* score of each side */
+    int unk_524;                        /* pips needed to win */
+    int unk_528;
+    int unk_52c;
+    unsigned char pad_530[0x4];
+    short unk_534[8];                   /* car numbers in ranking order */
+    int unk_544[8][24];                 /* state of each side's pips */
+    int unk_844[8];                     /* side's panel is on the right */
+    short unk_864[8];                   /* energy bar: shown value */
+    short unk_874[8];                   /* energy bar: length */
+    short unk_884[8];                   /* energy bar: style */
+    int unk_894;                        /* number of glyph icons */
+} HudState;
+
+extern HudState g_50d2ac;
 extern Icon *g_543970[60];          /* glyph icons */
 extern int g_592df8;                /* the local player's car */
 
 void sub_40c4e0(Gfx *gfx, short x, short y, int unk);
 void sub_41d070(short sound, int unk, short note, short volume, void *source);
 void sub_4269c0(int colour_a, int colour_b, Icon *icon, short unk);
-void sub_426a60(short pip, short side, int down);
+void sub_426a60(int pip, short side, int down);
 void __cdecl sub_462a20(int code); /* C runtime _exit */
 
 void sub_41fe20(int ticks);
@@ -145,5 +168,5 @@ void sub_420600(void);
 void sub_420a40(int player, int length, int value, int style);
 void sub_420ad0(char *text, short x, short y, int unk);
 Icon *sub_420cd0(unsigned short frame, Pos *pos, unsigned short flags);
-void sub_420e40(Icon *icon, short x, short y);
+void sub_420e40(Icon *icon, int x, int y);
 void sub_420eb0(Icon *icon);
