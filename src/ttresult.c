@@ -266,12 +266,20 @@ void sub_436b30(preview_t *preview)
 }
 
 /* The knockout table: names in boxes joined by lines, one column per round. */
-/* Not matched yet: stack slots of the line coordinates and the order in which the offset is added differ. */
 // STUB: 0x00436c50
 void sub_436c50(void)
 {
+    textBox_t *finals = g_frontend_51a050;
+    textBox_t *semis = g_frontend_519fc0;
+    textBox_t *quarters = g_ladder_519ea0;
+    char *text = g_519bd2;
     s16 offset;
     s32 i;
+    s16 left;
+    s16 right;
+    s16 top;
+    s16 bottom;
+    s16 middle;
 
     offset = sub_458060(g_frontend_51a848);
     sub_4372f0(g_frontend_51a0bc[0]);
@@ -284,18 +292,18 @@ void sub_436c50(void)
 
             if (car != 0x80)
             {
-                sub_40cca0(&g_ladder_519ea0[i], 0, offset);
+                sub_40cca0(&quarters[i], 0, offset);
                 if (g_game->unk_29a1 != 0 || g_game->unk_29a2 != i / 2 || sub_414ca0())
-                    sub_40cda0(g_game->characters[car].name, &g_ladder_519ea0[i], 0xfb);
+                    sub_40cda0(g_game->characters[car].name, &quarters[i], 0xfb);
             }
         }
         for (i = 0; i < 8; i += 2)
         {
-            s16 left = g_ladder_519ea0[0].x + g_ladder_519ea0[0].width / 2;
-            s16 right = g_frontend_519fc0[0].x + g_frontend_519fc0[0].width / 2;
-            s16 top = g_ladder_519ea0[i].y + g_ladder_519ea0[i].height / 2 + offset;
-            s16 bottom = g_ladder_519ea0[i + 1].y + g_ladder_519ea0[i + 1].height / 2 + offset;
-            s16 middle = (bottom + top) / 2;
+            left = quarters[0].x + quarters[0].width / 2;
+            right = semis[0].x + semis[0].width / 2;
+            top = quarters[i].y + quarters[i].height / 2 + offset;
+            bottom = quarters[i + 1].y + quarters[i + 1].height / 2 + offset;
+            middle = (bottom + top) / 2;
 
             if (g_game->unk_2990[i] != 0x80)
             {
@@ -315,29 +323,22 @@ void sub_436c50(void)
 
         if (car != 0x80)
         {
-            sub_40cca0(&g_frontend_519fc0[i], 0, offset);
+            sub_40cca0(&semis[i], 0, offset);
             if (g_game->unk_29a1 != 1 || g_game->unk_29a2 != i / 2 || sub_414ca0())
-                sub_40cda0(car == 0xff ? "????" : g_game->characters[car].name,
-                           &g_frontend_519fc0[i], 0xfb);
+                sub_40cda0(car == 0xff ? "????" : g_game->characters[car].name, &semis[i], 0xfb);
         }
     }
     for (i = 0; i < 2; i++)
     {
         u8 car = (&g_game->unk_299c[0])[i];
-        s16 left;
-        s16 right;
-        s16 top;
-        s16 bottom;
-        s16 middle;
 
-        sub_40cca0(&g_frontend_51a050[i], 0, offset);
+        sub_40cca0(&finals[i], 0, offset);
         if (g_game->unk_29a1 != 2 || g_game->unk_29a2 != i / 2 || sub_414ca0())
-            sub_40cda0(car == 0xff ? "????" : g_game->characters[car].name, &g_frontend_51a050[i],
-                       0xfb);
-        left = g_frontend_519fc0[0].x + g_frontend_519fc0[0].width / 2;
-        right = g_frontend_51a050[0].x + g_frontend_51a050[0].width / 2;
-        top = g_frontend_519fc0[i * 2].y + g_frontend_519fc0[i * 2].height / 2 + offset;
-        bottom = g_frontend_519fc0[i * 2 + 1].y + g_frontend_519fc0[i * 2 + 1].height / 2 + offset;
+            sub_40cda0(car == 0xff ? "????" : g_game->characters[car].name, &finals[i], 0xfb);
+        left = semis[0].x + semis[0].width / 2;
+        right = finals[0].x + finals[0].width / 2;
+        top = semis[i * 2].y + semis[i * 2].height / 2 + offset;
+        bottom = semis[i * 2 + 1].y + semis[i * 2 + 1].height / 2 + offset;
         middle = (bottom + top) / 2;
         if (g_game->unk_2998[i * 2] != 0x80)
         {
@@ -352,20 +353,15 @@ void sub_436c50(void)
     }
     {
         u8 car = g_game->unk_299e;
-        s16 left;
-        s16 right;
-        s16 top;
-        s16 bottom;
-        s16 middle;
 
         sub_40cca0(&g_frontend_51a098, 0, offset);
         if (g_game->unk_29a1 != 3 || sub_414ca0())
             sub_40cda0(car == 0xff ? "????" : g_game->characters[car].name, &g_frontend_51a098,
                        0xfb);
-        left = g_frontend_51a050[0].x + g_frontend_51a050[0].width / 2;
+        left = finals[0].x + finals[0].width / 2;
         right = g_frontend_51a098.x + g_frontend_51a098.width / 2;
-        top = g_frontend_51a050[0].y + g_frontend_51a050[0].height / 2 + offset;
-        bottom = g_frontend_51a050[1].y + g_frontend_51a050[1].height / 2 + offset;
+        top = finals[0].y + finals[0].height / 2 + offset;
+        bottom = finals[1].y + finals[1].height / 2 + offset;
         middle = (bottom + top) / 2;
         if (g_game->unk_299c[0] != 0x80)
         {
@@ -379,11 +375,11 @@ void sub_436c50(void)
         }
     }
     if (g_game->unk_29a1 < 2)
-        sprintf(g_519bd2, "%s\nMATCH %d", g_473a18[g_game->unk_29a1], g_game->unk_29a2 + 1);
+        sprintf(text, "%s\nMATCH %d", g_473a18[g_game->unk_29a1], g_game->unk_29a2 + 1);
     else
-        strcpy(g_519bd2, g_473a18[g_game->unk_29a1]);
+        strcpy(text, g_473a18[g_game->unk_29a1]);
     sub_40cca0(&g_frontend_519c50, offset, 0);
-    sub_40cda0(g_519bd2, &g_frontend_519c50, 0xfb);
+    sub_40cda0(text, &g_frontend_519c50, 0xfb);
     sub_4328f0(&g_frontend_51a0c4, 1, 0x1800);
     sub_4323c0(&g_frontend_51a0c4, 0, offset);
     sub_432560("OK", &g_frontend_51a0c4, 0xfd);

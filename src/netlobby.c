@@ -144,14 +144,21 @@ void sub_404e50(s32 join)
     sub_415440();
 }
 
-// STUB: 0x00405460
+// FUNCTION: 0x00405460
 void sub_405460(void)
 {
+    Session *session = &g_592af0;
+    char *rank = g_8c08b0;
+    s8 *portraits = g_8c0928;
+    textBox_t *boxes = g_netlobby_51a338;
+    char *text = g_519bd2;
+    char *typed = g_5444f0;
+    textBox_t *chat = g_netlobby_51a578;
     s16 x = sub_458060(g_netlobby_51a27f);
     s16 slide = sub_458060(g_netlobby_51a27c);
     s32 i;
-    s32 line;
     s32 y;
+    s32 line;
     s32 group;
 
     sub_415230(g_netlobby_519c4c, 0);
@@ -161,11 +168,11 @@ void sub_405460(void)
                    (sub_40cb40(&g_51763c, g_5444f0) >> 1) + x - 0x32, 0x43);
     for (i = 0; i < g_592af0.playerCount; i++)
     {
-        sub_40cca0(&g_netlobby_51a338[i], -x, 0);
-        sub_40cca0(&g_netlobby_51a338[i + 8], -x, 0);
-        sub_40cda0(g_592af0.players[i].name, &g_netlobby_51a338[i], 0xfb);
-        sprintf(g_8c08b0, "%d", g_592af0.players[i].rank);
-        sub_40cda0(g_8c08b0, &g_netlobby_51a338[i + 8], 0xfb);
+        sub_40cca0(&boxes[i], -x, 0);
+        sub_40cca0(&boxes[i + 8], -x, 0);
+        sub_40cda0(session->players[i].name, &boxes[i], 0xfb);
+        sprintf(rank, "%d", session->players[i].rank);
+        sub_40cda0(rank, &boxes[i + 8], 0xfb);
     }
     sub_40cca0(&g_netlobby_51a314, -x, 0);
     sub_40cca0(&g_netlobby_51a284, x, 0);
@@ -182,20 +189,19 @@ void sub_405460(void)
         sprintf(g_519bd2, "%s\n%s SINGLE RACE\n", g_592af0.name,
                 g_game->unk_6e ? "SPRINT" : "BATTLE");
     }
-    sub_40cda0(g_519bd2, &g_netlobby_51a284, 0xfb);
-    sub_40cda0(g_5444f0, &g_netlobby_51a698, 0xfb);
-    y = 0x6a;
+    sub_40cda0(text, &g_netlobby_51a284, 0xfb);
+    sub_40cda0(typed, &g_netlobby_51a698, 0xfb);
     line = (g_8c0acc - 1) & 7;
-    for (i = 0; i < 8; i++)
+    y = 0x6a;
+    for (i = 0; i < 8; i++, line--)
     {
-        sub_40cca0(&g_netlobby_51a578[i], x, 0);
-        sub_40cda0(g_8c0930[line & 7], &g_netlobby_51a578[i], 0xfb);
-        if (g_8c0928[line & 7] != -1)
+        sub_40cca0(&chat[i], x, 0);
+        sub_40cda0(g_8c0930[line & 7], &chat[i], 0xfb);
+        if (portraits[line & 7] != -1)
             sub_43c1b0(
-                &g_levelData.images[g_levelData.groups->first[3] + 0xc0 + g_8c0928[line & 7]], 1,
+                &g_levelData.images[g_levelData.groups->first[3] + 0xc0 + portraits[line & 7]], 1,
                 x * 2 - 100, y);
         y -= 0x18;
-        line--;
     }
     sub_43c1b0(&g_levelData.images[g_levelData.groups->first[22] + 0x144], 1, x - 0x37, -0x22);
     sub_43c1b0(&g_levelData.images[g_levelData.groups->first[22] + 0x145], 1, x + 0x8d, -0x22);
