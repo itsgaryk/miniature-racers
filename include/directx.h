@@ -6,7 +6,7 @@
 #include "draw2d.h"
 #include "raster.h"
 
-extern s32 g_4734c8;                    /* not 0: Direct3D draws, not the software renderer */
+extern s32 g_4734c8; /* not 0: Direct3D draws, not the software renderer */
 
 s32 sub_440a70(void);
 s32 sub_440ea0(void);

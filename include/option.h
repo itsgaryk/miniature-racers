@@ -53,8 +53,8 @@ extern u8 g_option_5178f4;              /* state: sliding in, choosing, sliding 
 extern u8 g_option_5178f5;              /* the tournament selected */
 extern u8 g_option_5178f7;              /* tween */
 
-sprite_t *sub_408630(s16 id, VECTOR *pos, void *rotation, s16 width, s16 height, void *texture,
-                     int a, int b, int c);              // 0x00408630
+sprite_t *sub_408630(s16 id, VECTOR *pos, SVECTOR *rotation, s16 width, s16 height, color_t *color,
+                     s16 unk_6c, s16 visible, s32 unused);   // 0x00408630
 sprite_t *sub_4088b0(u16 index, s16 width, s16 height);
 void sub_408a30(MATRIX *view);
 void sub_408b20(sprite_t *sprite, MATRIX *view);

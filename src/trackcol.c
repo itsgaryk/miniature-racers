@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "objectpool.h"
 #include "trackcol.h"
 #include "ground.h"
 #include "game.h"

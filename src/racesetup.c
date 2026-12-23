@@ -106,7 +106,7 @@ void sub_427110(task_t *task)
     if (task->u.drop.timer == 0)
     {
         i = task->u.drop.car;
-        while (g_4f7210[i].active == 0)
+        while (g_4f7210[i].busy == 0)
         {
             if (++i == g_race.carCount)
             {
@@ -157,7 +157,7 @@ void sub_427210(task_t *task)
     if (task->u.drop.timer == 0)
     {
         i = task->u.drop.car;
-        while (g_4f7210[i].active == 0)
+        while (g_4f7210[i].busy == 0)
         {
             if (++i == g_race.carCount)
             {

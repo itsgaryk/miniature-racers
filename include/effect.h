@@ -155,20 +155,45 @@ typedef struct
     u16         lastPoint;          /* 0x7e */
 } effectFirework_t;                 /* type 0x15 */
 
+typedef struct
+{
+    u8          unk_48[4];          /* 0x48 */
+    sprite_t    *sprite;            /* 0x4c */
+} effectThree_t;                    /* type 3 */
+
+/* Something fired by a car */
+typedef struct
+{
+    sprite_t    *sprite;            /* 0x48 */
+    u16         life;               /* 0x4c */
+    u16         owner;              /* 0x4e index into g_cars */
+    s32         isArmed;            /* 0x50 set when it has left its owner */
+} effectShot_t;                     /* type 1 */
+
+/* Something dropped by a car */
+typedef struct
+{
+    sprite_t    *sprite;            /* 0x48 */
+    u16         owner;              /* 0x4c index into g_cars */
+    u16         frame;              /* 0x4e */
+    s32         isArmed;            /* 0x50 set when its owner has left it */
+} effectMine_t;                     /* type 0x16 */
+
 typedef struct effect_s
 {
     s32         x;                  /* 0x00 position, 256 = one world unit */
     s32         y;                  /* 0x04 */
     s32         z;                  /* 0x08 */
     VECTOR      world;              /* 0x0c position in whole world units */
-    u8          unk_18[0xc];        /* 0x18 */
+    VECTOR      last;               /* 0x18 x, y and z before the last move */
     SVECTOR     velocity;           /* 0x24 */
     sprite_t    *shadow;            /* 0x2c */
     s16         unk_30;             /* 0x30 set by sub_44b470 on impact */
-    u8          unk_32[0x6];        /* 0x32 */
-    s32         unk_38;             /* 0x38 non-zero: sub_44b470 does its test */
-    s32         unk_3c;             /* 0x3c */
-    s16         type;               /* 0x40 */
+    s16         unk_32;             /* 0x32 */
+    sheet_t     *sheet;             /* 0x34 below it */
+    s32         unk_38;             /* 0x38 non-zero while it moves */
+    s32         bounces;            /* 0x3c off walls; name is a guess */
+    u16         type;               /* 0x40 */
     s16         unk_42;             /* 0x42 */
     struct effect_s *next;          /* 0x44 */
     union
@@ -185,6 +210,9 @@ typedef struct effect_s
         effectCup_t     cup;
         effectPuff_t    puff;
         effectFirework_t firework;
+        effectThree_t   three;
+        effectShot_t    shot;
+        effectMine_t    mine;
     } u;                            /* 0x48 */
 } effect_t;
 

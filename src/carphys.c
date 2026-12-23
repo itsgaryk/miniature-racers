@@ -1,7 +1,7 @@
 /* carphys.c -- car movement, collisions and lap counting */
 
-#include "winmain.h"
 #include "carphys.h"
+#include "winmain.h"
 #include "carctrl.h"
 #include "carupdate.h"
 #include "draw2d.h"
@@ -28,6 +28,7 @@
 #include "inputrec.h"
 #include "powerup.h"
 #include "comment.h"
+#include "carstate.h"
 
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 
@@ -1150,7 +1151,7 @@ car_t *sub_4104e0(void)
         if (!car->unk_150 && !car->unk_154)
         {
             if (!car->falling && !car->unk_a8
-                && (g_race.unk_440 != 1 || !g_4f7210[car->index].active))
+                && (g_race.unk_440 != 1 || !g_4f7210[car->index].busy))
             {
                 lap = car->lap;
             }
@@ -1635,7 +1636,7 @@ void sub_4112f0(car_t *car)
         }
         else
         {
-            buttons = g_592a40[car->index].buttons;
+            buttons = g_592a40[car->index].input.buttons;
         }
     }
     else

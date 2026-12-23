@@ -24,14 +24,14 @@ void sub_42dcd0(car_t *car)
         sub_42d000(car);
         car->unk_28c = 1;
         car->weapon = WEAPON_PULSE;
-        weapon->pulse.unk_8 = 0;
+        weapon->pulse.size = 0;
         weapon->pulse.power = 100;
         weapon->pulse.delay = 30;
         weapon->pulse.unk_e = 0;
         image = g_levelData.marks->unk_4 + 20;
         weapon->pulse.sprite = sub_408630(image, &car->world, &g_470020, 20, 20, &g_470028,
                                             0, 1, 1);
-        weapon->pulse.unk_14 = 0;
+        weapon->pulse.frame = 0;
         sub_4207f0(car);
         car->unk_268 = sub_41d140(0, 38, car->index, 0, 128, &car->world);
         car->unk_288 = 0x1e00;
@@ -50,7 +50,7 @@ void sub_42dcd0(car_t *car)
         }
     }
     weapon->pulse.radius = weapon->pulse.power * 2;
-    weapon->pulse.unk_10 = 1;
+    weapon->pulse.isNew = 1;
 }
 
 // FUNCTION: 0x0042ddf0
@@ -112,7 +112,7 @@ void sub_42de80(car_t *car)
             g_cars[i].velocity.vy -= Sin(angle) * force * 8 / 4096;
         }
     }
-    car->weaponState.pulse.unk_16 = 0;
+    car->weaponState.pulse.shade = 0;
     car->weaponState.pulse.delay = car->weaponState.pulse.power * 4 / 10;
     car->weaponState.pulse.radius = car->weaponState.pulse.power * 2;
 }
