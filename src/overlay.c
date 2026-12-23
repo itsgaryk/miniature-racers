@@ -29,7 +29,7 @@ static __inline int ClampDigit(int value)
 }
 
 /* start, run and stop the effects of the weapon that each car's state says it has */
-// STUB: 0x00453460
+// FUNCTION: 0x00453460
 void sub_453460(void)
 {
     VECTOR pos;

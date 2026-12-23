@@ -11,7 +11,6 @@
 #include "hud.h"
 #include "music.h"
 #include "netgame.h"
-#include "nethost.h"
 #include "option.h"
 #include "raceflow.h"
 #include "racesetup.h"
