@@ -583,7 +583,7 @@ RULES = [
     ("R17", "empty statement", re.compile(r"(?<!for \()[;{]\s*;")),
     ("R17", "self-assignment", re.compile(r"(?<![\w.>\]])(\w+)\s*=\s*\1\s*;")),
     ("R17", "+ 0 or * 1", re.compile(r"\+\s*0\b(?![.x])|\*\s*1\b(?![.x])")),
-    ("R18", "assembly", re.compile(r"\b_?_asm\b|\b_?_emit\b")),
+    ("R18", "assembly without an '// asm: <evidence>' note", re.compile(r"\b_?_asm\b|\b_?_emit\b")),
 ]
 PAD_MEMBER = re.compile(r"\b_?pad\d*\s*(?:\[[^\]]*\]\s*)?;")
 TYPE = re.compile(r"\btypedef\s+(?:struct|union|enum)\b[^{;]*\{|\b(?:struct|union|enum|class)\s+(\w+)[^;{()]*\{")
@@ -623,6 +623,8 @@ def check_rules(source, units):
             for match in pattern.finditer(body):
                 line = body.count("\n", 0, match.start()) + 1
                 if "volatile" in message and "volatile:" in raw[line - 1]:
+                    continue
+                if rule == "R18" and "asm:" in raw[line - 1]:
                     continue
                 add(rule, message, match.start())
         for match in PAD_MEMBER.finditer(body):

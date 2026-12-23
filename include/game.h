@@ -80,7 +80,7 @@ typedef struct
     u8          unk_64;             /* 0x064 */
     u8          unk_65[5];          /* 0x065 cheats, switched on and off by a name in g_470420 */
     s8          playerCount;        /* 0x06a */
-    u8          unk_6b;             /* 0x06b */
+    s8          unk_6b;             /* 0x06b */
     s8          gameType;           /* 0x06c 2 to 11; see sub_409b40 */
     u8          mode;               /* 0x06d 4 for a network game */
     u8          unk_6e;             /* 0x06e */

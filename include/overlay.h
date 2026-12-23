@@ -91,4 +91,6 @@ void sub_454400(overlay_t *overlay, MATRIX *camera);
 s32 sub_454540(overlay_t *overlay);
 void sub_4545e0(overlay_t *overlay);
 
+void sub_4547b0(s32 a, s32 b);
+
 #endif
