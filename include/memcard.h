@@ -33,13 +33,6 @@ typedef struct
     u8          cardType;               /* 0xe4 */
 } cardPort_t;                           /* 0xe5 */
 
-/* The start of a save file */
-typedef struct
-{
-    u8          unk_0[4];               /* 0x000 */
-    char        title[0x1fc];           /* 0x004 */
-} saveHeader_t;                         /* 0x200 */
-
 /* Which menu of the card screen is up, and where it came from and goes next */
 typedef struct
 {

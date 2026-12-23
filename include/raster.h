@@ -59,6 +59,8 @@ typedef struct
     s32         unk_c;              /* 0x0c */
     SVECTOR     *vertices;          /* 0x10 */
     poly_t      *polygons;          /* 0x14 */
+    void        *unk_18;            /* 0x18 offset in the file, like the two above */
+    void        *unk_1c;            /* 0x1c the same */
 } model_t;
 
 /* A polygon being drawn. While its left edge has been passed and its right edge has not, it is
@@ -123,7 +125,7 @@ extern s32 g_46cd64;                    /* time spent making spans */
 extern s32 g_46cd68;                    /* time spent on everything else */
 extern s32 g_46cd6c;                    /* spans drawn */
 extern s32 g_46cd70;                    /* edges inserted */
-extern s32 g_46cd74;                    /* a third of what is added to the depth of a face */
+extern s32 g_depthBias;                 // 0x0046cd74 a third of what is added to a face's depth
 extern edge_t g_46cd78;                 /* the end of every edge list */
 extern s32 g_46cdbc;                    /* screen width */
 extern s32 g_46cdc0;                    /* screen height */

@@ -8,7 +8,6 @@
 #include "comm.h"
 #include "directx.h"
 #include "game.h"
-#include "hud.h"
 #include "loader.h"
 #include "savefile.h"
 
@@ -161,7 +160,7 @@ void sub_40a250(poly_t *poly)
     g_594d4c->open = 0;
     g_594d4c->left = 0;
     g_594d4c->right = 0;
-    g_594d4c->depth = (g_46cd74 * 3 + g_7ad8c0[poly->corners[0].vertex].z
+    g_594d4c->depth = (g_depthBias * 3 + g_7ad8c0[poly->corners[0].vertex].z
                        + g_7ad8c0[poly->corners[1].vertex].z + g_7ad8c0[poly->corners[2].vertex].z)
                       / 3;
     g_594d4c->flags = poly->corners[0].texture;
@@ -494,10 +493,10 @@ void sub_40adb0(model_t *model, s32 depth, s32 *colours)
     {
         return;
     }
-    g_46cd74 = depth * 4 + 1000;
+    g_depthBias = depth * 4 + 1000;
     for (i = 0; i < model->vertexCount; i++)
     {
-        sub_449250(&model->vertices[i], &g_5445a0, &g_7ad8c0[i].pos, &g_7ad8c0[i].z);
+        RotTransPers(&model->vertices[i], &g_5445a0, &g_7ad8c0[i].pos, &g_7ad8c0[i].z);
     }
     poly = model->polygons;
     if (g_4734c8)
@@ -540,10 +539,10 @@ void sub_40ae80(model_t *model, s32 depth, s32 *colours)
     {
         return;
     }
-    g_46cd74 = depth * 4 + 1000;
+    g_depthBias = depth * 4 + 1000;
     for (i = 0; i < model->vertexCount; i++)
     {
-        sub_449250(&model->vertices[i], &g_5445a0, &g_7ad8c0[i].pos, &g_7ad8c0[i].z);
+        RotTransPers(&model->vertices[i], &g_5445a0, &g_7ad8c0[i].pos, &g_7ad8c0[i].z);
     }
     poly = model->polygons;
     if (g_4734c8)
@@ -597,10 +596,10 @@ void sub_40afa0(sprite_t *sprite)
     s32 depth;
 
     depth = sprite->unk_96 * 4;
-    sub_449250(&sprite->vertices[0], &g_5445a0, &g_7ad8c0[0].pos, &g_7ad8c0[0].z);
-    sub_449250(&sprite->vertices[1], &g_5445a0, &g_7ad8c0[1].pos, &g_7ad8c0[1].z);
-    sub_449250(&sprite->vertices[2], &g_5445a0, &g_7ad8c0[2].pos, &g_7ad8c0[2].z);
-    sub_449250(&sprite->vertices[3], &g_5445a0, &g_7ad8c0[3].pos, &g_7ad8c0[3].z);
+    RotTransPers(&sprite->vertices[0], &g_5445a0, &g_7ad8c0[0].pos, &g_7ad8c0[0].z);
+    RotTransPers(&sprite->vertices[1], &g_5445a0, &g_7ad8c0[1].pos, &g_7ad8c0[1].z);
+    RotTransPers(&sprite->vertices[2], &g_5445a0, &g_7ad8c0[2].pos, &g_7ad8c0[2].z);
+    RotTransPers(&sprite->vertices[3], &g_5445a0, &g_7ad8c0[3].pos, &g_7ad8c0[3].z);
     g_7ad8c0[0].z += depth;
     g_7ad8c0[1].z += depth;
     g_7ad8c0[2].z += depth;
@@ -625,11 +624,11 @@ void sub_40afa0(sprite_t *sprite)
 // FUNCTION: 0x0040b0a0
 void sub_40b0a0(placedQuad_t *quad)
 {
-    g_46cd74 = quad->depthBias * 4 + 1000;
-    sub_449250(&quad->vertices[0], &g_5445a0, &g_7ad8c0[0].pos, &g_7ad8c0[0].z);
-    sub_449250(&quad->vertices[1], &g_5445a0, &g_7ad8c0[1].pos, &g_7ad8c0[1].z);
-    sub_449250(&quad->vertices[2], &g_5445a0, &g_7ad8c0[2].pos, &g_7ad8c0[2].z);
-    sub_449250(&quad->vertices[3], &g_5445a0, &g_7ad8c0[3].pos, &g_7ad8c0[3].z);
+    g_depthBias = quad->depthBias * 4 + 1000;
+    RotTransPers(&quad->vertices[0], &g_5445a0, &g_7ad8c0[0].pos, &g_7ad8c0[0].z);
+    RotTransPers(&quad->vertices[1], &g_5445a0, &g_7ad8c0[1].pos, &g_7ad8c0[1].z);
+    RotTransPers(&quad->vertices[2], &g_5445a0, &g_7ad8c0[2].pos, &g_7ad8c0[2].z);
+    RotTransPers(&quad->vertices[3], &g_5445a0, &g_7ad8c0[3].pos, &g_7ad8c0[3].z);
     if (g_4734c8)
     {
         sub_443590(&quad->poly, g_7ad8c0, 0);
@@ -681,7 +680,7 @@ void sub_40b140(image_t *image, s16 x, s16 y, s32 scale)
     poly.corners[3].v = (image->v + image->size.h - 1) << 16;
     poly.corners[4].u = image->u << 16;
     poly.corners[4].v = image->v << 16;
-    g_46cd74 = 1000;
+    g_depthBias = 1000;
     if (g_4734c8)
     {
         if (sub_40a340(&poly))
@@ -1880,7 +1879,7 @@ void sub_40c9c0(s32 width, s32 height)
 {
     g_46cdbc = width;
     g_46cdc0 = height;
-    sub_448f80(width >> 1, height >> 1);
+    SetGeomOffset(width >> 1, height >> 1);
     if (!g_4734c8)
     {
         sub_40b2b0();
@@ -1955,7 +1954,7 @@ void sub_40ca80(u8 *frame, s32 pitch)
 // FUNCTION: 0x0040cb20
 s32 sub_40cb20(u8 *frame, s32 pitch)
 {
-    g_46cd74 = 1000;
+    g_depthBias = 1000;
     if (!(g_810b50 & 0x20))
     {
         sub_4488f0();

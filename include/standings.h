@@ -19,6 +19,13 @@ typedef struct
     SVECTOR     unk_2a;             /* 0x2a g_race.unk_3fa */
 } raceSettings_t;                   /* 0x34 */
 
+/* A pair of objects on a results screen */
+typedef struct
+{
+    s32         object;             /* 0x0 index into g_4cdcf8 */
+    s32         unk_4;              /* 0x4 */
+} objectSlot_t;                     /* 0x8 */
+
 /* Everything about the screen is in one block: the whole of it is kept in g_spritePool while the
    next race is set up. */
 typedef struct
@@ -42,7 +49,8 @@ typedef struct
     image_t     *unk_650;           /* 0x0650 */
     u16         face;               /* 0x0654 the announcer's reaction */
     u8          unk_656;            /* 0x0656 */
-    u8          unk_657[0x15];      /* 0x0657 */
+    objectSlot_t objects[2];        /* 0x0658 */
+    s16         unk_668;            /* 0x0668 */
     s32         delay;              /* 0x066c frames until the announcer speaks, -1 never */
     u8          unk_670[0x28];      /* 0x0670 */
     s8          unk_698;            /* 0x0698 what the announcer is saying */
@@ -53,8 +61,13 @@ typedef struct
         SVECTOR     ring[RING_POINTS];
         struct
         {
-            u8      unk_0[0x49];
-            u8      unk_49;
+            textBox_t box;          /* 0x00 */
+            u8      unk_24[0x25];   /* 0x24 */
+            u8      unk_49;         /* 0x49 */
+            u8      unk_4a[0x1e];   /* 0x4a */
+            s32     players[4];     /* 0x68 the objects for each player */
+            s32     unk_78;         /* 0x78 */
+            s32     unk_7c;         /* 0x7c */
         } other;                    /* another screen's use of the same memory */
     } u;                            /* 0x06bc */
     u8          unk_8bc[0x22c];     /* 0x08bc */
@@ -75,16 +88,14 @@ typedef struct
     u8          unk_1a70[0x20];     /* 0x1a70 */
     u16         unk_1a90;           /* 0x1a90 */
     u8          unk_1a92;           /* 0x1a92 */
-    u8          unk_1a93[2];        /* 0x1a93 */
+    u8          unk_1a93;           /* 0x1a93 */
+    u8          unk_1a94;           /* 0x1a94 */
     u8          step;               /* 0x1a95 */
     u8          nextStep;           /* 0x1a96 */
     u8          unk_1a97;           /* 0x1a97 */
 } standings_t;                      /* 0x1a98 */
 
 extern s32 g_46da48;                            // 0x0046da48 meaning unknown
-extern u8 g_474000[];                           // 0x00474000 glyph widths
-extern u8 g_474100[];                           // 0x00474100
-extern u8 g_474188[];                           // 0x00474188
 extern u8 g_474210[];                           // 0x00474210
 extern s32 g_519b6c;                            // 0x00519b6c music playing
 extern s32 g_519b70;                            // 0x00519b70 music wanted

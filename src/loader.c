@@ -184,10 +184,10 @@ void sub_413840(void)
     {
         g_levelData.models[i] = 0;
         g_levelData.pages[i] = 0;
-        if (g_levelData.unk_808[i])
+        if (g_levelData.normals[i])
         {
-            free(g_levelData.unk_808[i]);
-            g_levelData.unk_808[i] = 0;
+            free(g_levelData.normals[i]);
+            g_levelData.normals[i] = 0;
         }
     }
     g_levelData.marks = 0;
@@ -237,16 +237,16 @@ void sub_413840(void)
             break;
         case TAG_PAGE: g_levelData.pages[pageCount++] = ptr + 4; break;
         case TAG_PALE: g_levelData.palette = (struct tagRGBQUAD *)(ptr + 4); break;
-        case TAG_BOBJ: g_levelData.bobj = ptr + 4; break;
+        case TAG_BOBJ: g_levelData.bobj = (u16 *)(ptr + 4); break;
         case TAG_FMAK:
             g_levelData.groups = (imageGroups_t *)(ptr + 4);
             /* falls through */
-        case TAG_ANIM: g_levelData.anims[animCount++] = ptr + 4; break;
+        case TAG_ANIM: g_levelData.anims[animCount++] = (faceAnim_t *)(ptr + 4); break;
         case TAG_MARK: g_levelData.marks = (imageBases_t *)(ptr + 4); break;
         case TAG_BPAL: g_levelData.bpal[bpalCount++] = ptr + 4; break;
         case TAG_EPAL: g_levelData.epal[epalCount++] = ptr + 4; break;
         case TAG_COLL: g_levelData.collision[collisionCount++] = ptr + 4; break;
-        case TAG_CAMP: g_levelData.camp = ptr + 4; break;
+        case TAG_CAMP: g_levelData.camp = (u16 *)(ptr + 4); break;
         case TAG_SELS: g_levelData.sels = ptr + 4; break;
         case TAG_IPOS:
             g_levelData.images = (image_t *)(ptr + 4);

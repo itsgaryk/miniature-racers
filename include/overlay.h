@@ -49,7 +49,7 @@ typedef struct
     u8          unk_3f[5];          /* 0x3f */
 } overlayState_t;                   /* 0x44 */
 
-typedef struct
+typedef struct overlay_s
 {
     overlayState_t state;           /* 0x000 */
     groundHit_t ground;             /* 0x044 */
@@ -62,7 +62,8 @@ typedef struct
     s16         frontSlot;          /* 0x082 draw slot used when in front */
     s16         unk_84;             /* 0x084 countdown */
     s16         unk_86;             /* 0x086 */
-    u8          unk_88[4];          /* 0x088 */
+    u8          unk_88[2];          /* 0x088 */
+    s16         car;                /* 0x08a car number */
     s16         lastWeapon;         /* 0x08c */
     u8          unk_8e[0x8c];       /* 0x08e */
     s16         unk_11a;            /* 0x11a */
@@ -79,8 +80,7 @@ extern overlay_t g_543ae0[MAX_CARS];
 
 /* other units */
 void sub_411d40(groundHit_t *ground, s32 column, s32 row);
-void sub_453460(void);
-void sub_456320(sheet_t *sheet, s32 z);
+s32 sub_456320(sheet_t *sheet, s32 angle);
 void sub_4577a0(camera_t *view, u16 value);
 void sub_457f40(camera_t *view);
 
@@ -91,5 +91,6 @@ void sub_454360(camera_t *view);
 void sub_454400(overlay_t *overlay, MATRIX *camera);
 s32 sub_454540(overlay_t *overlay);
 void sub_4545e0(overlay_t *overlay);
+void sub_453460(void);
 
 #endif

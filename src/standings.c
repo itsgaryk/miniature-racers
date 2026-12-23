@@ -185,26 +185,26 @@ void sub_415040(void)
 
     if (g_game->unk_74)
         g_game->unk_74 = 0;
-    sub_40cb80(&g_5934e4[g_5940fc->first[0]], &g_517664, g_474000, 4);
-    sub_40cb80(&g_5934e4[g_5940fc->first[1]], &g_517650, g_474100, 1);
-    sub_40cb80(&g_5934e4[g_5940fc->first[2]], &g_51763c, g_474188, 4);
-    sub_4323e0(&g_5934e4[g_5940fc->first[3]]);
-    g_51768c = &g_5934e4[g_5940fc->first[4]];
-    sub_40cb80(&g_5934e4[g_5940fc->first[5]], &g_517678, g_474210, 4);
+    sub_40cb80(&g_levelData.images[g_levelData.groups->first[0]], &g_517664, g_474000, 4);
+    sub_40cb80(&g_levelData.images[g_levelData.groups->first[1]], &g_517650, g_474100, 1);
+    sub_40cb80(&g_levelData.images[g_levelData.groups->first[2]], &g_51763c, g_474188, 4);
+    sub_4323e0(&g_levelData.images[g_levelData.groups->first[3]]);
+    g_51768c = &g_levelData.images[g_levelData.groups->first[4]];
+    sub_40cb80(&g_levelData.images[g_levelData.groups->first[5]], &g_517678, g_474210, 4);
     if (g_game->mode != 4)
     {
         mode = g_race.unk_130 ? 0 : g_game->gameType + 1;
-        g_standings.background = &g_5934e4[g_5940fc->first[7] + mode];
+        g_standings.background = &g_levelData.images[g_levelData.groups->first[7] + mode];
         src = g_levelData.bpal[mode];
-        dst = g_5940e8 + 0x3d4;
+        dst = (u8 *)&g_levelData.palette[245];
         for (i = 0; i < 40; i++)
             *dst++ = *src++ >> 1;
     }
     else
     {
-        g_standings.background = &g_5934e4[g_5940fc->first[22] + 328];
+        g_standings.background = &g_levelData.images[g_levelData.groups->first[22] + 328];
         src = g_levelData.bpal[13];
-        dst = g_5940e8 + 0x3d4;
+        dst = (u8 *)&g_levelData.palette[245];
         for (i = 0; i < 40; i++)
             *dst++ = *src++ >> 1;
     }
@@ -226,9 +226,9 @@ void sub_4151b0(s32 unused)
     translation.vy = 0;
     translation.vz = 0;
     sub_43c700(160, 120);
-    sub_448f80(g_4734d8 / 2, g_4734dc / 2);
-    sub_4495b0(&rotation, &g_standings.matrix);
-    sub_4494f0(&g_standings.matrix, &translation);
+    SetGeomOffset(g_4734d8 / 2, g_4734dc / 2);
+    RotMatrix(&rotation, &g_standings.matrix);
+    TransMatrix(&g_standings.matrix, &translation);
 }
 
 /* tiles the background over the 320x240 screen */
@@ -773,7 +773,7 @@ void sub_4160b0(void)
 // FUNCTION: 0x00416100
 void sub_416100(void)
 {
-    g_standings.faces = &g_5934e4[g_5940fc->first[21]];
+    g_standings.faces = &g_levelData.images[g_levelData.groups->first[21]];
     switch (g_game->gameType)
     {
     case 1: sub_416350(); break;
@@ -822,7 +822,7 @@ void sub_416240(void)
     {
         rotation.vz = i * 4096 / 64;
         point.vy = (i & 1 ? 8 : -8) * 4 + 540;
-        sub_4495b0(&rotation, &matrix);
+        RotMatrix(&rotation, &matrix);
         ApplyMatrixSV(&point, &matrix, &g_standings.u.ring[i]);
     }
 }
@@ -936,7 +936,7 @@ void sub_4165e0(void)
     if (sub_45ccc0())
     {
         if (sub_45ccd0())
-            g_standings.unk_650 = &g_5934e4[g_5940fc->first[23]];
+            g_standings.unk_650 = &g_levelData.images[g_levelData.groups->first[23]];
     }
     else if (g_standings.delay > 0)
     {

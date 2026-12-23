@@ -18,10 +18,6 @@ extern s32 g_471dec;
 extern s32 g_471df0;
 extern s32 g_4734ec;                    /* current mode */
 extern s32 g_4cd980;
-extern s32 g_5171a0;
-extern s32 g_5171b0;
-extern u8 g_519b78[0x1a98];
-extern s32 g_5200c4;
 extern u8 g_544860[480][640];
 extern s32 g_58f860;
 extern s32 g_58f884;

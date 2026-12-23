@@ -119,6 +119,42 @@ typedef struct
     s16         unk_72;             /* 0x72 */
 } effectProp_t;                     /* type 0x12 */
 
+typedef struct
+{
+    sprite_t    *sprite;            /* 0x48 */
+    u16         life;               /* 0x4c */
+    u16         unk_4e;             /* 0x4e */
+    s16         unk_50;             /* 0x50 */
+} effectPuff_t;                     /* type 0x19 */
+
+/* The cup of the winner's sequence */
+typedef struct
+{
+    object_t    *lid;               /* 0x48 */
+    object_t    *cup;               /* 0x4c */
+    MATRIX      matrix;             /* 0x50 */
+    s16         speed;              /* 0x70 of the lid */
+    s16         timer;              /* 0x72 */
+    s16         unk_74;             /* 0x74 */
+    s16         unk_76;             /* 0x76 */
+    s16         unk_78;             /* 0x78 */
+} effectCup_t;
+
+/* A sprite that flies from point to point of g_515c68 */
+typedef struct
+{
+    sprite_t    *sprite;            /* 0x48 */
+    s16         timer;              /* 0x4c */
+    u8          unk_4e[6];          /* 0x4e */
+    MATRIX      matrix;             /* 0x54 */
+    s16         angle;              /* 0x74 */
+    s16         life;               /* 0x76 */
+    u8          unk_78[2];          /* 0x78 */
+    u16         firstPoint;         /* 0x7a */
+    u16         point;              /* 0x7c */
+    u16         lastPoint;          /* 0x7e */
+} effectFirework_t;                 /* type 0x15 */
+
 typedef struct effect_s
 {
     s32         x;                  /* 0x00 position, 256 = one world unit */
@@ -146,6 +182,9 @@ typedef struct effect_s
         effectFlyer_t   flyer;
         effectSwimmer_t swimmer;
         effectProp_t    prop;
+        effectCup_t     cup;
+        effectPuff_t    puff;
+        effectFirework_t firework;
     } u;                            /* 0x48 */
 } effect_t;
 
@@ -237,7 +276,7 @@ extern SVECTOR g_4721c8;
 extern u8 g_4721d0[];
 extern u8 g_4721d4[];
 extern s16 g_4721d8;
-extern u8 g_4721e0[];
+extern SVECTOR g_4721e0;
 extern u8 g_4721f0[];
 extern u8 g_4721f8[];
 extern SVECTOR g_472200;

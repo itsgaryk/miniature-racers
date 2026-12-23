@@ -1,25 +1,143 @@
-/* sound.h -- sound unit */
+/* sound.h -- objects placed in the scene, playing samples, collision maps */
 
 #ifndef SOUND_H
 #define SOUND_H
 
-#include "car.h"
+#include "gamemath.h"
+#include "geometry.h"
+#include "race.h"
+#include "loader.h"
 #include "object.h"
+#include "raster.h"
+#include "sheet.h"
+
+/* An object that moves, linked by index into the list of used or free ones */
+typedef struct
+{
+    MATRIX      local;              /* 0x00 */
+    MATRIX      world;              /* 0x20 */
+    SVECTOR     rot;                /* 0x40 */
+    SVECTOR     pos;                /* 0x48 */
+    s32         model;              /* 0x50 */
+    s32         unk_54;             /* 0x54 */
+    s16         unk_58;             /* 0x58 drawn only if not zero */
+    s16         unk_5a;             /* 0x5a */
+    s32         unk_5c;             /* 0x5c */
+    s32         unk_60;             /* 0x60 */
+    sheet_t     *owner;             /* 0x64 */
+    s32         next;               /* 0x68 */
+    s32         unk_6c;             /* 0x6c */
+    s32         *colours;           /* 0x70 */
+} worldObject_t;                    /* 0x74 */
+
+typedef struct
+{
+    u8          x0;                 /* 0x0 */
+    u8          y0;                 /* 0x1 */
+    u8          x1;                 /* 0x2 */
+    u8          y1;                 /* 0x3 */
+} bounds_t;
+
+/* One line that stops cars, in one square of a model's collision map */
+typedef struct
+{
+    bounds_t    bounds;             /* 0x0 */
+    u8          kind;               /* 0x4 */
+    u8          unk_5;              /* 0x5 */
+    s16         slope;              /* 0x6 256 = 45 degrees */
+    s16         angle;              /* 0x8 */
+} collisionLine_t;                  /* 0xa */
+
+typedef struct
+{
+    s16         width;              /* 0x00 squares */
+    s16         height;             /* 0x02 */
+    s16         centreX;            /* 0x04 */
+    s16         centreY;            /* 0x06 */
+    collisionLine_t **cells;        /* 0x08 the first line of each square */
+    s32         scale;              /* 0x0c 4096 = 1.0 */
+    s32         drawnScale;         /* 0x10 the scale as drawn */
+    u8          *counts;            /* 0x14 the number of lines in each square; NULL if no map */
+} collisionMap_t;                   /* 0x18 */
+
+typedef struct
+{
+    s16         id;                 /* 0x0 */
+    s16         pitch;              /* 0x2 */
+    s16         volume;             /* 0x4 */
+} sampleInfo_t;
+
+typedef struct
+{
+    s16         id;                 /* 0x0 */
+    s16         pitch;              /* 0x2 */
+    u16         volume;             /* 0x4 */
+} uiSampleInfo_t;
+
+#define MAX_COLLISION_MAPS  70
+#define MAX_COLLISION_CELLS 1600
+#define MAX_COLLISION_LINES 3000
+
+extern s16 g_46de40[];
+extern sampleInfo_t g_46ded8[];
+extern uiSampleInfo_t g_46e170[];
+extern MATRIX g_47b810;
+extern MATRIX g_47b830;
+extern MATRIX g_47b850;
+extern SVECTOR g_47b890;
+extern worldObject_t g_4cdcb0[];
+extern collisionLine_t *g_4d1e00[];
+extern collisionMap_t g_50ca30[MAX_COLLISION_MAPS];
+extern collisionLine_t g_53b610[];
+extern u8 g_542b40[];
+
+void sub_41b8b0(void);
+void sub_41bce0(s32 model, s32 *colours, MATRIX *m, s32 arg4);
+void sub_444320(s32 sample, s32 handle, s32 pitch, s32 volume, s32 flags);
+void sub_444450(s32 sample, s32 handle);
+void sub_444490(s32 sample, s32 handle, s32 volume);
+void sub_4444f0(s32 sample, s32 handle, s32 pitch);
 
 void sub_41c470(void);
+void sub_41c630(MATRIX *m, s16 *src);
+void sub_41c670(s32 object, s16 value);
 void sub_41c690(MATRIX *view);
+void sub_41c710(worldObject_t *object, MATRIX *view);
 void sub_41c800(void);
+void sub_41c8b0(s32 index, SVECTOR *rot);
+void sub_41c8f0(s32 object, MATRIX *m);
+void sub_41c910(s32 object, sheet_t *owner);
+void sub_41c930(void);
+object_t *sub_41c980(void);
 void sub_41c9b0(object_t *object);
-object_t *sub_41cb00(s32 a, u8 *data, SVECTOR *pos, sheet_t *sheet);
+void sub_41ca10(void);
+void sub_41ca60(object_t *object);
+object_t *sub_41cb00(s32 model, SVECTOR *rot, SVECTOR *pos, sheet_t *sheet);
+void sub_41cc40(object_t *object, SVECTOR *pos, SVECTOR *rot);
 void sub_41ccc0(void);
+void sub_41cdc0(s32 strength);
+void sub_41ce00(void);
 void sub_41ce70(MATRIX *view);
+void sub_41cf20(object_t *object, MATRIX *view);
 void sub_41d010(void);
 void sub_41d040(void);
-void sub_41d070(s16 sound, s32 player, s16 a, s16 volume, VECTOR *pos);
-s16 sub_41d140(s16 a, s16 id, s32 b, s32 c, s32 d, VECTOR *pos);
-void sub_41d250(s16 handle, s32 a, VECTOR *pos, s32 volume);
-void sub_41d350(s16 handle, s32 player);
-void sub_41d3b0(s32 sound, s32 flags);
+s32 sub_41d050(s32 dx, s32 dy, s32 dz);
+void sub_41d070(s16 sample, s32 handle, s16 pitch, s16 volume, VECTOR *pos);
+s16 sub_41d140(s16 looped, s16 sample, s32 handle, s16 pitch, s16 volume, VECTOR *pos);
+void sub_41d230(s16 sample, s32 handle, s16 pitch);
+void sub_41d250(s16 sample, s32 handle, VECTOR *pos, s16 volume);
+void sub_41d2d0(VECTOR *pos, s16 volume, s16 minimum);
+void sub_41d350(s16 sample, s32 handle);
+void sub_41d360(void);
+void sub_41d370(s32 arg1);
+void sub_41d380(s32 arg1);
+void sub_41d390(void);
+void sub_41d3a0(void);
+void sub_41d3b0(s16 sample, s32 handle);
 void sub_41d3f0(void);
+s32 sub_41d480(u8 *data, u16 size);
+void sub_41d4b0(u8 *data, collisionMap_t *map);
+
+void sub_41c850(s32 handle, SVECTOR *position, SVECTOR *rotation);
 
 #endif

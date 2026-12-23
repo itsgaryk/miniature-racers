@@ -35,8 +35,11 @@ typedef struct
     s32 unk_0;                  /* 0x00 */
     s32 unk_4;                  /* 0x04 the sinking effect */
     s32 unk_8;                  /* 0x08 */
-    s32 unk_c;                  /* 0x0c */
-    u8 unk_10[0x10];            /* 0x10 */
+    s32 unk_c;                  /* 0x0c the digits of the lap times */
+    s32 unk_10;                 /* 0x10 source of the animated tile */
+    s32 unk_14;                 /* 0x14 the animated tile, or -1 */
+    u8 unk_18[4];               /* 0x18 */
+    s32 unk_1c;                 /* 0x1c banners */
     s32 unk_20;                 /* 0x20 HUD panels */
     s32 unk_24;                 /* 0x24 the player's HUD icon */
     u8 unk_28[8];               /* 0x28 */
@@ -48,7 +51,7 @@ typedef struct
     s32 unk_44;                 /* 0x44 state 6 animation */
     s32 unk_48;                 /* 0x48 */
     s32 unk_4c;                 /* 0x4c */
-    u8 unk_50[4];               /* 0x50 */
+    s32 unk_50;                 /* 0x50 the empty tile */
     s32 unk_54;                 /* 0x54 score and ranking pips */
 } imageBases_t;
 

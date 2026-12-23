@@ -94,23 +94,16 @@ typedef struct
     u8          unk_6e;             /* 0x06e */
     u8          unk_6f;             /* 0x06f */
     u8          unk_70;             /* 0x070 */
-    u8          unk_71;             /* 0x071 */
+    s8          unk_71;             /* 0x071 */
     s8          unk_72;             /* 0x072 */
     u8          unk_73;             /* 0x073 */
     u8          unk_74;             /* 0x074 */
     s8          unk_75;             /* 0x075 */
-    u8          unk_76[4];          /* 0x076 car chosen by each player */
+    s8          unk_76[4];          /* 0x076 car chosen by each player */
     char        unk_7a[13];         /* 0x07a */
     u8          unk_87[0x2];        /* 0x087 */
     s8          unk_89;             /* 0x089 */
-    u8          controllers[4];     /* 0x08a pad of each player, from sub_450f80 */
-    s16         unk_8e;             /* 0x08e */
-    s16         unk_90;             /* 0x090 */
-    s16         unk_92;             /* 0x092 */
-    s16         unk_94;             /* 0x094 */
-    s16         unk_96;             /* 0x096 */
-    s16         unk_98;             /* 0x098 */
-    s16         unk_9a;             /* 0x09a */
+    s8          controllers[18];    /* 0x08a pad of each player, negative if none */
     u8          unk_9c;             /* 0x09c */
     u8          unk_9d;             /* 0x09d */
     u8          unk_9e;             /* 0x09e */
@@ -148,6 +141,7 @@ typedef struct
 
 extern gameState_t *g_game;                     // 0x00473580 always &g_gameState, as far as seen
 extern s32 g_netActive;                         // 0x0046e658
+extern s32 g_516840;
 extern gameState_t g_gameState;                 // 0x005367a0
 
 #endif

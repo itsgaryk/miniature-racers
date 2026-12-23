@@ -12,7 +12,6 @@
 #define IDM_HIGH_RES        0x9c47
 
 extern level_t *g_level;                                // 0x0047bdcc
-extern s32 g_58f864;                                    // current time in ms
 
 s32 sub_43e650(HINSTANCE instance, HINSTANCE previous, int show, LPSTR commandLine);
 void sub_43e8d0(s32 open);

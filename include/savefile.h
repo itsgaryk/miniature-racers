@@ -52,7 +52,6 @@ extern char g_4ccc90[0x20];
 extern saveDirectory_t g_4cccb0;
 extern char g_4cceb0[SAVE_SECTOR_SIZE];
 
-extern s32 g_4734d4;
 extern s32 g_4734dc;                            /* screen height */
 
 

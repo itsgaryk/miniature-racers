@@ -14,15 +14,31 @@ typedef struct
     s16         offsetY;                /* 0x16 */
 } netView_t;                            /* 0x18 */
 
+#define MAX_NET_PLAYERS  8
+
+/* what is known about each player of a network game */
+typedef struct
+{
+    u16 buttons;                /* 0x00 */
+    u8 unk_2[2];
+    s16 frame;                  /* 0x04 */
+    s16 seq;
+    s32 state;                  /* 0x08 0 in step, 1 late, 2 dropped (guess) */
+    s32 time;
+    s32 unk_10;
+} playerSync_t;
+
 extern s16 g_46e65c;                            /* mask of dropped players */
 extern s32 g_46e660;                            /* size of the host's sync message */
 extern s32 g_591e34;                            /* number of entries in g_591650 */
+extern s32 g_58f864;                            /* current time in ms */
 extern s32 g_591e38;                            /* time waited */
 extern s32 g_591e3c;                            /* bit 0 TCP/IP works, bit 1 IPX works */
 extern s16 g_592620;                            /* message sequence number */
 extern s32 g_592624;                            /* number of entries in g_591e40 */
 extern netView_t g_592638;
 extern s32 g_592a34;                            /* non-zero while waiting */
+extern playerSync_t g_592a40[MAX_NET_PLAYERS];
 extern s16 g_592ae0;
 extern s32 g_592b08;                            /* not 0: run the network code */
 extern s32 g_592df4;                            /* time out in ms */

@@ -100,9 +100,9 @@ void sub_447400(void)
     g_levelData.number = 0x51;
     sub_413840();
     g_netActive = 0;
-    sub_448f90(0x100);
+    SetGeomScreen(0x100);
     g_4734e8 = 0x100;
-    sub_448f80(320, 240);
+    SetGeomOffset(320, 240);
     if (g_4734c8)
     {
         sub_442340(0, 0, 0);
@@ -130,7 +130,7 @@ void sub_447470(void)
     }
     else if (g_game->unk_64)
     {
-        sub_424660(g_5171a0, 0xCB, 0x30);
+        sub_424660((s32)g_5171a0, 0xCB, 0x30);
         sub_424690(0x80, 0, 6);
         g_58f884 = g_58f864 + 10000;
         g_5171b0 = 4;
@@ -142,11 +142,11 @@ void sub_447470(void)
     }
     g_game->unk_64 = 0;
     sub_450af0();
-    sub_40cb80(&g_5934e4[g_5940fc->first[0]], &g_517664, g_474000, (void *)4);
-    sub_40cb80(&g_5934e4[g_5940fc->first[1]], &g_517650, g_474100, (void *)1);
-    sub_40cb80(&g_5934e4[g_5940fc->first[2]], &g_51763c, g_474188, (void *)1);
-    sub_4323e0(&g_5934e4[g_5940fc->first[3]]);
-    g_51768c = &g_5934e4[g_5940fc->first[4]];
+    sub_40cb80(&g_levelData.images[g_levelData.groups->first[0]], &g_517664, g_474000, (void *)4);
+    sub_40cb80(&g_levelData.images[g_levelData.groups->first[1]], &g_517650, g_474100, (void *)1);
+    sub_40cb80(&g_levelData.images[g_levelData.groups->first[2]], &g_51763c, g_474188, (void *)1);
+    sub_4323e0(&g_levelData.images[g_levelData.groups->first[3]]);
+    g_51768c = &g_levelData.images[g_levelData.groups->first[4]];
     if (g_game->unk_74)
     {
         for (i = 0; i < 8; i++)
@@ -154,7 +154,7 @@ void sub_447470(void)
             sub_422710(i, 8);
         }
     }
-    frame = &g_5934e4[g_5940fc->first[15] + 8];
+    frame = &g_levelData.images[g_levelData.groups->first[15] + 8];
     for (i = 8; i; i--)
     {
         frame->size.h = 3;
@@ -173,8 +173,8 @@ void sub_447600(void)
     g_levelData.number = 0x52;
     sub_413840();
     g_58f868 = 0;
-    sub_448f80(320, 240);
-    sub_448f90(0x200);
+    SetGeomOffset(320, 240);
+    SetGeomScreen(0x200);
     if (g_4734c8)
     {
         sub_442340(0, 0, 0);
@@ -243,8 +243,8 @@ void sub_447770(void)
         g_4734e8 = 0x200;
         g_race.unk_1dc = 320;
         g_race.unk_1de = 240;
-        sub_448f80(320, 240);
-        sub_448f90(0x200);
+        SetGeomOffset(320, 240);
+        SetGeomScreen(0x200);
     }
     else
     {
@@ -255,8 +255,8 @@ void sub_447770(void)
         g_4734e8 = 0x100;
         g_race.unk_1dc = 320;
         g_race.unk_1de = 240;
-        sub_448f90(0x100);
-        sub_448f80(160, 120);
+        SetGeomScreen(0x100);
+        SetGeomOffset(160, 120);
     }
     sub_420e50();
 }
@@ -326,7 +326,7 @@ void sub_447830(void)
     sub_424700();
     sub_45d970();
     sub_455a10();
-    sub_4561a0();
+    SortSheets();
     sub_43f8a0();
     sub_404880();
     sub_41b780();
@@ -395,8 +395,8 @@ void sub_447b00(void)
     g_4734e0 = 320;
     g_4734e4 = 240;
     g_4734e8 = 0x200;
-    sub_448f80(320, 240);
-    sub_448f90(0x200);
+    SetGeomOffset(320, 240);
+    SetGeomScreen(0x200);
     if (g_4734c8)
     {
         sub_442340(0, 0, 0);
@@ -582,7 +582,7 @@ void sub_447ef0(void)
     case 0:
         sub_450fd0(0);
         g_520080 = 0;
-        g_46cd74 = 1000;
+        g_depthBias = 1000;
         sub_450230();
         g_471de8 = sub_43ae00();
         if (g_471de8 == -1)
@@ -647,7 +647,7 @@ void sub_447ef0(void)
             sub_43bcc0(g_471de8);
             g_471de4 = 0;
         }
-        g_46cd74 = 1000;
+        g_depthBias = 1000;
         sub_43c520(0);
         break;
     }
@@ -684,7 +684,7 @@ void sub_4480a0(void)
                         {
                             sub_404d40(0);
                             g_471ddc = 5;
-                            g_46cd74 = 1000;
+                            g_depthBias = 1000;
                             sub_43c520(0);
                             return;
                         }
@@ -713,7 +713,7 @@ void sub_4480a0(void)
                 sub_408020(2);
             }
         }
-        g_46cd74 = 1000;
+        g_depthBias = 1000;
         sub_43c520(0);
         break;
     case 1:
@@ -726,7 +726,7 @@ void sub_4480a0(void)
             g_46cdf0 = 1;
             return;
         }
-        g_46cd74 = 1000;
+        g_depthBias = 1000;
         sub_43c520(0);
         break;
     case 2:
@@ -748,13 +748,13 @@ void sub_4480a0(void)
                 }
                 else
                 {
-                    memcpy(g_spritePool, g_519b78, sizeof(g_519b78));
+                    memcpy(g_spritePool, &g_standings, sizeof(g_standings));
                     g_471ddc = 1;
                     sub_434ac0();
                 }
             }
         }
-        g_46cd74 = 1000;
+        g_depthBias = 1000;
         sub_43c520(0);
         break;
     case 3:
@@ -765,7 +765,7 @@ void sub_4480a0(void)
             sub_416430();
             g_471ddc = 2;
         }
-        g_46cd74 = 1000;
+        g_depthBias = 1000;
         sub_43c520(0);
         break;
     case 4:
@@ -776,7 +776,7 @@ void sub_4480a0(void)
             sub_416480();
             g_471ddc = 2;
         }
-        g_46cd74 = 1000;
+        g_depthBias = 1000;
         sub_43c520(0);
         break;
     case 5:
@@ -816,7 +816,7 @@ void sub_4480a0(void)
                 }
             }
         }
-        g_46cd74 = 1000;
+        g_depthBias = 1000;
         sub_43c520(0);
         break;
     case 6:
@@ -846,7 +846,7 @@ void sub_4480a0(void)
                 }
             }
         }
-        g_46cd74 = 1000;
+        g_depthBias = 1000;
         sub_43c520(0);
         break;
     case 7:
@@ -919,7 +919,7 @@ void sub_4484d0(void)
             sub_453460();
             sub_4247e0();
             sub_44b2f0();
-            if (g_race.unk_290)
+            if (g_race.shake.active)
             {
                 sub_41ccc0();
             }
@@ -968,13 +968,13 @@ void sub_4484d0(void)
             g_544858 = 1;
             for (i = 0; i < g_471df0; i++)
             {
-                sub_4560f0();
+                MoveSheets();
                 sub_40f040();
                 sub_411140();
                 sub_45d9f0();
                 sub_4247e0();
                 sub_44b2f0();
-                if (g_race.unk_290)
+                if (g_race.shake.active)
                 {
                     sub_41ccc0();
                 }
@@ -1005,8 +1005,8 @@ void sub_4484d0(void)
     {
         g_4734e8 = 0x200;
     }
-    sub_4495b0(&g_race.unk_c4.angle, &view);
-    sub_4494f0(&view, &g_race.unk_c4.pos);
+    RotMatrix(&g_race.unk_c4.angle, &view);
+    TransMatrix(&view, &g_race.unk_c4.pos);
     if (g_race.unk_1e4 || g_race.unk_1e6)
     {
         view.t[0] += g_race.unk_1e4;
@@ -1025,7 +1025,7 @@ void sub_4484d0(void)
     sub_442a20();
     if (g_4734cc)
     {
-        sub_448f90(0x100);
+        SetGeomScreen(0x100);
         g_4734e8 = 0x100;
     }
     if (g_4734c8)
@@ -1035,7 +1035,7 @@ void sub_4484d0(void)
     sub_456120(&view);
     if (g_4734cc)
     {
-        sub_448f90(0x200);
+        SetGeomScreen(0x200);
         g_4734e8 = 0x200;
     }
     sub_41ce70(&view);
@@ -1046,10 +1046,10 @@ void sub_4484d0(void)
         sub_442aa0();
     }
     sub_404bf0(&view);
-    g_46cd74 = 1000;
+    g_depthBias = 1000;
     sub_408a30(&view);
     sub_4429f0(500);
-    g_46cd74 = 0;
+    g_depthBias = 0;
 }
 
 /* Redraws the screen from outside the mode code. */
@@ -1081,12 +1081,12 @@ void sub_448910(void)
         player = &g_cars[i];
         if (g_game->unk_6b == 1)
         {
-            g_game->players[i].unk_0 = player->unk_274;
+            g_game->players[i].unk_0 = player->finishTime;
         }
         else
         {
-            g_game->players[i].unk_4 = player->unk_274;
+            g_game->players[i].unk_4 = player->finishTime;
         }
-        g_game->players[i].unk_8 = (u8)player->unk_278;
+        g_game->players[i].unk_8 = (u8)player->place;
     }
 }

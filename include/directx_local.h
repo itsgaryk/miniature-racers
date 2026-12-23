@@ -151,7 +151,6 @@ int sub_441b00(HWND window, HINSTANCE instance, int software);
 
 extern "C" const DIDATAFORMAT c_dfDIKeyboard;   // 0x004629c0 from dinput.lib
 
-extern int g_depthBias;                         // 0x0046cd74
 extern int g_470b00;                            // no stippled alpha when set
 extern int g_linearFiltering;                   // 0x00470b04
 extern int g_spriteDepthForced;                 // 0x00470b08
@@ -207,7 +206,7 @@ extern int g_volumes[VOLUME_LEVELS];            // 0x004ca3b8
 extern int g_4ca5bc;                            // number of 8-bit modes
 extern int g_4cadc0;                            // number of 16-bit modes
 extern JOYCAPS g_4cadc8[MAX_JOYSTICKS];
-extern int (*g_4cc708)[NUM_CONTROLS];           // control settings
+extern controls_t *g_4cc708;           // control settings
 extern int g_hardware3D;                        // 0x004cc7b0
 extern D3DTLVERTEX g_polyVerts[4];              // 0x004cc7b8
 extern BYTE *g_4cc838;                          // keyboard state

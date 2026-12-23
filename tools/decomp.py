@@ -38,6 +38,13 @@ MARKER = re.compile(r"^// (FUNCTION|STUB|GLOBAL): 0x([0-9a-f]{8})\s*$")
 TRAILING = re.compile(r"//.*?\b0x([0-9a-f]{8})\b")
 
 
+# Imports that the original takes by ordinal, with the names the source uses.
+ORDINAL_NAMES = {f"smackw32.dll#{ordinal}": name for ordinal, name in (
+    (14, "SmackOpen"), (18, "SmackClose"), (19, "SmackDoFrame"), (21, "SmackNextFrame"),
+    (23, "SmackToBuffer"), (27, "SmackGoto"), (31, "SmackSoundCheck"), (32, "SmackWait"),
+    (38, "SmackSoundUseDirectSound"))}
+
+
 class Error(Exception):
     pass
 
@@ -80,6 +87,7 @@ class Image:
                 if not value:
                     break
                 name = f"{self._string(dll)}#{value & 0xFFFF}" if value >> 31 else self._string(value + 2)
+                name = ORDINAL_NAMES.get(name.lower(), name)
                 slots[self.base + table + i * 4] = name
             entry += 20
 
@@ -344,9 +352,15 @@ class Source:
 # Visual C++ 4.1 lets the number of symbols declared above a function decide how it orders
 # operands and picks registers. The original's headers are unknown, so the tool compiles each
 # unit with 0, 1, 2... unused declarations in front, and a function is exact if one of these
-# contexts reproduces it. Most effects repeat about every 17 declarations; sub_40e270 needs far more.
+# contexts reproduces it. Operand order was measured to repeat about every 17 declarations and
+# register choice about every 32.
 CONTEXTS = 40
-MORE_CONTEXTS = 128      # tried only when a finished function still differs
+MORE_CONTEXTS = 160      # tried only when a finished function still differs in all other contexts
+# The distance between a global and a function's locals matters too, which declarations in front of
+# everything leave unchanged. So a finished function that is still inexact is also compiled with
+# 1, 2, 3... declarations between the last #include and the code. Those contexts count from LATE.
+LATE = 1000
+LATE_CONTEXTS = 144
 
 
 def compile_unit(source, unit, contexts):
@@ -362,8 +376,15 @@ def compile_unit(source, unit, contexts):
     for n in contexts:
         wrappers[n] = f"c{n}{path.suffix}"
         (build / f"c{n}.obj").unlink(missing_ok=True)
-        declarations = "".join(f"extern int context_{i};\n" for i in range(n))
-        (build / wrappers[n]).write_text(f'{declarations}#include "../../{source.rel(path)}"\n')
+        declarations = "".join(f"extern int context_{i};\n" for i in range(n % LATE))
+        if n < LATE:
+            text = f'{declarations}#include "../../{source.rel(path)}"\n'
+        else:
+            code = path.read_text(encoding="utf-8")
+            split = max((m.end() for m in re.finditer(r"^#include[^\n]*\n", code, re.M)), default=0)
+            line = code.count("\n", 0, split) + 1
+            text = f'{code[:split]}{declarations}#line {line} "../../{source.rel(path)}"\n{code[split:]}'
+        (build / wrappers[n]).write_text(text, encoding="utf-8")
     extra = next(u["flags"] for u in source.units if u["unit"] == unit).split()
     # Wine 9 crashes when the environment is large, so pass only what is needed.
     environment = {
@@ -543,13 +564,16 @@ def compare_unit(image, source, unit):
     """
     best = {}
 
-    def attempt(contexts):
-        objects, messages = compile_unit(source, unit, contexts)
+    def consider(objects):
         for context, obj in objects.items():
             for result in compare_object(image, source, unit, context, obj):
                 old = best.get(result.marked)
                 if old is None or (result.exact, -result.differing) > (old.exact, -old.differing):
                     best[result.marked] = result
+
+    def attempt(contexts):
+        objects, messages = compile_unit(source, unit, contexts)
+        consider(objects)
         return messages
 
     messages = attempt([0])
@@ -557,8 +581,17 @@ def compare_unit(image, source, unit):
         return None, messages
     if not all(result.exact for result in best.values()):
         attempt(range(1, CONTEXTS))
-    if not all(result.exact or result.marked.kind == "STUB" for result in best.values()):
-        attempt(range(CONTEXTS, MORE_CONTEXTS))
+    step = LATE_CONTEXTS // 4
+    chunks = [range(start, start + step) for start in range(LATE + 1, LATE + LATE_CONTEXTS, step)]
+    for contexts in chunks + [range(CONTEXTS, MORE_CONTEXTS)]:
+        if not any(marked.kind == "FUNCTION" and not result.exact for marked, result in best.items()):
+            break
+        # The compiler is single-threaded, so share these contexts between processes.
+        workers = os.cpu_count() or 1
+        with ThreadPoolExecutor(workers) as pool:
+            compiled = list(pool.map(lambda n: compile_unit(source, unit, contexts[n::workers]), range(workers)))
+        for objects, _ in compiled:
+            consider(objects)
     return list(best.values()), messages
 
 

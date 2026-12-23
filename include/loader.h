@@ -19,6 +19,33 @@ typedef struct
     s32         depthBias;          /* 0x10 */
 } shadow_t;                         /* 0x14 */
 
+/* The normal of a vertex */
+typedef struct
+{
+    float x, y, z;
+} normal_t;
+
+/* One blink or talk cycle of a character portrait */
+typedef struct
+{
+    u16         frames;             /* 0x0 */
+    u16         delay;              /* 0x2 ticks per frame */
+    u16         minPause;           /* 0x4 */
+    u16         maxPause;           /* 0x6 */
+} faceCycle_t;                      /* 0x8 */
+
+/* Animation of one character's portrait texture */
+typedef struct
+{
+    faceCycle_t cycle[2];           /* 0x00 */
+    s16         state;              /* 0x10 */
+    u16         unk_12;             /* 0x12 */
+    u16         frame;              /* 0x14 */
+    u16         timer;              /* 0x16 */
+    s32         sprite;             /* 0x18 index into the rectangle table */
+    u32         offsets[1];         /* 0x1c per frame, byte offset of the pixels from here */
+} faceAnim_t;
+
 /* A loaded track or front end: the number of the level and everything a load fills in */
 typedef struct
 {
@@ -26,7 +53,7 @@ typedef struct
     u8          *pages[MAX_PAGES];          /* 0x0004 PAGE: texture pages, 256 x 256 */
     image_t     *images;                    /* 0x0404 IPOS: flags holds the texture page */
     model_t     *models[MAX_MODELS];        /* 0x0408 OBJT, by object_t.model; 0 if empty */
-    void        *unk_808[256];              /* 0x0808 freed before a load */
+    normal_t    *normals[MAX_MODELS];       /* 0x0808 of the vertices of each model */
     u8          *collision[256];            /* 0x0c08 COLL */
     struct tagRGBQUAD *palette;             /* 0x1008 PALE */
     u8          *sheetData;                 /* 0x100c SHET */
@@ -34,10 +61,10 @@ typedef struct
     s32         imageCount;                 /* 0x1014 */
     imageBases_t *marks;                    /* 0x1018 MARK */
     imageGroups_t *groups;                  /* 0x101c FMAK */
-    u8          *anims[256];                /* 0x1020 ANIM */
+    faceAnim_t  *anims[256];                /* 0x1020 ANIM */
     u8          *sels;                      /* 0x1420 SELS */
-    u8          *camp;                      /* 0x1424 CAMP */
-    u8          *bobj;                      /* 0x1428 BOBJ */
+    u16         *camp;                      /* 0x1424 CAMP */
+    u16         *bobj;                      /* 0x1428 BOBJ */
     u8          *bpal[14];                  /* 0x142c BPAL */
     u8          *epal[11];                  /* 0x1464 EPAL */
     s32         loadError;                  /* 0x1490 */
@@ -69,5 +96,7 @@ void sub_414980(void);
 void sub_4149d0(model_t *model, s32 page, s32 x, s32 y, image_t *pos);
 void sub_414ad0(void);
 void sub_414c20(void);
+
+extern s16 g_539d80[];              /* car of each player */
 
 #endif

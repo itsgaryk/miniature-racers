@@ -26,11 +26,11 @@
 /* tells the other players about a car's sound effect (name is a guess) */
 static __inline void SendCarSound(car_t *car, int sound)
 {
-    netSoundMsg_t *message;
+    soundEvent_t *message;
 
     if (g_game->mode == 4 && g_netActive)
     {
-        message = (netSoundMsg_t *)g_58fcd4;
+        message = (soundEvent_t *)g_58fcd4;
         message->sound = sound;
         message->volume = 0x80;
         message->car = car->index;
@@ -46,12 +46,12 @@ void sub_43d740(car_t *car)
     static unsigned char colour[4] = {200, 200, 200};
     short id;
 
-    car->unk_190 = 1;
+    car->state = 1;
     car->effect.sink.sprite = 0;
     car->effect.sink.timer = 1;
     car->effect.sink.size = 40;
     sub_40da20(car);
-    id = g_5940f8->unk_4 + 2;
+    id = g_levelData.marks->unk_4 + 2;
     car->effect.sink.sprite =
         sub_408630(id, &car->world, &offset, car->effect.sink.size, car->effect.sink.size, colour, 1, 1, 4);
     car->effect.sink.timer = 60;
@@ -62,7 +62,7 @@ void sub_43d740(car_t *car)
 void sub_43d7b0(car_t *car)
 {
     car->effect.sink.size += (150 - car->effect.sink.size) / 10;
-    car->effect.sink.sprite->unk_58.vz -= 4;
+    car->effect.sink.sprite->position.vz -= 4;
     sub_408e80(car->effect.sink.sprite, car->effect.sink.size, car->effect.sink.size);
     if (--car->effect.sink.timer == 0)
         sub_43cd20(car);
@@ -73,7 +73,7 @@ void sub_43d7b0(car_t *car)
 void sub_43d820(car_t *car)
 {
     sub_408f00(car->effect.sink.sprite);
-    car->unk_190 = 0;
+    car->state = 0;
 }
 
 /* starts state 6 */
@@ -84,10 +84,10 @@ void sub_43d840(car_t *car)
     static unsigned char colour[4] = {200, 200, 200};
     short id;
 
-    car->unk_190 = 6;
+    car->state = 6;
     car->effect.spin.scale = g_race.unk_368;
     car->effect.spin.sound = sub_41d140(0, 60, car->index, 0, 0x80, &car->world);
-    id = g_5940f8->unk_44;
+    id = g_levelData.marks->unk_44;
     car->effect.spin.spriteSize = 100;
     car->effect.spin.sprite = sub_408630(id, &car->world, &offset, car->effect.spin.spriteSize,
                                       car->effect.spin.spriteSize, colour, 1, 1, 4);
@@ -114,20 +114,20 @@ void sub_43d8f0(car_t *car)
             frame = 0;
     }
     car->effect.spin.frame = frame;
-    sub_408cd0(car->effect.spin.sprite, g_5940f8->unk_44 + frame);
+    sub_408cd0(car->effect.spin.sprite, g_levelData.marks->unk_44 + frame);
     angle = car->effect.spin.timer * 34;
-    car->effect.spin.spriteSize = sub_429550(angle) / -40 + 170;
+    car->effect.spin.spriteSize = Sin(angle) / -40 + 170;
     sub_408e80(car->effect.spin.sprite, car->effect.spin.spriteSize, car->effect.spin.spriteSize);
-    car->effect.spin.sprite->unk_60.vz = car->effect.spin.spin;
+    car->effect.spin.sprite->rotation.vz = car->effect.spin.spin;
     car->effect.spin.spin += 200;
     car->effect.spin.scale -= 60;
-    car->unk_21c = car->effect.spin.scale;
-    scale.vx = car->unk_21c;
-    scale.vy = car->unk_21c;
-    scale.vz = car->unk_21c;
+    car->scale = car->effect.spin.scale;
+    scale.vx = car->scale;
+    scale.vy = car->scale;
+    scale.vz = car->scale;
     sub_44a7c0(&g_4734f8, &car->matrix);
-    sub_449870(&car->matrix, &scale);
-    sub_408e80(car->sprite, car->unk_21c * 75 / 4096, car->unk_21c * 75 / 4096);
+    ScaleMatrix(&car->matrix, &scale);
+    sub_408e80(car->sprite, car->scale * 75 / 4096, car->scale * 75 / 4096);
     if (--car->effect.spin.timer == 0)
         sub_43cd20(car);
 }
@@ -138,7 +138,7 @@ void sub_43da20(car_t *car)
 {
     sub_41d350(car->effect.spin.sound, car->index);
     sub_408f00(car->effect.spin.sprite);
-    car->unk_190 = 0;
+    car->state = 0;
     sub_45dfa0(car);
 }
 
@@ -147,7 +147,7 @@ void sub_43da20(car_t *car)
 void sub_43da60(car_t *car)
 {
     car->effect.fly.targetZ = -215;
-    car->unk_190 = 7;
+    car->state = 7;
     car->effect.fly.speed = 10;
     car->effect.fly.phase = 0;
     car->effect.fly.angle = 0;
@@ -164,7 +164,7 @@ void sub_43dad0(car_t *car)
     sub_43dbd0(car, car->effect.fly.speed);
     if (car->effect.fly.phase == 0)
     {
-        car->world.vz += sub_429550(car->effect.fly.angle) / 512;
+        car->world.vz += Sin(car->effect.fly.angle) / 512;
         car->effect.fly.angle += 800;
         if (++car->effect.fly.timer == 50)
         {
@@ -187,7 +187,7 @@ void sub_43dad0(car_t *car)
 // FUNCTION: 0x0043dba0
 void sub_43dba0(car_t *car)
 {
-    car->unk_190 = 0;
+    car->state = 0;
     sub_40da20(car);
     car->velocity.vx = 0;
     car->velocity.vy = 0;
@@ -212,7 +212,7 @@ void sub_43dbd0(car_t *car, s32 speed)
 void sub_43dc50(car_t *car)
 {
     car->effect.fly.targetZ = -1000;
-    car->unk_190 = 8;
+    car->state = 8;
     car->effect.fly.speed = 10;
     car->effect.fly.phase = 0;
     car->effect.fly.angle = 0;
@@ -229,7 +229,7 @@ void sub_43dcb0(car_t *car)
     sub_43dbd0(car, car->effect.fly.speed);
     if (car->effect.fly.phase == 0)
     {
-        car->unk_28 += sub_429550(car->effect.fly.angle) / 512;
+        car->unk_28 += Sin(car->effect.fly.angle) / 512;
         car->effect.fly.angle += 800;
         if (++car->effect.fly.timer == 50)
             car->effect.fly.phase = 1;
@@ -248,7 +248,7 @@ void sub_43dcb0(car_t *car)
 // FUNCTION: 0x0043dd50
 void sub_43dd50(car_t *car)
 {
-    car->unk_190 = 0;
+    car->state = 0;
     sub_40da20(car);
     car->velocity.vx = 0;
     car->velocity.vy = 0;
@@ -265,7 +265,7 @@ void sub_43dd80(car_t *car)
     car->effect.bounce.step = 0;
     car->effect.bounce.z = car->z;
     car->effect.bounce.sinkSpeed = 156;
-    car->unk_190 = 3;
+    car->state = 3;
     car->effect.bounce.count = 0;
     car->unk_94 = 1;
     car->effect.bounce.height = 0;
@@ -279,7 +279,7 @@ void sub_43dd80(car_t *car)
     SendCarSound(car, 6);
     if (car->index < g_race.unk_158)
     {
-        if (g_race.unk_1c4 && -500 - g_race.unk_238 < g_race.unk_b8)
+        if (g_race.unk_1c4 && -500 - g_race.minX < g_race.unk_b8.vx)
             sub_4578d0(&g_race.unk_0, 450, 400, 400, 70);
         else
             sub_4578d0(&g_race.unk_0, 250, 200, 200, 70);
@@ -360,10 +360,10 @@ void sub_43dec0(car_t *car)
     bounce->count--;
     car->world.vz = car->z / 256;
     g_race.unk_0.targetZ = bounce->z / 256;
-    car->rotation.vx = -(sub_429550(car->effect.bounce.time * 205 + 2048) / 16);
+    car->rotation.vx = -(Sin(car->effect.bounce.time * 205 + 2048) / 16);
     car->rotation.vz = g_race.unk_3c4 + bounce->height * sign / 12;
-    car->rotation.vz = g_race.unk_3c4 + sub_429550(car->effect.bounce.time * 103) / 8;
-    car->rotation.vy = sub_429550(car->effect.bounce.time * 103) / 12;
+    car->rotation.vz = g_race.unk_3c4 + Sin(car->effect.bounce.time * 103) / 8;
+    car->rotation.vy = Sin(car->effect.bounce.time * 103) / 12;
     if (++car->effect.bounce.time == 90)
         sub_43cd20(car);
 }
@@ -373,7 +373,7 @@ void sub_43dec0(car_t *car)
 void sub_43e1d0(car_t *car)
 {
     g_race.unk_0.unk_6c = 1000;
-    car->unk_190 = 0;
+    car->state = 0;
 }
 
 /* builds the matrix for a placement and passes it on */
@@ -386,7 +386,7 @@ void sub_43e1f0(s32 unused, placement_t *placement, SVECTOR *point, VECTOR *out)
     rotation.vx = placement->rotation.vx;
     rotation.vy = placement->rotation.vy;
     rotation.vz = placement->rotation.vz;
-    sub_4495b0(&rotation, &matrix);
+    RotMatrix(&rotation, &matrix);
     matrix.t[0] = placement->position.vx;
     matrix.t[1] = placement->position.vy;
     matrix.t[2] = placement->position.vz;
@@ -401,7 +401,7 @@ void sub_43e270(car_t *car)
 {
     car->effect.drop.time = 0;
     car->effect.drop.height = 0;
-    car->unk_190 = 9;
+    car->state = 9;
     car->effect.drop.z = car->z;
     if (car->velocity.vz < -500)
         car->effect.drop.speed = car->velocity.vz * 3 / 2 - 5000;
@@ -451,7 +451,7 @@ void sub_43e3b0(car_t *car)
         }
         car->onGround = car->effect.drop.unk_10;
         sub_444d40(car);
-        if (car->unk_1f8 == 6 && car->onGround && (!g_race.unk_e8 || car->index <= 0) &&
+        if (car->surface == 6 && car->onGround && (!g_race.unk_e8 || car->index <= 0) &&
             (g_race.track == 13 || g_race.track == 16 || g_race.track == 17) &&
             (car->model == 6 || car->model == 10))
         {
@@ -474,7 +474,7 @@ void sub_43e3b0(car_t *car)
     if (g_game->mode != 4 || g_game->unk_6e != 1 || car->index == g_592df8)
         g_race.unk_0.targetZ = car->effect.drop.z / 256;
     car->rotation.vz += (-2500 - car->effect.drop.impact) / 25;
-    car->sprite->unk_60.vz = car->rotation.vz;
+    car->sprite->rotation.vz = car->rotation.vz;
     sub_410040(car, &car->ground);
     if (++car->effect.drop.time == 9000)
         sub_43cd20(car);
@@ -485,5 +485,5 @@ void sub_43e3b0(car_t *car)
 void sub_43e630(car_t *car)
 {
     g_race.unk_0.unk_6c = 1000;
-    car->unk_190 = 0;
+    car->state = 0;
 }

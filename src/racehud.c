@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include "loader.h"
 #include "racehud.h"
+#include "netgame.h"
 
 /* Add ticks to the race clock and the countdown, with beeps near the end. */
 /* NOT MATCHING: the original reloads the digit base from g_473560 and keeps a pointer
@@ -245,10 +246,10 @@ void sub_420250(void)
         {
             a = g_race.unk_61c[i];
             b = g_race.unk_61c[i + 1];
-            if (!g_cars[a].unk_158 && !g_cars[b].unk_158 &&
-                (g_cars[a].unk_16e > g_cars[b].unk_16e ||
-                 (g_cars[a].unk_16e == g_cars[b].unk_16e &&
-                  g_cars[a].unk_172 > g_cars[b].unk_172)))
+            if (!g_cars[a].finished && !g_cars[b].finished &&
+                (g_cars[a].lap > g_cars[b].lap ||
+                 (g_cars[a].lap == g_cars[b].lap &&
+                  g_cars[a].progress > g_cars[b].progress)))
             {
                 swapped = 1;
                 g_race.unk_61c[i] = b;
@@ -298,7 +299,7 @@ void sub_420430(void)
     s32 i;
     s32 j;
     s32 frame;
-    iconPos_t pos;
+    screenPoint_t pos;
 
     if (g_race.unk_444 < 4)
     {
@@ -381,7 +382,7 @@ void sub_420600(void)
 {
     s32 i;
     s32 frame;
-    iconPos_t pos;
+    screenPoint_t pos;
 
     pos.x = 14;
     pos.y = 20;
@@ -427,7 +428,7 @@ void sub_420710(void)
     s32 i;
     s32 k;
     s32 frame;
-    iconPos_t pos;
+    screenPoint_t pos;
 
     pos.x = 14;
     pos.y = 20;
@@ -562,7 +563,7 @@ void sub_420ad0(char *text, s32 x, s32 y, s32 unk)
 {
     s32 c;
     s32 space;
-    iconPos_t pos;
+    screenPoint_t pos;
 
     while ((c = *text++) != 0)
     {
@@ -677,7 +678,7 @@ void sub_420c90(void)
 
 /* Allocate an icon showing graphic number frame. */
 // FUNCTION: 0x00420cd0
-icon_t *sub_420cd0(s32 frame, iconPos_t *pos, s16 flags)
+icon_t *sub_420cd0(s16 frame, screenPoint_t *pos, s16 flags)
 {
     icon_t *icon;
 
@@ -698,7 +699,7 @@ icon_t *sub_420cd0(s32 frame, iconPos_t *pos, s16 flags)
 
 /* Allocate a box icon. */
 // FUNCTION: 0x00420d40
-icon_t *sub_420d40(u16 attr, iconPos_t *pos, s16 flags,
+icon_t *sub_420d40(u16 attr, screenPoint_t *pos, s16 flags,
                  u8 w, u8 h)
 {
     icon_t *icon;
@@ -746,7 +747,7 @@ void sub_420db0(void)
 }
 
 // FUNCTION: 0x00420e30
-void sub_420e30(icon_t *icon, iconPos_t *pos)
+void sub_420e30(icon_t *icon, screenPoint_t *pos)
 {
     icon->x = pos->x;
     icon->y = pos->y;

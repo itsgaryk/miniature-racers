@@ -8,7 +8,6 @@
 #include "comm.h"
 
 #define MAX_SESSIONS     8
-#define MAX_NET_PLAYERS  8
 #define SESSION_NAME_LEN 50
 #define PLAYER_NAME_LEN  10
 
@@ -56,16 +55,6 @@ typedef struct Session
     DWORD user2;
     SessionPlayer players[MAX_NET_PLAYERS];
 } Session;
-
-typedef struct PlayerSync
-{
-    int unk_0;
-    short frame;
-    short seq;
-    int state; /* 0 in step, 1 late, 2 dropped (guess) */
-    int time;
-    int unk_10;
-} PlayerSync;
 
 typedef struct MsgHeader
 {
@@ -138,7 +127,6 @@ extern MessageHandler *g_591e30;                /* handlers indexed by message t
 extern Session g_591e40[MAX_SESSIONS];          /* last complete session list */
 extern MessageBuffer g_592630;
 extern void (*g_592a30)(void);                  /* builds g_592630 before it is sent */
-extern PlayerSync g_592a40[MAX_NET_PLAYERS];
 extern Session g_592af0;                        /* the current session */
 extern BYTE g_592bf0[0x200];                    /* service provider addresses; size unknown */
 extern DPID g_592df0;                           /* local player */

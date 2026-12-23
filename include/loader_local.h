@@ -96,7 +96,6 @@ extern char *g_tileSetNames[10];                    // 0x0046d918
 extern char *g_lessonNames[LESSON_COUNT + 1];       // 0x0046d940
 extern carPageRect_t g_carRects[CAR_SLOTS];         // 0x0046d958
 extern carRect_t g_carSmallRects[CAR_SLOTS];        // 0x0046d988
-extern s16 g_539d80[CAR_SLOTS];                     /* car chosen for each slot */
 extern carSlot_t g_carSlots[CAR_SLOTS];             // 0x00592e30
 extern image_t g_5930d0;                            /* the car models' colour image */
 
