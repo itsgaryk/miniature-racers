@@ -2,17 +2,17 @@
 
 #include <stddef.h>
 
+#include "racecars.h"
 #include "gamemath.h"
 #include "menumodel.h"
-#include "music.h"
 #include "netgame.h"
 #include "overlay.h"
 #include "racehud.h"
 #include "shot.h"
+#include "music.h"
 #include "sound.h"
 #include "video.h"
 #include "draw2d.h"
-#include "racecars.h"
 #include "racesetup.h"
 #include "spritesize.h"
 
