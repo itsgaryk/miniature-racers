@@ -1,4 +1,4 @@
-/* option.h -- sprites in the 3D scene, the options in g_game and the tournament menu (0x004088b0) */
+/* option.h -- sprites in the 3D scene, the options in g_game, the tournament menu (0x004088b0) */
 
 #ifndef OPTION_H
 #define OPTION_H

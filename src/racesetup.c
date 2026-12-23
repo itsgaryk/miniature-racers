@@ -441,7 +441,8 @@ void sub_4277b0(task_t *task)
 {
     if (task->u.sound.handle == -1)
     {
-        task->u.sound.handle = sub_41d140(0, task->u.sound.sample, task->u.sound.pitch, 0, task->u.sound.volume, &task->u.sound.pos);
+        task->u.sound.handle = sub_41d140(0, task->u.sound.sample, task->u.sound.pitch, 0,
+                                          task->u.sound.volume, &task->u.sound.pos);
     }
     else
     {
@@ -719,6 +720,532 @@ void sub_427ce0(s32 r, s32 g, s32 b)
     g_race.unk_404 = r;
 }
 
+/* The next three functions are open for the same reason. In the original's jump tables, the cases
+   that do nothing (9 and 19 in the first) have entries of their own; here some share the default's.
+   Probably something that leaves no code follows each switch, and the default skips it. */
+
+// STUB: 0x00427d00
+void sub_427d00(s32 track)
+{
+    g_race.unk_234 = 1;
+    g_race.unk_294 = 0;
+    g_race.unk_43c = 0;
+    sub_427c60(2500, 2500, 2500);
+    sub_427c80(0, 0, 0);
+    sub_427ca0(0, 0, 0);
+    g_race.unk_3d0 = -1;
+    g_race.unk_3d4 = -1;
+    sub_427cc0(100, 100, 100);
+    g_516878 = 0;
+    g_race.unk_370 = 200000;
+    g_race.unk_374 = 50;
+    g_race.unk_3bc = 200;
+    g_race.unk_20c = 10;
+    g_race.unk_3b8 = 100000;
+    g_race.unk_3b4 = 30;
+    g_race.unk_384 = 3000;
+    g_race.unk_388 = 5000;
+    g_race.unk_38c = 8;
+    g_race.unk_2b0 = 1350;
+    g_race.unk_2b4 = 1350;
+    g_race.unk_37c = 20;
+    g_race.unk_380 = 20;
+    switch (track)
+    {
+    case 1:
+        g_race.unk_3d0 = 2500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(1200, 1200, 1200);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(150, 150, 150);
+        sub_427ce0(7, 7, 7);
+        g_race.unk_218 = 6000;
+        break;
+    case 2:
+        g_race.unk_3d0 = 2500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(1800, 1800, 1800);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(100, 100, 100);
+        sub_427ce0(5, 5, 2);
+        g_race.unk_3b8 = 1000;
+        g_race.unk_2b0 = 1000;
+        g_race.unk_218 = 6000;
+        g_race.unk_2b4 = 1000;
+        break;
+    case 3:
+        g_race.unk_3d0 = 2500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(1200, 1200, 1200);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(150, 150, 150);
+        sub_427ce0(10, 10, 10);
+        g_race.unk_218 = 5000;
+        break;
+    case 4:
+        g_race.unk_3d0 = 2500;
+        g_race.unk_3d4 = 500;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(3570, 3066, 1848);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(100, 80, 100);
+        sub_427ce0(5, 0, 5);
+        g_race.unk_218 = 5000;
+        break;
+    case 5:
+        g_race.unk_3b8 = 1000;
+        /* fall through */
+    case 6:
+        g_race.unk_3d0 = 2500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2500;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(1785, 1785, 1470);
+        sub_427c80(1255, 1255, 1050);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(80, 80, 100);
+        sub_427ce0(0, 0, 0);
+        g_race.unk_218 = 5000;
+        break;
+    case 7:
+        g_race.unk_3d0 = 2500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(1800, 1800, 1800);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(100, 100, 100);
+        sub_427ce0(5, 5, 2);
+        g_race.unk_2b0 = 2000;
+        g_race.unk_2b4 = 2000;
+        g_race.unk_218 = 7000;
+        g_race.unk_3b8 = 1000;
+        break;
+    case 9:
+        break;
+    case 11:
+        g_race.unk_3d0 = 500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(3670, 3166, 1848);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(120, 90, 120);
+        sub_427ce0(5, 0, 5);
+        break;
+    case 12:
+        g_race.unk_3d0 = 500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(3166, 3166, 3166);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(120, 90, 120);
+        sub_427ce0(5, 0, 5);
+        break;
+    case 13:
+        g_race.unk_3d0 = 500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(1600, 1600, 1600);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(120, 120, 120);
+        sub_427ce0(3, 3, 3);
+        g_race.unk_3b4 = 60;
+        break;
+    case 14:
+        g_race.unk_3d0 = 500;
+        g_race.unk_3d4 = 300;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(3570, 2877, 1700);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(110, 80, 100);
+        sub_427ce0(3, 0, 3);
+        g_race.unk_234 = 0;
+        g_race.unk_294 = 1;
+        break;
+    case 15:
+        g_race.unk_3d0 = 500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(1300, 1300, 1800);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(50, 50, 70);
+        sub_427ce0(0, 0, 0);
+        break;
+    case 16:
+    case 17:
+        g_race.unk_3d0 = 500;
+        g_race.unk_3d4 = 600;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(3570, 3570, 3440);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(80, 80, 80);
+        sub_427ce0(0, 0, 0);
+        break;
+    case 19:
+        break;
+    case 21:
+    case 22:
+    case 23:
+        g_race.unk_3d0 = 500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 1300;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(1300, 1000, 600);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(180, 160, 120);
+        sub_427ce0(5, 5, 5);
+        g_race.unk_218 = 5000;
+        g_516878 = 1;
+        g_race.unk_374 = 30;
+        break;
+    case 24:
+    case 25:
+        g_race.unk_3d0 = 500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(1800, 1800, 1800);
+        sub_427c80(1800, 400, 1800);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(80, 80, 80);
+        sub_427ce0(2, 2, 2);
+        g_race.unk_218 = 5000;
+        g_516878 = 1;
+        g_race.unk_374 = 30;
+        break;
+    case 31:
+        g_race.unk_3d0 = 2350;
+        g_race.unk_3d4 = 600;
+        g_race.unk_3d8 = 2700;
+        g_race.unk_3dc = 800;
+        g_race.unk_3e0 = 3100;
+        g_race.unk_3e4 = 600;
+        sub_427c60(0, 2000, 0);
+        sub_427c80(0, 0, 2000);
+        sub_427ca0(2000, 0, 0);
+        sub_427cc0(100, 50, 50);
+        sub_427ce0(2, 2, 2);
+        g_race.unk_218 = 6000;
+        break;
+    case 32:
+        g_race.unk_3d0 = 2350;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 400;
+        g_race.unk_3dc = 10;
+        g_race.unk_3e0 = 3100;
+        g_race.unk_3e4 = 600;
+        sub_427c60(3000, 3000, 3000);
+        sub_427c80(1000, 1000, 2500);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(0, 0, 0);
+        sub_427ce0(0, 0, 0);
+        g_race.unk_218 = 8000;
+        break;
+    case 33:
+        g_race.unk_3d0 = 2350;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 800;
+        g_race.unk_3dc = -300;
+        g_race.unk_3e0 = 3700;
+        g_race.unk_3e4 = -300;
+        sub_427c60(1900, 1900, 1900);
+        sub_427c80(500, 500, 1700);
+        sub_427ca0(2550, 1800, 0);
+        g_race.unk_370 = 540000;
+        sub_427cc0(70, 90, 70);
+        sub_427ce0(0, 0, 0);
+        g_race.unk_218 = 6000;
+        break;
+    case 34:
+        g_race.unk_3d0 = 2350;
+        g_race.unk_3d4 = 900;
+        g_race.unk_3d8 = 1100;
+        g_race.unk_3dc = -600;
+        g_race.unk_3e0 = 2350;
+        g_race.unk_3e4 = 300;
+        sub_427c60(2800, 2800, 1900);
+        sub_427c80(0, 0, 2800);
+        sub_427ca0(1150, 1900, 1900);
+        sub_427cc0(70, 45, 20);
+        sub_427ce0(0, 0, 0);
+        g_race.unk_370 = 25000;
+        g_race.unk_218 = 6000;
+        g_race.unk_374 = 30;
+        break;
+    case 35:
+        g_race.unk_3d0 = 2350;
+        g_race.unk_3d4 = 450;
+        g_race.unk_3d8 = 3000;
+        g_race.unk_3dc = 700;
+        g_race.unk_3e0 = 2350;
+        g_race.unk_3e4 = 800;
+        sub_427c60(3000, 0, 0);
+        sub_427c80(0, 1500, 1500);
+        sub_427ca0(0, 1500, 1500);
+        sub_427cc0(40, 40, 40);
+        sub_427ce0(0, 0, 0);
+        g_race.unk_370 = 540000;
+        g_race.unk_218 = 6000;
+        break;
+    case 36:
+        g_race.unk_3d0 = 2350;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 1500;
+        g_race.unk_3dc = 700;
+        g_race.unk_3e0 = 3000;
+        g_race.unk_3e4 = -800;
+        sub_427c60(0, 4000, 0);
+        sub_427c80(3000, 0, 3000);
+        sub_427ca0(3000, 1500, 0);
+        sub_427cc0(0, 0, 0);
+        sub_427ce0(0, 0, 0);
+        g_race.unk_218 = 6000;
+        g_race.unk_37c = 15;
+        g_race.unk_380 = 20;
+        g_race.unk_384 = 2500;
+        g_race.unk_388 = 4300;
+        g_race.unk_38c = 1;
+        break;
+    case 37:
+        g_race.unk_3d0 = 2350;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 400;
+        g_race.unk_3dc = 700;
+        g_race.unk_3e0 = 3000;
+        g_race.unk_3e4 = 400;
+        sub_427c60(600, 2000, 2000);
+        sub_427c80(2000, 1600, 2500);
+        sub_427ca0(2000, 1000, 500);
+        sub_427cc0(0, 0, 0);
+        sub_427ce0(2, 2, 2);
+        g_race.unk_218 = 6000;
+        break;
+    case 38:
+        g_race.unk_218 = 6000;
+        break;
+    case 41:
+    case 42:
+    case 43:
+    case 44:
+    case 45:
+        g_race.unk_3d0 = 2700;
+        g_race.unk_3d4 = 600;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 700;
+        g_race.unk_3e0 = 3000;
+        g_race.unk_3e4 = -800;
+        sub_427c60(2085, 1785, 1470);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(180, 160, 120);
+        sub_427ce0(0, 0, 0);
+        break;
+    case 51:
+        g_race.unk_3d0 = 1400;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 700;
+        g_race.unk_3e0 = 3000;
+        g_race.unk_3e4 = -800;
+        sub_427c60(2500, 2500, 2500);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(100, 100, 100);
+        sub_427ce0(2, 1, 6);
+        g_race.unk_370 = 8000;
+        break;
+    case 52:
+    case 53:
+    case 54:
+    case 55:
+        g_race.unk_3d0 = 1400;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 700;
+        g_race.unk_3e0 = 3000;
+        g_race.unk_3e4 = -800;
+        sub_427c60(2500, 2500, 2500);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(100, 100, 100);
+        sub_427ce0(5, 5, 9);
+        g_race.unk_370 = 8000;
+        break;
+    case 56:
+        g_race.unk_3d0 = 1400;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = 700;
+        g_race.unk_3e0 = 3000;
+        g_race.unk_3e4 = -800;
+        sub_427c60(2500, 2500, 2500);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(100, 100, 100);
+        sub_427ce0(4, 4, 4);
+        /* fall through */
+    case 57:
+    case 58:
+        g_race.unk_370 = 8000;
+        break;
+    case 61:
+        g_race.unk_3d0 = 1500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = -1200;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = -500;
+        sub_427c60(1500, 1000, 300);
+        sub_427c80(1800, 1200, 1200);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(80, 80, 80);
+        sub_427ce0(4, 2, 4);
+        g_race.unk_218 = 6000;
+        break;
+    case 62:
+        g_race.unk_3d0 = 1500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = -1200;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = -500;
+        sub_427c60(2200, 2200, 2200);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(100, 100, 100);
+        sub_427ce0(5, 5, 5);
+        g_race.unk_218 = 6000;
+        g_race.unk_3bc = 50;
+        break;
+    case 63:
+        g_race.unk_3d0 = 1500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2200;
+        g_race.unk_3dc = -1200;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = -500;
+        sub_427c60(2500, 1400, 700);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(60, 60, 60);
+        sub_427ce0(3, 4, 3);
+        g_race.unk_218 = 6000;
+        break;
+    case 64:
+        g_race.unk_3d0 = 1700;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2000;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 1400;
+        g_race.unk_3e4 = 500;
+        sub_427c60(0, 2000, 2000);
+        sub_427c80(1500, 0, 0);
+        sub_427ca0(1500, 0, 0);
+        sub_427cc0(50, 50, 50);
+        sub_427ce0(3, 3, 3);
+        g_race.unk_218 = 6000;
+        break;
+    case 65:
+        g_race.unk_3d0 = 1700;
+        g_race.unk_3d4 = 500;
+        g_race.unk_3d8 = 2000;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(2000, 2000, 0);
+        sub_427c80(0, 0, 2000);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(62, 62, 62);
+        sub_427ce0(5, 2, 5);
+        g_race.unk_218 = 6000;
+        break;
+    case 66:
+    case 67:
+    case 68:
+    case 69:
+        g_race.unk_218 = 6000;
+        break;
+    case 76:
+        g_race.unk_374 = 15;
+        g_race.unk_20c = 20;
+        /* fall through */
+    case 71:
+    case 72:
+    case 73:
+    case 74:
+    case 75:
+    case 77:
+    case 78:
+    case 79:
+        g_race.unk_3d0 = 500;
+        g_race.unk_3d4 = 700;
+        g_race.unk_3d8 = 2000;
+        g_race.unk_3dc = 500;
+        g_race.unk_3e0 = 500;
+        g_race.unk_3e4 = 500;
+        sub_427c60(2500, 2500, 2500);
+        sub_427c80(0, 0, 0);
+        sub_427ca0(0, 0, 0);
+        sub_427cc0(130, 130, 130);
+        sub_427ce0(5, 5, 5);
+        g_race.unk_218 = 5000;
+        break;
+    }
+}
+
 // STUB: 0x00429010
 void sub_429010(s32 track)
 {
@@ -750,6 +1277,7 @@ void sub_429010(s32 track)
     case 13:
         sub_426d40(&g_sheetPool[8], 0, 2, 0, 550, 7743, 1922, 264);
         g_4d10b2 = -1640;
+        /* fall through */
     case 11:
     case 12:
     case 14:

@@ -25,6 +25,7 @@ extern s16 g_4d10b2;
 extern s16 g_4d10b4;
 extern s16 g_4d10b6;
 extern task_t *g_516850[8];             /* TASK_SMOKE by slot */
+extern s32 g_516878;
 extern s32 g_590e20;                    /* frame of the animated texture, 0 to 15 */
 extern s32 g_590e28;                    /* its image */
 
