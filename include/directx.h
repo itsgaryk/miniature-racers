@@ -41,7 +41,4 @@ s32 sub_443f40(void);
 void sub_444110(void);
 void sub_444190(s32 arg);
 
-void sub_442a50(void);
-void sub_442aa0(void);
-
 #endif

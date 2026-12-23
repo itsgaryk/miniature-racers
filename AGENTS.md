@@ -101,8 +101,8 @@ style from, so this is our choice.
   about every 17. The tool therefore compiles each unit with 0 to 39 extra declarations in front
   and accepts a function that one of these contexts makes exact (`context 4` in the output). A
   `FUNCTION` that is still inexact is also tried with up to 144 declarations between the last
-  `#include` and the code, shown as `context 1001` and up, and
-  after that with up to 127 in front. So
+  `#include` and the code, shown as `context 1001` and up, then
+  with up to 159 in front, and last with a mix of both (`context 7012` is 6 in front and 12 late). So
   adding to a header does not break finished functions, and you should never add or reorder
   declarations to fix a mismatch.
 - `D:\prog\micro_sdk\directx.cpp` and `comm.c` pass `__FILE__` and `__LINE__` to error handlers.

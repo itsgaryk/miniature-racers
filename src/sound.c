@@ -657,7 +657,7 @@ void sub_41d350(s16 sample, s32 handle)
 }
 
 // FUNCTION: 0x0041d360
-void sub_41d360(void)
+void sub_41d360(s32 left, s32 right)
 {
 }
 
@@ -688,7 +688,7 @@ void sub_41d3b0(s16 sample, s32 handle)
                g_46e170[sample].volume - 10, 0);
 }
 
-// STUB: 0x0041d3f0
+// FUNCTION: 0x0041d3f0
 void sub_41d3f0(void)
 {
     s32 i;

@@ -358,9 +358,12 @@ CONTEXTS = 40
 MORE_CONTEXTS = 160      # tried only when a finished function still differs in all other contexts
 # The distance between a global and a function's locals matters too, which declarations in front of
 # everything leave unchanged. So a finished function that is still inexact is also compiled with
-# 1, 2, 3... declarations between the last #include and the code. Those contexts count from LATE.
+# 1, 2, 3... declarations between the last #include and the code. Context 1005 has 5 there and none in
+# front, 2005 has 5 there and 1 in front, and so on. The effect of late ones repeats about every 17.
 LATE = 1000
 LATE_CONTEXTS = 144
+MIXED_FRONT = 16         # last resort: 1 to 16 in front, each with 1 to 17 late
+MIXED_LATE = 17
 
 
 def compile_unit(source, unit, contexts):
@@ -376,14 +379,16 @@ def compile_unit(source, unit, contexts):
     for n in contexts:
         wrappers[n] = f"c{n}{path.suffix}"
         (build / f"c{n}.obj").unlink(missing_ok=True)
-        declarations = "".join(f"extern int context_{i};\n" for i in range(n % LATE))
+        front, late = (n // LATE - 1, n % LATE) if n >= LATE else (n, 0)
+        declarations = "".join(f"extern int context_{i};\n" for i in range(front))
         if n < LATE:
             text = f'{declarations}#include "../../{source.rel(path)}"\n'
         else:
             code = path.read_text(encoding="utf-8")
             split = max((m.end() for m in re.finditer(r"^#include[^\n]*\n", code, re.M)), default=0)
             line = code.count("\n", 0, split) + 1
-            text = f'{code[:split]}{declarations}#line {line} "../../{source.rel(path)}"\n{code[split:]}'
+            after = "".join(f"extern int late_{i};\n" for i in range(late))
+            text = f'{declarations}{code[:split]}{after}#line {line} "../../{source.rel(path)}"\n{code[split:]}'
         (build / wrappers[n]).write_text(text, encoding="utf-8")
     extra = next(u["flags"] for u in source.units if u["unit"] == unit).split()
     # Wine 9 crashes when the environment is large, so pass only what is needed.
@@ -583,7 +588,9 @@ def compare_unit(image, source, unit):
         attempt(range(1, CONTEXTS))
     step = LATE_CONTEXTS // 4
     chunks = [range(start, start + step) for start in range(LATE + 1, LATE + LATE_CONTEXTS, step)]
-    for contexts in chunks + [range(CONTEXTS, MORE_CONTEXTS)]:
+    chunks.append(range(CONTEXTS, MORE_CONTEXTS))
+    chunks += [range(LATE * (front + 1) + 1, LATE * (front + 1) + MIXED_LATE + 1) for front in range(1, MIXED_FRONT + 1)]
+    for contexts in chunks:
         if not any(marked.kind == "FUNCTION" and not result.exact for marked, result in best.items()):
             break
         # The compiler is single-threaded, so share these contexts between processes.

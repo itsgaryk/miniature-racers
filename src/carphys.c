@@ -27,6 +27,7 @@
 #include "racehud.h"
 #include "inputrec.h"
 #include "powerup.h"
+#include "comment.h"
 
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 

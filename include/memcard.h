@@ -120,6 +120,4 @@ void sub_431c70(void);
 s32 sub_431d80(u16 buttons);
 s32 sub_431fa0(s32 key);
 
-s32 sub_42f9e0(s32 player);
-
 #endif

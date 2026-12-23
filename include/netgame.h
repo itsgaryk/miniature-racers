@@ -6,6 +6,7 @@
 #include <stdlib.h>
 
 #include "car.h"
+#include "carstate.h"
 #include "comm.h"
 #include "game.h"
 #include "sheet.h"
@@ -37,14 +38,20 @@ typedef struct
     u8          volume;             /* 0x6 */
 } soundEvent_t;
 
-/* What sub_425420 needs of the entries at 0x004f7200 or nearby; another unit owns them. */
+/* One for each car; the netplayer unit owns them. */
 typedef struct
 {
-    s32         unk_0;              /* 0x0 */
-    u8          unk_4[0x1c];        /* 0x4 */
-} gridEntry_t;                      /* 0x20 */
+    s32         time;               /* 0x00 */
+    s32         active;             /* 0x04 */
+    u8          unk_8[4];           /* 0x08 */
+    s16         type;               /* 0x0c */
+    u8          unk_e[0xa];         /* 0x0e */
+    effect_t    *effect;            /* 0x18 from sub_44e540 */
+    u8          unk_1c[4];          /* 0x1c */
+} unk4f7210_t;                      /* 0x20 */
 
-extern gridEntry_t g_4f7214[];
+extern unk4f7210_t g_4f7210[8];
+extern SVECTOR g_4d10b2;       /* angle of the start camera, probably */
 extern s32 g_516838;
 extern s32 g_51683c;
 extern s32 g_516844;  /* frames the task list has run */
@@ -62,13 +69,10 @@ void sub_41fdf0(void);
 s32 sub_420010(s32 player, s32 place);
 void sub_420bd0(char *text, s32 y, s32 player);
 void sub_420c50(void);
-void sub_423270(void);
-void sub_427930(void);
 void sub_42d000(car_t *car);
-void sub_42f720(car_t *car);
-void sub_43e270(car_t *car);
 void sub_45e370(s32 player);
 
+void sub_4241b0(s32 result, char *file, s32 line);
 void sub_424660(s32 a1, s32 a2, u8 a3);
 void sub_424680(void);
 void sub_424690(u8 a1, s32 a2, s32 a3);

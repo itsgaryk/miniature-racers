@@ -45,7 +45,7 @@ void sub_417fe0(s32 screen, s16 x, s16 y)
         }
         else if (!sub_45ccc0())
         {
-            g_51b5dc = g_levelData.credits;
+            g_51b5dc.text = g_levelData.credits;
             sub_458210(&g_chalresult_51a27c, TWEEN_LINEAR, 12, 0, 128, 64, 1);
             sub_458210(&g_51b5e6, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
             sub_415460();
@@ -55,7 +55,7 @@ void sub_417fe0(s32 screen, s16 x, s16 y)
     case 2:
         if (!sub_458010(g_chalresult_51a27c))
         {
-            sub_461930(&g_chalresult_51a280, g_51b5dc);
+            sub_461930(&g_chalresult_51a280, g_51b5dc.text);
             g_chalresult_51a27d = 3;
             sub_45ce60(0x6f);
         }

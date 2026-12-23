@@ -48,7 +48,6 @@ extern u8 g_470580[8];
 extern u8 g_470588[8];
 extern u8 g_470590[8];
 extern u8 g_470598[10];
-extern char *g_473588[];
 extern panel_t g_ctrlsel_5176b8;
 extern menuModel_t g_ctrlsel_5176f8;
 extern u8 g_ctrlsel_517786;

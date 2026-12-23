@@ -5,7 +5,7 @@
 #include "challenge.h"
 #include "chalresult.h"
 #include "comm.h"
-#include "comment.h"
+#include "particles.h"
 #include "draw2d.h"
 #include "game.h"
 #include "geometry.h"

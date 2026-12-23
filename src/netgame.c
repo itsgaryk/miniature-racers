@@ -6,12 +6,175 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <mmsystem.h>
+#include <dplay.h>
+#include <stdio.h>
 
+#include "carctrl.h"
+#include "carphys.h"
+#include "carupdate.h"
 #include "ctrlsel.h"
 #include "music.h"
 #include "netgame.h"
 #include "racecamera.h"
+#include "racesetup.h"
 #include "tween.h"
+
+/* The message goes nowhere: the call that showed it is not in the release version. */
+// FUNCTION: 0x004241b0
+void sub_4241b0(s32 result, char *file, s32 line)
+{
+    char text[256];
+    char message[1024];
+
+    switch (result)
+    {
+    case DPERR_ALREADYINITIALIZED:
+        sprintf(text, "DPERR_ALREADYINITIALIZED");
+        break;
+    case DPERR_ACCESSDENIED:
+        sprintf(text, "DPERR_ACCESSDENIED");
+        break;
+    case DPERR_ACTIVEPLAYERS:
+        sprintf(text, "DPERR_ACTIVEPLAYERS");
+        break;
+    case DPERR_BUFFERTOOSMALL:
+        sprintf(text, "DPERR_BUFFERTOOSMALL");
+        break;
+    case DPERR_CANTADDPLAYER:
+        sprintf(text, "DPERR_CANTADDPLAYER");
+        break;
+    case DPERR_CANTCREATEGROUP:
+        sprintf(text, "DPERR_CANTCREATEGROUP");
+        break;
+    case DPERR_CANTCREATEPLAYER:
+        sprintf(text, "DPERR_CANTCREATEPLAYER");
+        break;
+    case DPERR_CANTCREATESESSION:
+        sprintf(text, "DPERR_CANTCREATESESSION");
+        break;
+    case DPERR_CAPSNOTAVAILABLEYET:
+        sprintf(text, "DPERR_CAPSNOTAVAILABLEYET");
+        break;
+    case DPERR_EXCEPTION:
+        sprintf(text, "DPERR_EXCEPTION");
+        break;
+    case DPERR_GENERIC:
+        sprintf(text, "DPERR_GENERIC");
+        break;
+    case DPERR_INVALIDFLAGS:
+        sprintf(text, "DPERR_INVALIDFLAGS");
+        break;
+    case DPERR_INVALIDOBJECT:
+        sprintf(text, "DPERR_INVALIDOBJECT");
+        break;
+    case DPERR_INVALIDPARAMS:
+        sprintf(text, "DPERR_INVALIDPARAMS");
+        break;
+    case DPERR_INVALIDPLAYER:
+        sprintf(text, "DPERR_INVALIDPLAYER");
+        break;
+    case DPERR_INVALIDGROUP:
+        sprintf(text, "DPERR_INVALIDGROUP");
+        break;
+    case DPERR_NOCAPS:
+        sprintf(text, "DPERR_NOCAPS");
+        break;
+    case DPERR_NOCONNECTION:
+        sprintf(text, "DPERR_NOCONNECTION");
+        break;
+    case DPERR_OUTOFMEMORY:
+        sprintf(text, "DPERR_OUTOFMEMORY");
+        break;
+    case DPERR_NOMESSAGES:
+        sprintf(text, "DPERR_NOMESSAGES");
+        break;
+    case DPERR_NONAMESERVERFOUND:
+        sprintf(text, "DPERR_NONAMESERVERFOUND");
+        break;
+    case DPERR_NOPLAYERS:
+        sprintf(text, "DPERR_NOPLAYERS");
+        break;
+    case DPERR_NOSESSIONS:
+        sprintf(text, "DPERR_NOSESSIONS");
+        break;
+    case DPERR_SENDTOOBIG:
+        sprintf(text, "DPERR_SENDTOOBIG");
+        break;
+    case DPERR_TIMEOUT:
+        sprintf(text, "DPERR_TIMEOUT");
+        break;
+    case DPERR_UNAVAILABLE:
+        sprintf(text, "DPERR_UNAVAILABLE");
+        break;
+    case DPERR_UNSUPPORTED:
+        sprintf(text, "DPERR_UNSUPPORTED");
+        break;
+    case DPERR_BUSY:
+        sprintf(text, "DPERR_BUSY");
+        break;
+    case DPERR_USERCANCEL:
+        sprintf(text, "DPERR_USERCANCEL");
+        break;
+    case DPERR_NOINTERFACE:
+        sprintf(text, "DPERR_NOINTERFACE");
+        break;
+    case DPERR_CANNOTCREATESERVER:
+        sprintf(text, "DPERR_CANNOTCREATESERVER");
+        break;
+    case DPERR_PLAYERLOST:
+        sprintf(text, "DPERR_PLAYERLOST");
+        break;
+    case DPERR_SESSIONLOST:
+        sprintf(text, "DPERR_SESSIONLOST");
+        break;
+    case DPERR_UNINITIALIZED:
+        sprintf(text, "DPERR_UNINITIALIZED");
+        break;
+    case DPERR_NONEWPLAYERS:
+        sprintf(text, "DPERR_NONEWPLAYERS");
+        break;
+    case DPERR_INVALIDPASSWORD:
+        sprintf(text, "DPERR_INVALIDPASSWORD");
+        break;
+    case DPERR_CONNECTING:
+        sprintf(text, "DPERR_CONNECTING");
+        break;
+    case DPERR_BUFFERTOOLARGE:
+        sprintf(text, "DPERR_BUFFERTOOLARGE");
+        break;
+    case DPERR_CANTCREATEPROCESS:
+        sprintf(text, "DPERR_CANTCREATEPROCESS");
+        break;
+    case DPERR_APPNOTSTARTED:
+        sprintf(text, "DPERR_APPNOTSTARTED");
+        break;
+    case DPERR_INVALIDINTERFACE:
+        sprintf(text, "DPERR_INVALIDINTERFACE");
+        break;
+    case DPERR_NOSERVICEPROVIDER:
+        sprintf(text, "DPERR_NOSERVICEPROVIDER");
+        break;
+    case DPERR_UNKNOWNAPPLICATION:
+        sprintf(text, "DPERR_UNKNOWNAPPLICATION");
+        break;
+    case DPERR_NOTLOBBIED:
+        sprintf(text, "DPERR_NOTLOBBIED");
+        break;
+    case DPERR_SERVICEPROVIDERLOADED:
+        sprintf(text, "DPERR_SERVICEPROVIDERLOADED");
+        break;
+    case DPERR_ALREADYREGISTERED:
+        sprintf(text, "DPERR_ALREADYREGISTERED");
+        break;
+    case DPERR_NOTREGISTERED:
+        sprintf(text, "DPERR_NOTREGISTERED");
+        break;
+    default:
+        sprintf(text, "%X", result);
+        break;
+    }
+    sprintf(message, "DirectPlay Error %s in file %s at line %d\n", text, file, line);
+}
 
 // FUNCTION: 0x00424660
 void sub_424660(s32 a1, s32 a2, u8 a3)
@@ -410,6 +573,294 @@ void sub_424dc0(tileRef_t *ref, s16 id)
             }
         }
     }
+}
+
+// FUNCTION: 0x00424ea0
+void sub_424ea0(task_t *task)
+{
+    s32 busy;
+    s32 alive;
+    s32 i;
+    s16 progress;
+    s16 lap;
+    car_t *car;
+    tileRef_t tile;
+    VECTOR scale;
+    soundEvent_t *message;
+
+    car = &g_cars[g_race.unk_e0];
+    if (!car->state && !task->u.point.unk_14)
+    {
+        sub_457e00(0, 60);
+        sub_457be0(&g_race.camera, car->x / 256, car->y / 256, car->z / 256);
+        sub_42d000(car);
+        car->scale = g_race.unk_368;
+        task->u.point.unk_14 = 1;
+        sub_40da10(car);
+    }
+    if (--task->u.point.timer == 190)
+    {
+        if (g_cars[g_race.unk_e0].state)
+        {
+            task->u.point.timer = 191;
+        }
+        else
+        {
+            sub_43dd80(&g_cars[g_race.unk_e0]);
+        }
+    }
+    if (task->u.point.timer == 100)
+    {
+        busy = 0;
+        for (i = 0; i < g_race.carCount; i++)
+        {
+            car = &g_cars[i];
+            if (!car->unk_154 && (car->state || car->unk_a8))
+            {
+                busy = 1;
+            }
+        }
+        if (busy)
+        {
+            task->u.point.timer = 101;
+        }
+        else
+        {
+            for (i = 0; i < g_race.carCount; i++)
+            {
+                car = &g_cars[i];
+                if (!car->unk_154)
+                {
+                    sub_43d740(car);
+                    sub_41d070(40, car->index, 0, 128, &car->world);
+                    if (g_game->mode == 4 && g_netActive)
+                    {
+                        message = (soundEvent_t *)g_58fcd4;
+                        message->sound = 40;
+                        message->volume = 0x80;
+                        message->car = car->index;
+                        sub_43a3f0(9);
+                    }
+                }
+            }
+            sub_44c430(&g_cars[g_race.unk_e0].world);
+        }
+    }
+    if (task->u.point.timer == 30)
+    {
+        g_race.unk_364++;
+        alive = 0;
+        for (i = 0; i < g_race.carCount; i++)
+        {
+            if (!g_cars[i].unk_154 && i < g_race.unk_158)
+            {
+                alive++;
+            }
+        }
+        if (g_race.track == 13 && g_4cdcb0[g_516840].pos.vy > 2747 && !g_516838)
+        {
+            sub_424dc0(&tile, 117);
+            progress = 117;
+            lap = task->u.point.car->lap;
+            /* BUG: this loses the task that is running, so the timer tests below read another
+               member of the mover's task. */
+            task = sub_424810(TASK_10);
+            task->u.mover.moving = 0;
+        }
+        else
+        {
+            tile = task->u.point.car->lastTile;
+            progress = tile.road->progress;
+            lap = task->u.point.car->respawnLap;
+        }
+        for (i = 0; i < g_race.carCount; i++)
+        {
+            car = &g_cars[i];
+            if (!car->unk_154)
+            {
+                sub_412850(car, &tile, g_473518[(g_race.unk_364 + i) % alive & 7],
+                           g_473528[(g_race.unk_364 + i) % alive & 7]);
+                sub_444d40(car);
+                sub_412300(car, car->surface);
+                sub_40da10(car);
+                car->scale = g_race.unk_368;
+                scale.vx = car->scale;
+                scale.vy = car->scale;
+                scale.vz = car->scale;
+                sub_44a7c0(&g_4734f8, &car->matrix);
+                ScaleMatrix(&car->matrix, &scale);
+                car->unk_92 = 0;
+                car->unk_14c = 0;
+                car->unk_224 = 0;
+                car->unk_150 = 0;
+                car->engineVolume = g_46de58[car->model];
+                car->lastTile = tile;
+                car->progress = progress;
+                car->unk_176 = progress;
+                car->lap = lap;
+                car->checkpoint = -1;
+            }
+        }
+        if (g_game->mode != 4 || car->index == g_592df8)
+        {
+            sub_41fcd0(lap);
+        }
+        if (sub_40dfe0(g_race.camera.targetX - g_cars[0].world.vx,
+                       g_race.camera.targetY - g_cars[0].world.vy,
+                       g_race.camera.targetZ - g_cars[0].world.vz) < 100000)
+        {
+            g_race.unk_1b4 = 1;
+            sub_457e00(1, 30);
+        }
+        else
+        {
+            g_race.camera.unk_5c = 1;
+            g_race.camera.preset = 1000;
+            sub_4579a0(&g_race.camera, g_4d10b2.vy, g_4d10b2.vz, g_4d10b2.vx);
+        }
+        g_race.unk_e0 = -1;
+        g_race.unk_150 = alive;
+        g_race.unk_154 = alive;
+        if (g_race.unk_134)
+        {
+            g_race.unk_610 = -(alive / 4);
+        }
+        else
+        {
+            g_race.unk_610 = -(alive / 2);
+        }
+    }
+    if (task->u.point.timer == 0)
+    {
+        g_race.unk_35c = 0;
+        g_race.unk_358 = 1;
+        sub_424790(task);
+        for (i = 0; i < g_race.unk_158; i++)
+        {
+            car = &g_cars[i];
+            if (!car->unk_150 && !car->unk_154)
+            {
+                car->speed = 0;
+                car->groundSpeed = 0;
+                car->velocity.vx = 0;
+                car->velocity.vy = 0;
+                car->velocity.vz = 0;
+            }
+        }
+    }
+}
+
+/* Finds the first and the last of the cars at the edges of the view. */
+/* NOT MATCHING: the original keeps leader in esi and saves it around the first two loops; here it
+   stays in memory and bottom gets esi. */
+// STUB: 0x00425420
+s32 sub_425420(s16 *leader, s16 *loser, s32 a3)
+{
+    s32 x;
+    s32 lowestTie;
+    s32 left;
+    s32 bottom;
+    s32 y;
+    car_t *car;
+    s32 highest;
+    s32 right;
+    s32 progress;
+    s32 lowest;
+    s32 top;
+    s32 i;
+    s32 highestTie;
+
+    lowest = 10000;
+    lowestTie = 10000;
+    highest = -10000;
+    highestTie = -10000;
+    left = 1000000;
+    top = 1000000;
+    right = -1000000;
+    bottom = -1000000;
+    for (i = 0; i < g_race.unk_158; i++)
+    {
+        car = &g_cars[i];
+        if (!car->unk_150)
+        {
+            x = car->screenX;
+            if (left > x)
+            {
+                left = x;
+            }
+            y = car->screenY;
+            if (top > y)
+            {
+                top = y;
+            }
+            if (right < x)
+            {
+                right = x;
+            }
+            if (bottom < y)
+            {
+                bottom = y;
+            }
+        }
+    }
+    for (i = 0; i < g_race.unk_158; i++)
+    {
+        car = &g_cars[i];
+        if (!car->unk_150)
+        {
+            if (left == car->screenX ||
+                right == car->screenX ||
+                top == car->screenY ||
+                bottom == car->screenY)
+            {
+                car->unk_c0 = 1;
+            }
+            else
+            {
+                car->unk_c0 = 0;
+            }
+        }
+    }
+    *leader = -1;
+    *loser = -1;
+    for (i = 0; i < g_race.unk_158; i++)
+    {
+        car = &g_cars[i];
+        if (!car->unk_150 && !car->unk_154 && car->unk_c0)
+        {
+            if ((car->falling || car->unk_a8) && a3)
+            {
+                progress = car->lap - 1000;
+            }
+            else if (g_race.unk_440 == 1 && g_4f7210[car->index].active)
+            {
+                progress = car->lap + 1000;
+            }
+            else
+            {
+                progress = car->lap;
+            }
+            if (progress < lowest ||
+                (progress == lowest &&
+                 (lowestTie > car->progress ||
+                  (lowestTie == car->progress && !sub_412830(car, &g_cars[*loser])))))
+            {
+                lowest = progress;
+                lowestTie = car->progress;
+                *loser = i;
+            }
+            if (progress > highest ||
+                (progress == highest &&
+                 (highestTie < car->progress ||
+                  (highestTie == car->progress && sub_412830(car, &g_cars[*leader])))))
+            {
+                highest = progress;
+                highestTie = car->progress;
+                *leader = i;
+            }
+        }
+    }
+    return highest >= -100;
 }
 
 // FUNCTION: 0x00425690

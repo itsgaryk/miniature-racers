@@ -366,8 +366,7 @@ void sub_413f50(s32 slot)
 { g_carSlots[slot].uses++; }
 
 /* reads the chosen cars from cars.bin and allocates the car cache */
-/* NON-MATCHING: register allocation in the chunk loop; frame 4 bytes smaller */
-// STUB: 0x00413f60
+// FUNCTION: 0x00413f60
 void sub_413f60(void)
 {
     char path[512];
@@ -376,12 +375,11 @@ void sub_413f60(void)
     s32 tag;
     int file;
     carEntry_t *directory;
-    u8 *ptr;
-    s32 length;
     int i;
-    int pageCount;
     int modelCount;
     int sampleCount;
+    int pageCount;
+    u8 *ptr;
 
     if (!sub_4133f0(path, drive))
     {
@@ -404,9 +402,6 @@ void sub_413f60(void)
         _read(file, directory, size);
         for (i = 0; i < CAR_SLOTS; i++)
         {
-            pageCount = 0;
-            modelCount = 0;
-            sampleCount = 0;
             memset(g_carSlots[i].models, 0, sizeof(g_carSlots[i].models));
             memset(g_carSlots[i].modelSizes, 0, sizeof(g_carSlots[i].modelSizes));
             if (g_carSlots[i].uses)
@@ -415,6 +410,9 @@ void sub_413f60(void)
                 g_carSlots[i].buffer = (u8 *)malloc(size);
                 _lseek(file, directory[g_carSlots[i].car].offset, SEEK_SET);
                 _read(file, g_carSlots[i].buffer, size);
+                pageCount = 0;
+                modelCount = 0;
+                sampleCount = 0;
                 ptr = g_carSlots[i].buffer;
                 while (ptr - g_carSlots[i].buffer < size)
                 {
@@ -424,10 +422,9 @@ void sub_413f60(void)
                     {
                     case TAG_PAGE: g_carSlots[i].pages[pageCount++] = ptr + 4; break;
                     case TAG_SAMP:
-                        length = *(s32 *)ptr;
-                        if (length)
+                        if (*(s32 *)ptr)
                         {
-                            g_carSlots[i].sampleSizes[sampleCount] = length + 4;
+                            g_carSlots[i].sampleSizes[sampleCount] = *(s32 *)ptr + 4;
                             g_carSlots[i].samples[sampleCount] = (s32 *)ptr;
                             sampleCount++;
                         }
@@ -439,10 +436,9 @@ void sub_413f60(void)
                         }
                         break;
                     case TAG_OBJT:
-                        length = *(s32 *)ptr;
-                        if (length)
+                        if (*(s32 *)ptr)
                         {
-                            g_carSlots[i].modelSizes[modelCount] = length;
+                            g_carSlots[i].modelSizes[modelCount] = *(s32 *)ptr;
                             g_carSlots[i].models[modelCount++] = (model_t *)(ptr + 4);
                         }
                         else

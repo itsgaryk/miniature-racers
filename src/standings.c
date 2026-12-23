@@ -22,6 +22,7 @@
 #include "titlebar.h"
 #include "tween.h"
 #include "video.h"
+#include "particles.h"
 
 /* steps a 16-frame animation counter */
 // FUNCTION: 0x00414c80
