@@ -842,8 +842,9 @@ void sub_4505a0(s32 cameraX, s32 cameraY)
     sub_41d3a0(4, volume);
 }
 
-/* The original has one copy of 'return &g_5171a0[166]' for four case groups. */
-// FUNCTION: 0x00450810
+/* The last return but one loads g_5171a0 into eax here, into ecx in the original. The other
+   differences follow from that: its instruction is one byte longer and moves the switch table. */
+// STUB: 0x00450810
 image_t *sub_450810(s32 col, s32 row)
 {
     s32 u, v;
