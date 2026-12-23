@@ -107,7 +107,7 @@ void sub_414f70(void);
 void sub_414fa0(void);
 void sub_415040(void);
 void sub_4151b0(s32 unused);
-void sub_415230(image_t *image, s32 unused);
+void sub_415230(image_t *image, s16 unused);
 void sub_415280(char *title, s32 buttons);
 void sub_415400(void);
 void sub_415420(void);

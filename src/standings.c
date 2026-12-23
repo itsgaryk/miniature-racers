@@ -175,8 +175,7 @@ void sub_414fa0(void)
 }
 
 /* builds the textures of the screen shown between races and loads its palette */
-/* NON-MATCHING: registers of the palette copy */
-// STUB: 0x00415040
+// FUNCTION: 0x00415040
 void sub_415040(void)
 {
     u8 *dst;
@@ -234,7 +233,7 @@ void sub_4151b0(s32 unused)
 
 /* tiles the background over the 320x240 screen */
 // FUNCTION: 0x00415230
-void sub_415230(image_t *image, s32 unused)
+void sub_415230(image_t *image, s16 unused)
 {
     s16 y;
     s16 x;
@@ -301,8 +300,7 @@ void sub_415460(void)
 { sub_41d070(53, 0, 0, 100, 0); }
 
 /* moves the winner of a knockout match on and picks the next match */
-/* NON-MATCHING: address computation in the bye loops */
-// STUB: 0x00415480
+// FUNCTION: 0x00415480
 void sub_415480(void)
 {
     switch (g_game->unk_29a1)
@@ -310,10 +308,13 @@ void sub_415480(void)
     case 0:
         g_game->unk_2998[g_game->unk_29a2] = g_game->players[0].character;
         g_game->unk_29a2++;
-        while (g_game->unk_29a2 < 4 && g_game->unk_2990[g_game->unk_29a2 * 2] == 0x80)
+        if (g_game->unk_29a2 < 4)
         {
-            g_game->unk_2998[g_game->unk_29a2] = g_game->unk_2990[g_game->unk_29a2 * 2 + 1];
-            g_game->unk_29a2++;
+            while (g_game->unk_2990[g_game->unk_29a2 * 2] == 0x80)
+            {
+                g_game->unk_2998[g_game->unk_29a2] = g_game->unk_2990[g_game->unk_29a2 * 2 + 1];
+                g_game->unk_29a2++;
+            }
         }
         if (g_game->unk_29a2 == 4)
         {
@@ -324,10 +325,13 @@ void sub_415480(void)
     case 1:
         g_game->unk_299c[g_game->unk_29a2] = g_game->players[0].character;
         g_game->unk_29a2++;
-        while (g_game->unk_29a2 < 2 && g_game->unk_2998[g_game->unk_29a2 * 2] == 0x80)
+        if (g_game->unk_29a2 < 2)
         {
-            g_game->unk_299c[g_game->unk_29a2] = g_game->unk_2998[g_game->unk_29a2 * 2 + 1];
-            g_game->unk_29a2++;
+            while (g_game->unk_2998[g_game->unk_29a2 * 2] == 0x80)
+            {
+                g_game->unk_299c[g_game->unk_29a2] = g_game->unk_2998[g_game->unk_29a2 * 2 + 1];
+                g_game->unk_29a2++;
+            }
         }
         if (g_game->unk_29a2 == 2)
         {
@@ -352,14 +356,11 @@ void sub_415630(s32 sound)
 // STUB: 0x00415640
 void sub_415640(void)
 {
-    s32 sound = g_519b70;
-
-    if (sound != g_519b6c)
-    {
-        g_519b6c = sound;
-        if (sound)
-            sub_45eed0(sound, 1);
-    }
+    if (g_519b6c == g_519b70)
+        return;
+    g_519b6c = g_519b70;
+    if (g_519b6c)
+        sub_45eed0(g_519b6c, 1);
 }
 
 /* plays something now and restarts the music after a delay (guess) */
@@ -779,22 +780,17 @@ void sub_416100(void)
     switch (g_game->gameType)
     {
     case 1: sub_416350(); break;
+    case 8: break;
     case 2:
     case 3:
     case 4:
-        if (!g_game->mode)
-            sub_4163b0();
-        else
-            sub_4162e0();
-        break;
-    case 7: sub_4162e0(); break;
-    case 8: break;
     case 11:
         if (!g_game->mode)
+        {
             sub_4163b0();
-        else
-            sub_4162e0();
-        break;
+            break;
+        }
+    case 7:
     default: sub_4162e0(); break;
     }
     sub_4323f0(&g_standings.unk_194, &g_51763c, 64, 88, 48, 24);
@@ -889,8 +885,7 @@ s32 sub_416480(void)
 }
 
 /* one frame of the results screen; returns 1 when it is finished */
-/* NON-MATCHING: block layout differs */
-// STUB: 0x004164a0
+// FUNCTION: 0x004164a0
 s32 sub_4164a0(void)
 {
     sub_414c80();
@@ -940,7 +935,7 @@ s32 sub_4164a0(void)
 void sub_4165e0(void)
 {
     s16 line;
-    s32 sample;
+    u16 sample;
 
     if (sub_45ccc0())
     {
