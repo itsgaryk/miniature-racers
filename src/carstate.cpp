@@ -378,7 +378,7 @@ void sub_43e1d0(car_t *car)
 
 /* builds the matrix for a placement and passes it on */
 // FUNCTION: 0x0043e1f0
-void sub_43e1f0(s32 unused, placement_t *placement, SVECTOR *point, VECTOR *out)
+void sub_43e1f0(car_t *car, placement_t *placement, SVECTOR *point, VECTOR *out)
 {
     SVECTOR rotation;
     MATRIX matrix;

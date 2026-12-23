@@ -29,7 +29,7 @@ void sub_43dd50(car_t *car);
 void sub_43dd80(car_t *car);
 void sub_43dec0(car_t *car);
 void sub_43e1d0(car_t *car);
-void sub_43e1f0(s32 unused, placement_t *placement, SVECTOR *point, VECTOR *out);
+void sub_43e1f0(car_t *car, placement_t *placement, SVECTOR *point, VECTOR *out);
 void sub_43e270(car_t *car);
 void sub_43e3b0(car_t *car);
 void sub_43e630(car_t *car);
