@@ -72,12 +72,13 @@ void sub_45b890(pool_t *pool)
     sub_4085c0(pool, pool + 1, MAX_PARTICLES, sizeof(confetti_t));
 }
 
+/* The defaults of a race and of the screen. It belongs to another unit, probably. The code after
+   the loop differs only in the registers that hold constants. */
 // STUB: 0x0045b8b0
 void sub_45b8b0(void)
 {
     s32 i;
 
-    g_race.unk_dc = 0;
     g_race.unk_e4 = 0;
     g_race.unk_e8 = 1;
     g_race.humanCount = 1;
@@ -87,13 +88,14 @@ void sub_45b8b0(void)
     g_race.unk_fc = 6;
     g_race.unk_100 = 3;
     g_race.unk_104 = 1;
+    g_race.unk_164 = 0;
+    g_race.unk_dc = 0;
     g_race.unk_138 = 64;
     g_race.unk_13c = 0;
     g_race.unk_140 = 0;
     g_race.unk_144 = 0;
-    g_race.unk_148 = 0;
     g_race.unk_14c = 0;
-    g_race.unk_164 = 0;
+    g_race.unk_148 = 0;
     g_race.unk_20c = 10;
     g_race.unk_22c = 0x1000;
     g_race.unk_368 = 0x1000;

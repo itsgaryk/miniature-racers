@@ -177,6 +177,7 @@ void sub_458700(void)
     g_4732bc = 0;
 }
 
+/* Differs only in the order of the operands where g_4732c0 is compared. */
 // STUB: 0x00458820
 u8 sub_458820(s16 rule, carReport_t *report)
 {
@@ -438,6 +439,7 @@ u8 sub_458820(s16 rule, carReport_t *report)
     return fired;
 }
 
+/* Exact, once progress/functions.csv calls the function at 0x00463c90 _printf. */
 // STUB: 0x00459020
 void sub_459020(carReport_t *report)
 {
