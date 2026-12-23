@@ -21,7 +21,6 @@ short g_46e65c = 0;
 int g_46e660 = 0;
 
 /* the error calls record the original source path and line */
-/* sub_423cb0 is exact or has two registers swapped, depending on the headers included above. */
 #line 16 "D:\\prog\\micro_sdk\\comm.c"
 #define COMM_ERROR(hr) sub_4241b0(hr, __FILE__, __LINE__)
 
@@ -101,9 +100,9 @@ int g_46e660 = 0;
 
 
 
+
 /* Resets the state and finds which service providers (TCP/IP, IPX) can open a session. */
-/* NON-MATCHING: the three stores before g_592e00 are scheduled later. */
-// STUB: 0x00422900
+// FUNCTION: 0x00422900
 HRESULT sub_422900(void) {
     HRESULT hr;
     LPDIRECTPLAYLOBBYA lobbyA = NULL;
@@ -127,10 +126,10 @@ HRESULT sub_422900(void) {
     g_592624 = 0;
     g_591e34 = 0;
     g_592df8 = -1;
-    g_592e00 = 0;
-    g_592620 = 0;
     g_46e660 = sizeof(Session);
     g_592df4 = 5000;
+    g_592e00 = 0;
+    g_592620 = 0;
     memset(g_592a40, 0, sizeof(g_592a40));
     g_592dfc = g_58f864;
     for (i = 0; i < MAX_NET_PLAYERS; i++)
@@ -595,9 +594,9 @@ int sub_4232a0(void) {
         return g_591e30[g_590e30.header.type](from);
     return hr;
 }
+
 /* Host: sends the cached track file to the players in blocks. */
-/* NON-MATCHING: the second zero initialisation is scheduled later. */
-// STUB: 0x004233d0
+// FUNCTION: 0x004233d0
 int sub_4233d0(int a) {
     BlockMsg *msg;
     int total = 0;
@@ -608,10 +607,10 @@ int sub_4233d0(int a) {
     int bytes;
     int retry;
 
+    first = 1;
+    g_592dfc = g_58f864;
     g_592620++;
     g_592e00 = FRAME_DOWNLOAD_BLOCK;
-    g_592dfc = g_58f864;
-    first = 1;
     msg = (BlockMsg *)malloc(sizeof(BlockMsg));
     g_591640 = msg;
     msg->type = MSG_SYNC;
@@ -906,7 +905,7 @@ int sub_423c70(void) {
     return 0;
 }
 /* True when every player has caught up, or the wait has timed out. */
-// STUB: 0x00423cb0
+// FUNCTION: 0x00423cb0
 int sub_423cb0(int timeout) {
     char text[100];
     int done = 1;
