@@ -238,9 +238,16 @@ class Program:
                 if symbol.section > 0 and symbol.storage == EXTERNAL:
                     names.add(symbol.name)
                     if address is not None:
-                        self.defined[address] = (symbol.name, obj.extent(symbol) - symbol.value)
+                        size = obj.extent(symbol) - symbol.value
+                        if address >= image.code_end:
+                            size = obj.variable_size(symbol, image.read(address, size))
+                        self.defined[address] = (symbol.name, size)
                 elif symbol.section > 0 and symbol.storage == STATIC and address is not None:
                     self.private[address] = (unit, plain_name(symbol.name))
+                elif symbol.section == 0 and symbol.storage == EXTERNAL and symbol.value:
+                    names.add(symbol.name)      # uninitialised: the linker reserves `value` bytes
+                    if address is not None:
+                        self.defined[address] = (symbol.name, symbol.value)
                 elif symbol.section == 0 and symbol.storage == EXTERNAL:
                     needed_by[symbol.name].add(unit)
         for name, units in sorted(needed_by.items()):
@@ -382,6 +389,7 @@ class GapObject:
     def _memory(self):
         """Lay out the constants and variables as the original does, in three blocks."""
         image, program = self.image, self.program
+        self.variables = sorted(a for a in program.defined if a >= image.code_end)
         sections = [s for s in image.sections if s[0] in (".rdata", ".data")]
         spans = []
         for name, start, size, stored in sections:
@@ -395,6 +403,8 @@ class GapObject:
         for (name, start, end, flags), (_, _, label) in zip(spans, self.blocks):
             stored = flags != MEMORY
             contents = bytearray(image.read(start, end - start)) if stored else end - start
+            if stored:
+                self._leave_out(start, end, contents)
             number, relocations = self.writer.section(name, contents, flags)
             self.writer.define(label, 0, number)
             found.append((start, end, number, contents, relocations))
@@ -407,8 +417,20 @@ class GapObject:
             if isinstance(contents, int):
                 continue
             for at in self.image.relocations:
-                if start <= at < end:
+                if start <= at < end and not self._is_defined(at):
                     self._variable(at, at - start, contents, relocations)
+
+    def _is_defined(self, address):
+        """Return whether a variable that src/ defines holds this address."""
+        i = bisect.bisect_right(self.variables, address) - 1
+        return i >= 0 and address < self.variables[i] + self.program.defined[self.variables[i]][1]
+
+    def _leave_out(self, start, end, contents):
+        """Clear the values of the variables that src/ defines, since nothing uses this copy."""
+        for address in self.variables:
+            if start <= address < end:
+                size = min(self.program.defined[address][1], end - address)
+                contents[address - start:address - start + size] = bytes(size)
 
     def _variable(self, at, offset, contents, relocations):
         """Fill in a variable that holds an address."""
@@ -566,6 +588,12 @@ def command_build(args):
     return True
 
 
+def image_end(image, address):
+    """Return where the stored part of the section that holds this address ends."""
+    return next(start + min(size, stored) for _, start, size, stored in image.sections
+                if start <= address < start + size)
+
+
 def command_missing(_):
     program, gap, _ = prepare([], [])
     source = program.source
@@ -575,8 +603,12 @@ def command_missing(_):
     size = sum(int(source.functions[a]["size"]) for a in program.gap)
     print(f"{len(program.gap)} functions that src/ does not finish, {size} bytes")
     for start, end, _ in gap.blocks:
-        needed = sum(start <= a < end for a in program.needed)
-        print(f"0x{start:08x} to 0x{end:08x}: {needed} variables that src/ uses and does not define")
+        needed = sorted(a for a in program.needed if start <= a < end and a not in program.defined)
+        stored = start < image_end(program.image, start)
+        print(f"0x{start:08x} to 0x{end:08x}: {len(needed)} variables that src/ uses and does not "
+              f"define{', with starting values' if stored else ''}")
+        for address in needed if stored else ():
+            print(f"    0x{address:08x}  {', '.join(sorted(map(plain_name, program.needed[address])))}")
     for problem in program.problems + gap.problems:
         print(f"problem: {problem}")
     return True

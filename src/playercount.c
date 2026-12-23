@@ -12,6 +12,17 @@
 #include "trackobj.h"
 #include "tween.h"
 
+// GLOBAL: 0x004731c8
+char *g_4731c8[8] =
+{
+    "MULTI\nPLAYER", "TEAMS",
+    "TIME TRIAL\nSINGLE RACE", "TIME TRIAL\nTOURNAMENT",
+    "KEEPSIES", "KNOCKOUT",
+    "PLAYER\nSHARE", 0
+};
+// GLOBAL: 0x004731e8
+s32 g_4731e8[8] = { 33, 32, 24, 25, 19, 20, 26, 0 };
+
 /* set the screen up */
 // FUNCTION: 0x004547b0
 void sub_4547b0(s32 unused1, s32 unused2)

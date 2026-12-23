@@ -9,6 +9,13 @@
 #include "geometry.h"
 #include "raster.h"
 
+// GLOBAL: 0x00470a08
+s32 g_470a08 = 1;
+// GLOBAL: 0x00470a10
+spriteDef_t g_470a10 = { 101, 31, { 1, 1, 1 }, 0, 18 };
+// GLOBAL: 0x00470a20
+s32 g_470a20[8] = { -0x7f7f80, 0, -0x7f7f80, 0, -0x7f7f80, 0, -0x7f7f80, 0 };
+
 /* Queue a sprite at a depth. */
 // FUNCTION: 0x0043c1b0
 void sub_43c1b0(image_t *spr, s32 depth, s32 x, s32 y)

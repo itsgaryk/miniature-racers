@@ -3,6 +3,31 @@
 #include "raceflow.h"
 #include "racesetup.h"
 
+// GLOBAL: 0x0046e4f8
+s16 g_46e4f8[TIME_DIGITS] = { 65, 55, 37, 21, 0, -16, -32, 13 };
+// GLOBAL: 0x0046e508
+s16 g_46e508[TIME_DIGITS] = { 7, 7 };
+// GLOBAL: 0x0046e518
+s16 g_46e518[TIME_DIGITS] = { 26, 26, 36, 36, 36, 36, 36, 56 };
+// GLOBAL: 0x0046e528
+s16 g_46e528[TIME_DIGITS] = { 65, 55, 37, 21, 0, -16, -32, 13 };
+// GLOBAL: 0x0046e538
+s16 g_46e538[TIME_DIGITS] = { 7, 7 };
+// GLOBAL: 0x0046e548
+s16 g_46e548[TIME_DIGITS] = { 26, 26, 36, 36, 36, 36, 36, 56 };
+// GLOBAL: 0x0046e558
+s32 g_46e558[TIME_DIGITS] = { 36, 36, 36, 36, 36, 36, 26, 26 };
+// GLOBAL: 0x0046e578
+s32 g_46e578[8] = { 8, 11, 4, 9, 10, 6, 5, 7 };
+// GLOBAL: 0x0046e598
+s16 g_46e598[8] = { 27, 20, 56, 97, 57, 79, 48, 71 };
+// GLOBAL: 0x0046e5a8
+image_t g_46e5a8 = { { 60 }, 0, 0, { 2, 3 } };
+// GLOBAL: 0x0046e5b0
+s32 g_46e5b0[TIME_DIGITS] = { 36, 36, 36, 36, 36, 36, 26, 26 };
+// GLOBAL: 0x0046e5d0
+s32 g_46e5d0[TIME_DIGITS] = { 36, 36, 36, 36, 36, 36, 26, 26 };
+
 /* Sets up everything that is shown over the race. */
 /* NOT MATCHING: the original loads the first g_4734cc into ecx, not eax. */
 // STUB: 0x0041f1e0

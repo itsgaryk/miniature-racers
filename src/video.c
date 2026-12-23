@@ -14,6 +14,116 @@
 #include "racecamera.h"
 #include "racehud.h"
 
+// GLOBAL: 0x004739e0
+s32 g_4739e0[14] = { 0, 1, 2, 3, 3, 2, 1, 0, -1, -2, -3, -3, -2, -1 };
+// GLOBAL: 0x00473f70
+char *g_473f70[6] = { "BEGINNERS", "TRICKY", "DIFFICULT", "ADVANCED", "MASTERS", "ROCK HARD" };
+// GLOBAL: 0x00473f88
+u8 g_473f88[8] = { 4, 5, 5, 5, 5, 5, 0, 0 };
+// GLOBAL: 0x00473f90
+u8 g_473f90[32] =
+{
+    21, 36,  1, 61, 16, 34, 63, 53,  4, 62, 12, 23, 33, 54, 14, 75,
+    64, 56,  2, 74, 22, 17,  5, 32, 24, 35, 11, 51, 73
+};
+// GLOBAL: 0x00473fb0
+char *g_473fb0[8] =
+{
+    "LIFE ON THE EDGE", "SPEEDY CIRCUITS", "ROOKIES", "WET 'N WILD",
+    "BUMPS 'N JUMPS", "HEAVY METAL", "RANDOM SELECTION", 0
+};
+// GLOBAL: 0x00473fd0
+u8 g_473fd0[8] = { 5, 5, 5, 5, 5, 5, 5, 0 };
+// GLOBAL: 0x00473fd8
+u8 g_473fd8[32] =
+{
+     7, 74, 23, 71, 34, 31, 14, 76,  6, 56,  3, 36, 63, 21, 61, 16,
+    37, 13, 64, 17, 53, 25, 65, 52, 12, 23, 55, 72, 61,  4,  0,  0
+};
+// GLOBAL: 0x00473ff8
+u8 g_473ff8[8] = { 3, 5, 7, 3, 5, 7, 3, 0 };
+// GLOBAL: 0x00474d28
+u16 g_474d28[15] = { 0, 5, 8, 3, 9, 1, 6, 7, 3, 2, 4, 10, 12, 12, 12 };
+// GLOBAL: 0x00474d48
+u16 g_474d48 = 0;
+// GLOBAL: 0x00474d4c
+u16 g_474d4c = 0;
+// GLOBAL: 0x00474d50
+u16 g_474d50 = 0;
+// GLOBAL: 0x00474d54
+u16 g_474d54 = 0;
+// GLOBAL: 0x00475468
+Smack *g_475468 = 0;
+// GLOBAL: 0x0047546c
+s32 g_47546c = 0;
+// GLOBAL: 0x00475470
+s32 g_475470 = 0;
+// GLOBAL: 0x00475474
+s32 g_475474 = -1;
+// GLOBAL: 0x00475478
+char *g_475478[0x71] =
+{
+    "streams\\spi\\1.smk", "streams\\jet\\1.smk",
+    "streams\\wal\\1.smk", "streams\\chery\\1.smk",
+    "streams\\dwane\\1.smk", "streams\\jade\\1.smk",
+    "streams\\chen\\1.smk", "streams\\bon\\1.smk",
+    "", "",
+    "streams\\spi\\2.smk", "streams\\jet\\2.smk",
+    "streams\\wal\\2.smk", "streams\\chery\\2.smk",
+    "streams\\dwane\\2.smk", "streams\\jade\\2.smk",
+    "streams\\chen\\2.smk", "streams\\bon\\2.smk",
+    "", "",
+    "streams\\spi\\3a1.smk", "streams\\jet\\3a1.smk",
+    "streams\\wal\\3a1.smk", "streams\\chery\\3a1.smk",
+    "streams\\dwane\\3a1.smk", "streams\\jade\\3a1.smk",
+    "streams\\chen\\3a1.smk", "streams\\bon\\3a1.smk",
+    "", "",
+    "streams\\spi\\3a2.smk", "streams\\jet\\3a2.smk",
+    "streams\\wal\\3a2.smk", "streams\\chery\\3a2.smk",
+    "streams\\dwane\\3a2.smk", "streams\\jade\\3a2.smk",
+    "streams\\chen\\3a2.smk", "streams\\bon\\3a2.smk",
+    "", "",
+    "streams\\spi\\3a3.smk", "streams\\jet\\3a3.smk",
+    "streams\\wal\\3a3.smk", "streams\\chery\\3a3.smk",
+    "streams\\dwane\\3a3.smk", "streams\\jade\\3a3.smk",
+    "streams\\chen\\3a3.smk", "streams\\bon\\3a3.smk",
+    "", "",
+    "streams\\spi\\3b1.smk", "streams\\jet\\3b1.smk",
+    "streams\\wal\\3b1.smk", "streams\\chery\\3b1.smk",
+    "streams\\dwane\\3b1.smk", "streams\\jade\\3b1.smk",
+    "streams\\chen\\3b1.smk", "streams\\bon\\3b1.smk",
+    "", "",
+    "streams\\spi\\3b2.smk", "streams\\jet\\3b2.smk",
+    "streams\\wal\\3b2.smk", "streams\\chery\\3b2.smk",
+    "streams\\dwane\\3b2.smk", "streams\\jade\\3b2.smk",
+    "streams\\chen\\3b2.smk", "streams\\bon\\3b2.smk",
+    "", "",
+    "streams\\spi\\3b3.smk", "streams\\jet\\3b3.smk",
+    "streams\\wal\\3b3.smk", "streams\\chery\\3b3.smk",
+    "streams\\dwane\\3b3.smk", "streams\\jade\\3b3.smk",
+    "streams\\chen\\3b3.smk", "streams\\bon\\3b3.smk",
+    "", "",
+    "streams\\spi\\4.smk", "streams\\jet\\4.smk",
+    "streams\\wal\\4.smk", "streams\\chery\\4.smk",
+    "streams\\dwane\\4.smk", "streams\\jade\\4.smk",
+    "streams\\chen\\4.smk", "streams\\bon\\4.smk",
+    "", "",
+    "streams\\spi\\6.smk", "streams\\jet\\6.smk",
+    "streams\\wal\\6.smk", "streams\\chery\\6.smk",
+    "streams\\dwane\\6.smk", "streams\\jade\\6.smk",
+    "streams\\chen\\6.smk", "streams\\bon\\6.smk",
+    "", "",
+    "streams\\chery\\5.smk", "streams\\mma1_c.smk",
+    "streams\\mma2_c.smk", "streams\\mma3_c.smk",
+    "", "",
+    "", "",
+    "", "",
+    "cdscache.smk", "streams\\credits.smk",
+    "win.smk"
+};
+// GLOBAL: 0x0047563c
+s32 g_47563c = 0;
+
 /* Follow the state that the host sent: its phase, engine sounds, places, energy bars and icons */
 // FUNCTION: 0x0045bba0
 void sub_45bba0(void)

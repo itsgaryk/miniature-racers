@@ -15,6 +15,9 @@
 #include "loader.h"
 #include "savefile.h"
 
+// GLOBAL: 0x004734dc
+s32 g_4734dc = 240;
+
 /*
  * The original's list of headers is unknown. VC 4.1 breaks ties between
  * registers by how many symbols it has seen, and this list reproduces the

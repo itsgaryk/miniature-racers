@@ -65,7 +65,6 @@ void sub_4220c0(mapRace_t *race, u16 squares, s32 forward);
 void sub_4223f0(s32 column, s32 row);
 void sub_422550(u16 count);
 
-extern s16 g_46e180;
 extern u8 g_472438[];               /* what is in each square of the map */
 extern s32 g_473620[8];             /* speeds, pixels * 16 a frame */
 extern s32 g_473640[22];
@@ -77,8 +76,8 @@ extern u16 g_473780[];
 extern u16 g_4737b0[];
 extern u16 g_4737e0[];
 extern u16 g_473810[];
-extern u16 g_473828[];
-extern u16 g_473834[];
+extern u16 g_473828[5];
+extern u16 g_473840[];              /* from frame 6 */
 extern u16 g_473860[];
 extern s16 g_473878[];
 extern s16 g_473890[];

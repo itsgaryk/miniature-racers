@@ -59,7 +59,7 @@ typedef struct upgrade_t
 } upgrade_t;
 
 extern s32 g_46ce08[10];
-extern s32 g_46ce30[10];
+extern s32 g_46ce30[9];
 extern s32 g_46ce68;            /* frames the camera failed to settle */
 extern s16 g_46ce70[];
 extern s16 g_46ce80[4][6][5];
@@ -70,7 +70,6 @@ extern s32 g_4734e0;
 extern s32 g_4734e4;
 extern s32 g_4734e8;
 extern s32 g_4734cc;
-extern handling_t g_4741a8[];
 extern handling_t g_474270[];
 extern u8 g_474580[];
 extern upgrade_t g_4745d8[];

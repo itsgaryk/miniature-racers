@@ -17,6 +17,9 @@
 #include "sound.h"
 #include "spritesize.h"
 
+// GLOBAL: 0x00473170
+SVECTOR g_473170 = { 0, 0, 0, 0 };
+
 // FUNCTION: 0x004529a0
 void sub_4529a0(void)
 {

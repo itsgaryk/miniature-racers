@@ -124,7 +124,7 @@ extern s32 g_472aa8[28];
 extern s32 g_472b18[28];
 extern u8 g_472b88[];
 extern s16 g_472bb8[3][14];     /* key codes */
-extern controls_t g_472c10[8];          /* pad button masks */
+extern controls_t g_472c10[17];          /* pad button masks */
 extern s32 g_473050;            /* typing a name */
 extern s32 g_473054;            /* Enter presses */
 extern spriteDef_t g_473058;           /* message item */

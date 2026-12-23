@@ -8,22 +8,146 @@
 #include "caranim.h"
 #include "shot.h"
 #include "tween.h"
+#include "vehicle.h"
 #include "carupdate.h"
+#include "character.h"
 #include "cheat.h"
 #include "directx.h"
 #include "draw2d.h"
 #include "gamemath.h"
 #include "gametype.h"
+#include "modesel.h"
 #include "netgame.h"
+#include "nethost.h"
+#include "netname.h"
 #include "option.h"
+#include "playercount.h"
 #include "raster.h"
+#include "records.h"
 #include "results.h"
 #include "scene.h"
 #include "sound.h"
+#include "tourney.h"
 #include "trackcol.h"
 #include "trackmap.h"
 #include "video.h"
 #include "ctrlsel.h"
+
+// GLOBAL: 0x00472288
+s16 g_472288 = 0;
+// GLOBAL: 0x0047228c
+s16 g_47228c = 0;
+// GLOBAL: 0x00472290
+u8 g_472290 = 1;
+// GLOBAL: 0x00472294
+s16 g_472294 = -1;
+// GLOBAL: 0x00472298
+s16 g_472298 = -1;
+// GLOBAL: 0x0047229c
+s16 g_47229c = 0;
+// GLOBAL: 0x004722a0
+u8 g_4722a0[4] = { 100, 100, 100, 0 };
+// GLOBAL: 0x004722a8
+u8 g_4722a8 = 100;
+// GLOBAL: 0x004722ac
+u8 g_4722ac = 6;
+// GLOBAL: 0x004722b4
+s16 g_4722b4 = 35;
+// GLOBAL: 0x004722b8
+screen_t g_4722b8[15] =
+{
+    { sub_45f700, 0, sub_45fbc0 },
+    { sub_409c00, 0, sub_409d80 },
+    { sub_4547b0, 0, sub_454a70 },
+    { sub_433080, 0, sub_4333f0 },
+    { sub_451430, 0, sub_451900 },
+    { sub_42c070, 0, sub_42c230 },
+    { sub_460e20, 0, sub_460f30 },
+    { sub_432cf0, 0, sub_432e90 },
+    { sub_43f050, 0, sub_43f320 },
+    { sub_44ffe0, 0, sub_44fff0 },
+    { sub_44a800, 0, sub_44a930 },
+    { sub_43be70, 0, sub_43bfa0 },
+    { sub_457170, 0, sub_4572a0 },
+    { sub_45d090, 0, sub_45d210 },
+    { sub_41d690, 0, sub_41d750 }
+};
+// GLOBAL: 0x00472370
+screenEntry_t g_472370[24] =
+{
+    { sub_461360, 3 },
+    { sub_461380, 0 },
+    { sub_4613b0, 2 },
+    { sub_4613e0, 2 },
+    { sub_461410, 7 },
+    { sub_461450, 7 },
+    { sub_461490, 7 },
+    { sub_4614d0, 12 },
+    { sub_461570, 11 },
+    { sub_461590, 8 },
+    { sub_461550, 2 },
+    { sub_461530, 2 },
+    { sub_4614e0, 2 },
+    { sub_4615b0, 2 },
+    { sub_4615f0, 2 },
+    { sub_4616a0, 0 },
+    { sub_461630, 0 },
+    { sub_461670, 5 },
+    { sub_461680, 5 },
+    { sub_4616e0, 13 },
+    { sub_461730, 14 },
+    { sub_461350, 10 },
+    { sub_461750, 7 },
+    { sub_461750, 8 }
+};
+// GLOBAL: 0x00472430
+u16 g_472430 = 0;
+// GLOBAL: 0x00472434
+s32 g_472434 = 1;
+// GLOBAL: 0x00472a38
+s32 g_472a38[28] =
+{
+     0,  0,  1,  2,  3,  6,  7,  8,  9, 12, 13,  9, 11, 10, 14, 15,
+    19, 16, 17, 18, 22, 23, 20, 21,  5,  0,  4, 24
+};
+// GLOBAL: 0x00472aa8
+s32 g_472aa8[28] = { 0, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 9, 11, 10, 14, 15, 19, 16, 17, 18, 0, 1 };
+// GLOBAL: 0x00472b18
+s32 g_472b18[28] =
+{
+    20, 20, 20, 16, 16, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20,
+    20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20
+};
+// GLOBAL: 0x00472b88
+u8 g_472b88[48] =
+{
+    191, 192, 217,  32, 197, 196, 179, 195, 218, 193, 180,  35,  94,  60,  62, 126,
+     33,  91, 220,  93, 222, 221, 123, 223, 125, 213, 203, 184, 198, 206, 181, 212,
+    202, 190, 201, 205, 187, 186, 200, 188,  64, 216, 215
+};
+// GLOBAL: 0x00472bb8
+s16 g_472bb8[3][14] =
+{
+    { 58, 30, 45, 46, 0, 0, 0, 0, 0, 199, 210, 81, 80, 0 },
+    { 45, 46, 200, 208, 58, 42, 30, 86 },
+    { 80, 81, 200, 208, 210, 211, 199, 207 }
+};
+// GLOBAL: 0x00472c10
+controls_t g_472c10[17] = { { 0 } };
+// GLOBAL: 0x00473050
+s32 g_473050 = 0;
+// GLOBAL: 0x00473054
+s32 g_473054 = 0;
+// GLOBAL: 0x00473058
+spriteDef_t g_473058 = { 160, 40, { 1, 1, 1 }, 0, 0 };
+// GLOBAL: 0x004739b8
+s16 g_4739b8[8] = { 15, 4, 0, 0, 7, 11, 0, 0 };
+// GLOBAL: 0x00474168
+u8 g_474168[32] =
+{
+     9,  9,  9,  6,  6,  6, 10,  0,  9, 12, 12, 10, 10, 10, 10, 10,
+     0, 10, 10,  0, 15,  0,  0,  0, 10,  6, 10, 10, 10, 10,  0,  0
+};
 
 // FUNCTION: 0x0044f0a0
 void sub_44f0a0(effect_t *cup)

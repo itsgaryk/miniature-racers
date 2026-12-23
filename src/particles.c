@@ -17,6 +17,9 @@
 #include "memcard.h"
 #include "standings.h"
 
+// GLOBAL: 0x00473318
+spriteDef_t g_473318 = { 3, 3, { 255, 255, 255 }, 0, 97 };
+
 #define MAX_PARTICLES   100
 
 // FUNCTION: 0x0045b6c0

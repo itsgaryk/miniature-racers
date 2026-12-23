@@ -17,6 +17,11 @@
 #include "tween.h"
 #include "video.h"
 
+// GLOBAL: 0x00470aec
+u16 g_470aec = 0;
+// GLOBAL: 0x00470af0
+u16 g_470af0 = 0;
+
 // FUNCTION: 0x0043f030
 void sub_43f030(void)
 {

@@ -18,6 +18,9 @@
 #include "tween.h"
 #include "video.h"
 
+// GLOBAL: 0x00475668
+char g_475668[12] = "NONAME";
+
 // FUNCTION: 0x0045d210
 s32 sub_45d210(void)
 {

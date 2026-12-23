@@ -13,6 +13,31 @@
 #include "video.h"
 #include "frontend.h"
 
+// GLOBAL: 0x004732b4
+s16 g_4732b4 = 0;
+// GLOBAL: 0x004732b8
+s16 g_4732b8 = 0;
+// GLOBAL: 0x004732bc
+s16 g_4732bc = 0;
+// GLOBAL: 0x004732c0
+s16 g_4732c0 = 0;
+// GLOBAL: 0x004732c4
+u8 g_4732c4 = 0;
+// GLOBAL: 0x004732c8
+u8 g_4732c8 = 0;
+// GLOBAL: 0x004732cc
+u8 g_4732cc = 0;
+// GLOBAL: 0x004732d0
+u8 g_4732d0 = 0;
+// GLOBAL: 0x004732d4
+u8 g_4732d4 = 1;
+// GLOBAL: 0x004732d8
+u8 g_4732d8 = 0;
+// GLOBAL: 0x004732dc
+u8 g_4732dc = 0;
+// GLOBAL: 0x004732e0
+s32 g_4732e0 = 0;
+
 // FUNCTION: 0x00458430
 void sub_458430(s32 phrase)
 {

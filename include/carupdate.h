@@ -47,7 +47,7 @@ void sub_446960(car_t *car);
 void sub_446a20(magnet_t *magnet);
 void sub_446ac0(void);
 
-extern u8 g_471d68[4][16];          /* direction by quarter turns and entry in a direction map */
+extern u8 g_471d68[5][16];          /* direction by quarter turns and entry in a direction map */
 extern magnet_t g_4735b8[];
 extern mapRace_t g_519248[10];      /* paths found by sub_446100 */
 
