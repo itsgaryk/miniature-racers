@@ -344,7 +344,7 @@ void sub_45e9e0(s16 slot, s16 type)
     }
 }
 
-// STUB: 0x0045ece0
+// FUNCTION: 0x0045ece0
 void sub_45ece0(int type)
 {
     s16 index[8];
@@ -358,8 +358,8 @@ void sub_45ece0(int type)
     {
         if (g_4f7210[i].active && g_4f7210[i].type == type)
         {
-            index[count] = count; /* BUG: the slot number i was probably meant */
             time[count] = g_4f7210[i].time;
+            index[count] = count; /* BUG: the slot number i was probably meant */
             count++;
         }
     }
@@ -371,11 +371,12 @@ void sub_45ece0(int type)
             if (time[i + 1] < time[i])
             {
                 s16 oldTime = time[i];
-                s16 oldIndex = index[i];
+                s16 oldIndex;
 
                 time[i] = time[i + 1];
-                index[i] = index[i + 1];
                 time[i + 1] = oldTime;
+                oldIndex = index[i];
+                index[i] = index[i + 1];
                 index[i + 1] = oldIndex;
                 sorted = 0;
             }
