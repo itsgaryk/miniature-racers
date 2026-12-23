@@ -25,11 +25,11 @@ The original has 1,606 functions. Not counted above: 191 from libraries and 0 le
 
 | Milestone | Status | Goal |
 |---|---|---|
-| M1 Foundation | 🟡 In progress | Disc extracted, compiler identified, approach chosen, functions mapped |
-| M2 Asset importer | ✅ Done | Take the data files that the rebuilt game needs from the player's own copy, and check them |
-| M3 Engine decomp | ⚪ Not started | Engine and game logic rebuilt |
-| M4 Playable on desktop | ⚪ Not started | A full local race plays from start to finish on Windows |
-| M5 Mobile and Web | ⚪ Not started | Other platforms, to be looked at after the Windows build |
+| M1 Foundation | ✅ Done | Disc extracted, compiler identified, approach chosen, functions mapped |
+| M2 Asset formats and importer | ✅ Done | Take the data files that the rebuilt game needs from the player's own copy, and check them |
+| M3 Byte-matching | 🟡 In progress | Every function rebuilt as readable source that compiles to the original bytes |
+| M4 Playable on Windows | ⚪ Not started | A full race plays from start to finish, using the player's own copy |
+| M5 Other platforms | ⚪ Not started | Later stage, after the Windows build |
 
 <details>
 <summary>Progress by area of the game</summary>
