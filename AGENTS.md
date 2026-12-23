@@ -23,6 +23,11 @@ python3 tools/decomp.py gate   # must print "GATE: green"
 | `decomp.py gate` | Everything. Must be green before a merge. |
 | `decomp.py progress` | Run the gate, then update `progress/functions.csv` and the README |
 
+`tools/link.py build` links the whole program, taking what is not finished from your own copy of
+the game. Unfinished functions (`STUB`) come from the original unless you name them:
+`link.py build --try hud` runs the source of that unit's stubs. A stub that misbehaves there has a
+real mistake, not only a different register, so this is a quick way to find what is wrong with it.
+
 A function is **matched** when every byte is identical, with every address filled in: each call must
 reach the right function, each variable must be the right one, and strings and constants must have
 the right contents. It must also pass `rules`.

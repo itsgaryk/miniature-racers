@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
 """Link the source into a Windows program, filling the gaps from your own copy of the game.
 
-    link.py build [--output FILE] [--original NAME ...]
+    link.py build [--output FILE] [--try NAME ...] [--original NAME ...]
     link.py missing
 
 The program is linked by Visual C++ 4.1's own linker from three parts:
 
-  1. every unit in src/, compiled as it stands
-  2. gap.obj, which this tool makes from ~/.mm3/MICRO.ENG: the functions that have no source yet,
-     the initial values and memory of the variables that src/ does not define, and the icon
+  1. the finished functions in src/
+  2. gap.obj, which this tool makes from ~/.mm3/MICRO.ENG: the functions that are not
+     finished, the initial values and memory of the variables that src/ does not define, and the icon
   3. the libraries: the C runtime, DirectX, Smacker and Windows
 
 Part 2 shrinks as the source grows. It holds code and data of the original game, so neither
 gap.obj nor the program may be committed or shared. Both stay in build/, which Git ignores.
 
-`missing` prints what gap.obj has to supply. `--original` also takes the named functions from the
-original, even though they have source ("stubs" means every function marked STUB). If a fault goes
-away with that, the source of one of those functions causes it.
+Only finished functions come from the source. One marked STUB may still behave wrongly, so it comes
+from the original too. NAME below is a function, a unit (all its stubs), or "stubs" (all of them):
+
+  --try NAME        use the source of these unfinished functions, to see whether they work
+  --original NAME   take these functions from the original even though they have source, to find
+                    the one that causes a fault
+
+`missing` prints what gap.obj has to supply.
 
 Run tools/setup.sh once first.
 """
@@ -198,7 +203,7 @@ def compile_source(source):
 class Program:
     """Everything the objects define and need, by address in the original."""
 
-    def __init__(self, image, source, objects, original):
+    def __init__(self, image, source, objects):
         self.image, self.source = image, source
         self.starts = sorted(source.functions)
         self.defined = {}       # address: (symbol, size)
@@ -238,7 +243,6 @@ class Program:
                 self.problems.append(f"{unit}: {name} is static, but other units use it")
         self.gap = [a for a in self.starts if a not in self.defined and a not in self.private
                     and source.functions[a]["status"] not in ("library", "excluded")]
-        self.original = original
 
     def is_library(self, address):
         return self.source.functions[address]["status"] in ("library", "excluded")
@@ -484,24 +488,34 @@ class GapObject:
 # Commands
 # ---------------------------------------------------------------------------------------------
 
-def prepare(names):
+def named_functions(source, names):
+    """Return the names of the functions that NAME arguments stand for."""
+    marked = {m.name for m in source.marked if m.kind != "GLOBAL"}
+    chosen = set()
+    for name in names:
+        if name == "stubs" or name in source.files:
+            chosen |= {m.name for m in source.marked if m.kind == "STUB"
+                       and (name == "stubs" or m.path == source.files[name])}
+        elif name in marked:
+            chosen.add(name)
+        else:
+            raise Error(f"no source for {name}")
+    return chosen
+
+
+def prepare(tried, original):
     """Compile the source and make gap.obj. Return (the program, the gap object, the units)."""
     image, source = decomp.load_image(), decomp.Source()
     if source.problems:
         raise Error("\n".join(source.problems))
-    original = set(names)
-    if "stubs" in original:
-        original.remove("stubs")
-        original |= {m.name for m in source.marked if m.kind == "STUB"}
-    unknown = original - {m.name for m in source.marked if m.kind != "GLOBAL"}
-    if unknown:
-        raise Error("no source for " + ", ".join(sorted(unknown)))
+    original = (named_functions(source, ["stubs"]) - named_functions(source, tried)
+                | named_functions(source, original))
     objects = compile_source(source)
     if original:
         objects = {unit: drop_functions(data, original) for unit, data in objects.items()}
         for unit, data in objects.items():
             (BUILD / f"{unit}.obj").write_bytes(data)
-    program = Program(image, source, objects, original)
+    program = Program(image, source, objects)
     make_smacker_library(program.unknown)
     libraries = {}
     for path in [*(TOOLS / "LIB" / n for n in SYSTEM_LIBRARIES),
@@ -512,7 +526,7 @@ def prepare(names):
 
 
 def command_build(args):
-    program, gap, units = prepare(args.original)
+    program, gap, units = prepare(args.tried, args.original)
     for problem in program.problems + gap.problems:
         print(f"problem: {problem}")
     (BUILD / "gap.obj").write_bytes(gap.writer.bytes())
@@ -536,13 +550,13 @@ def command_build(args):
 
 
 def command_missing(_):
-    program, gap, _ = prepare([])
+    program, gap, _ = prepare([], [])
     source = program.source
     for address in program.gap:
         row = source.functions[address]
         print(f"0x{address:08x}  {row['size']:>5} bytes  {source.unit_at(address)}")
     size = sum(int(source.functions[a]["size"]) for a in program.gap)
-    print(f"{len(program.gap)} functions without source, {size} bytes")
+    print(f"{len(program.gap)} functions that src/ does not finish, {size} bytes")
     for start, end, _ in gap.blocks:
         needed = sum(start <= a < end for a in program.needed)
         print(f"0x{start:08x} to 0x{end:08x}: {needed} variables that src/ uses and does not define")
@@ -556,6 +570,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     build = commands.add_parser("build")
     build.add_argument("--output")
+    build.add_argument("--try", dest="tried", nargs="+", default=[], metavar="NAME")
     build.add_argument("--original", nargs="+", default=[], metavar="NAME")
     build.set_defaults(run=command_build)
     commands.add_parser("missing").set_defaults(run=command_missing)
