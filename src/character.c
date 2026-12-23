@@ -182,13 +182,13 @@ void sub_44ad70(void)
     g_game->unk_9c = 0;
 }
 
-/* Not matched yet: the state byte is reloaded for each comparison and x is kept in another register */
-// STUB: 0x0044adc0
+// FUNCTION: 0x0044adc0
 void sub_44adc0(void)
 {
+    image_t *portrait = &g_character_5176ec;
+    u32 state;
     char buffer[80];
-    s16 x = sub_458060(g_character_5178e8);
-    s32 state;
+    u16 x = sub_458060(g_character_5178e8);
 
     if (g_character_5178e1 == 6)
         state = g_character_5178e0;
@@ -228,8 +228,8 @@ void sub_44adc0(void)
         sub_40cca0(&g_character_5177bc, x, 0);
         sub_4328f0(&g_character_517860, g_character_5178ec, 0x1800);
         sub_4328f0(&g_character_5178a0, !g_character_5178ec, 0x1800);
-        sub_43c1b0(&g_character_5176ec, 0xfc, (s16)(x - (g_character_5176ec.size.w >> 1) - 80),
-                   (s16)(24 - (g_character_5176ec.size.h >> 1)));
+        sub_43c1b0(&g_character_5176ec, 0xfc, (s16)(x - (portrait->size.w >> 1) - 80),
+                   (s16)(24 - (portrait->size.h >> 1)));
         sub_44fd70(&g_character_5177bc, 1);
         sub_40cda0(player->name, &g_character_5177bc, 0xfb);
         sprintf(buffer, "PLEASE REPLACE\nYOUR MEMORY CARD\nIN MEMORY CARD\nSLOT %d.", 0);
