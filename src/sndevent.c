@@ -382,11 +382,10 @@ void sub_43ada0(void)
 // STUB: 0x0043ae00
 s32 sub_43ae00(void)
 {
-    u16 pressed;
+    u16 pressed = sub_409bb0(sub_450eb0(), 3);
     s16 changed = 0;
     u16 i;
 
-    pressed = sub_409bb0(sub_450eb0(), 3);
     if (g_4709ec == 999)
     {
         g_4709ec = 0;
