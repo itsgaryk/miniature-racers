@@ -28,8 +28,7 @@ void Log(const char *format, ...)
     WriteFile(g_file, line, length + 2, &written, NULL);
 }
 
-/* "micro.exe+0x3a4b0": the module that an address is in */
-static void Name(const void *address, char *text, size_t size)
+void NameAddress(const void *address, char *text, size_t size)
 {
     HMODULE module;
     char path[MAX_PATH];
@@ -44,27 +43,44 @@ static void Name(const void *address, char *text, size_t size)
         snprintf(text, size, "0x%p", address);
 }
 
-/* Logs every value on the stack that points into the program's code: each is likely a caller. */
-static void LogCallers(const DWORD *stack)
+int FindCallers(const DWORD *stack, int length, DWORD *callers, int most)
 {
     BYTE *base = (BYTE *)GetModuleHandleA(NULL);
     const auto *headers = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
-    const DWORD first = (DWORD)base + headers->OptionalHeader.BaseOfCode;
-    const DWORD last = first + headers->OptionalHeader.SizeOfCode;
-    for (int i = 0, found = 0; i < 1024 && found < 16 && !IsBadReadPtr(stack + i, 4); i++)
+    const DWORD first = headers->OptionalHeader.BaseOfCode;
+    int count = 0;
+    for (int i = 0; i < length && count < most; i++)
     {
-        if (stack[i] < first || stack[i] >= last)
-            continue;
-        Log("  from micro.exe+0x%lx", stack[i] - (DWORD)base);
-        found++;
+        const DWORD place = stack[i] - (DWORD)base;
+        if (place >= first && place < first + headers->OptionalHeader.SizeOfCode)
+            callers[count++] = place;
     }
+    return count;
+}
+
+int CopyStack(const DWORD *stack, DWORD *copy, int most)
+{
+    MEMORY_BASIC_INFORMATION region;
+    if (!VirtualQuery(stack, &region, sizeof(region)) || region.State != MEM_COMMIT)
+        return 0;
+    const SIZE_T left = (const DWORD *)((BYTE *)region.BaseAddress + region.RegionSize) - stack;
+    const SIZE_T length = left < (SIZE_T)most ? left : most;
+    return ReadProcessMemory(GetCurrentProcess(), stack, copy, length * sizeof(*copy), NULL) ? length : 0;
+}
+
+static void LogCallers(const DWORD *stack)
+{
+    DWORD copy[1024], callers[16];
+    const int count = FindCallers(copy, CopyStack(stack, copy, 1024), callers, 16);
+    for (int i = 0; i < count; i++)
+        Log("  from micro.exe+0x%lx", callers[i]);
 }
 
 static LONG WINAPI Crashed(EXCEPTION_POINTERS *info)
 {
     const EXCEPTION_RECORD *record = info->ExceptionRecord;
     char place[MAX_PATH + 16];
-    Name(record->ExceptionAddress, place, sizeof(place));
+    NameAddress(record->ExceptionAddress, place, sizeof(place));
     Log("CRASH 0x%08lx at %s", record->ExceptionCode, place);
     if (record->ExceptionCode == EXCEPTION_ACCESS_VIOLATION && record->NumberParameters >= 2)
         Log("  %s address 0x%08lx", record->ExceptionInformation[0] ? "writing" : "reading",
