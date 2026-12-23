@@ -1,5 +1,4 @@
 /* Track pickups, chase camera and car handling values (0x40cf90-0x40e85e). */
-#include <stdlib.h>
 
 #include "netgame.h"
 #include "hud.h"
@@ -7,6 +6,7 @@
 #include "menumodel.h"
 #include "racesetup.h"
 #include "carupdate.h"
+#include <stdlib.h>
 
 /* forget where the pickups of the last track were */
 // FUNCTION: 0x0040cf90
