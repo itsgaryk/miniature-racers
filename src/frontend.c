@@ -174,8 +174,7 @@ void sub_4343a0(void)
         start = sub_409b00();
         for (i = 0; i < 4; i++)
         {
-            car = (n + start) % 8;
-            n++;
+            car = (i + start) % 8;
             g_game->players[i].character = car;
             g_game->players[i].controller = car;
             g_game->players[i].team = 0;
@@ -317,7 +316,7 @@ s32 sub_434a90(s32 index, s32 count, s16 size, s16 gap)
 }
 
 /* Not matched yet: the case 6 block is not merged with cases 0-2 (12 bytes longer). */
-// STUB: 0x00434ac0
+// FUNCTION: 0x00434ac0
 void sub_434ac0(void)
 {
     sub_41c930();
@@ -362,6 +361,7 @@ void sub_434ac0(void)
         case 0:
         case 1:
         case 2:
+        case 6:
             sub_435090();
             break;
         case 3:
@@ -374,9 +374,6 @@ void sub_434ac0(void)
                 sub_415630(g_46da48);
                 sub_415640();
             }
-            break;
-        case 6:
-            sub_435090();
             break;
         }
     }
@@ -485,7 +482,7 @@ void sub_435030(void)
 }
 
 /* Not matched yet: one load and address calculation scheduled differently (12 bytes). */
-// STUB: 0x00435090
+// FUNCTION: 0x00435090
 void sub_435090(void)
 {
     if (g_game->gameType == 9)
@@ -497,9 +494,9 @@ void sub_435090(void)
         if (g_519b64)
         {
             g_course_519e7d = 0;
+            g_course_519e80 = &g_levelData.images[g_levelData.groups->first[11] + 1];
             g_519b64 = 0;
             g_519b1c = 0;
-            g_course_519e80 = &g_levelData.images[g_levelData.groups->first[11] + 1];
             g_519b1d = 0;
         }
         else

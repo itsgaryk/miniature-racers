@@ -13,15 +13,16 @@
 void sub_43f780(void)
 {
     s32 i;
+    placedQuad_t *squares = g_4d3720;
 
     for (i = 0; i < MAX_SQUARES; i++)
     {
-        g_4d3720[i].next = &g_4d3720[i + 1];
-        g_4d3720[i].unk_1 = 0x3e;
-        g_4d3720[i].unk_0 = 1;
+        squares[i].next = &squares[i + 1];
+        squares[i].unk_1 = 0x3e;
+        squares[i].unk_0 = 1;
     }
-    g_4d3720[MAX_SQUARES - 1].next = 0;
     g_516870 = 0;
+    squares[MAX_SQUARES - 1].next = 0;
     g_516874 = g_4d3720;
     g_58f86c = 0;
     memset(&g_58f870, 0, sizeof(g_58f870));
@@ -119,16 +120,17 @@ void sub_43f8c0(placedQuad_t *square)
 }
 
 /* Not matched yet: the original copies the first two members of the position as one value. */
-// STUB: 0x0043fa70
+// FUNCTION: 0x0043fa70
 void sub_43fa70(MATRIX *matrix)
 {
-    placedQuad_t *square;
+    placedQuad_t *square = g_516870;
+    shadow_t *shadow = &g_58f870;
     SVECTOR pos;
     MATRIX local;
     s32 depth;
 
-    g_58f870.model = g_594d48;
-    for (square = g_516870; square; square = square->next)
+    g_58f870.model = (model_t *)g_levelData.pshd;
+    for (; square; square = square->next)
     {
         pos.vx = matrix->t[0] + square->position.vx;
         pos.vy = square->position.vy + matrix->t[1];
@@ -144,9 +146,9 @@ void sub_43fa70(MATRIX *matrix)
             sub_40b0a0(square);
             if (g_4734d0)
             {
-                g_58f870.position = square->position;
-                g_58f870.position.vz = 0;
-                sub_404cb0(&g_58f870, matrix);
+                *(DVECTOR *)&shadow->position = *(DVECTOR *)&square->position;
+                shadow->position.vz = 0;
+                sub_404cb0(shadow, matrix);
             }
         }
     }

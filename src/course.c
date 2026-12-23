@@ -214,34 +214,31 @@ s32 sub_437f60(void)
 }
 
 /* Not matched yet: the copy of the first index and the clearing of the text are scheduled differently; registers differ in the team branch */
-// STUB: 0x004386f0
-void sub_4386f0(char *text, s32 first)
+// FUNCTION: 0x004386f0
+void sub_4386f0(char *text, s32 i)
 {
-    s32 i = first;
-
     if (g_game->mode == 4)
     {
         *text = 0;
         for (; i < g_race.carCount; i += 2)
             text += sprintf(text, "%s\n\n", sub_4097e0(i));
-        text[-1] = 0;
     }
     else
     {
-        *text = 0;
         if (g_race.unk_134)
         {
+            *text = 0;
             for (; i < g_game->playerCount / 2; i += 2)
                 text += sprintf(text, "%s\n\n", sub_4097e0(i * 2));
-            text[-1] = 0;
         }
         else
         {
+            *text = 0;
             for (; i < g_game->playerCount; i += 2)
                 text += sprintf(text, "%s\n\n", sub_4097e0(i));
-            text[-1] = 0;
         }
     }
+    text[-1] = 0;
 }
 
 // FUNCTION: 0x004387e0

@@ -14,7 +14,6 @@ extern placedQuad_t *g_516870; /* in use */
 extern placedQuad_t *g_516874; /* free */
 extern s32 g_58f86c;
 extern shadow_t g_58f870;
-extern model_t *g_594d48;
 
 void sub_43f780(void);
 placedQuad_t *sub_43f800(void);
