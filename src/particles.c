@@ -37,9 +37,10 @@ s32 sub_45b6c0(s32 spawn)
     return g_519b68->used != NULL;
 }
 
-// STUB: 0x0045b790
+// FUNCTION: 0x0045b790
 void sub_45b790(confetti_t *particle)
 {
+    image_t *image;
 
     particle->x += particle->vx * 2;
     particle->y += particle->vy * 2;
@@ -57,9 +58,9 @@ void sub_45b790(confetti_t *particle)
         }
         else
         {
-            sub_43c1b0(&g_5934e4[g_5940fc->first[22] + (particle->shape * 5 + particle->colour) * 16 +
-                                 particle->frame],
-                       0, (particle->x >> 6) - 160, (particle->y >> 6) - 120);
+            image = &g_5934e4[g_5940fc->first[22] +
+                              (particle->shape * 5 + particle->colour) * 16 + particle->frame];
+            sub_43c1b0(image, 0, (particle->x >> 6) - 160, (particle->y >> 6) - 120);
         }
     }
 }
