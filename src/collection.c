@@ -506,7 +506,6 @@ void sub_419a60(void)
 }
 
 /* The trophy car in the corner of the collection. */
-/* Not matched yet: stack slots of the two local vectors are swapped (13 bytes). */
 // FUNCTION: 0x00419ad0
 void sub_419ad0(worldObject_t *model, MATRIX *camera)
 {
