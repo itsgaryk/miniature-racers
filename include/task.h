@@ -29,7 +29,7 @@
 #define TASK_16             16
 #define TASK_FADE           17
 #define TASK_18             18
-#define TASK_SMOKE          20
+#define TASK_MAGNET         20
 #define TASK_21             21
 #define TASK_SOUND          22      /* two run functions share it */
 #define TASK_WIND           23
@@ -68,7 +68,7 @@ typedef struct task_s
             screenPoint_t pos;        /* 0x0c */
             s16     velX;           /* 0x10 256 = one pixel a frame, until the banner leaves */
             s16     velY;           /* 0x12 */
-            icon_t  *sprite;        /* 0x14 */
+            struct icon_s  *sprite;        /* 0x14 */
             s16     timer;          /* 0x18 counts up */
             s16     player;         /* 0x1a */
         } banner;
@@ -76,7 +76,7 @@ typedef struct task_s
         {
             s32     frame;          /* 0x0c */
             s32     altFrame;       /* 0x10 */
-            icon_t  *sprite;        /* 0x14 */
+            struct icon_s  *sprite;        /* 0x14 */
             s16     unk_18;         /* 0x18 */
             s16     timer;          /* 0x1a */
         } blink;
@@ -145,7 +145,7 @@ typedef struct task_s
         {
             car_t   *car;           /* 0x0c */
         } speedUp;
-        struct                      /* TASK_SMOKE */
+        struct                      /* TASK_MAGNET*/
         {
             s16     life;           /* 0x0c */
             s16     frame;          /* 0x0e */
@@ -153,7 +153,7 @@ typedef struct task_s
             s16     unk_12;         /* 0x12 */
             sprite_t *sprites[2];   /* 0x14 */
             s16     handle;         /* 0x1c of its sound */
-        } smoke;
+        } magnet;
         struct                      /* TASK_21 */
         {
             s16     value;          /* 0x0c */

@@ -32,7 +32,6 @@ void sub_420190(void);
 void sub_420250(void);
 void sub_420430(void);
 void sub_420710(void);
-void sub_427710(void);
 
 void sub_41f1e0(void);
 void sub_41f5e0(void);

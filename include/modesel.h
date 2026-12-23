@@ -3,7 +3,6 @@
 #ifndef MODESEL_H
 #define MODESEL_H
 
-
 void sub_461350(void);
 void sub_461360(void);
 void sub_461380(void);

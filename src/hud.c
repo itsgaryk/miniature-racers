@@ -1,7 +1,10 @@
 /* Track pickups, chase camera and car handling values (0x40cff0-0x40e85e). */
 #include "hud.h"
+#include "racecamera.h"
+#include "menumodel.h"
 #include "netgame.h"
 #include "racesetup.h"
+#include "carupdate.h"
 
 /* reset the pickup lists and spawn the pickups of the track */
 // FUNCTION: 0x0040cff0
@@ -91,7 +94,7 @@ void sub_40d190(car_t *car)
     pickup_t *p, *next;
     int reach;
 
-    if (car->unk_158 != 0 || car->unk_190 != 0 || car->unk_150 != 0)
+    if (car->finished != 0 || car->state != 0 || car->unk_150 != 0)
     {
         return;
     }
@@ -200,7 +203,7 @@ void sub_40d430(car_t *car)
     pickup_t *p;
     effect_t *obj;
 
-    if (car->unk_158 != 0)
+    if (car->finished != 0)
     {
         return;
     }
@@ -332,7 +335,7 @@ void sub_40d670(int index, MATRIX *camera)
     rel.vx = car->world.vx;
     rel.vy = car->world.vy;
     rel.vz = car->world.vz - car->unk_28 / 256;
-    depth = sub_449250(&rel, &g_5445a0, &u.screen, &z);
+    depth = RotTransPers(&rel, &g_5445a0, &u.screen, &z);
     if (depth == 0)
     {
         depth = 1;
@@ -369,7 +372,7 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
     height = car->sheet->depthBias;
     if (car->groundGap > 100000)
     {
-        if (car->unk_a4 != 0)
+        if (car->falling != 0)
         {
             height += 100;
             surface = car->ground.road->ground;
@@ -397,7 +400,7 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
     {
         height -= g_race.unk_3b4;
     }
-    if (car->unk_190 == 3 || car->unk_190 == 9)
+    if (car->state == 3 || car->state == 9)
     {
         height -= 100;
     }
@@ -422,7 +425,7 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
         }
         g_4cdcb0[slot].owner = car->sheet;
         sub_41c850(slot, pos, &car->rotation);
-        sub_449cd0(&g_4cdcb0[slot].local, &car->matrix, &g_4cdcb0[slot].local);
+        MulMatrix0(&g_4cdcb0[slot].local, &car->matrix, &g_4cdcb0[slot].local);
         g_4cdcb0[slot].unk_54 = height;
     }
     else
@@ -459,7 +462,7 @@ void sub_40da10(car_t *car)
 void sub_40da20(car_t *car)
 {
     car->unk_94 = 0;
-    car->sprite->unk_6e = 0;
+    car->sprite->visible = 0;
     sub_42d020(car);
 }
 
@@ -471,7 +474,7 @@ void sub_40da40(camera_t *camera)
     SVECTOR shift;
     int tries;
     VECTOR offset;
-    viewpoint_t view;
+    viewPoint_t view;
     SVECTOR v;
     SVECTOR p;
     car_t *car;
@@ -498,13 +501,13 @@ void sub_40da40(camera_t *camera)
     v.vx = 0;
     v.vy = 0;
     v.vz = -view.angle.vz;
-    sub_4495b0(&v, &g_47b6f0);
-    sub_4495b0(&view.angle, &g_47b778);
-    sub_4494f0(&g_47b778, &view.pos);
-    if (g_race.unk_e0 == -1 && camera->unk_54 == 0)
+    RotMatrix(&v, &g_47b6f0);
+    RotMatrix(&view.angle, &g_47b778);
+    TransMatrix(&g_47b778, &view.pos);
+    if (g_race.unk_e0 == -1 && camera->moving == 0)
     {
-        sub_448f80(g_4734e0 * 2, g_4734e4 * 2);
-        sub_448f90(g_4734e8 * 2);
+        SetGeomOffset(g_4734e0 * 2, g_4734e4 * 2);
+        SetGeomScreen(g_4734e8 * 2);
         do
         {
             v.vx = offset.vx + g_47b778.t[0];
@@ -539,7 +542,7 @@ void sub_40da40(camera_t *camera)
                     p.vx = car->world.vx;
                     p.vy = car->world.vy;
                     p.vz = nearest;
-                    depth = sub_449250(&p, &g_5445a0, (screenPoint_t *)&car->screenX, &z);
+                    depth = RotTransPers(&p, &g_5445a0, (screenPoint_t *)&car->screenX, &z);
                     if (car->screenX < minX)
                     {
                         minX = car->screenX;
@@ -584,13 +587,13 @@ void sub_40da40(camera_t *camera)
         } while ((abs(x) > 2 || abs(y) > 2) && tries < 8);
         if (g_4734cc != 0)
         {
-            sub_448f80(320, 240);
+            SetGeomOffset(320, 240);
         }
         else
         {
-            sub_448f80((s16)(g_race.unk_1dc / 2), (s16)(g_race.unk_1de / 2));
+            SetGeomOffset((s16)(g_race.unk_1dc / 2), (s16)(g_race.unk_1de / 2));
         }
-        sub_448f90(g_4734e8);
+        SetGeomScreen(g_4734e8);
         if (tries < 8)
         {
             g_46ce68 = 0;
@@ -652,9 +655,9 @@ int sub_40ded0(car_t *car)
     if (car->unk_30 == 0)
     {
         car->unk_30 = 3;
-        if ((car->unk_1f8 == 4 || car->unk_1f8 == 8) && g_race.unk_358 != 0)
+        if ((car->surface == 4 || car->surface == 8) && g_race.unk_358 != 0)
         {
-            speed = abs(car->unk_84);
+            speed = abs(car->groundSpeed);
             if (speed > 6000)
             {
                 speed = 6000;
@@ -662,7 +665,7 @@ int sub_40ded0(car_t *car)
             target = sub_409b00() * speed / 30000;
             car->unk_34 = (sub_409b00() - 0x4000) * speed / 30000;
             car->unk_38 = (sub_409b00() - 0x4000) * speed / 30000;
-            sub_4456c0(car, &car->velocity, car->unk_204 * 3500 / 4096, 600);
+            sub_4456c0(car, &car->velocity, car->topSpeed * 3500 / 4096, 600);
         }
         else
         {
@@ -681,7 +684,7 @@ int sub_40ded0(car_t *car)
 // FUNCTION: 0x0040dfe0
 int sub_40dfe0(int x, int y, int z)
 {
-    return sub_448f40(x * x + y * y + z * z);
+    return SquareRoot12(x * x + y * y + z * z);
 }
 
 /* base handling scale from the car's race position */
@@ -751,18 +754,18 @@ void sub_40e0d0(car_t *car)
         kind = car->model;
         t = &g_game->characters[car->character].carStats[kind];
     }
-    car->unk_214 = t->unk_1;
-    car->unk_204 = t->unk_2 * 100;
+    car->acceleration = t->unk_1;
+    car->topSpeed = t->unk_2 * 100;
     car->unk_1fc = t->unk_3 * 10;
     car->unk_1fe = t->unk_4 << 2;
-    car->unk_20c = t->unk_5;
-    car->unk_200 = t->unk_6 << 2;
-    car->unk_210 = t->unk_7;
+    car->turnRate = t->unk_5;
+    car->braking = t->unk_6 << 2;
+    car->slipSlowdown = t->unk_7;
     car->unk_218 = t->unk_8 * 30;
-    car->unk_208 = g_474270[kind].unk_08 * g_race.unk_368 / 4096;
-    car->unk_230 = car->unk_210;
-    car->unk_234 = car->unk_204;
-    car->unk_238 = car->unk_214;
+    car->minSpeed = g_474270[kind].unk_08 * g_race.unk_368 / 4096;
+    car->unk_230 = car->slipSlowdown;
+    car->unk_234 = car->topSpeed;
+    car->unk_238 = car->acceleration;
     car->unk_22c = car->unk_1fe;
 }
 
@@ -791,8 +794,8 @@ void sub_40e270(void)
         car = &g_cars[n];
         if (g_46cfac % 10 == 0 && car->isComputer != 0)
         {
-            lead = g_cars[0].unk_16e * (g_race.unk_1ac - 1) + g_cars[0].unk_172;
-            own = car->unk_16e * (g_race.unk_1ac - 1) + car->unk_172;
+            lead = g_cars[0].lap * (g_race.unk_1ac - 1) + g_cars[0].progress;
+            own = car->lap * (g_race.unk_1ac - 1) + car->progress;
             sub_40e470(car);
             base = car->unk_140;
             slow = g_race.unk_388 * base / 4096;
@@ -876,18 +879,18 @@ void sub_40e470(car_t *car)
     {
         car->unk_1fc = s->unk_00 * speed / 4096;
         car->unk_1fe = s->unk_02 * speed / 4096;
-        car->unk_210 = s->unk_0c * speed / 4096;
-        car->unk_204 = s->unk_06 * speed / 4096;
-        car->unk_214 = s->unk_0e * speed / 4096;
-        car->unk_20c = s->unk_0a;
-        car->unk_230 = car->unk_210;
+        car->slipSlowdown = s->unk_0c * speed / 4096;
+        car->topSpeed = s->unk_06 * speed / 4096;
+        car->acceleration = s->unk_0e * speed / 4096;
+        car->turnRate = s->unk_0a;
+        car->unk_230 = car->slipSlowdown;
     }
-    car->unk_20c = car->unk_20c * speed / 4096;
-    car->unk_200 = s->unk_04 * speed / 4096;
-    car->unk_208 = s->unk_08 * speed / 4096;
+    car->turnRate = car->turnRate * speed / 4096;
+    car->braking = s->unk_04 * speed / 4096;
+    car->minSpeed = s->unk_08 * speed / 4096;
     car->unk_218 = (s->unk_10 << 12) / speed;
-    car->unk_234 = car->unk_204;
-    car->unk_238 = car->unk_214;
+    car->unk_234 = car->topSpeed;
+    car->unk_238 = car->acceleration;
 }
 
 /* scale a car's handling values (scale is 4.12) */
@@ -898,23 +901,23 @@ void sub_40e610(car_t *car, int scale)
     {
         scale = scale * 3 / 4;
     }
-    car->unk_208 = car->unk_208 * scale / 4096;
-    car->unk_204 = car->unk_204 * scale / 4096;
+    car->minSpeed = car->minSpeed * scale / 4096;
+    car->topSpeed = car->topSpeed * scale / 4096;
     car->unk_1fc = car->unk_1fc * scale / 4096;
-    car->unk_214 = car->unk_214 * scale / 4096;
+    car->acceleration = car->acceleration * scale / 4096;
     if (scale > 0x1000)
     {
-        car->unk_20c = car->unk_20c * scale / 4096;
+        car->turnRate = car->turnRate * scale / 4096;
     }
     if (scale < 2800)
     {
         car->unk_1fe = car->unk_1fe * 2800 / 4096;
-        car->unk_200 = car->unk_200 * 2800 / 4096;
+        car->braking = car->braking * 2800 / 4096;
     }
     else
     {
         car->unk_1fe = car->unk_1fe * scale / 4096;
-        car->unk_200 = car->unk_200 * scale / 4096;
+        car->braking = car->braking * scale / 4096;
     }
     if (g_game->gameType != 1)
     {
@@ -941,12 +944,12 @@ int sub_40e760(car_t *car, int scale)
     {
         return 0;
     }
-    car->unk_214 = u->unk_00 * scale / 4096;
-    car->unk_204 = u->unk_01 * scale * 100 / 4096;
+    car->acceleration = u->unk_00 * scale / 4096;
+    car->topSpeed = u->unk_01 * scale * 100 / 4096;
     car->unk_1fc = u->unk_02 * scale * 10 / 4096;
     car->unk_1fe = u->unk_03 * scale * 4 / 4096;
-    car->unk_20c = u->unk_04;
+    car->turnRate = u->unk_04;
     car->unk_230 = u->unk_05 * scale / 4096;
-    car->unk_210 = u->unk_05 * scale / 4096;
+    car->slipSlowdown = u->unk_05 * scale / 4096;
     return 1;
 }

@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "carphys.h"
+#include "carupdate.h"
 #include "loader.h"
 #include "netgame.h"
 #include "powerup.h"
@@ -61,7 +62,7 @@ void sub_42ddf0(void)
     for (i = 0; i < g_race.carCount; i++)
     {
         car = &g_cars[i];
-        if (car->unk_150 == 0 && car->unk_158 == 0)
+        if (car->unk_150 == 0 && car->finished == 0)
         {
             sub_41d070(49, car->index, 0, 128, &car->world);
             sub_42dcd0(car);
@@ -93,7 +94,7 @@ void sub_42de80(car_t *car)
         {
             dx = car->world.vx - g_cars[i].world.vx;
             dy = car->world.vy - g_cars[i].world.vy;
-            distance = sub_429760(dx, dy) / 600;
+            distance = SumOfSquares(dx, dy) / 600;
             if (distance == 0)
             {
                 force = 1000;
@@ -106,9 +107,9 @@ void sub_42de80(car_t *car)
             {
                 force = 1000;
             }
-            angle = sub_429670(dx, dy);
-            g_cars[i].velocity.vx -= sub_4295b0(angle) * force * 8 / 4096;
-            g_cars[i].velocity.vy -= sub_429550(angle) * force * 8 / 4096;
+            angle = ArcTan(dx, dy);
+            g_cars[i].velocity.vx -= Cos(angle) * force * 8 / 4096;
+            g_cars[i].velocity.vy -= Sin(angle) * force * 8 / 4096;
         }
     }
     car->weaponState.pulse.unk_16 = 0;
@@ -136,7 +137,7 @@ void sub_42dfb0(car_t *car)
             {
                 dx = g_cars[i].world.vx - car->world.vx;
                 dy = g_cars[i].world.vy - car->world.vy;
-                angle = (sub_429670(dx, dy) - car->rotation.vz + 0x400) & 0xfff;
+                angle = (ArcTan(dx, dy) - car->rotation.vz + 0x400) & 0xfff;
                 if ((angle > 0x31c) & (angle < 0xce3))
                 {
                     sub_42de80(car);
@@ -152,10 +153,10 @@ void sub_42e090(car_t *car)
     weaponState_t *weapon = &car->weaponState;
     sprite_t *sprite = weapon->shield.sprite;
 
-    sprite->unk_58.vx = car->world.vx;
-    sprite->unk_58.vy = car->world.vy;
-    sprite->unk_58.vz = car->world.vz;
-    sprite->unk_60.vz = weapon->shield.timer * 100;
+    sprite->position.vx = car->world.vx;
+    sprite->position.vy = car->world.vy;
+    sprite->position.vz = car->world.vz;
+    sprite->rotation.vz = weapon->shield.timer * 100;
     if (car->unk_148 != 0)
     {
         weapon->shield.frame++;
@@ -207,7 +208,7 @@ void sub_42e1e0(car_t *car)
     weapon->shield.frame = 0;
     car->unk_284 = 1;
     car->unk_9c = 0;
-    weapon->shield.sprite->unk_6e = 1;
+    weapon->shield.sprite->visible = 1;
     weapon->shield.timer = 300;
     sub_4207f0(car);
     car->unk_268 = sub_41d140(0, 32, car->index, 0, 128, &car->world);
@@ -220,7 +221,7 @@ void sub_42e1e0(car_t *car)
 void sub_42e2a0(car_t *car)
 {
     car->unk_284 = 0;
-    car->weaponState.shield.sprite->unk_6e = 0;
+    car->weaponState.shield.sprite->visible = 0;
     car->weapon = WEAPON_NONE;
     sub_408f00(car->weaponState.shield.sprite);
     sub_42d2c0(car);
@@ -299,11 +300,11 @@ void sub_42e420(car_t *car)
     MATRIX hammerMatrix;
 
     setVector(&rotation, car->weaponState.hammer.angle, 0, 0);
-    sub_4495b0(&rotation, &hammerMatrix);
+    RotMatrix(&rotation, &hammerMatrix);
     copyVector(&rotation, &car->rotation);
-    sub_4495b0(&rotation, &carMatrix);
-    sub_449940(&carMatrix, &car->matrix);
-    sub_449940(&carMatrix, &hammerMatrix);
+    RotMatrix(&rotation, &carMatrix);
+    MulMatrix(&carMatrix, &car->matrix);
+    MulMatrix(&carMatrix, &hammerMatrix);
     setVector(&offset, 0, -80, 0);
     SET_TRANSLATION(carMatrix, car->world);
     SetTransMatrix(&carMatrix);
@@ -351,7 +352,7 @@ void sub_42e630(void)
     for (i = 0; i < g_race.carCount; i++)
     {
         car = &g_cars[i];
-        if (car->unk_150 == 0 && car->unk_158 == 0)
+        if (car->unk_150 == 0 && car->finished == 0)
         {
             sub_41d070(49, car->index, 0, 128, &car->world);
             sub_42e5b0(car);
@@ -395,7 +396,7 @@ void sub_42e760(car_t *car)
     MATRIX matrix;
 
     copyVector(&rotation, &car->rotation);
-    sub_4495b0(&rotation, &matrix);
+    RotMatrix(&rotation, &matrix);
     SET_TRANSLATION(matrix, car->world);
     SetTransMatrix(&matrix);
     SetRotMatrix(&matrix);
@@ -437,7 +438,7 @@ void sub_42e860(car_t *car)
         {
             dx = x - g_cars[i].world.vx;
             dy = y - g_cars[i].world.vy;
-            if (sub_429760(dx, dy) < 6000 && g_cars[i].unk_190 == 0)
+            if (SumOfSquares(dx, dy) < 6000 && g_cars[i].state == 0)
             {
                 sub_43d250(&g_cars[i], 2, 19);
             }
@@ -465,7 +466,7 @@ void sub_42e920(car_t *car)
             {
                 dx = g_cars[i].world.vx - car->world.vx;
                 dy = g_cars[i].world.vy - car->world.vy;
-                angle = (sub_429670(dx, dy) - car->rotation.vz + 0x400) & 0xfff;
+                angle = (ArcTan(dx, dy) - car->rotation.vz + 0x400) & 0xfff;
                 if (angle < 0xe3 || angle > 0xf1d)
                 {
                     sub_42e820(car);
@@ -518,12 +519,12 @@ void sub_42ea70(car_t *car)
     MATRIX matrix;
 
     copyVector(&rotation, &car->rotation);
-    sub_4495b0(&rotation, &matrix);
+    RotMatrix(&rotation, &matrix);
     SET_TRANSLATION(matrix, car->velocity);
     SetTransMatrix(&matrix);
     SetRotMatrix(&matrix);
     offset.vx = 0;
-    if (car->isComputer == 0 && (car->unk_240 & 8))
+    if (car->isComputer == 0 && (car->buttons & 8))
     {
         offset.vy = 1750;
     }
@@ -572,7 +573,7 @@ void sub_42ec20(car_t *car)
     effect_t *effect;
 
     copyVector(&rotation, &car->rotation);
-    sub_4495b0(&rotation, &matrix);
+    RotMatrix(&rotation, &matrix);
     SET_TRANSLATION(matrix, car->velocity);
     SetTransMatrix(&matrix);
     SetRotMatrix(&matrix);
@@ -628,7 +629,7 @@ void sub_42edd0(car_t *car, s32 range)
             {
                 dx = g_cars[i].world.vx - car->world.vx;
                 dy = g_cars[i].world.vy - car->world.vy;
-                angle = (sub_429670(dx, dy) - car->rotation.vz + 0x400) & 0xfff;
+                angle = (ArcTan(dx, dy) - car->rotation.vz + 0x400) & 0xfff;
                 if (angle < 0xe3 || angle > 0xf1d)
                 {
                     if (car->weapon == WEAPON_8)
@@ -686,12 +687,12 @@ void sub_42ef80(car_t *car)
         sub_420a80(car, (s16)(weapon->trail.timer / 11));
         if (weapon->trail.timer > 30)
         {
-            weapon->trail.distance += car->unk_84;
+            weapon->trail.distance += car->groundSpeed;
             if (weapon->trail.distance > 8000)
             {
                 weapon->trail.distance = 0;
                 copyVector(&position, &car->world);
-                sub_44dee0(&position, car->index, car->sprite->unk_96, car->unk_8c,
+                sub_44dee0(&position, car->index, car->sprite->unk_96, car->velocityAngle,
                             weapon->trail.timer > 100 ? 20 : weapon->trail.timer / 5);
             }
         }
@@ -731,7 +732,7 @@ void sub_42f0b0(car_t *car)
     MATRIX matrix;
 
     copyVector(&rotation, &car->rotation);
-    sub_4495b0(&rotation, &matrix);
+    RotMatrix(&rotation, &matrix);
     SET_TRANSLATION(matrix, car->velocity);
     SetTransMatrix(&matrix);
     SetRotMatrix(&matrix);
@@ -786,7 +787,7 @@ void sub_42f260(car_t *car)
             {
                 dx = g_cars[i].world.vx - car->world.vx;
                 dy = g_cars[i].world.vy - car->world.vy;
-                angle = (sub_429670(dx, dy) - car->rotation.vz + 0x400) & 0xfff;
+                angle = (ArcTan(dx, dy) - car->rotation.vz + 0x400) & 0xfff;
                 if (angle < 0xe3 || angle > 0xf1d)
                 {
                     car->weaponState.gun.reload = 30;
@@ -882,7 +883,7 @@ void sub_42f4c0(car_t *car)
             {
                 dx = car->world.vx - g_cars[i].world.vx;
                 dy = car->world.vy - g_cars[i].world.vy;
-                angle = (g_cars[i].rotation.vz - sub_429670(dx, dy) - 0x400) & 0xfff;
+                angle = (g_cars[i].rotation.vz - ArcTan(dx, dy) - 0x400) & 0xfff;
                 if (angle < 0xe3 || angle > 0xf1d)
                 {
                     car->weaponState.gun.aiDelay = 30;
@@ -932,11 +933,11 @@ void sub_42f600(car_t *car)
 // FUNCTION: 0x0042f660
 void sub_42f660(car_t *car)
 {
-    car->speed = car->unk_204;
+    car->speed = car->topSpeed;
     car->weapon = WEAPON_NONE;
     car->model = g_539d80[car->team];
     sub_40e0d0(car);
-    sub_4456c0(car, &car->velocity, car->unk_204, 15000);
+    sub_4456c0(car, &car->velocity, car->topSpeed, 15000);
 }
 
 // FUNCTION: 0x0042f6b0
@@ -948,7 +949,7 @@ void sub_42f6b0(void)
     for (i = 0; i < g_race.carCount; i++)
     {
         car = &g_cars[i];
-        if (car->unk_150 == 0 && car->unk_158 == 0)
+        if (car->unk_150 == 0 && car->finished == 0)
         {
             sub_41d070(49, car->index, 0, 128, &car->world);
             sub_42f600(car);

@@ -1,6 +1,7 @@
 /* raceflow.c -- times, scores and ammunition shown during a race */
 
 #include "raceflow.h"
+#include "racesetup.h"
 
 /* Sets up everything that is shown over the race. */
 /* NOT MATCHING: the original loads the first g_4734cc into ecx, not eax. */

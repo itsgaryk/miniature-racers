@@ -28,13 +28,6 @@ typedef struct sortedSprite_s
     MATRIX      matrix;             /* 0x08 */
 } sortedSprite_t;                   /* 0x28 */
 
-/* A driver in a network game */
-typedef struct
-{
-    s8          character;          /* 0x00 -1 for none */
-    char        name[19];           /* 0x01 */
-} netDriver_t;                      /* 0x14 */
-
 extern SVECTOR g_46cb10;                /* rotation of a new sprite */
 extern VECTOR g_46cb18;                 /* position of a new sprite */
 extern color_t g_46cb24;
@@ -43,15 +36,13 @@ extern s32 g_46cc58[];
 extern u8 g_46ccd4;                     /* calls of sub_409b00; it wraps, to seed rand again */
 extern u16 g_46ccd8;                    /* buttons that sub_409bb0 returned last */
 extern s32 g_46ccdc;                    /* and when */
-extern u8 g_473584[4];                  /* controller of each team */
+extern s8 g_473584[4];                  /* controller of each team */
 extern char *g_473588[4];               /* team names */
 extern char *g_473598[8];               /* names of the computer's characters */
 extern sortedSprite_t *g_8bf100[DEPTH_BUCKETS];     /* by the low byte of the depth */
 extern sortedSprite_t g_8bf500[MAX_SORTED_SPRITES];
 extern sortedSprite_t *g_8c04a0[DEPTH_BUCKETS];     /* by the third byte of the depth */
 extern s32 g_8c08a0;                    /* entries of g_8bf500 in use */
-extern s16 g_592b3e;                    /* number of drivers in g_592b55 */
-extern netDriver_t g_592b55[];
 
 /* The tournament menu */
 extern textBox_t g_option_5176b8;
@@ -96,5 +87,6 @@ void sub_409c00(void);
 s32 sub_409d80(void);
 s32 sub_409ef0(void);
 void sub_409f80(s32 enabled);
+
 
 #endif

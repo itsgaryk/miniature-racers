@@ -38,4 +38,5 @@ void sub_404cb0(shadow_t *shadow, MATRIX *m);
 s32 sub_404d20(s32 track);
 void sub_404d40(s32 toMenu);
 
+
 #endif

@@ -9,12 +9,14 @@
 #ifndef RACE_H
 #define RACE_H
 
+#include "sheet.h"
 #include "geometry.h"
 
 struct car_s;
 struct sheet_s;
 struct object_s;
 struct sprite_s;
+struct window_s;
 struct icon_s;
 struct pickup_t;
 struct savedWeapon_s;
@@ -23,31 +25,62 @@ struct savedWeapon_s;
 typedef struct
 {
     SVECTOR     angle;                  /* 0x00 */
-    s32         x;                      /* 0x08 */
-    s32         y;                      /* 0x0c */
-    s32         z;                      /* 0x10 */
+    VECTOR      pos;                    /* 0x08 */
 } viewPoint_t;                          /* 0x14 */
 
-/* a race camera */
+/* A value that accelerates to a new setting over a number of frames */
+typedef struct
+{
+    s32         value;                  /* 0x00 256 = one unit, like speed and accel */
+    s32         speed;                  /* 0x04 */
+    s32         accel;                  /* 0x08 */
+    s16         turnFrame;              /* 0x0c frame at which accel is reversed */
+    s16         endFrame;               /* 0x0e */
+    s32         active;                 /* 0x10 */
+} ease_t;                               /* 0x14 */
+
+/* The race camera. It looks at a target from a distance, a height and an angle. */
 typedef struct camera_t
 {
     SVECTOR     angle;                  /* 0x00 */
-    s32         x;                      /* 0x08 */
+    s32         x;                      /* 0x08 from the target */
     s32         y;                      /* 0x0c */
-    s32         z;                      /* 0x10 */
-    s32         targetX;                /* 0x14 */
+    s32         z;                      /* 0x10 height */
+    s32         targetX;                /* 0x14 the point looked at */
     s32         targetY;                /* 0x18 */
     s32         targetZ;                /* 0x1c */
-    u8          unk_20[0x34];           /* 0x20 */
-    s32         unk_54;                 /* 0x54 */
+    s32         moveX;                  /* 0x20 the target while it moves, 256 = one unit */
+    s32         moveY;                  /* 0x24 */
+    s32         moveZ;                  /* 0x28 */
+    s32         followX;                /* 0x2c the point the target goes to */
+    s32         followY;                /* 0x30 */
+    s32         followZ;                /* 0x34 */
+    s32         speedX;                 /* 0x38 */
+    s32         speedY;                 /* 0x3c */
+    s32         speedZ;                 /* 0x40 */
+    s16         accelX;                 /* 0x44 */
+    s16         accelY;                 /* 0x46 */
+    s16         accelZ;                 /* 0x48 */
+    s16         unk_4a;                 /* 0x4a */
+    s16         moveMode;               /* 0x4c 0 steady, 1 speeds up and slows down */
+    s16         moveFrames;             /* 0x4e frames left */
+    s16         moveTurn;               /* 0x50 frame at which the acceleration is reversed */
+    s16         unk_52;                 /* 0x52 */
+    s32         moving;                 /* 0x54 */
     s32         started;                /* 0x58 */
     s32         unk_5c;                 /* 0x5c */
     s32         unk_60;                 /* 0x60 */
-    s32         unk_64;                 /* 0x64 */
-    s32         unk_68;                 /* 0x68 */
-    s16         unk_6c;                 /* 0x6c */
-    u8          unk_6e[2];              /* 0x6e */
-} camera_t;                             /* 0x70 the end is not proven */
+    s32         heading;                /* 0x64 */
+    s32         distance;               /* 0x68 */
+    u16         preset;                 /* 0x6c index into g_4d1040, 1000 for none */
+    u8          unk_6e[0xa];            /* 0x6e */
+    ease_t      distanceEase;           /* 0x78 */
+    ease_t      heightEase;             /* 0x8c */
+    ease_t      headingEase;            /* 0xa0 */
+    s16         easeFrame;              /* 0xb4 */
+    s16         unk_b6;                 /* 0xb6 */
+    VECTOR      view;                   /* 0xb8 the camera from the target */
+} camera_t;                             /* 0xc4 */
 
 /* What sub_411140 copies from the first car and hands to sub_4585e0, in the commentary code */
 typedef struct
@@ -89,12 +122,7 @@ typedef struct
 
 typedef struct
 {
-    camera_t    unk_0;                  /* 0x000 */
-    u8          unk_70[0x8];            /* 0x070 */
-    s32         unk_78[5];              /* 0x078 sub_457bc0 takes this and the next two */
-    s32         unk_8c[5];              /* 0x08c */
-    s32         unk_a0[6];              /* 0x0a0 */
-    VECTOR      unk_b8;                 /* 0x0b8 a position, negated; the ears of sub_41d070 */
+    camera_t    camera;                 /* 0x000 */
     viewPoint_t unk_c4;                 /* 0x0c4 */
     u8          unk_d8[4];              /* 0x0d8 */
     s32         unk_dc;                 /* 0x0dc */
@@ -123,8 +151,8 @@ typedef struct
     s32         unk_138;                /* 0x138 */
     s32         unk_13c;                /* 0x13c */
     s32         unk_140;                /* 0x140 */
-    s32         unk_144;                /* 0x144 */
-    s32         unk_148;                /* 0x148 */
+    struct icon_s *unk_144;             /* 0x144 */
+    struct icon_s *unk_148;             /* 0x148 */
     s16         unk_14c;                /* 0x14c */
     s16         unk_14e;                /* 0x14e */
     s32         unk_150;                /* 0x150 */
@@ -145,10 +173,7 @@ typedef struct
     s32         unk_18c;                /* 0x18c */
     s32         unk_190;                /* 0x190 */
     s32         unk_194;                /* 0x194 */
-    s32         unk_198;                /* 0x198 */
-    s16         unk_19c;                /* 0x19c */
-    s16         unk_19e;                /* 0x19e */
-    s32         unk_1a0;                /* 0x1a0 */
+    tileRef_t   start;                  /* 0x198 start line */
     s32         roadTilesUsed;          /* 0x1a4 */
     s32         unk_1a8;                /* 0x1a8 */
     s32         unk_1ac;                /* 0x1ac */
@@ -181,16 +206,16 @@ typedef struct
     s32         unk_22c;                /* 0x22c */
     u8          unk_230[0x4];           /* 0x230 */
     s32         unk_234;                /* 0x234 */
-    s32         unk_238;                /* 0x238 */
-    s32         unk_23c;                /* 0x23c */
-    s32         unk_240;                /* 0x240 */
-    s32         unk_244;                /* 0x244 */
+    s32         minX;                   /* 0x238 */
+    s32         maxX;                   /* 0x23c */
+    s32         minY;                   /* 0x240 */
+    s32         maxY;                   /* 0x244 */
     u8          unk_248[0x4];           /* 0x248 */
     s16         unk_24c;                /* 0x24c */
     s32         unk_250;                /* 0x250 */
-    s32         unk_254;                /* 0x254 */
-    s32         unk_258;                /* 0x258 */
-    s32         unk_25c;                /* 0x25c */
+    struct window_s *freeWindows;       /* 0x254 unused windows */
+    struct window_s *newWindows;        /* 0x258 windows left for the next sheet */
+    struct window_s *windows;           /* 0x25c windows for this sheet */
     s32         unk_260;                /* 0x260 */
     s32         unk_264;                /* 0x264 */
     s32         unk_268;                /* 0x268 */
@@ -239,7 +264,8 @@ typedef struct
     s32         unk_3e0;                /* 0x3e0 */
     s32         unk_3e4;                /* 0x3e4 */
     s16         unk_3e8[3][3];          /* 0x3e8 */
-    SVECTOR     unk_3fa;                /* 0x3fa */
+    u16         unk_3fa[3];             /* 0x3fa red, green, blue */
+    u8          unk_400[4];             /* 0x400 */
     s32         unk_404;                /* 0x404 */
     u8          unk_408[0x8];           /* 0x408 */
     s32         unk_410;                /* 0x410 */
@@ -252,7 +278,7 @@ typedef struct
     s32         unk_42c;                /* 0x42c */
     s32         unk_430;                /* 0x430 */
     s32         unk_434;                /* 0x434 */
-    s32         unk_438;                /* 0x438 */
+    struct object_s *unk_438;           /* 0x438 */
     s32         unk_43c;                /* 0x43c */
     s32         unk_440;                /* 0x440 */
     s32         unk_444;                /* 0x444 number of sides shown on the HUD */

@@ -7,6 +7,12 @@
 #include "race.h"
 #include "titlebar.h"
 #include "tween.h"
+#include "chalresult.h"
+#include "course.h"
+#include "frontend.h"
+#include "raceover.h"
+#include "trackmap.h"
+#include "trackobj.h"
 
 #define MAX_PARTICLES   100
 

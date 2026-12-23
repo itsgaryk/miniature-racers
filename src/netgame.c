@@ -12,6 +12,7 @@
 #include "carctrl.h"
 #include "carphys.h"
 #include "carupdate.h"
+#include "ctrlsel.h"
 #include "music.h"
 #include "netgame.h"
 #include "racecamera.h"
@@ -364,39 +365,39 @@ void sub_424830(task_t *task)
         g_race.unk_358 = 1;
         sub_4117b0();
         g_race.unk_35c = 0;
-        g_race.unk_0.unk_6c = 1000;
+        g_race.camera.preset = 1000;
         sub_424790(task);
         sub_423000(2);
     }
     if (timer < 3)
     {
-        sub_457bc0(g_race.unk_78, 500);
+        sub_457bc0(&g_race.camera.distanceEase, 500);
         if (g_race.track == 2)
         {
-            sub_457bc0(g_race.unk_8c, 500);
+            sub_457bc0(&g_race.camera.heightEase, 500);
         }
         else
         {
-            sub_457bc0(g_race.unk_8c, 300);
+            sub_457bc0(&g_race.camera.heightEase, 300);
         }
-        sub_457bc0(g_race.unk_a0, 2048);
-        sub_457b00(&g_race.unk_0);
+        sub_457bc0(&g_race.camera.headingEase, 2048);
+        sub_457b00(&g_race.camera);
     }
     if (timer == 3)
     {
         if (g_race.track / 10 == 2)
         {
-            sub_4578d0(&g_race.unk_0, 300, 300, 1400, 70);
+            sub_4578d0(&g_race.camera, 300, 300, 1400, 70);
         }
         else
         {
-            sub_4578d0(&g_race.unk_0, 300, 250, 1400, 70);
+            sub_4578d0(&g_race.camera, 300, 250, 1400, 70);
         }
         g_471de0 = 1;
     }
     if (timer == 80)
     {
-        sub_4578d0(&g_race.unk_0, 0, 800, 0, 70);
+        sub_4578d0(&g_race.camera, 0, 800, 0, 70);
     }
     if (timer > 128)
     {
@@ -419,9 +420,9 @@ void sub_424830(task_t *task)
         if (g_game->mode == 4 && g_netActive)
         {
             message = (soundEvent_t *)g_58fcd4;
-            message->unk_5 = last;
-            message->unk_6 = 0x80;
-            message->unk_4 = 0xff;
+            message->sound = last;
+            message->volume = 0x80;
+            message->car = 0xff;
             sub_43a3f0(9);
         }
         sub_41d070(last, 0, 0, 128, 0);
@@ -483,38 +484,38 @@ void sub_424b70(task_t *task)
         }
         g_race.unk_358 = 1;
         g_race.unk_35c = 0;
-        g_race.unk_0.unk_6c = 1000;
+        g_race.camera.preset = 1000;
         sub_424790(task);
         sub_423000(2);
     }
     if (timer < 3)
     {
-        sub_457bc0(g_race.unk_78, 500);
+        sub_457bc0(&g_race.camera.distanceEase, 500);
         if (g_race.track == 2)
         {
-            sub_457bc0(g_race.unk_8c, 500);
+            sub_457bc0(&g_race.camera.heightEase, 500);
         }
         else
         {
-            sub_457bc0(g_race.unk_8c, 300);
+            sub_457bc0(&g_race.camera.heightEase, 300);
         }
-        sub_457bc0(g_race.unk_a0, 2048);
-        sub_457b00(&g_race.unk_0);
+        sub_457bc0(&g_race.camera.headingEase, 2048);
+        sub_457b00(&g_race.camera);
     }
     if (timer == 3)
     {
         if (g_race.track / 10 == 2)
         {
-            sub_4578d0(&g_race.unk_0, 300, 300, 1400, 70);
+            sub_4578d0(&g_race.camera, 300, 300, 1400, 70);
         }
         else
         {
-            sub_4578d0(&g_race.unk_0, 300, 250, 1400, 70);
+            sub_4578d0(&g_race.camera, 300, 250, 1400, 70);
         }
     }
     if (timer == 80)
     {
-        sub_4578d0(&g_race.unk_0, 0, 800, 0, 70);
+        sub_4578d0(&g_race.camera, 0, 800, 0, 70);
     }
 }
 
@@ -588,18 +589,18 @@ void sub_424ea0(task_t *task)
     soundEvent_t *message;
 
     car = &g_cars[g_race.unk_e0];
-    if (!car->unk_190 && !task->u.point.unk_14)
+    if (!car->state && !task->u.point.unk_14)
     {
         sub_457e00(0, 60);
-        sub_457be0(&g_race.unk_0, car->x / 256, car->y / 256, car->z / 256);
+        sub_457be0(&g_race.camera, car->x / 256, car->y / 256, car->z / 256);
         sub_42d000(car);
-        car->unk_21c = g_race.unk_368;
+        car->scale = g_race.unk_368;
         task->u.point.unk_14 = 1;
         sub_40da10(car);
     }
     if (--task->u.point.timer == 190)
     {
-        if (g_cars[g_race.unk_e0].unk_190)
+        if (g_cars[g_race.unk_e0].state)
         {
             task->u.point.timer = 191;
         }
@@ -614,7 +615,7 @@ void sub_424ea0(task_t *task)
         for (i = 0; i < g_race.carCount; i++)
         {
             car = &g_cars[i];
-            if (!car->unk_154 && (car->unk_190 || car->unk_a8))
+            if (!car->unk_154 && (car->state || car->unk_a8))
             {
                 busy = 1;
             }
@@ -635,9 +636,9 @@ void sub_424ea0(task_t *task)
                     if (g_game->mode == 4 && g_netActive)
                     {
                         message = (soundEvent_t *)g_58fcd4;
-                        message->unk_5 = 40;
-                        message->unk_6 = 0x80;
-                        message->unk_4 = car->index;
+                        message->sound = 40;
+                        message->volume = 0x80;
+                        message->car = car->index;
                         sub_43a3f0(9);
                     }
                 }
@@ -660,7 +661,7 @@ void sub_424ea0(task_t *task)
         {
             sub_424dc0(&tile, 117);
             progress = 117;
-            lap = task->u.point.car->unk_16e;
+            lap = task->u.point.car->lap;
             /* BUG: this loses the task that is running, so the timer tests below read another
                member of the mover's task. */
             task = sub_424810(TASK_10);
@@ -670,7 +671,7 @@ void sub_424ea0(task_t *task)
         {
             tile = task->u.point.car->lastTile;
             progress = tile.road->progress;
-            lap = task->u.point.car->unk_170;
+            lap = task->u.point.car->respawnLap;
         }
         for (i = 0; i < g_race.carCount; i++)
         {
@@ -680,42 +681,42 @@ void sub_424ea0(task_t *task)
                 sub_412850(car, &tile, g_473518[(g_race.unk_364 + i) % alive & 7],
                            g_473528[(g_race.unk_364 + i) % alive & 7]);
                 sub_444d40(car);
-                sub_412300(car, car->unk_1f8);
+                sub_412300(car, car->surface);
                 sub_40da10(car);
-                car->unk_21c = g_race.unk_368;
-                scale.vx = car->unk_21c;
-                scale.vy = car->unk_21c;
-                scale.vz = car->unk_21c;
+                car->scale = g_race.unk_368;
+                scale.vx = car->scale;
+                scale.vy = car->scale;
+                scale.vz = car->scale;
                 sub_44a7c0(&g_4734f8, &car->matrix);
-                sub_449870(&car->matrix, &scale);
+                ScaleMatrix(&car->matrix, &scale);
                 car->unk_92 = 0;
                 car->unk_14c = 0;
                 car->unk_224 = 0;
                 car->unk_150 = 0;
-                car->unk_24a = g_46de58[car->model];
+                car->engineVolume = g_46de58[car->model];
                 car->lastTile = tile;
-                car->unk_172 = progress;
+                car->progress = progress;
                 car->unk_176 = progress;
-                car->unk_16e = lap;
-                car->unk_16c = -1;
+                car->lap = lap;
+                car->checkpoint = -1;
             }
         }
         if (g_game->mode != 4 || car->index == g_592df8)
         {
             sub_41fcd0(lap);
         }
-        if (sub_40dfe0(g_race.unk_0.targetX - g_cars[0].world.vx,
-                       g_race.unk_0.targetY - g_cars[0].world.vy,
-                       g_race.unk_0.targetZ - g_cars[0].world.vz) < 100000)
+        if (sub_40dfe0(g_race.camera.targetX - g_cars[0].world.vx,
+                       g_race.camera.targetY - g_cars[0].world.vy,
+                       g_race.camera.targetZ - g_cars[0].world.vz) < 100000)
         {
             g_race.unk_1b4 = 1;
             sub_457e00(1, 30);
         }
         else
         {
-            g_race.unk_0.unk_5c = 1;
-            g_race.unk_0.unk_6c = 1000;
-            sub_4579a0(&g_race.unk_0, g_4d10b2.vy, g_4d10b2.vz, g_4d10b2.vx);
+            g_race.camera.unk_5c = 1;
+            g_race.camera.preset = 1000;
+            sub_4579a0(&g_race.camera, g_4d10b2.vy, g_4d10b2.vz, g_4d10b2.vx);
         }
         g_race.unk_e0 = -1;
         g_race.unk_150 = alive;
@@ -740,7 +741,7 @@ void sub_424ea0(task_t *task)
             if (!car->unk_150 && !car->unk_154)
             {
                 car->speed = 0;
-                car->unk_84 = 0;
+                car->groundSpeed = 0;
                 car->velocity.vx = 0;
                 car->velocity.vy = 0;
                 car->velocity.vz = 0;
@@ -827,34 +828,34 @@ s32 sub_425420(s16 *leader, s16 *loser, s32 a3)
         car = &g_cars[i];
         if (!car->unk_150 && !car->unk_154 && car->unk_c0)
         {
-            if ((car->unk_a4 || car->unk_a8) && a3)
+            if ((car->falling || car->unk_a8) && a3)
             {
-                progress = car->unk_16e - 1000;
+                progress = car->lap - 1000;
             }
             else if (g_race.unk_440 == 1 && g_4f7210[car->index].active)
             {
-                progress = car->unk_16e + 1000;
+                progress = car->lap + 1000;
             }
             else
             {
-                progress = car->unk_16e;
+                progress = car->lap;
             }
             if (progress < lowest ||
                 (progress == lowest &&
-                 (lowestTie > car->unk_172 ||
-                  (lowestTie == car->unk_172 && !sub_412830(car, &g_cars[*loser])))))
+                 (lowestTie > car->progress ||
+                  (lowestTie == car->progress && !sub_412830(car, &g_cars[*loser])))))
             {
                 lowest = progress;
-                lowestTie = car->unk_172;
+                lowestTie = car->progress;
                 *loser = i;
             }
             if (progress > highest ||
                 (progress == highest &&
-                 (highestTie < car->unk_172 ||
-                  (highestTie == car->unk_172 && sub_412830(car, &g_cars[*leader])))))
+                 (highestTie < car->progress ||
+                  (highestTie == car->progress && sub_412830(car, &g_cars[*leader])))))
             {
                 highest = progress;
-                highestTie = car->unk_172;
+                highestTie = car->progress;
                 *leader = i;
             }
         }
@@ -924,22 +925,22 @@ void sub_425690(void)
                 car = &g_cars[i];
                 if (!car->unk_150 && !car->unk_154)
                 {
-                    car->unk_78.vx = 0;
-                    car->unk_78.vy = 0;
-                    sub_4495b0(&car->unk_78, &car->matrix);
-                    scale.vx = car->unk_21c;
-                    scale.vy = car->unk_21c;
-                    scale.vz = car->unk_21c;
-                    sub_449870(&car->matrix, &scale);
-                    car->unk_24a = 0;
+                    car->lean.vx = 0;
+                    car->lean.vy = 0;
+                    RotMatrix(&car->lean, &car->matrix);
+                    scale.vx = car->scale;
+                    scale.vy = car->scale;
+                    scale.vz = car->scale;
+                    ScaleMatrix(&car->matrix, &scale);
+                    car->engineVolume = 0;
                     sub_42f720(car);
                     sub_410870(car);
                     car->speed = 0;
-                    car->unk_84 = 0;
+                    car->groundSpeed = 0;
                     car->velocity.vx = 0;
                     car->velocity.vy = 0;
                     car->velocity.vz = 0;
-                    car->unk_a4 = 0;
+                    car->falling = 0;
                     car->unk_92 = 0;
                 }
             }
@@ -947,9 +948,9 @@ void sub_425690(void)
             if (g_game->mode == 4 && g_netActive)
             {
                 message = (soundEvent_t *)g_58fcd4;
-                message->unk_5 = 2;
-                message->unk_6 = 0x80;
-                message->unk_4 = 0xff;
+                message->sound = 2;
+                message->volume = 0x80;
+                message->car = 0xff;
                 sub_43a3f0(9);
             }
         }
@@ -1058,7 +1059,7 @@ void sub_425a80(s32 player)
     sub_43d250(car, 2, 0x2f);
     g_cars[player].unk_14c = 1;
     g_cars[player].unk_150 = 1;
-    g_cars[player].unk_24a = 0;
+    g_cars[player].engineVolume = 0;
     sub_42f720(car);
     sub_410870(car);
     sub_42d000(car);
@@ -1295,8 +1296,8 @@ void sub_425f00(void)
             side = order[i];
             g_game->players[side * 2].unk_8 = place;
             g_game->players[side * 2 + 1].unk_8 = place;
-            g_cars[side * 2].unk_278 = place;
-            g_cars[side * 2 + 1].unk_278 = place;
+            g_cars[side * 2].place = place;
+            g_cars[side * 2 + 1].place = place;
             last = current;
         }
     }
@@ -1313,7 +1314,7 @@ void sub_425f00(void)
             }
             side = order[i];
             g_game->players[side].unk_8 = place;
-            g_cars[side].unk_278 = place;
+            g_cars[side].place = place;
             last = current;
         }
     }
@@ -1364,18 +1365,18 @@ void sub_426150(task_t *task)
     else
     {
         car = &g_cars[g_race.unk_e0];
-        if (!car->unk_190 && !task->u.finish.followed && task->u.finish.follow == 1)
+        if (!car->state && !task->u.finish.followed && task->u.finish.follow == 1)
         {
             sub_457e00(0, 60);
-            sub_457be0(&g_race.unk_0, car->x / 256, car->y / 256, car->z / 256);
+            sub_457be0(&g_race.camera, car->x / 256, car->y / 256, car->z / 256);
             sub_42d000(car);
-            car->unk_21c = g_race.unk_368;
+            car->scale = g_race.unk_368;
             task->u.finish.followed = 1;
             sub_40da10(car);
         }
         if (--task->u.finish.timer == 190)
         {
-            if (g_cars[g_race.unk_e0].unk_190)
+            if (g_cars[g_race.unk_e0].state)
             {
                 task->u.finish.timer = 191;
             }
@@ -1383,15 +1384,15 @@ void sub_426150(task_t *task)
             {
                 for (i = 0; i < g_race.carCount; i++)
                 {
-                    if (g_cars[i].unk_278 == 1)
+                    if (g_cars[i].place == 1)
                     {
                         sub_43e270(&g_cars[i]);
                         break;
                     }
                 }
             }
-            else if (((g_cars[g_race.unk_e0].unk_278 == 1 || g_race.unk_e4 == 1) && !g_race.unk_e8) ||
-                       (g_race.unk_e8 && sub_43cc70() > g_cars[0].unk_274))
+            else if (((g_cars[g_race.unk_e0].place == 1 || g_race.unk_e4 == 1) && !g_race.unk_e8) ||
+                       (g_race.unk_e8 && sub_43cc70() > g_cars[0].finishTime))
             {
                 sub_43e270(&g_cars[g_race.unk_e0]);
                 sub_427930();
@@ -1405,7 +1406,7 @@ void sub_426150(task_t *task)
             }
         }
     }
-    g_race.unk_0.unk_64 -= 20;
+    g_race.camera.heading -= 20;
     if (task->u.finish.timer == -1000)
     {
         sub_424790(task);
@@ -1424,8 +1425,8 @@ void sub_426350(s32 follow)
     task->u.finish.timer = 250;
     task->u.finish.followed = 0;
     task->u.finish.follow = follow;
-    sub_4578d0(&g_race.unk_0, 400, 400, 512, 70);
-    g_race.unk_0.unk_60 = 1;
+    sub_4578d0(&g_race.camera, 400, 400, 512, 70);
+    g_race.camera.unk_60 = 1;
     if (g_game->mode != 4 || g_netActive)
     {
         car = &g_cars[g_race.unk_e0];
@@ -1925,9 +1926,9 @@ void sub_426e60(task_t *task)
         sub_4132b0(car);
     }
     sprite = task->u.spin.sprite;
-    sprite->unk_58.vx = car->world.vx;
-    sprite->unk_58.vy = car->world.vy;
-    sprite->unk_58.vz = car->world.vz;
+    sprite->position.vx = car->world.vx;
+    sprite->position.vy = car->world.vy;
+    sprite->position.vz = car->world.vz;
     if (++task->u.spin.frame == 16)
     {
         task->u.spin.frame = 0;

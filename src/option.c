@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "option.h"
+#include "winner.h"
 #include "directx.h"
 #include "netgame.h"
 #include "panel.h"
@@ -67,14 +68,14 @@ sprite_t *sub_4088b0(u16 index, s16 width, s16 height)
         sprite->vertices[3].vy = height;
         sprite->vertices[3].vz = 0;
 
-        sprite->unk_58.vx = g_46cb18.vx;
-        sprite->unk_58.vy = g_46cb18.vy;
-        sprite->unk_58.vz = g_46cb18.vz;
-        sprite->unk_60.vx = g_46cb10.vx;
-        sprite->unk_60.vy = g_46cb10.vy;
-        sprite->unk_60.vz = g_46cb10.vz;
+        sprite->position.vx = g_46cb18.vx;
+        sprite->position.vy = g_46cb18.vy;
+        sprite->position.vz = g_46cb18.vz;
+        sprite->rotation.vx = g_46cb10.vx;
+        sprite->rotation.vy = g_46cb10.vy;
+        sprite->rotation.vz = g_46cb10.vz;
         sprite->unk_6c = 0;
-        sprite->unk_6e = 0;
+        sprite->visible = 0;
         sprite->unk_94 = 0;
     }
     sub_408e40(sprite, &g_46cb24);
@@ -108,7 +109,7 @@ void sub_408a30(MATRIX *view)
         }
         else
         {
-            if (sprite->unk_6e)
+            if (sprite->visible)
             {
                 sub_408b20(sprite, view);
             }
@@ -149,11 +150,11 @@ void sub_408b20(sprite_t *sprite, MATRIX *view)
 
     if (sprite->unk_6c == 0)
     {
-        sub_4495b0(&sprite->unk_60, &local);
-        sub_449cd0(view, &local, &screen);
-        pos.vx = view->t[0] + sprite->unk_58.vx;
-        pos.vy = sprite->unk_58.vy + view->t[1];
-        pos.vz = sprite->unk_58.vz + view->t[2];
+        RotMatrix(&sprite->rotation, &local);
+        MulMatrix0(view, &local, &screen);
+        pos.vx = view->t[0] + sprite->position.vx;
+        pos.vy = sprite->position.vy + view->t[1];
+        pos.vz = sprite->position.vz + view->t[2];
         SetTransMatrix(&g_4734f8);
         SetRotMatrix(view);
         sub_4491c0(&pos, &g_5445a0, (VECTOR *)screen.t);
@@ -162,11 +163,11 @@ void sub_408b20(sprite_t *sprite, MATRIX *view)
     }
     else
     {
-        sub_4495b0(&sprite->unk_60, &local);
-        sub_449cd0(view, &local, &screen);
-        pos.vx = view->t[0] + sprite->unk_58.vx;
-        pos.vy = sprite->unk_58.vy + view->t[1];
-        pos.vz = sprite->unk_58.vz + view->t[2];
+        RotMatrix(&sprite->rotation, &local);
+        MulMatrix0(view, &local, &screen);
+        pos.vx = view->t[0] + sprite->position.vx;
+        pos.vy = sprite->position.vy + view->t[1];
+        pos.vz = sprite->position.vz + view->t[2];
         SetTransMatrix(&g_4734f8);
         SetRotMatrix(view);
         sub_4491c0(&pos, &g_5445a0, (VECTOR *)screen.t);
@@ -196,9 +197,9 @@ void sub_408ca0(sprite_t *sprite, VECTOR *pos)
 {
     if (sprite)
     {
-        sprite->unk_58.vx = pos->vx;
-        sprite->unk_58.vy = pos->vy;
-        sprite->unk_58.vz = pos->vz;
+        sprite->position.vx = pos->vx;
+        sprite->position.vy = pos->vy;
+        sprite->position.vz = pos->vz;
     }
 }
 
@@ -640,7 +641,7 @@ char *sub_4097e0(s32 player)
     }
     if (g_game->mode == 4)
     {
-        return g_592b55[player].name;
+        return g_592b3e.entry[player].name;
     }
     if (g_game->players[player].unk_9 < g_game->playerCount)
     {
@@ -658,7 +659,7 @@ s8 sub_409870(s32 player)
     }
     if (g_game->mode == 4)
     {
-        return g_592b55[player].character;
+        return g_592b3e.entry[player].character;
     }
     if (g_game->players[player].unk_9 < g_game->playerCount)
     {
@@ -687,15 +688,15 @@ void sub_4098f0(void)
     }
     else if (g_game->mode == 4)
     {
-        for (i = 0; i < g_592b3e; i++)
+        for (i = 0; i < g_592b3e.count; i++)
         {
-            if (g_592b55[i].character == -1)
+            if (g_592b3e.entry[i].character == -1)
             {
                 g_game->players[i].controller = 8;
             }
             else
             {
-                g_game->players[i].controller = g_592b55[i].character;
+                g_game->players[i].controller = g_592b3e.entry[i].character;
             }
             g_game->players[i].character = i;
             g_game->players[0].team = 0;

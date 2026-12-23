@@ -51,8 +51,6 @@ void sub_45f420(void);
 void sub_45f4d0(void);
 
 /* Functions of other units, to move to their owners' headers */
-void sub_457e20(int a, int b, int c, int d, int e);
-void sub_4579a0(camera_t *camera, s16 b, s16 c, s16 d);
 
 extern s16 g_474d00[];              /* first command of each script */
 extern scriptCommand_t g_4746e8[];

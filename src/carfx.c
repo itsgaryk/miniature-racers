@@ -23,7 +23,7 @@
 // FUNCTION: 0x0043cd20
 void sub_43cd20(car_t *car)
 {
-    switch (car->unk_190)
+    switch (car->state)
     {
     case 1:
         sub_43d820(car);
@@ -53,7 +53,7 @@ void sub_43cd80(car_t *car)
     if (--car->effect.sink.timer > 2)
     {
         car->effect.sink.size += (150 - car->effect.sink.size) / 10;
-        car->effect.sink.sprite->unk_58.vz -= 8;
+        car->effect.sink.sprite->position.vz -= 8;
         sub_408e80(car->effect.sink.sprite, car->effect.sink.size, car->effect.sink.size);
     }
     else if (car->effect.sink.timer == 2)
@@ -85,11 +85,11 @@ void sub_43cd80(car_t *car)
                 sub_412340(car);
                 if (g_race.unk_e0 == car->index)
                 {
-                    g_race.unk_0.unk_5c = 1;
-                    g_race.unk_0.unk_6c = 1000;
+                    g_race.camera.unk_5c = 1;
+                    g_race.camera.preset = 1000;
                     sub_4118e0(&car->world, &car->ground);
-                    g_race.unk_0.started = 0;
-                    sub_457be0(&g_race.unk_0, car->x / 256, car->y / 256, car->z / 256);
+                    g_race.camera.started = 0;
+                    sub_457be0(&g_race.camera, car->x / 256, car->y / 256, car->z / 256);
                 }
                 else if (car->index < g_race.unk_158)
                 {
@@ -112,7 +112,7 @@ void sub_43cd80(car_t *car)
             car->unk_148 = 1;
             car->unk_a8 = 0;
         }
-        car->unk_190 = CARFX_NONE;
+        car->state = CARFX_NONE;
     }
 }
 
@@ -149,7 +149,7 @@ void sub_43cf70(void)
             sub_444d40(car);
             if (lead == -1)
             {
-                lead = car->unk_1f8;
+                lead = car->surface;
             }
             sub_412300(car, lead);
             if (first)
@@ -162,10 +162,10 @@ void sub_43cf70(void)
                 car->effect.sink.timer = 1;
             }
             car->lastTile = g_cars[leader].lastTile;
-            car->unk_172 = car->lastTile.road->progress;
-            car->unk_16e = g_cars[leader].unk_16e;
+            car->progress = car->lastTile.road->progress;
+            car->lap = g_cars[leader].lap;
             slot++;
-            car->unk_16c = -1;
+            car->checkpoint = -1;
             car->unk_160 = 0;
         }
     }
@@ -195,8 +195,8 @@ s32 sub_43d130(car_t *car)
     for (i = 0; i < g_race.unk_158; i++)
     {
         other = &g_cars[i];
-        if (!other->unk_150 && !other->unk_154 && !other->unk_a4
-            && other->unk_190 != CARFX_SINK)
+        if (!other->unk_150 && !other->unk_154 && !other->falling
+            && other->state != CARFX_SINK)
         {
             all = 0;
         }
@@ -247,7 +247,7 @@ void sub_43d250(car_t *car, s16 kind, s16 sound)
 
     if (!car->unk_a8 && !car->unk_148 && g_race.unk_358)
     {
-        if (car->unk_190)
+        if (car->state)
         {
             sub_43cd20(car);
         }
@@ -258,12 +258,12 @@ void sub_43d250(car_t *car, s16 kind, s16 sound)
         }
         car->unk_a8 = 1;
         car->effect.sink.sprite = 0;
-        car->unk_190 = CARFX_SINK;
-        car->unk_24a = 0;
+        car->state = CARFX_SINK;
+        car->engineVolume = 0;
         car->unk_224 = 0;
         car->effect.sink.timer = 1;
         car->effect.sink.size = 40;
-        if (car->unk_1f8 == 6)
+        if (car->surface == 6)
         {
             sub_44c560(&car->world, (s16)(car->velocity.vz / 2) + 1800);
             msgKind = 1;
@@ -341,7 +341,7 @@ void sub_43d4e0(car_t *car)
                 car->effect.parts[i] = 0;
             }
         }
-        car->unk_190 = CARFX_NONE;
+        car->state = CARFX_NONE;
         car->unk_a8 = 0;
         car->speed = 0;
         sub_40da20(car);
@@ -364,9 +364,9 @@ void sub_43d4e0(car_t *car)
     }
     if (++car->unk_1ea == 53)
     {
-        car->unk_24a = g_46de58[car->model];
+        car->engineVolume = g_46de58[car->model];
         car->unk_a8 = 0;
-        car->unk_190 = CARFX_NONE;
+        car->state = CARFX_NONE;
         car->speed = 0;
         car->velocity.vx = 0;
         car->velocity.vy = 0;
@@ -413,7 +413,7 @@ void sub_43d4e0(car_t *car)
 // FUNCTION: 0x0043d6e0
 void sub_43d6e0(car_t *car)
 {
-    car->unk_190 = CARFX_BURST;
+    car->state = CARFX_BURST;
     car->unk_1ec = 0;
     car->unk_1ea = 0;
     car->unk_1e8 = 0;

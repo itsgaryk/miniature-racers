@@ -3,13 +3,15 @@
 #ifndef STATS_H
 #define STATS_H
 
+#include "car.h"
 #include "game.h"
 #include "menu.h"
 
 typedef struct trackInfo_t
 {
     char *name;
-    s32 unk_4[4];
+    char *subtitle;
+    s32 unk_8[3];
 } trackInfo_t; /* 0x14 */
 
 extern trackInfo_t g_46c5e0[];
@@ -30,5 +32,9 @@ s32 sub_42c230(void);
 void sub_42c620(void);
 void sub_42ca20(s32 time, u8 track, u8 laps, s32 testDrive, u8 value, char *out);
 void sub_42cb40(record_t *record, char *out);
+
+void sub_42cc50(car_t *car);
+void sub_42cce0(car_t *car);
+void sub_42ce30(car_t *car);
 
 #endif

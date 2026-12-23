@@ -11,6 +11,7 @@
 #include "race.h"
 #include "sound.h"
 #include "video.h"
+#include "frontend.h"
 
 // FUNCTION: 0x00458430
 void sub_458430(s32 phrase)
@@ -527,7 +528,7 @@ u8 sub_4590a0(s16 rule, carReport_t *report)
         s32 angle = (0x800 - report->rotation.vz) % 0x1000;
 
         if (g_4732c0 > g_543ad0 + 35 && report->unk_0 != 0x32 &&
-            sub_4295b0(angle) * report->speed / 0x1000 > 850)
+            Cos(angle) * report->speed / 0x1000 > 850)
         {
             g_4732c4 = 13;
             sub_458430(g_4732c4);
@@ -548,7 +549,7 @@ u8 sub_4590a0(s16 rule, carReport_t *report)
         }
         sub_458430(g_4732c4);
         g_4732d0 = 1;
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         fired = 1;
         report->unk_30 = 332;
         sub_458650(8);
@@ -572,7 +573,7 @@ u8 sub_4590a0(s16 rule, carReport_t *report)
     if (rule == 7 && g_4732c0 > g_543ad0 + 35 && report->unk_0 == 0x32 && g_4732cc)
     {
         g_4732c4 = sub_409b00() % 3 + 18;
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         fired = 1;
         report->unk_30 = 332;
         sub_458430(g_4732c4);
@@ -584,7 +585,7 @@ u8 sub_4590a0(s16 rule, carReport_t *report)
     if (rule == 8 && g_4732c0 > g_543ad0 + 35)
     {
         sub_4112c0();
-        report->car->unk_158 = 0;
+        report->car->finished = 0;
         report->unk_30 = 0xffff;
         sub_41f170();
         g_race.unk_45c = 1;
@@ -618,7 +619,7 @@ u8 sub_4590a0(s16 rule, carReport_t *report)
         g_4732c4 = 7;
         sub_458430(g_4732c4);
         fired = 1;
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         report->unk_30 = 332;
         sub_458650(8);
         g_4732c8 = 0;
@@ -628,7 +629,7 @@ u8 sub_4590a0(s16 rule, carReport_t *report)
     {
         g_4732c4 = sub_409b00() % 3 + 21;
         sub_458430(g_4732c4);
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         fired = 1;
         report->unk_30 = 332;
         sub_458650(8);
@@ -642,7 +643,7 @@ u8 sub_4590a0(s16 rule, carReport_t *report)
         g_4732c4 = 17;
         sub_458430(g_4732c4);
         fired = 1;
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         report->unk_30 = 332;
         sub_458650(12);
         sub_4586a0(24);
@@ -710,7 +711,7 @@ u8 sub_4590a0(s16 rule, carReport_t *report)
         g_4732c4 = sub_409b00() % 4 + 9;
         sub_458430(g_4732c4);
         sub_458650(8);
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         fired = 1;
         report->unk_30 = 332;
         g_4732c0 = 0;
@@ -734,7 +735,7 @@ u8 sub_4590a0(s16 rule, carReport_t *report)
     {
         g_race.unk_458 = 0;
         g_race.unk_45c = 0;
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         fired = 1;
         report->unk_30 = 332;
         sub_41d350(g_543acc, 0);
@@ -756,7 +757,7 @@ u8 sub_4590a0(s16 rule, carReport_t *report)
         sub_41d350(g_543acc, 0);
         g_race.unk_458 = 0;
         g_race.unk_45c = 0;
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         report->unk_30 = 332;
     }
     if (rule == 29 && g_race.unk_464 > 1200)
@@ -817,7 +818,7 @@ u8 sub_459b40(s16 rule, carReport_t *report)
     }
     if (rule == 2 && report->unk_0 == 0x32)
     {
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         fired = 1;
         report->unk_30 = 332;
         g_race.unk_458 = 0;
@@ -933,7 +934,7 @@ u8 sub_459b40(s16 rule, carReport_t *report)
         sub_458650(4);
         sub_458650(8);
         fired = 1;
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         report->unk_30 = 332;
         g_4732c0 = 0;
         g_race.unk_458 = 0;
@@ -970,7 +971,7 @@ u8 sub_459b40(s16 rule, carReport_t *report)
     if (rule == 13 && g_4732c0 > g_543ad0 + 35)
     {
         sub_458650(2);
-        report->car->unk_158 = 0;
+        report->car->finished = 0;
         report->unk_30 = 0xffff;
         sub_41f170();
         g_race.unk_458 = 1;
@@ -1074,7 +1075,7 @@ u8 sub_459b40(s16 rule, carReport_t *report)
         sub_41d350(g_543acc, 0);
         g_race.unk_458 = 0;
         g_race.unk_45c = 0;
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         report->unk_30 = 332;
     }
     if (rule == 29 && g_race.unk_464 > 1200)
@@ -1224,7 +1225,7 @@ u8 sub_45a4a0(s16 rule, carReport_t *report)
         g_4732dc = 0;
         g_4732c8 = 0;
         g_4732cc = 0;
-        if (!report->car->unk_158)
+        if (!report->car->finished)
         {
             g_543ad0 = 200;
         }
@@ -1238,7 +1239,7 @@ u8 sub_45a4a0(s16 rule, carReport_t *report)
         sub_458430(g_4732c4);
         sub_458650(14);
         report->unk_30 = 332;
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         fired = 1;
         g_race.unk_458 = 0;
         g_race.unk_45c = 0;
@@ -1407,7 +1408,7 @@ u8 sub_45ac80(s16 rule, carReport_t *report)
         g_race.unk_458 = 1;
         g_race.unk_45c = 1;
         report->unk_30 = 0xffff;
-        report->car->unk_158 = 0;
+        report->car->finished = 0;
         g_4732d8 = 0;
     }
     if (rule == 2 && report->unk_28 && g_4732c0 > g_543ad0)
@@ -1529,7 +1530,7 @@ u8 sub_45ac80(s16 rule, carReport_t *report)
         fired = 1;
         g_4732c0 = 0;
         g_4732cc = 0;
-        if (!report->car->unk_158)
+        if (!report->car->finished)
         {
             g_543ad0 = 200;
         }
@@ -1540,7 +1541,7 @@ u8 sub_45ac80(s16 rule, carReport_t *report)
         sub_458430(g_4732c4);
         sub_458650(21);
         report->unk_30 = 332;
-        report->car->unk_158 = 1;
+        report->car->finished = 1;
         fired = 1;
         g_race.unk_458 = 0;
         g_race.unk_45c = 0;
@@ -1555,7 +1556,7 @@ u8 sub_45ac80(s16 rule, carReport_t *report)
     if (rule == 22 && g_4732c0 > g_543ad0 + 35)
     {
         report->unk_30 = 0xffff;
-        report->car->unk_158 = 0;
+        report->car->finished = 0;
         fired = 1;
     }
     if (rule == 23 && g_4732c0 > g_543ad0 + 35)
@@ -1645,7 +1646,7 @@ u8 sub_45ac80(s16 rule, carReport_t *report)
         fired = 0;
         g_4732c0 = 0;
     }
-    if (rule == 31 && report->car->unk_258 && report->unk_0 == 0 && g_4732c0 > g_543ad0)
+    if (rule == 31 && report->car->skidPlaying && report->unk_0 == 0 && g_4732c0 > g_543ad0)
     {
         if (sub_409b00() % 3 == 0)
         {
@@ -1656,7 +1657,7 @@ u8 sub_45ac80(s16 rule, carReport_t *report)
         sub_458650(32);
         fired = 1;
     }
-    if (rule == 32 && !report->car->unk_258)
+    if (rule == 32 && !report->car->skidPlaying)
     {
         sub_458650(31);
         fired = 1;

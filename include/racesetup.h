@@ -4,16 +4,10 @@
 #define RACESETUP_H
 
 #include "netgame.h"
+#include "carupdate.h"
 #include "task.h"
 
-/* Where sub_4274e0 puts a puff of smoke: behind both wheels, probably */
-typedef struct
-{
-    VECTOR      pos;                /* 0x00 */
-    s32         angle;              /* 0x0c */
-    s16         slot;               /* 0x10 index into g_516850 */
-} smokeSpawn_t;
-
+extern task_t *g_516850[8];             /* TASK_MAGNET by magnet_t.number */
 extern SVECTOR g_46eb50;                /* rotation and colour of new sprites */
 extern color_t g_46eb58;
 extern SVECTOR g_46eb60;
@@ -21,11 +15,6 @@ extern color_t g_46eb68;
 extern SVECTOR g_46eb80;
 extern color_t g_46eb88;
 extern s8 g_46eb8c;                     /* counts 0 to 28 */
-extern s16 g_4d10b2;
-extern s16 g_4d10b4;
-extern s16 g_4d10b6;
-extern task_t *g_516850[8];             /* TASK_SMOKE by slot */
-extern s32 g_516878;
 extern s32 g_590e20;                    /* frame of the animated texture, 0 to 15 */
 extern s32 g_590e28;                    /* its image */
 
@@ -44,7 +33,7 @@ void sub_4273b0(s32 step, s32 frames);
 void sub_4273f0(task_t *task);
 void sub_427430(car_t *car);
 void sub_427450(task_t *task);
-task_t *sub_4274e0(smokeSpawn_t *spawn);
+task_t *sub_4274e0(magnet_t *magnet);
 void sub_427640(task_t *task);
 void sub_427670(car_t *car);
 void sub_4276a0(task_t *task);
@@ -72,6 +61,7 @@ void sub_427c80(s16 r, s16 g, s32 b);
 void sub_427ca0(s16 r, s16 g, s32 b);
 void sub_427cc0(s16 r, s16 g, s32 b);
 void sub_427ce0(s32 r, s32 g, s32 b);
+void sub_427d00(s32 track);
 void sub_429010(s32 track);
 void sub_429300(s32 track);
 

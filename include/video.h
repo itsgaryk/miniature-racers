@@ -67,22 +67,24 @@ typedef struct
     u32         offsets[1];         /* 0x1c per frame, byte offset of the pixels from here */
 } faceAnim_t;
 
-typedef struct
-{
-    u8          unk_0[8];
-} faceImage_t;                      /* 0x8 */
-
 /* A character portrait on screen. Entry 0 is unused. */
 typedef struct
 {
-    u8          unk_0[8];           /* 0x00 */
+    s32         mapX;               /* 0x00 on the name entry map, 256 = one pixel */
+    s32         mapY;               /* 0x04 */
     s32         visible;            /* 0x08 */
     s32         unk_c;              /* 0x0c */
-    u8          unk_10[8];          /* 0x10 */
+    s32         isLetter;           /* 0x10 */
+    s32         unk_14;             /* 0x14 */
     s32         x;                  /* 0x18 */
     s32         y;                  /* 0x1c */
-    u8          unk_20[0x24];       /* 0x20 */
-    faceImage_t *image;             /* 0x44 */
+    s32         unk_20;             /* 0x20 */
+    s32         unk_24;             /* 0x24 */
+    u8          unk_28[0x10];       /* 0x28 */
+    image_t     *unk_38;            /* 0x38 */
+    image_t     *unk_3c;            /* 0x3c */
+    image_t     *unk_40;            /* 0x40 */
+    image_t *image;             /* 0x44 */
     u16         baseImage;          /* 0x48 */
     u16         expression;         /* 0x4a */
     s32         mood;               /* 0x4c */
@@ -146,7 +148,7 @@ int sub_45d060(void *directSound);
 void sub_45d090(void);
 
 /* Functions of other units, to move to their owners' headers */
-void sub_4133f0(char *tunePath, char *streamPath);
+s32 sub_4133f0(char *tunePath, char *streamPath);
 void sub_443170(s32 page);
 int sub_444710(void);
 u16 sub_445cc0(u8 character);
@@ -175,7 +177,7 @@ extern s32 g_4cd878;                /* the phrase has reached its last frame */
 extern s32 g_4cd87c;                /* frame to stop at */
 extern u8 g_4cd880[256];            /* texture pages to upload again */
 extern portrait_t g_4d5340[];
-extern faceImage_t *g_5171a0;
+extern image_t *g_5171a0;
 extern textBox_t g_video_5176b8;
 extern panel_t g_video_5176dc;
 extern panel_t g_video_51771c;
@@ -186,7 +188,6 @@ extern u16 g_video_5177de;                /* choice on the network screen */
 extern u8 g_video_5177e0[];
 extern faceAnim_t **g_519238;
 extern faceAnim_t **g_51923c;
-extern entrant_t g_519258[];
 extern u16 g_519234;                /* current entrant */
 extern u16 g_519b08;                /* number of entrants */
 extern faceAnim_t *g_594100[];

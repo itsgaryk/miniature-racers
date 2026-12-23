@@ -6,6 +6,7 @@
 #include "loader.h"
 #include "music.h"
 #include "overlay.h"
+#include "trackcol.h"
 
 // FUNCTION: 0x00426f30
 void sub_426f30(car_t *car)
@@ -41,9 +42,9 @@ void sub_426fb0(task_t *task)
         sub_44e320(&car->world, car);
     }
     sprite = task->u.spin.sprite;
-    sprite->unk_58.vx = car->world.vx;
-    sprite->unk_58.vy = car->world.vy;
-    sprite->unk_58.vz = car->world.vz;
+    sprite->position.vx = car->world.vx;
+    sprite->position.vy = car->world.vy;
+    sprite->position.vz = car->world.vz;
     if (timer < 15)
     {
         level = timer * 12;
@@ -54,7 +55,7 @@ void sub_426fb0(task_t *task)
     }
     SET_RGB(color, level, level >> 1, level >> 1);
     sub_408e40(sprite, &color);
-    sprite->unk_60.vz += 200;
+    sprite->rotation.vz += 200;
     sprite->unk_96 = -50;
     if (timer == 30)
     {
@@ -89,7 +90,7 @@ void sub_4270c0(void)
         for (i = 0; i < g_race.carCount; i++)
         {
             car = &g_cars[i];
-            if (!car->unk_150 && !car->unk_158)
+            if (!car->unk_150 && !car->finished)
             {
                 sub_427060(car);
             }
@@ -167,7 +168,7 @@ void sub_427210(task_t *task)
         if (g_4f7210[i].effect)
         {
             g_4f7210[i].effect->velocity.vz = -12000;
-            g_4f7210[i].effect->u.drop.sprite->unk_6e = 1;
+            g_4f7210[i].effect->u.drop.sprite->visible = 1;
             i++;
         }
         if (i == g_race.carCount || g_race.unk_e4 != 1)
@@ -199,7 +200,7 @@ void sub_4272b0(void)
 void sub_4272d0(task_t *task)
 {
     task->u.clock.time += 32;
-    if (g_race.unk_0.targetX < 12000)
+    if (g_race.camera.targetX < 12000)
     {
         if (g_race.unk_43c)
         {
@@ -212,7 +213,7 @@ void sub_4272d0(task_t *task)
         sub_45e3d0();
         sub_427a30();
         g_race.unk_1bc = 1;
-        sub_4577a0(&g_race.unk_0, 0);
+        sub_4577a0(&g_race.camera, 0);
     }
 }
 
@@ -279,10 +280,10 @@ void sub_4273f0(task_t *task)
 
     car = task->u.speedUp.car;
     car->unk_94 = 1;
-    car->unk_21c += 100;
-    if (g_race.unk_368 < car->unk_21c)
+    car->scale += 100;
+    if (g_race.unk_368 < car->scale)
     {
-        car->unk_21c = g_race.unk_368;
+        car->scale = g_race.unk_368;
         sub_424790(task);
     }
 }
@@ -301,45 +302,45 @@ void sub_427430(car_t *car)
 // FUNCTION: 0x00427450
 void sub_427450(task_t *task)
 {
-    sub_408cd0(task->u.smoke.sprites[0], g_5940f8->unk_2c + (task->u.smoke.frame >> 2));
-    sub_408cd0(task->u.smoke.sprites[1], g_5940f8->unk_2c + (task->u.smoke.frame >> 2));
-    if (++task->u.smoke.frame >= 16)
+    sub_408cd0(task->u.magnet.sprites[0], g_5940f8->unk_2c + (task->u.magnet.frame >> 2));
+    sub_408cd0(task->u.magnet.sprites[1], g_5940f8->unk_2c + (task->u.magnet.frame >> 2));
+    if (++task->u.magnet.frame >= 16)
     {
-        task->u.smoke.frame = 0;
+        task->u.magnet.frame = 0;
     }
-    if (--task->u.smoke.life == 0)
+    if (--task->u.magnet.life == 0)
     {
-        sub_408f00(task->u.smoke.sprites[0]);
-        sub_408f00(task->u.smoke.sprites[1]);
-        sub_41d350(task->u.smoke.handle, 0);
+        sub_408f00(task->u.magnet.sprites[0]);
+        sub_408f00(task->u.magnet.sprites[1]);
+        sub_41d350(task->u.magnet.handle, 0);
         sub_424790(task);
-        g_516850[task->u.smoke.slot] = 0;
+        g_516850[task->u.magnet.slot] = 0;
     }
 }
 
 // FUNCTION: 0x004274e0
-task_t *sub_4274e0(smokeSpawn_t *spawn)
+task_t *sub_4274e0(magnet_t *magnet)
 {
     task_t *task;
     s16 tile;
     VECTOR pos;
 
     task = sub_424740();
-    task->id = TASK_SMOKE;
+    task->id = TASK_MAGNET;
     task->run = sub_427450;
-    task->u.smoke.life = 20;
-    task->u.smoke.frame = 0;
+    task->u.magnet.life = 20;
+    task->u.magnet.frame = 0;
     tile = g_5940f8->unk_2c;
-    g_46eb80.vz = spawn->angle - 0x400;
-    pos.vx = spawn->pos.vx + sub_4295b0(spawn->angle + 0xf0) * 190 / 4096;
-    pos.vy = spawn->pos.vy + sub_429550(spawn->angle + 0xf0) * 190 / 4096;
+    g_46eb80.vz = magnet->angle - 0x400;
+    pos.vx = magnet->position.vx + Cos(magnet->angle + 0xf0) * 190 / 4096;
+    pos.vy = magnet->position.vy + Sin(magnet->angle + 0xf0) * 190 / 4096;
     pos.vz = -50;
-    task->u.smoke.sprites[0] = sub_408630(tile, &pos, &g_46eb80, 100, 100, &g_46eb88, 0, 1, 0);
-    pos.vx = spawn->pos.vx + sub_4295b0(spawn->angle - 0xf0) * 190 / 4096;
-    pos.vy = spawn->pos.vy + sub_429550(spawn->angle - 0xf0) * 190 / 4096;
+    task->u.magnet.sprites[0] = sub_408630(tile, &pos, &g_46eb80, 100, 100, &g_46eb88, 0, 1, 0);
+    pos.vx = magnet->position.vx + Cos(magnet->angle - 0xf0) * 190 / 4096;
+    pos.vy = magnet->position.vy + Sin(magnet->angle - 0xf0) * 190 / 4096;
     pos.vz = -50;
-    task->u.smoke.sprites[1] = sub_408630(tile, &pos, &g_46eb80, 100, 100, &g_46eb88, 0, 1, 0);
-    task->u.smoke.slot = spawn->slot;
+    task->u.magnet.sprites[1] = sub_408630(tile, &pos, &g_46eb80, 100, 100, &g_46eb88, 0, 1, 0);
+    task->u.magnet.slot = magnet->number;
     return task;
 }
 
@@ -354,7 +355,7 @@ void sub_427640(task_t *task)
     {
         value = 0;
     }
-    task->u.sink.car->unk_24a = value;
+    task->u.sink.car->engineVolume = value;
     if (task->u.sink.value <= 0)
     {
         sub_424790(task);
@@ -369,7 +370,7 @@ void sub_427670(car_t *car)
     task = sub_424740();
     task->id = TASK_21;
     task->run = sub_427640;
-    task->u.sink.value = car->unk_24a;
+    task->u.sink.value = car->engineVolume;
     task->u.sink.car = car;
 }
 
@@ -473,7 +474,7 @@ void sub_427840(task_t *task)
     u16 show;
     int first;
 
-    show = g_race.unk_0.z - g_race.unk_0.targetZ >= 0;
+    show = g_race.camera.z - g_race.camera.targetZ >= 0;
     first = g_race.track == 2 ? 2 : 6;
     g_sheetPool[first++].unk_ac = show;
     g_sheetPool[first++].unk_ac = show;
@@ -547,7 +548,7 @@ void sub_427950(task_t *task)
         wind->volumeStep = -wind->volumeStep;
     }
     wind->pitch += wind->pitchStep;
-    if (g_race.unk_0.targetX < 12000)
+    if (g_race.camera.targetX < 12000)
     {
         sub_427a80();
     }
@@ -704,9 +705,9 @@ void sub_427ca0(s16 r, s16 g, s32 b)
 // FUNCTION: 0x00427cc0
 void sub_427cc0(s16 r, s16 g, s32 b)
 {
-    g_race.unk_3fa.vx = r;
-    g_race.unk_3fa.vy = g;
-    g_race.unk_3fa.vz = b;
+    g_race.unk_3fa[0] = r;
+    g_race.unk_3fa[1] = g;
+    g_race.unk_3fa[2] = b;
 }
 
 // FUNCTION: 0x00427ce0
@@ -1249,19 +1250,19 @@ void sub_427d00(s32 track)
 // STUB: 0x00429010
 void sub_429010(s32 track)
 {
-    g_4d10b2 = g_race.unk_1d0;
+    g_4d10b2.vx = g_race.unk_1d0;
     g_race.unk_1c4 = 0;
     g_516840 = -1;
     switch (track)
     {
     case 2:
         sub_4278b0();
-        g_4d10b2 = 300;
-        g_4d10b6 = 800;
+        g_4d10b2.vx = 300;
+        g_4d10b2.vz = 800;
         if (g_race.unk_e4 == 1)
         {
             g_race.unk_1c4 = 1;
-            g_race.unk_1c8 = g_4d10b2;
+            g_race.unk_1c8 = g_4d10b2.vx;
         }
         break;
     case 4:
@@ -1270,13 +1271,13 @@ void sub_429010(s32 track)
         sub_4278b0();
         break;
     case 7:
-        g_4d10b4 = 600;
-        g_4d10b6 = 1000;
-        g_4d10b2 = 0;
+        g_4d10b2.vy = 600;
+        g_4d10b2.vz = 1000;
+        g_4d10b2.vx = 0;
         break;
     case 13:
         sub_426d40(&g_sheetPool[8], 0, 2, 0, 550, 7743, 1922, 264);
-        g_4d10b2 = -1640;
+        g_4d10b2.vx = -1640;
         /* fall through */
     case 11:
     case 12:
@@ -1285,23 +1286,23 @@ void sub_429010(s32 track)
         if (g_race.unk_e4 == 1)
         {
             g_race.unk_1c4 = 1;
-            g_race.unk_1c8 = g_4d10b2;
+            g_race.unk_1c8 = g_4d10b2.vx;
         }
         break;
     case 21:
-        g_4d10b2 = 1500;
+        g_4d10b2.vx = 1500;
         break;
     case 22:
-        g_4d10b2 = 1500;
+        g_4d10b2.vx = 1500;
         break;
     case 23:
-        g_4d10b2 = 1500;
+        g_4d10b2.vx = 1500;
         break;
     case 24:
-        g_4d10b2 = 1500;
+        g_4d10b2.vx = 1500;
         break;
     case 25:
-        g_4d10b2 = 1500;
+        g_4d10b2.vx = 1500;
         break;
     case 31:
         sub_427c00(0);
@@ -1313,20 +1314,20 @@ void sub_429010(s32 track)
         sub_427330();
         sub_427c50();
         sub_427c00(0);
-        g_4d10b2 = 300;
+        g_4d10b2.vx = 300;
         break;
     case 34:
         if (g_race.unk_e4 == 1)
         {
             g_race.unk_1c4 = 1;
-            g_race.unk_1c8 = g_4d10b2;
+            g_race.unk_1c8 = g_4d10b2.vx;
         }
         break;
     case 35:
         if (g_race.unk_e4 == 1)
         {
             g_race.unk_1c4 = 1;
-            g_race.unk_1c8 = g_4d10b2;
+            g_race.unk_1c8 = g_4d10b2.vx;
         }
         sub_45ee40();
         sub_427c00(0);
@@ -1336,30 +1337,30 @@ void sub_429010(s32 track)
     case 44:
         break;
     case 51:
-        g_4d10b4 = 600;
-        g_4d10b6 = 700;
+        g_4d10b2.vy = 600;
+        g_4d10b2.vz = 700;
         break;
     case 52:
     case 53:
     case 54:
-        g_4d10b4 = 600;
-        g_4d10b6 = 870;
+        g_4d10b2.vy = 600;
+        g_4d10b2.vz = 870;
         break;
     case 55:
     case 56:
     case 57:
     case 58:
-        g_4d10b4 = 600;
-        g_4d10b6 = 750;
+        g_4d10b2.vy = 600;
+        g_4d10b2.vz = 750;
         break;
     case 61:
-        g_4d10b6 = 900;
+        g_4d10b2.vz = 900;
         break;
     case 63:
         break;
     case 64:
-        g_4d10b6 = 800;
-        g_4d10b2 = 1500;
+        g_4d10b2.vz = 800;
+        g_4d10b2.vx = 1500;
         break;
     case 66:
         break;
@@ -1369,20 +1370,20 @@ void sub_429010(s32 track)
         if (g_race.unk_e4 == 1)
         {
             g_race.unk_1c4 = 1;
-            g_race.unk_1c8 = g_4d10b2;
+            g_race.unk_1c8 = g_4d10b2.vx;
         }
         break;
     case 73:
-        g_4d10b2 = -400;
-        g_4d10b4 = 500;
-        g_4d10b6 = 900;
+        g_4d10b2.vx = -400;
+        g_4d10b2.vy = 500;
+        g_4d10b2.vz = 900;
         break;
     case 74:
     case 75:
     case 76:
     case 77:
     case 78:
-        g_4d10b6 = 800;
+        g_4d10b2.vz = 800;
         break;
     }
 }

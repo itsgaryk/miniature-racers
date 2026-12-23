@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "video.h"
+#include "carupdate.h"
 
 // FUNCTION: 0x0045bee0
 void sub_45bee0(u32 *out)
@@ -203,7 +204,7 @@ void sub_45c3b0(void)
                 }
             }
         }
-        current = sub_445cc0(g_519258[g_519234].character);
+        current = sub_445cc0(g_519248[g_519234].track);
         if (current >= 1 && current <= 0x1b)
         {
             face = &g_4d5340[current];
@@ -253,7 +254,7 @@ void sub_45c520(void)
 
     for (i = 0; i < g_519b08; i++)
     {
-        face = sub_445cc0(g_519258[i].character);
+        face = sub_445cc0(g_519248[i].track);
         if (face >= 1 && face <= 0x15)
         {
             sub_45bfd0(g_519238[face - 1]);
@@ -371,7 +372,7 @@ void sub_45c780(u16 face)
 }
 
 // FUNCTION: 0x0045c7d0
-void sub_45c7d0(u16 car) { sub_45c780(sub_445cc0(g_519258[car].character)); }
+void sub_45c7d0(u16 car) { sub_45c780(sub_445cc0(g_519248[car].track)); }
 
 // FUNCTION: 0x0045c800
 void sub_45c800(void)
@@ -556,7 +557,7 @@ s32 sub_45cc20(int group, int track)
     u8 race = sub_45c870(group, track);
     u8 name = sub_404d20(g_473f90[race]);
 
-    return g_46c5e0[name].unk_4[3];
+    return g_46c5e0[name].unk_8[2];
 }
 
 // FUNCTION: 0x0045cc50

@@ -24,7 +24,6 @@ extern phrase_t g_473b58[];
 extern phrase_t g_473c60[];
 extern phrase_t g_473d68[];
 extern phrase_t g_473e70[];
-extern s32 g_51b794;
 extern s16 g_543a10[];              /* rules waiting to be removed */
 extern s16 g_543a50[];              /* rules waiting to be added */
 extern s16 g_543a90[];              /* the firing set */

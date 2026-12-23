@@ -245,10 +245,10 @@ void sub_420250(void)
         {
             a = g_race.unk_61c[i];
             b = g_race.unk_61c[i + 1];
-            if (!g_cars[a].unk_158 && !g_cars[b].unk_158 &&
-                (g_cars[a].unk_16e > g_cars[b].unk_16e ||
-                 (g_cars[a].unk_16e == g_cars[b].unk_16e &&
-                  g_cars[a].unk_172 > g_cars[b].unk_172)))
+            if (!g_cars[a].finished && !g_cars[b].finished &&
+                (g_cars[a].lap > g_cars[b].lap ||
+                 (g_cars[a].lap == g_cars[b].lap &&
+                  g_cars[a].progress > g_cars[b].progress)))
             {
                 swapped = 1;
                 g_race.unk_61c[i] = b;
