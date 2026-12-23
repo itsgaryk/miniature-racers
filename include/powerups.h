@@ -4,11 +4,11 @@
 #define POWERUPS_H
 
 #include "types.h"
-#include "raster.h"
+#include "text.h"
 #include "gametype.h"
 
-extern rasterWidget_t g_517650;     /* roles of these widgets are not established */
-extern rasterWidget_t g_517694;     /* the question */
+extern font_t g_517650;     /* roles of these widgets are not established */
+extern textBox_t g_517694;     /* the question */
 extern gameWidget_t g_51763c;
 extern gameWidget_t g_5176b8;       /* first answer */
 extern gameWidget_t g_5176f8;       /* second answer */

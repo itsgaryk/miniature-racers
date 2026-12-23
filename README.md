@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 131 of 1,418 (9.2%), or 6.0% of the code by size.**
+**Functions rebuilt: 166 of 1,418 (11.7%), or 7.8% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 190 from libraries and 0 left out on purpose.
 
@@ -62,8 +62,8 @@ The original has 1,608 functions. Not counted above: 190 from libraries and 0 le
 | platform-saves | 0 | 0 | 22 | 0.0% | 0.0% |
 | platform-window | 0 | 0 | 29 | 0.0% | 0.0% |
 | race-flow | 0 | 0 | 9 | 0.0% | 0.0% |
-| render-scene | 0 | 0 | 6 | 0.0% | 0.0% |
-| render-software | 0 | 0 | 41 | 0.0% | 0.0% |
+| render-scene | 3 | 3 | 6 | 50.0% | 12.5% |
+| render-software | 32 | 7 | 41 | 78.0% | 56.8% |
 | results-flow | 0 | 0 | 6 | 0.0% | 0.0% |
 | results-screens | 0 | 0 | 36 | 0.0% | 0.0% |
 | save-games | 0 | 0 | 32 | 0.0% | 0.0% |

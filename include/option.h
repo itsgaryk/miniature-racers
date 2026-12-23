@@ -3,6 +3,7 @@
 #ifndef OPTION_H
 #define OPTION_H
 
+#include "game.h"
 #include "geometry.h"
 #include "sprite.h"
 
@@ -22,6 +23,7 @@ void sub_408cd0(sprite_t *sprite, s16 id);              // 0x00408cd0
 void sub_408e40(sprite_t *sprite, color_t *color);      // 0x00408e40
 void sub_408e80(sprite_t *sprite, s16 width, s16 height);   // 0x00408e80
 void sub_408f00(sprite_t *sprite);
+void sub_409340(character_t *character);
 int sub_409b00(void);                                   // 0x00409b00 random, 0 to 0x7fff
 
 #endif

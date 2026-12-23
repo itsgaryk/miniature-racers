@@ -345,6 +345,7 @@ class Source:
 # unit with 0, 1, 2... unused declarations in front, and a function is exact if one of these
 # contexts reproduces it. The effect was measured to repeat about every 17 declarations.
 CONTEXTS = 40
+MORE_CONTEXTS = 80     # those from CONTEXTS on declare functions instead of variables
 
 
 def compile_unit(source, unit, contexts):
@@ -360,7 +361,11 @@ def compile_unit(source, unit, contexts):
     for n in contexts:
         wrappers[n] = f"c{n}{path.suffix}"
         (build / f"c{n}.obj").unlink(missing_ok=True)
-        declarations = "".join(f"extern int context_{i};\n" for i in range(n))
+        if n < CONTEXTS:
+            declarations = "".join(f"extern int context_{i};\n" for i in range(n))
+        else:
+            declarations = "".join(f"int context_{i}(int a, int b);\n"
+                                   for i in range(n - CONTEXTS + 1))
         (build / wrappers[n]).write_text(f'{declarations}#include "../../{source.rel(path)}"\n')
     extra = next(u["flags"] for u in source.units if u["unit"] == unit).split()
     # Wine 9 crashes when the environment is large, so pass only what is needed.
@@ -555,6 +560,8 @@ def compare_unit(image, source, unit):
         return None, messages
     if not all(result.exact for result in best.values()):
         attempt(range(1, CONTEXTS))
+    if any(not r.exact and r.marked.kind != "STUB" for r in best.values()):
+        attempt(range(CONTEXTS, MORE_CONTEXTS))
     return list(best.values()), messages
 
 
@@ -576,7 +583,7 @@ RULES = [
     ("R17", "empty statement", re.compile(r"[;{}]\s*;")),
     ("R17", "self-assignment", re.compile(r"(?<![\w.>\]])(\w+)\s*=\s*\1\s*;")),
     ("R17", "+ 0 or * 1", re.compile(r"\+\s*0\b(?![.x])|\*\s*1\b(?![.x])")),
-    ("R18", "assembly", re.compile(r"\b_?_asm\b|\b_?_emit\b")),
+    ("R18", "assembly without an '// asm: <evidence>' note", re.compile(r"\b_?_asm\b|\b_?_emit\b")),
 ]
 PAD_MEMBER = re.compile(r"\b_?pad\d*\s*(?:\[[^\]]*\]\s*)?;")
 TYPE = re.compile(r"\btypedef\s+(?:struct|union|enum)\b[^{;]*\{|\b(?:struct|union|enum|class)\s+(\w+)[^;{()]*\{")
@@ -616,6 +623,8 @@ def check_rules(source, units):
             for match in pattern.finditer(body):
                 line = body.count("\n", 0, match.start()) + 1
                 if "volatile" in message and "volatile:" in raw[line - 1]:
+                    continue
+                if rule == "R18" and "asm:" in raw[line - 1]:
                     continue
                 add(rule, message, match.start())
         for match in PAD_MEMBER.finditer(body):

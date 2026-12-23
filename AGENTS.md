@@ -95,7 +95,8 @@ style from, so this is our choice.
 - **Declarations above a function change its code.** The number of symbols the compiler has seen
   affects operand order and register choice. The same source of `ApplyMatrix` is exact or up to 51
   bytes off, depending only on how many prototypes or externs come first, and the pattern repeats
-  about every 17. The tool therefore compiles each unit with 0 to 39 extra declarations in front
+  about every 17. The tool therefore compiles each unit with 0 to 39 extra variables in front, and
+  if a finished function is still not exact with 1 to 40 extra function prototypes,
   and accepts a function that one of these contexts makes exact (`context 4` in the output). So
   adding to a header does not break finished functions, and you should never add or reorder
   declarations to fix a mismatch.
@@ -110,7 +111,8 @@ style from, so this is our choice.
 - Typed members, never an offset added to a byte pointer.
 - No tricks to steer the compiler: `volatile`, empty blocks, `do { } while (0)` outside macros,
   dummy variables, `+ 0`. A trick that works is a hint about the real source.
-- No inline assembly, unless the evidence shows the original function was assembly.
+- No inline assembly, unless the evidence shows that the original was assembly. Say what the
+  evidence is on the line of the `__asm`: `__asm   // asm: <evidence>`.
 - Keep the original's bugs and label them: `/* BUG: ... */`.
 
 Local variables have one meaning each and a name that says it. The checker cannot see that.
