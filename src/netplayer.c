@@ -275,14 +275,14 @@ void sub_45dfa0(car_t *car)
     }
 }
 
-// STUB: 0x0045dfe0
+// FUNCTION: 0x0045dfe0
 void sub_45dfe0(car_t *car, s32 event)
 {
     s32 size;
 
     car->unk_148 = 0;
-    car->onGround = 0;
     car->unk_94 = 1;
+    car->onGround = 0;
     switch (event)
     {
     case 0:
