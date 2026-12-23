@@ -148,37 +148,28 @@ void sub_413710(s32 lesson)
     sprintf(path, "cached file - %s\n", g_lessonNames[lesson]);
 }
 
-/* shipped levels of one theme use coarser model coordinates (guess) */
-static __inline void scaleModel(model_t *model)
-{
-    int i;
-
-    for (i = 0; i < model->vertexCount; i++)
-    {
-        model->vertices[i].vx <<= 2;
-        model->vertices[i].vy <<= 2;
-        model->vertices[i].vz <<= 2;
-    }
-}
-
 /* loads level g_levelData.number and its tile file and indexes the chunks */
-/* NON-MATCHING: which table pointers of the chunk loop get registers differs */
-// STUB: 0x00413840
+// FUNCTION: 0x00413840
 void sub_413840(void)
 {
-    char path[512];
     char drive[512];
     u8 *ptr;
     s32 tag;
-    int i;
-    int modelCount = 0;
-    int pageCount = 0;
-    int collisionCount = 0;
-    int shadowCount = 0;
-    int animCount = 0;
-    int bpalCount = 0;
-    int epalCount = 0;
+    int i, shadowCount;
+    s32 size;
+    int modelCount, pageCount, collisionCount, animCount;
+    char path[512];
+    int bpalCount, epalCount;
+    model_t *model;
+    int j;
 
+    modelCount = 0;
+    pageCount = 0;
+    collisionCount = 0;
+    shadowCount = 0;
+    animCount = 0;
+    bpalCount = 0;
+    epalCount = 0;
     for (i = 0; i < 256; i++)
     {
         g_levelData.models[i] = 0;
@@ -206,10 +197,15 @@ void sub_413840(void)
         return;
     }
     if (g_levelData.number >= LEVEL_FILE_COUNT)
+    {
         strcat(path, g_levelNames[g_levelData.number]);
+        strcat(drive, g_levelNames[g_levelData.number]);
+    }
     else
+    {
         strcat(path, "levels\\cached.bin");
-    strcat(drive, g_levelNames[g_levelData.number]);
+        strcat(drive, g_levelNames[g_levelData.number]);
+    }
     if (!sub_413580(path, drive, (void **)&g_levelFile, &g_levelFileSize))
     {
         g_levelData.loadError = LOAD_NO_LEVEL_FILE;
@@ -265,7 +261,8 @@ void sub_413840(void)
             }
             break;
         }
-        ptr += *(s32 *)ptr + 4;
+        size = *(s32 *)ptr;
+        ptr += size + 4;
     }
 
     if (!sub_4133f0(path, drive))
@@ -287,13 +284,36 @@ void sub_413840(void)
     g_levelData.loadError = LOAD_OK;
     g_levelData.shadowCount = shadowCount;
 
+    /* the models of this level are stored at a quarter of the size (guess) */
     if (g_levelData.number == 82)
     {
         for (i = 0; i < 3; i++)
-            scaleModel(g_levelData.models[i]);
+        {
+            model = g_levelData.models[i];
+            for (j = 0; j < model->vertexCount; j++)
+            {
+                model->vertices[j].vx <<= 2;
+                model->vertices[j].vy <<= 2;
+                model->vertices[j].vz <<= 2;
+            }
+        }
         for (i = 10; i < 16; i++)
-            scaleModel(g_levelData.models[i]);
-        scaleModel(g_levelData.models[20]);
+        {
+            model = g_levelData.models[i];
+            for (j = 0; j < model->vertexCount; j++)
+            {
+                model->vertices[j].vx <<= 2;
+                model->vertices[j].vy <<= 2;
+                model->vertices[j].vz <<= 2;
+            }
+        }
+        model = g_levelData.models[20];
+        for (j = 0; j < model->vertexCount; j++)
+        {
+            model->vertices[j].vx <<= 2;
+            model->vertices[j].vy <<= 2;
+            model->vertices[j].vz <<= 2;
+        }
     }
 }
 

@@ -251,7 +251,7 @@ address,size,name,area,status,notes
 0x00413580,77,sub_413580,file-loading,done,
 0x004135d0,319,sub_4135d0,file-loading,done,
 0x00413710,304,sub_413710,file-loading,done,
-0x00413840,1514,sub_413840,file-loading,in-progress,
+0x00413840,1514,sub_413840,file-loading,done,
 0x00413e30,59,sub_413e30,file-loading,done,
 0x00413e70,53,sub_413e70,file-loading,done,
 0x00413eb0,96,sub_413eb0,file-loading,done,
