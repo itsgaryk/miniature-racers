@@ -44,12 +44,12 @@ char *g_473a18[4] =
 // GLOBAL: 0x0058fce0
 image_t g_58fce0[8];
 
-/* Not matched yet: the original adds the tween value to angle.y instead of storing it (1 byte). */
-// STUB: 0x004363a0
+// FUNCTION: 0x004363a0
 void sub_4363a0(s32 unused, s32 time, s32 *record)
 {
     s16 offset;
     SVECTOR angle;
+    s16 spin;
     char *name;
 
     offset = sub_458060(g_frontend_51a848);
@@ -57,7 +57,8 @@ void sub_4363a0(s32 unused, s32 time, s32 *record)
     angle.vy = 0;
     angle.vz = 0;
     angle.pad = 0;
-    angle.vy += sub_458060(g_frontend_519e81);
+    spin = sub_458060(g_frontend_519e81);
+    angle.vy += spin;
     g_470620.vx = sub_458060(g_frontend_519e80) * 4 + 0xc0;
     g_470620.vy = 0x40;
     sub_41c850(g_frontend_519e7c, &g_470620, &angle);
