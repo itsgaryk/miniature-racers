@@ -6,6 +6,8 @@
 #include <windows.h>
 
 #include "game.h"
+#include "sound.h"
+#include "sprite.h"
 
 /* smackw32.dll, which the game imports by ordinal */
 typedef struct SmackTag
@@ -78,30 +80,11 @@ typedef struct
     u16         activeStep;         /* 0x5a */
 } face_t;                           /* 0x5c */
 
-/* A rectangle of a texture page */
-typedef struct
-{
-    u32         page;               /* 0x0 the low byte is the page */
-    u8          x;                  /* 0x4 */
-    u8          y;                  /* 0x5 */
-    u8          w;                  /* 0x6 */
-    u8          h;                  /* 0x7 */
-} texRect_t;                        /* 0x8 */
-
 typedef struct
 {
     u8          character;          /* 0x00 */
     u8          unk_1[0xdf];        /* 0x01 */
 } entrant_t;                        /* 0xe0 */
-
-typedef struct
-{
-    u8          unk_0[0x48];        /* 0x00 */
-    s16         x;                  /* 0x48 */
-    s16         y;                  /* 0x4a */
-    s16         z;                  /* 0x4c */
-    u8          unk_4e[0x26];       /* 0x4e */
-} unk4cdcb0_t;                      /* 0x74 */
 
 typedef struct
 {
@@ -161,12 +144,11 @@ void sub_45d090(void);
 int sub_404d20(int id);
 void sub_4133f0(char *tunePath, char *streamPath);
 void sub_40cd30(u8 *a, u8 *b, int c, int d, int x, int y, int w, int h);
-void sub_41d3b0(int a, int b);
 void sub_431c70(void);
 void sub_432320(u8 *item, u8 shade);
 void sub_4323f0(u8 *item, u8 *style, int x, int y, int w, int h);
-void sub_43c700(int x, int y);
 void sub_443170(s32 page);
+void sub_43c700(int x, int y);
 int sub_444710(void);
 u16 sub_445cc0(u8 character);
 void sub_455190(const char *title, int a, int b);
@@ -175,7 +157,6 @@ void sub_458210(u8 *a, int b, int c, int d, int e, int f, int g);
 int sub_409b00(void);
 
 extern trackInfo_t g_46c5f0[];
-extern s32 g_4734c8;
 extern s32 g_4739e0[];
 extern u8 g_473f88[];
 extern s32 g_473f70[];
@@ -200,12 +181,8 @@ extern s32 g_4cd878;                /* the phrase has reached its last frame */
 extern s32 g_4cd87c;                /* frame to stop at */
 extern u8 g_4cd880[256];            /* texture pages to upload again */
 extern face_t g_4d5340[];
-extern unk4cdcb0_t g_4cdcb0[];
-extern s32 g_50d2a4;
-extern s32 g_516840;
 extern faceImage_t *g_5171a0;
 extern u8 g_51763c[];
-extern u8 g_517650[];
 extern u8 g_517694[];
 extern u8 g_5176b8[];
 extern u8 g_5176dc[];
@@ -222,13 +199,11 @@ extern u16 g_519234;                /* current entrant */
 extern u16 g_519b08;                /* number of entrants */
 extern u16 g_521132;
 extern u8 *g_5930e4[];
-extern texRect_t *g_5934e4;
 extern u32 *g_5940e8;
 extern unk5940fc_t *g_5940fc;
 extern faceAnim_t *g_594100[];
 extern faceAnim_t *g_594154[];
 extern s32 g_592658;
-extern s16 g_592e00;
 extern u32 g_591e3c;
 
 #endif

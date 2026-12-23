@@ -6,14 +6,13 @@
 #include "game.h"
 #include "sprite.h"
 #include "sound.h"
-
-/* INTERIM SHARED TYPES */
+#include "video.h"
 
 /* The object of a weapon that lies on the track */
 typedef struct
 {
-    vec3_t      finePos;            /* 0x00 256 = one world unit */
-    vec3_t      pos;                /* 0x0c whole world units */
+    VECTOR      finePos;            /* 0x00 256 = one world unit */
+    VECTOR      pos;                /* 0x0c whole world units */
     u8          unk_18[0xc];        /* 0x18 */
     s16         speedX;             /* 0x24 */
     s16         speedY;             /* 0x26 */
@@ -35,24 +34,19 @@ typedef struct
 {
     u8          unk_0[4];           /* 0x000 */
     SVECTOR     pos;                /* 0x004 */
-    u8          unk_c[0x4c];        /* 0x00c */
+    u8          unk_c[6];           /* 0x00c */
+    s16         frame;              /* 0x012 */
+    u8          unk_14[0x44];       /* 0x014 */
     sheet_t     *sheet;             /* 0x058 */
     u8          unk_5c[0x10];       /* 0x05c */
     sprite_t    *sprite;            /* 0x06c */
     u8          unk_70[0x1a];       /* 0x070 */
     s16         number;             /* 0x08a */
-    u8          unk_8c[0x94];       /* 0x08c */
+    u8          unk_8c[0x90];       /* 0x08c */
+    s16         lastFrame;          /* 0x11c */
+    u8          unk_11e[2];         /* 0x11e */
 } netCar_t;                         /* 0x120 */
 
-/* One of the faces of the front end */
-typedef struct
-{
-    u8          unk_0[0x4c];        /* 0x00 */
-    s32         unk_4c;             /* 0x4c */
-    u8          unk_50[0xc];        /* 0x50 */
-} frontFace_t;                      /* 0x5c */
-
-/* end INTERIM SHARED TYPES */
 
 /* A weapon that lies on the track or is carried by a car */
 typedef struct pickup_s
@@ -83,14 +77,12 @@ typedef struct
 #define NET_EVENT_TYPES     17
 #define MODE_NETWORK        4       /* gameState_t.mode */
 
-extern frontFace_t g_4d5340[];
 extern s32 g_46cdf0;
 extern s32 g_470928[NET_EVENT_TYPES];
 extern s32 g_470970[];
 extern s32 g_470998[];
 extern s32 g_4734f0;
 extern pickup_t *g_50db54;
-extern s32 g_5171a0;
 extern s32 g_5171b0;
 extern u16 g_5171b4;
 extern s32 g_5191cc;
@@ -107,15 +99,10 @@ extern netEvent_t *g_58fcd4;
 void sub_408f90(void);
 void sub_409400(s32 arg1);
 void sub_41b800(s32 object);
-void sub_424660(s32 arg1, s32 arg2, s32 arg3);
-void sub_424690(s32 arg1, s32 arg2, s32 arg3);
 void sub_42f940(void);
-void sub_43c700(s32 arg1, s32 arg2);
-u16 sub_445cc0(s32 id);
 void sub_450020(void);
 void sub_450ce0(void);
 s32 sub_450ed0(s32 arg1);
-void sub_45c1b0(s32 id);
 
 void sub_43a3f0(s32 type);
 s32 sub_43a450(netEvent_t *event);

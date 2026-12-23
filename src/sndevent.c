@@ -1,6 +1,7 @@
 /* sndevent.c -- network events for weapons, and the sounds they make */
 
 #include <stdio.h>
+#include "netgame.h"
 #include "sndevent.h"
 
 // FUNCTION: 0x0043a3f0
@@ -50,7 +51,7 @@ void sub_43a4c0(s16 arg1)
     s16 car = arg1 >> 8;
     s16 id = arg1 & 0xff;
     pickup_t *pickup;
-    vec3_t pos;
+    VECTOR pos;
 
     for (pickup = g_50db54; pickup != NULL; pickup = pickup->next)
     {
@@ -84,7 +85,7 @@ void sub_43a580(netCar_t *car)
 {
     pickup_t *pickup;
     loose_t *object;
-    vec3_t pos;
+    VECTOR pos;
     s32 i;
 
     pos.vx = car->pos.vx;
@@ -145,7 +146,7 @@ void sub_43bcc0(s32 command)
 {
     if (command == 'V')
     {
-        sub_424660(g_5171a0, 203, 48);
+        sub_424660((s32)g_5171a0, 203, 48);
         sub_424690(128, 0, 6);
         g_5171b0 = 4;
         if (g_game->unk_9c == 0)
@@ -155,7 +156,7 @@ void sub_43bcc0(s32 command)
     }
     else
     {
-        sub_424660(g_5171a0, 203, 48);
+        sub_424660((s32)g_5171a0, 203, 48);
         if (g_539d90[g_5171b4 - 1].command == 'A' && g_5191cc == 0)
         {
             sub_43ada0();
@@ -188,7 +189,7 @@ s32 sub_43bd80(void)
     if (g_game->unk_74 != 0)
     {
         g_game->unk_b7 = 1;
-        g_4d5340[sub_445cc0(98)].unk_4c = 2;
+        g_4d5340[sub_445cc0(98)].mood = 2;
     }
     return 1;
 }

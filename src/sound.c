@@ -2,13 +2,15 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include "game.h"
+#include "music.h"
 #include "sound.h"
 
 // FUNCTION: 0x0041c470
 void sub_41c470(void)
 {
     SVECTOR rot;
-    vec3_t dir;
+    VECTOR dir;
     SVECTOR forward;
     MATRIX m;
 
@@ -24,7 +26,7 @@ void sub_41c470(void)
     sub_449760(g_50d594, &m);
     SetTransMatrix(&g_4734f8);
     SetRotMatrix(&m);
-    sub_4491c0(&forward, &g_5445a0, (VECTOR *)&dir);
+    sub_4491c0(&forward, &g_5445a0, &dir);
     sub_41c630(&g_50d4bc, g_46de40);
     g_50d4bc.m[0][0] = dir.vx;
     g_50d4bc.m[0][1] = dir.vy;
@@ -37,7 +39,7 @@ void sub_41c470(void)
     sub_449760(g_50d59c, &m);
     SetTransMatrix(&g_4734f8);
     SetRotMatrix(&m);
-    sub_4491c0(&forward, &g_5445a0, (VECTOR *)&dir);
+    sub_4491c0(&forward, &g_5445a0, &dir);
     g_50d4bc.m[1][0] = dir.vx;
     g_50d4bc.m[1][1] = dir.vy;
     g_50d4bc.m[1][2] = dir.vz;
@@ -49,7 +51,7 @@ void sub_41c470(void)
     sub_449760(g_50d5a4, &m);
     SetTransMatrix(&g_4734f8);
     SetRotMatrix(&m);
-    sub_4491c0(&forward, &g_5445a0, (VECTOR *)&dir);
+    sub_4491c0(&forward, &g_5445a0, &dir);
     g_50d4bc.m[2][0] = dir.vx;
     g_50d4bc.m[2][1] = dir.vy;
     g_50d4bc.m[2][2] = dir.vz;
@@ -264,7 +266,7 @@ void sub_41ca10(void)
 void sub_41ca60(object_t *object)
 {
     model_t *model = g_5934e8[object->model];
-    face_t *face;
+    modelFace_t *face;
     s32 count;
     s32 i;
 
@@ -284,7 +286,7 @@ void sub_41ca60(object_t *object)
             {
                 count += face->vertices;
             }
-            face = (face_t *)((u8 *)face + face->size);
+            face = (modelFace_t *)((u8 *)face + face->size);
         }
         object->unk_78 = malloc(count * sizeof(u32));
         memset(object->unk_78, 0, count * sizeof(u32));
@@ -302,7 +304,7 @@ object_t *sub_41cb00(s32 model, SVECTOR *rot, SVECTOR *pos, sheet_t *sheet)
     s32 scale;
     s32 depthBias;
     object_t *object;
-    vec3_t inverse;
+    VECTOR inverse;
 
     object = sub_41c980();
     object->rotation.vx = rot->vx;
@@ -513,7 +515,7 @@ s32 sub_41d050(s32 dx, s32 dy, s32 dz)
 }
 
 // FUNCTION: 0x0041d070
-void sub_41d070(s16 sample, s32 handle, s16 pitch, s16 volume, vec3_t *pos)
+void sub_41d070(s16 sample, s32 handle, s16 pitch, s16 volume, VECTOR *pos)
 {
     s32 level;
     s32 distance;
@@ -550,7 +552,7 @@ void sub_41d070(s16 sample, s32 handle, s16 pitch, s16 volume, vec3_t *pos)
 }
 
 // FUNCTION: 0x0041d140
-s16 sub_41d140(s16 looped, s16 sample, s32 handle, s16 pitch, s16 volume, vec3_t *pos)
+s16 sub_41d140(s16 looped, s16 sample, s32 handle, s16 pitch, s16 volume, VECTOR *pos)
 {
     s32 distance;
     s32 level;
@@ -596,7 +598,7 @@ void sub_41d230(s16 sample, s32 handle, s16 pitch)
 }
 
 // FUNCTION: 0x0041d250
-void sub_41d250(s16 sample, s32 handle, vec3_t *pos, s16 volume)
+void sub_41d250(s16 sample, s32 handle, VECTOR *pos, s16 volume)
 {
     s32 distance;
     s32 level;
@@ -622,7 +624,7 @@ void sub_41d250(s16 sample, s32 handle, vec3_t *pos, s16 volume)
 }
 
 // FUNCTION: 0x0041d2d0
-void sub_41d2d0(vec3_t *pos, s16 volume, s16 minimum)
+void sub_41d2d0(VECTOR *pos, s16 volume, s16 minimum)
 {
     s32 distance;
     s32 level;

@@ -7,18 +7,6 @@
 #include "object.h"
 #include "sheet.h"
 
-/* INTERIM SHARED TYPES: another lane needs vec3_t too, so it belongs in geometry.h. */
-
-/* A position without the pad of VECTOR. Local variables prove the 12 byte size. */
-typedef struct
-{
-    s32         vx;                 /* 0x0 */
-    s32         vy;                 /* 0x4 */
-    s32         vz;                 /* 0x8 */
-} vec3_t;
-
-/* end INTERIM SHARED TYPES */
-
 /* An object that moves, linked by index into the list of used or free ones */
 typedef struct
 {
@@ -45,7 +33,7 @@ typedef struct
     u16         vertices;           /* 0x2 */
     u16         unk_4;              /* 0x4 */
     u16         flags;              /* 0x6 */
-} face_t;
+} modelFace_t;
 
 #define FACE_DOUBLE     0x8000      /* needs two sets of colours; the name is a guess */
 
@@ -54,7 +42,7 @@ typedef struct
     s32         unk_0;              /* 0x00 */
     s32         faceCount;          /* 0x04 */
     u8          unk_8[0xc];         /* 0x08 */
-    face_t      *faces;             /* 0x14 */
+    modelFace_t      *faces;             /* 0x14 */
 } model_t;
 
 typedef struct
@@ -99,7 +87,7 @@ typedef struct
 typedef struct
 {
     SVECTOR     offset;             /* 0x00 */
-    vec3_t      pos;                /* 0x08 vz only */
+    VECTOR      pos;                /* 0x08 vz only */
     s32         speed;              /* 0x14 */
     s32         time;               /* 0x18 frames */
     s32         dirX;               /* 0x1c */
@@ -134,7 +122,6 @@ typedef struct
 extern s16 g_46de40[];
 extern sampleInfo_t g_46ded8[];
 extern uiSampleInfo_t g_46e170[];
-extern s32 g_4734c8;
 extern MATRIX g_4734f8;
 extern MATRIX g_47b810;
 extern MATRIX g_47b830;
@@ -143,7 +130,7 @@ extern SVECTOR g_47b890;
 extern worldObject_t g_4cdcb0[];
 extern collisionLine_t *g_4d1e00[];
 extern collisionMap_t g_50ca30[MAX_COLLISION_MAPS];
-extern vec3_t g_50d27c;
+extern VECTOR g_50d27c;
 extern s32 g_50d2dc;
 extern s32 g_50d320;
 extern s32 g_50d3dc;
@@ -178,12 +165,9 @@ void sub_444450(s32 sample, s32 handle);
 void sub_444490(s32 sample, s32 handle, s32 volume);
 void sub_4444f0(s32 sample, s32 handle, s32 pitch);
 s32 sub_449410(SVECTOR *v, MATRIX *m, s32 radius);
-MATRIX *sub_4495b0(SVECTOR *rot, MATRIX *m);
 MATRIX *sub_449760(s32 angle, MATRIX *m);
-MATRIX *sub_449870(MATRIX *m, vec3_t *scale);
 MATRIX *sub_449940(MATRIX *m0, MATRIX *m1);
 MATRIX *sub_449cd0(MATRIX *m0, MATRIX *m1, MATRIX *out);
-void sub_45f300(s32 volume);
 
 void sub_41c470(void);
 void sub_41c630(MATRIX *m, s16 *src);
@@ -210,11 +194,11 @@ void sub_41cf20(object_t *object, MATRIX *view);
 void sub_41d010(void);
 void sub_41d040(void);
 s32 sub_41d050(s32 dx, s32 dy, s32 dz);
-void sub_41d070(s16 sample, s32 handle, s16 pitch, s16 volume, vec3_t *pos);
-s16 sub_41d140(s16 looped, s16 sample, s32 handle, s16 pitch, s16 volume, vec3_t *pos);
+void sub_41d070(s16 sample, s32 handle, s16 pitch, s16 volume, VECTOR *pos);
+s16 sub_41d140(s16 looped, s16 sample, s32 handle, s16 pitch, s16 volume, VECTOR *pos);
 void sub_41d230(s16 sample, s32 handle, s16 pitch);
-void sub_41d250(s16 sample, s32 handle, vec3_t *pos, s16 volume);
-void sub_41d2d0(vec3_t *pos, s16 volume, s16 minimum);
+void sub_41d250(s16 sample, s32 handle, VECTOR *pos, s16 volume);
+void sub_41d2d0(VECTOR *pos, s16 volume, s16 minimum);
 void sub_41d350(s16 sample, s32 handle);
 void sub_41d360(void);
 void sub_41d370(s32 arg1);

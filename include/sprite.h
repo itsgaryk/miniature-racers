@@ -36,6 +36,46 @@ typedef struct sprite_s
     s32         unk_b8;             /* 0xb8 */
 } sprite_t;                         /* 0xbc */
 
+/* A rectangle of a texture page */
+typedef struct
+{
+    u32         page;               /* 0x0 the low byte is the page */
+    u8          x;                  /* 0x4 */
+    u8          y;                  /* 0x5 */
+    u8          w;                  /* 0x6 */
+    u8          h;                  /* 0x7 */
+} texRect_t;                        /* 0x8 */
+
+typedef struct
+{
+    s16         x;
+    s16         y;
+} screenPos_t;
+
+/* A sprite on the screen, from sub_420cd0 */
+typedef struct
+{
+    texRect_t   *texture;           /* 0x0 */
+    s32         unk_4;              /* 0x4 */
+    s16         unk_8;              /* 0x8 -0x8000 to show it, 0 to hide it */
+    s16         unk_a;              /* 0xa */
+} quad_t;
+
+/* Where each group of textures starts in g_5934e4 */
+typedef struct
+{
+    s32         unk_0;              /* 0x00 */
+    s32         unk_4;              /* 0x04 */
+    s32         unk_8;              /* 0x08 */
+    s32         unk_c;              /* 0x0c the digits of the lap times */
+    s32         unk_10[3];          /* 0x10 */
+    s32         unk_1c;             /* 0x1c the banners */
+    s32         unk_20[13];         /* 0x20 */
+    s32         unk_54;             /* 0x54 */
+} textureBases_t;
+
+extern texRect_t *g_5934e4;
+extern textureBases_t *g_5940f8;
 extern sprite_t *g_freeSprites;                 // 0x0050db6c
 extern sprite_t *g_sprites;                     // 0x0050db70
 extern s32 g_freeSpriteCount;                   // 0x0050db74

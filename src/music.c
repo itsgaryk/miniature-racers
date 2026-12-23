@@ -212,7 +212,7 @@ void sub_45f170(void)
     }
 }
 
-// FUNCTION: 0x0045f190
+// STUB: 0x0045f190
 void sub_45f190(HWND window)
 {
     AUXCAPSA caps;

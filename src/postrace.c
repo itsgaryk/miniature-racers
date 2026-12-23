@@ -98,7 +98,7 @@ void sub_417240(void)
     for (i = 0; i < g_game->playerCount; i++)
     {
         g_51a29c[i] = sub_41c380(g_game->players[i].team * 2 + 128, &position, &rotation, 0, 0, 1);
-        g_4cdcf8[g_51a29c[i]].unk_c = 100;
+        g_4cdcb0[g_51a29c[i]].unk_54 = 100;
     }
     sub_40cd30(g_51a234, g_517650, 1, 1, -160, 96, 160, 16);
 }

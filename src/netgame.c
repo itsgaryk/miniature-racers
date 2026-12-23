@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <mmsystem.h>
 
+#include "music.h"
 #include "netgame.h"
 
 // FUNCTION: 0x00424660
@@ -132,7 +133,7 @@ void sub_424830(task_t *task)
     s32 timer;
     s32 last;
     car_t *car;
-    message_t *message;
+    soundEvent_t *message;
 
     timer = ++task->u.count.timer;
     if (timer == 1)
@@ -252,7 +253,7 @@ void sub_424830(task_t *task)
         last = (timer - 104) / 40 >= 2;
         if (g_game->mode == 4 && g_netActive)
         {
-            message = g_58fcd4;
+            message = (soundEvent_t *)g_58fcd4;
             message->unk_5 = last;
             message->unk_6 = 0x80;
             message->unk_4 = 0xff;
@@ -415,10 +416,10 @@ void sub_425690(void)
     s16 team;
     s16 leader;
     car_t *car;
-    vec3_t scale;
+    VECTOR scale;
     s16 loser;
     task_t *task;
-    message_t *message;
+    soundEvent_t *message;
     s32 sameTeam;
 
     do
@@ -470,12 +471,12 @@ void sub_425690(void)
                 car = &g_cars[i];
                 if (!car->unk_150 && !car->unk_154)
                 {
-                    car->unk_78 = 0;
-                    car->unk_7a = 0;
-                    sub_4495b0((SVECTOR *)&car->unk_78, &car->matrix);
-                    scale.x = car->unk_21c;
-                    scale.y = car->unk_21c;
-                    scale.z = car->unk_21c;
+                    car->unk_78.vx = 0;
+                    car->unk_78.vy = 0;
+                    sub_4495b0(&car->unk_78, &car->matrix);
+                    scale.vx = car->unk_21c;
+                    scale.vy = car->unk_21c;
+                    scale.vz = car->unk_21c;
                     sub_449870(&car->matrix, &scale);
                     car->unk_24a = 0;
                     sub_42f720(car);
@@ -492,7 +493,7 @@ void sub_425690(void)
             sub_41d070(2, 0, 0, 128, 0);
             if (g_game->mode == 4 && g_netActive)
             {
-                message = g_58fcd4;
+                message = (soundEvent_t *)g_58fcd4;
                 message->unk_5 = 2;
                 message->unk_6 = 0x80;
                 message->unk_4 = 0xff;
@@ -1360,7 +1361,7 @@ void sub_426b10(task_t *task)
     }
     if (task->u.mover.moving && g_50d51c)
     {
-        g_4cdcf8[task->u.mover.object].pos.vy += 3;
+        g_4cdcb0[task->u.mover.object].pos.vy += 3;
         sheet->movement.vx = 0;
         sheet->movement.vy = 3;
         sheet->movement.vz = 0;
@@ -1401,9 +1402,9 @@ void sub_426c90(task_t *task)
     sheet->position.vx = task->u.mover.start.vx;
     sheet->position.vy = task->u.mover.start.vy;
     sheet->position.vz = task->u.mover.start.vz;
-    g_4cdcf8[task->u.mover.object].pos.vx = task->u.mover.objectStart.vx;
-    g_4cdcf8[task->u.mover.object].pos.vy = task->u.mover.objectStart.vy;
-    g_4cdcf8[task->u.mover.object].pos.vz = task->u.mover.objectStart.vz;
+    g_4cdcb0[task->u.mover.object].pos.vx = task->u.mover.objectStart.vx;
+    g_4cdcb0[task->u.mover.object].pos.vy = task->u.mover.objectStart.vy;
+    g_4cdcb0[task->u.mover.object].pos.vz = task->u.mover.objectStart.vz;
     task->u.mover.moving = 0;
     task->u.mover.step = 0;
     task->u.mover.unk_34 = 1;
@@ -1445,7 +1446,7 @@ void sub_426d40(sheet_t *sheet, s16 x, s16 y, s16 z, s16 steps,
     task->u.mover.objectStart.vz = objectPos.vz;
     task->u.mover.object = sub_41c380(36, &objectPos, &rotation, 0, 0, 0);
     g_516840 = task->u.mover.object;
-    g_4cdcf8[g_516840].unk_c = 30;
+    g_4cdcb0[g_516840].unk_54 = 30;
     sub_426c90(task);
 }
 

@@ -32,10 +32,7 @@ typedef struct car_s
     s32         unk_50;             /* 0x050 */
     s32         unk_54;             /* 0x054 */
     MATRIX      matrix;             /* 0x058 */
-    s16         unk_78;             /* 0x078 */
-    s16         unk_7a;             /* 0x07a */
-    s16         unk_7c;             /* 0x07c */
-    s16         unk_7e;             /* 0x07e */
+    SVECTOR     unk_78;             /* 0x078 a rotation */
     s32         speed;              /* 0x080 */
     s32         unk_84;             /* 0x084 */
     s32         unk_88;             /* 0x088 */
@@ -71,6 +68,8 @@ typedef struct car_s
     SVECTOR     unk_e0;             /* 0x0e0 */
     SVECTOR     rotation;           /* 0x0e8 vz is the heading, 4096 = full turn */
     VECTOR      world;              /* 0x0f0 x, y, z in whole world units */
+    s16         screenX;            /* 0x0fc */
+    s16         screenY;            /* 0x0fe */
     s32         unk_100;            /* 0x100 */
     sprite_t    *sprite;            /* 0x104 */
     u16         *unk_108;           /* 0x108 from sub_420cd0 */

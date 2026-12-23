@@ -9,8 +9,6 @@
 
 #define TIME_DIGITS     8
 
-/* INTERIM SHARED TYPES: sub_40c4e0 belongs to another unit. */
-
 /* How sub_40c4e0 draws an icon */
 typedef struct
 {
@@ -19,8 +17,6 @@ typedef struct
     u8          unk_6;              /* 0x6 */
     u8          unk_7;              /* 0x7 */
 } iconStyle_t;
-
-/* end INTERIM SHARED TYPES */
 
 extern s32 g_4734dc;                /* height of the screen in pixels, by its use */
 extern s16 g_46e528[TIME_DIGITS];   /* x of each character of the best time */

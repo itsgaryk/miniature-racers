@@ -16,7 +16,6 @@ extern s16 g_46da50[8];
 extern s16 g_46da60[8];
 extern s16 g_46da70[8][3];
 extern s16 g_46daa0[8][3];
-extern u8 g_517650[];
 extern texRect_t *g_51a1c8;
 extern u8 g_51a1ce;
 extern objectSlot_t g_51a1d0[2];
@@ -33,8 +32,6 @@ extern s32 g_592e1c;
 /* Functions of other units */
 void sub_4085f0(void);
 s8 sub_409870(s32 player);
-s32 sub_409b00(void);
-void sub_40cd30(u8 *a1, u8 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 void sub_414c20(void);
 void sub_415a60(s32 a1);
 void sub_41b780(void);

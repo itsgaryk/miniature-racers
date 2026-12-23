@@ -90,7 +90,8 @@ style from, so this is our choice.
   affects operand order and register choice. The same source of `ApplyMatrix` is exact or up to 51
   bytes off, depending only on how many prototypes or externs come first, and the pattern repeats
   about every 17. The tool therefore compiles each unit with 0 to 39 extra declarations in front
-  and accepts a function that one of these contexts makes exact (`context 4` in the output). So
+  and accepts a function that one of these contexts makes exact (`context 4` in the output). A
+  `FUNCTION` that is still inexact but has the right size is also tried with up to 543. So
   adding to a header does not break finished functions, and you should never add or reorder
   declarations to fix a mismatch.
 - `D:\prog\micro_sdk\directx.cpp` and `comm.c` pass `__FILE__` and `__LINE__` to error handlers.

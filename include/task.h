@@ -3,32 +3,101 @@
 #ifndef TASK_H
 #define TASK_H
 
-#include "types.h"
+#include "car.h"
+#include "sheet.h"
+#include "sprite.h"
 
 #define MAX_TASKS       30
 
-/* The members after next belong to the task and differ with run. */
+/* Task ids */
+#define TASK_START          1
+#define TASK_2              2
+#define TASK_OUT            3
+#define TASK_4              4
+#define TASK_WIN            5
+#define TASK_BLINK_SPRITE   6
+#define TASK_BANNER_7       7
+#define TASK_CALL           8
+#define TASK_FINISH         9
+#define TASK_10             10
+#define TASK_BLINK_TILE     12
+#define TASK_BANNER_24      24
+
+/* The members after next belong to the task and differ with run. Their names are guesses. */
 typedef struct task_s
 {
     u16         id;                 /* 0x00 */
     s16         unk_2;              /* 0x02 */
-    void        (*run)(struct task_s *task);    /* 0x04 the parameter is not proven */
+    void        (*run)(struct task_s *task);    /* 0x04 */
     struct task_s *next;            /* 0x08 */
-    s16         timer;              /* 0x0c in most tasks */
-    s16         unk_e;              /* 0x0e */
-    s32         unk_10;             /* 0x10 */
-    s32         unk_14;             /* 0x14 */
-    s16         unk_18;             /* 0x18 */
-    s16         unk_1a;             /* 0x1a */
-    s32         unk_1c;             /* 0x1c */
-    s16         unk_20;             /* 0x20 */
-    s16         unk_22;             /* 0x22 */
-    s32         unk_24;             /* 0x24 */
-    s32         unk_28;             /* 0x28 */
-    s32         unk_2c;             /* 0x2c */
-    s32         unk_30;             /* 0x30 */
-    s32         unk_34;             /* 0x34 */
-    s32         unk_38;             /* 0x38 */
+    union
+    {
+        struct                      /* TASK_START, TASK_4 */
+        {
+            s16     timer;          /* 0x0c */
+        } count;
+        struct                      /* TASK_OUT, TASK_WIN, TASK_BANNER_7, TASK_BANNER_24 */
+        {
+            screenPos_t pos;        /* 0x0c */
+            s16     velX;           /* 0x10 256 = one pixel a frame, until the banner leaves */
+            s16     velY;           /* 0x12 */
+            quad_t  *sprite;        /* 0x14 */
+            s16     timer;          /* 0x18 counts up */
+            s16     player;         /* 0x1a */
+        } banner;
+        struct                      /* TASK_BLINK_SPRITE */
+        {
+            s32     frame;          /* 0x0c */
+            s32     altFrame;       /* 0x10 */
+            quad_t  *sprite;        /* 0x14 */
+            s16     unk_18;         /* 0x18 */
+            s16     timer;          /* 0x1a */
+        } blink;
+        struct                      /* TASK_BLINK_TILE */
+        {
+            s16     x;              /* 0x0c */
+            s16     y;              /* 0x0e */
+            s32     state;          /* 0x10 */
+            s16     timer;          /* 0x14 */
+        } tile;
+        struct                      /* TASK_CALL */
+        {
+            void    (*call)(s32 arg);   /* 0x0c */
+            s16     timer;          /* 0x10 */
+            s32     arg;            /* 0x14 */
+        } delayed;
+        struct                      /* TASK_FINISH */
+        {
+            s16     timer;          /* 0x0c */
+            s32     followed;       /* 0x10 */
+            s16     follow;         /* 0x14 */
+        } finish;
+        struct                      /* TASK_10 */
+        {
+            sheet_t *sheet;         /* 0x0c */
+            SVECTOR unk_10;         /* 0x10 */
+            SVECTOR start;          /* 0x18 */
+            SVECTOR objectStart;    /* 0x20 */
+            s32     steps;          /* 0x28 */
+            s32     step;           /* 0x2c */
+            s32     object;         /* 0x30 index into g_4cdcf8 */
+            s32     unk_34;         /* 0x34 */
+            s32     moving;         /* 0x38 */
+        } mover;
+        struct                      /* TASK_2 */
+        {
+            s16     timer;          /* 0x0c */
+            car_t   *car;           /* 0x10 the car that won the point */
+            s32     unk_14;         /* 0x14 */
+        } point;
+        struct                      /* sub_426e60; not seen being started yet */
+        {
+            s16     timer;          /* 0x0c */
+            s16     frame;          /* 0x0e */
+            car_t   *car;           /* 0x10 */
+            sprite_t *sprite;       /* 0x14 */
+        } spin;
+    } u;
 } task_t;                           /* 0x3c */
 
 extern task_t *g_freeTasks;                     // 0x00516830

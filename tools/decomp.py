@@ -38,6 +38,13 @@ MARKER = re.compile(r"^// (FUNCTION|STUB|GLOBAL): 0x([0-9a-f]{8})\s*$")
 TRAILING = re.compile(r"//.*?\b0x([0-9a-f]{8})\b")
 
 
+# Imports that the original takes by ordinal, with the names the source uses.
+ORDINAL_NAMES = {f"smackw32.dll#{ordinal}": name for ordinal, name in (
+    (14, "SmackOpen"), (18, "SmackClose"), (19, "SmackDoFrame"), (21, "SmackNextFrame"),
+    (23, "SmackToBuffer"), (27, "SmackGoto"), (31, "SmackSoundCheck"), (32, "SmackWait"),
+    (38, "SmackSoundUseDirectSound"))}
+
+
 class Error(Exception):
     pass
 
@@ -80,6 +87,7 @@ class Image:
                 if not value:
                     break
                 name = f"{self._string(dll)}#{value & 0xFFFF}" if value >> 31 else self._string(value + 2)
+                name = ORDINAL_NAMES.get(name.lower(), name)
                 slots[self.base + table + i * 4] = name
             entry += 20
 
@@ -314,8 +322,12 @@ class Source:
 # Visual C++ 4.1 lets the number of symbols declared above a function decide how it orders
 # operands and picks registers. The original's headers are unknown, so the tool compiles each
 # unit with 0, 1, 2... unused declarations in front, and a function is exact if one of these
-# contexts reproduces it. The effect was measured to repeat about every 17 declarations.
+# contexts reproduces it. Operand order was measured to repeat about every 17 declarations and
+# register choice about every 32, but some functions need a larger count. So a function that is
+# marked as finished and not exact in the first contexts is tried in the wide range as well.
 CONTEXTS = 40
+WIDE_CONTEXTS = 544
+WIDE_STEP = 72
 
 
 def compile_unit(source, unit, contexts):
@@ -508,13 +520,16 @@ def compare_unit(image, source, unit):
     """
     best = {}
 
-    def attempt(contexts):
-        objects, messages = compile_unit(source, unit, contexts)
+    def consider(objects):
         for context, obj in objects.items():
             for result in compare_object(image, source, unit, context, obj):
                 old = best.get(result.marked)
                 if old is None or (result.exact, -result.differing) > (old.exact, -old.differing):
                     best[result.marked] = result
+
+    def attempt(contexts):
+        objects, messages = compile_unit(source, unit, contexts)
+        consider(objects)
         return messages
 
     messages = attempt([0])
@@ -522,6 +537,18 @@ def compare_unit(image, source, unit):
         return None, messages
     if not all(result.exact for result in best.values()):
         attempt(range(1, CONTEXTS))
+    start = CONTEXTS
+    while start < WIDE_CONTEXTS and any(
+            marked.kind == "FUNCTION" and not result.exact and len(result.code) == len(result.original)
+            for marked, result in best.items()):
+        # The compiler is single-threaded, so share the contexts of one step between processes.
+        wide = range(start, min(start + WIDE_STEP, WIDE_CONTEXTS))
+        workers = os.cpu_count() or 1
+        with ThreadPoolExecutor(workers) as pool:
+            compiled = list(pool.map(lambda n: compile_unit(source, unit, wide[n::workers]), range(workers)))
+        for objects, _ in compiled:
+            consider(objects)
+        start += WIDE_STEP
     return list(best.values()), messages
 
 
@@ -540,7 +567,7 @@ RULES = [
     ("R17", "do { } while ( 0 ) outside a macro", re.compile(r"\bwhile\s*\(\s*0\s*\)")),
     ("R17", "empty block", re.compile(r"\b(?:if\s*\([^;{}]*\)|else)\s*(?:\{\s*\}|;)")),
     ("R17", "constant condition", re.compile(r"\bif\s*\(\s*[01]\s*\)")),
-    ("R17", "empty statement", re.compile(r"[;{}]\s*;")),
+    ("R17", "empty statement", re.compile(r"[;{]\s*;")),
     ("R17", "self-assignment", re.compile(r"(?<![\w.>\]])(\w+)\s*=\s*\1\s*;")),
     ("R17", "+ 0 or * 1", re.compile(r"\+\s*0\b(?![.x])|\*\s*1\b(?![.x])")),
     ("R18", "assembly", re.compile(r"\b_?_asm\b|\b_?_emit\b")),

@@ -18,10 +18,10 @@ typedef struct
     s16 pad;                /* pad: libgte's name */
 } SVECTOR;
 
+/* libgte's has a fourth member, pad. Local variables and copies here prove it is only 12 bytes. */
 typedef struct
 {
     s32 vx, vy, vz;
-    s32 pad;                /* pad: libgte's name */
 } VECTOR;
 
 typedef struct
@@ -38,6 +38,9 @@ void PushMatrix(void);                                      // 0x00449060
 void ApplyMatrix(SVECTOR *v, MATRIX *m, VECTOR *out);       // 0x004490a0
 void ApplyMatrixSV(SVECTOR *v, MATRIX *m, SVECTOR *out);    // 0x00449130
 void sub_4491c0(SVECTOR *v, MATRIX *m, VECTOR *out);        /* rotate and translate */
+
+MATRIX *sub_4495b0(SVECTOR *rotation, MATRIX *m);
+MATRIX *sub_449870(MATRIX *m, VECTOR *scale);
 
 extern MATRIX g_5445a0;             /* current matrix */
 extern MATRIX g_5445d0[20];         /* saved by PushMatrix */
