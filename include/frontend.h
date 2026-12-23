@@ -61,7 +61,7 @@ typedef struct preview_t
     s32 model;
     u8 unk_6c[0x14];
     previewModel_t *ref;
-    u8 unk_84[2];
+    u16 buttons; /* 0x84 what a computer player presses */
     u8 unk_86;
     u8 unk_87;
 } preview_t; /* 0x88 */
@@ -79,6 +79,7 @@ extern u8 g_519b1d;
 extern u8 g_519b27;
 extern s8 g_519b28;
 extern s8 g_519b29;
+extern u16 g_4706a0[12]; /* buttons a computer player may press */
 extern s32 g_519b64;
 extern u16 g_frontend_519b9c;
 extern textBox_t g_frontend_519c50;
@@ -122,14 +123,17 @@ extern textBox_t g_frontend_51a050[2]; /* finalists */
 extern textBox_t g_frontend_51a098;    /* champion */
 extern textBox_t *g_frontend_51a0bc[]; /* the two names about to race */
 extern panel_t g_frontend_51a0c4;
+extern u16 g_frontend_51a364;
 extern previewModel_t g_frontend_51a700[];
 extern u8 g_frontend_51a848;
 extern u8 g_frontend_51a849;
 extern u8 g_frontend_51a84a;
 extern u8 g_frontend_51a84d;
+extern u8 g_frontend_51a84e; /* the car picked at random */
 extern u8 g_frontend_51a84f;
 extern u8 g_frontend_51a850;
 extern u8 g_frontend_51a851;
+extern u16 g_frontend_51a852; /* frames left to wait */
 extern u16 g_frontend_51a854; /* results state */
 extern u16 g_frontend_51a856;
 extern s32 g_51b794;
@@ -153,7 +157,8 @@ void sub_4352d0(void);
 void sub_4352e0(void);
 void sub_4357e0(void);
 void sub_435870(void);
-void sub_435ef0(preview_t *preview, s32 buttons);
+s32 sub_435950(void);
+void sub_435ef0(preview_t *preview, u16 buttons);
 void sub_436100(void);
 
 #endif
