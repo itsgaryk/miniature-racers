@@ -507,11 +507,14 @@ void sub_419a60(void)
 
 /* The trophy car in the corner of the collection. */
 /* Not matched yet: stack slots of the two local vectors are swapped (13 bytes). */
-// STUB: 0x00419ad0
+// FUNCTION: 0x00419ad0
 void sub_419ad0(worldObject_t *model, MATRIX *camera)
 {
-    s32 flag;
-    screenPoint_t screen;
+    struct
+    {
+        screenPoint_t screen;
+        s32 flag;
+    } result;
     SVECTOR v;
 
     SetGeomScreen(0x100);
@@ -531,9 +534,9 @@ void sub_419ad0(worldObject_t *model, MATRIX *camera)
     v.vx = 0;
     v.vy = 0;
     v.vz = 0;
-    RotTransPers(&v, &g_5445a0, &screen.x, &flag);
+    RotTransPers(&v, &g_5445a0, &result.screen.x, &result.flag);
     PopMatrix();
-    sub_43c1b0(&g_levelData.images[1086], 1, screen.x - 390, screen.y - 279);
-    sub_43c1b0(&g_levelData.images[1085], 0xfa, screen.x - 390, screen.y - 310);
+    sub_43c1b0(&g_levelData.images[1086], 1, result.screen.x - 390, result.screen.y - 279);
+    sub_43c1b0(&g_levelData.images[1085], 0xfa, result.screen.x - 390, result.screen.y - 310);
     SetGeomScreen(0x200);
 }

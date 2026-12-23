@@ -9,11 +9,11 @@
 #include "scene.h"
 #include "squarefx.h"
 
-// STUB: 0x0043f780
+// FUNCTION: 0x0043f780
 void sub_43f780(void)
 {
-    s32 i;
     placedQuad_t *squares = g_4d3720;
+    s32 i;
 
     for (i = 0; i < MAX_SQUARES; i++)
     {
@@ -21,8 +21,8 @@ void sub_43f780(void)
         squares[i].unk_1 = 0x3e;
         squares[i].unk_0 = 1;
     }
+    g_4d3720[MAX_SQUARES - 1].next = 0;
     g_516870 = 0;
-    squares[MAX_SQUARES - 1].next = 0;
     g_516874 = g_4d3720;
     g_58f86c = 0;
     memset(&g_58f870, 0, sizeof(g_58f870));
