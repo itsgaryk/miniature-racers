@@ -43,7 +43,9 @@ typedef struct
     viewPoint_t view;               /* 0x08 */
     s16 offsetX;                    /* 0x1c */
     s16 offsetY;                    /* 0x1e */
-} msgView_t;                        /* 0x20 */
+    s16 unk_20;                     /* 0x20 */
+    s32 unk_24[2];                  /* 0x24 from sub_45bee0 */
+} msgView_t;                        /* 0x2c */
 
 typedef union
 {

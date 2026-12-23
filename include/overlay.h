@@ -30,7 +30,9 @@ typedef struct
     SVECTOR     rotation;           /* 0x0c pad holds a heading */
     s16         height;             /* 0x14 subtracted from z, 256 = one unit */
     s16         depth;              /* 0x16 drawing depth override, 0 for none */
-    u8          unk_18[6];          /* 0x18 */
+    s16         unk_18;             /* 0x18 */
+    s16         enginePitch;        /* 0x1a */
+    s16         engineVolume;       /* 0x1c */
     s16         weapon;             /* 0x1e */
     s16         unk_20;             /* 0x20 */
     s16         unk_22;             /* 0x22 */
@@ -40,7 +42,10 @@ typedef struct
     s16         unk_3a;             /* 0x3a speed */
     s16         unk_3c;             /* 0x3c speed */
     s8          sheet;              /* 0x3e index into g_sheetPool, -1 for none */
-    u8          unk_3f[5];          /* 0x3f */
+    s8          rank;               /* 0x3f for g_race.unk_61c or unk_5fc */
+    s8          energy;             /* 0x40 value, 0x80 for the other style */
+    s8          unk_41;             /* 0x41 car_t.unk_280, picks the image of the icon */
+    u8          unk_42[2];          /* 0x42 */
 } overlayState_t;                   /* 0x44 */
 
 typedef struct overlay_s
@@ -59,7 +64,9 @@ typedef struct overlay_s
     u8          unk_88[2];          /* 0x088 */
     s16         car;                /* 0x08a car number */
     s16         lastWeapon;         /* 0x08c */
-    u8          unk_8e[0x8c];       /* 0x08e */
+    u8          unk_8e[0x84];       /* 0x08e */
+    s16         engineSample;       /* 0x112 -1 for none */
+    u8          unk_114[6];         /* 0x114 */
     s16         unk_11a;            /* 0x11a */
     s16         unk_11c;            /* 0x11c */
     u8          unk_11e[2];         /* 0x11e */

@@ -5,6 +5,128 @@
 
 #include "video.h"
 #include "carupdate.h"
+#include "comm.h"
+#include "gamemode.h"
+#include "netgame.h"
+#include "netmsg.h"
+#include "overlay.h"
+#include "racecamera.h"
+#include "racehud.h"
+
+/* Follow the state that the host sent: its phase, engine sounds, places, energy bars and icons */
+// FUNCTION: 0x0045bba0
+void sub_45bba0(void)
+{
+    s32 *packed = g_592630.view.unk_24;
+    s32 phase = g_592630.header.frame;
+    VECTOR pos;
+    s32 i;
+    s32 car;
+    s16 place;
+
+    for (car = 0; car < g_race.carCount; car++)
+    {
+        if (g_543ae0[car].engineSample >= 0)
+        {
+            pos.vx = g_543ae0[car].state.position.x;
+            pos.vy = g_543ae0[car].state.position.y;
+            pos.vz = g_543ae0[car].state.position.z;
+            sub_41d230(g_543ae0[car].engineSample, g_cars[car].index, g_543ae0[car].state.enginePitch);
+            sub_41d250(g_543ae0[car].engineSample, g_cars[car].index, &pos,
+                       g_543ae0[car].state.engineVolume);
+        }
+    }
+    if (phase == g_4cd980)
+    {
+        switch (phase)
+        {
+        case 0:
+            sub_423000(0);
+            break;
+        case 2:
+        case 3:
+        case 4:
+            for (i = 0; i < g_race.carCount; i++)
+            {
+                if (g_game->unk_6e == 1)
+                {
+                    if (g_race.unk_61c[i] != g_543ae0[i].state.rank)
+                    {
+                        place = g_543ae0[i].state.rank;
+                        g_race.unk_61c[i] = place;
+                        if (g_592df8 == place)
+                        {
+                            g_race.unk_5f8->u.gfx =
+                                &g_levelData.images[g_levelData.marks->unk_20 + 25];
+                            sub_420e40(g_race.unk_5f8, 18, i * 14 + 32);
+                        }
+                        g_race.unk_4f8[i]->u.gfx = &g_levelData.images[
+                            g_game->players[place].controller + g_levelData.marks->unk_54];
+                        sub_420e40(g_race.unk_4f8[i], 20, i * 14 + 34);
+                    }
+                }
+                else if (g_race.unk_5fc[i] != g_543ae0[i].state.rank)
+                {
+                    sub_420010(i, g_543ae0[i].state.rank - g_race.unk_5fc[i]);
+                }
+                g_race.unk_96c[i] = g_543ae0[i].state.energy >> 7;
+                g_race.unk_94c[i] = g_543ae0[i].state.energy & 0x7f;
+                if (g_543ae0[i].state.unk_41 > 14 || g_543ae0[i].state.unk_41 < 0)
+                {
+                    g_543ae0[i].state.unk_41 = 0;
+                }
+                if (g_543ae0[i].icon)
+                {
+                    g_543ae0[i].icon->u.gfx = &g_levelData.images[
+                        g_474d28[g_543ae0[i].state.unk_41] + g_levelData.marks->unk_24];
+                }
+            }
+            break;
+        }
+    }
+    else
+    {
+        switch (phase)
+        {
+        case 1:
+        case 2:
+            sub_423000(phase);
+            break;
+        case 3:
+            sub_425c70(packed[0] & 0xff);
+            break;
+        case 4:
+            if (g_game->unk_6e == 1)
+            {
+                sub_426080(g_543ae0[g_race.carCount - 1].state.rank & 0xff);
+                sub_426350(0);
+                sub_4578d0(&g_race.camera, 400, 400, 512, 120);
+            }
+            else
+            {
+                sub_426080(packed[0] & 0xff);
+            }
+            break;
+        case 5:
+            sub_426810();
+            break;
+        case 6:
+            sub_4265a0();
+            break;
+        case 7:
+            sub_423000(phase);
+            g_race.unk_10c = 1;
+            break;
+        }
+        g_4cd980 = phase;
+    }
+    if (g_516840 != -1)
+    {
+        /* BUG: the height is in the upper half, which the cast has already cut off */
+        g_4cdcb0[g_516840].pos.vy = (s16)packed[1] >> 16;
+        g_sheetPool[8].position.vy = packed[1];
+    }
+}
 
 // FUNCTION: 0x0045bee0
 void sub_45bee0(u32 *out)
