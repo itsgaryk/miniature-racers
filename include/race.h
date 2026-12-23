@@ -248,7 +248,7 @@ typedef struct
     struct icon_s *unk_448;             /* 0x448 free icons */
     struct icon_s *unk_44c;             /* 0x44c icons in use */
     s32         unk_450;                /* 0x450 number of free icons */
-    s32         unk_454;                /* 0x454 */
+    struct icon_s *unk_454;             /* 0x454 shows a number from 0 to 9 */
     s32         unk_458;                /* 0x458 clock is running */
     s32         unk_45c;                /* 0x45c countdown is running */
     s32         unk_460;                /* 0x460 */
