@@ -1,0 +1,10 @@
+SmackDoFrame 0x8c24c0
+SmackNextFrame 0x8c24c4
+SmackClose 0x8c24c8
+SmackGoto 0x8c24cc
+SmackSoundUseDirectSound 0x8c24d0
+SmackToBuffer 0x8c24d4
+SmackOpen 0x8c24d8
+SmackWait 0x8c24dc
+SmackSoundCheck 0x8c24e0
+sprintf 0x462c40
