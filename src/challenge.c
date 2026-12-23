@@ -398,40 +398,32 @@ void sub_417c30(void)
 }
 
 /* The sunburst behind the unlocked car. */
-/* Not matched yet: registers used to build the two colours, induction variable of the projection loop and
- * two registers in the drawing loop. */
-// STUB: 0x00417ce0
+// FUNCTION: 0x00417ce0
 void sub_417ce0(s16 angle, s32 distance)
 {
     poly_t quad;
     MATRIX matrix;
     s32 flag;
-    VECTOR translation;
     s32 colours[4];
-    SVECTOR rotation;
+    SVECTOR rotation = {0, 0, (angle << 12) / 360};
+    VECTOR translation = {0, 0, distance};
     s32 i;
 
-    rotation.vx = 0;
-    rotation.vy = 0;
-    rotation.vz = (angle << 12) / 360;
-    translation.vx = 0;
-    translation.vy = 0;
-    translation.vz = distance;
-    rotation.pad = 0;
     g_challenge_51a664 = (g_challenge_51a664 + 1) % 32;
     if (g_4734c8)
     {
-        s32 g;
-        s32 c;
+        s32 r, g, b;
 
-        c = (sub_417fa0(g_46db48[0] + 1) | 0xff00) << 16;
+        r = sub_417fa0(g_46db48[0] + 1);
         g = sub_417fa0(g_46db48[1] + 1);
-        c |= (g << 8) | sub_417fa0(g_46db48[2] + 1);
-        colours[3] = c;
-        c = (sub_417fa0(g_46db48[0]) | 0xff00) << 16;
+        b = sub_417fa0(g_46db48[2] + 1);
+        colours[3] = 0xff000000 | (r << 16) | (g << 8) | b;
+        r = sub_417fa0(g_46db48[0]);
         g = sub_417fa0(g_46db48[1]);
-        c |= (g << 8) | sub_417fa0(g_46db48[2]);
-        colours[0] = colours[1] = colours[2] = c;
+        b = sub_417fa0(g_46db48[2]);
+        colours[0] = 0xff000000 | (r << 16) | (g << 8) | b;
+        colours[1] = 0xff000000 | (r << 16) | (g << 8) | b;
+        colours[2] = 0xff000000 | (r << 16) | (g << 8) | b;
     }
     SetGeomOffset(0, 0);
     RotMatrix(&rotation, &matrix);
@@ -440,29 +432,27 @@ void sub_417ce0(s16 angle, s32 distance)
     SetTransMatrix(&matrix);
     for (i = 0; i < 64; i++)
     {
-        SVECTOR *out = &g_challenge_51a434[i];
-
-        RotTransPers(&g_challenge_51a234[i], &g_5445a0, &out->vx, &flag);
-        out->vy = out->vy * 3 / 4;
+        RotTransPers(&g_challenge_51a234.points[i], &g_5445a0, &g_challenge_51a234.screen[i].vx,
+                     &flag);
+        g_challenge_51a234.screen[i].vy = g_challenge_51a234.screen[i].vy * 3 / 4;
     }
     quad.corners[0].texture = 0x40;
     quad.cornerCount = 4;
+    quad.corners[4].vertex = quad.corners[0].vertex = 0;
     quad.corners[1].vertex = 2;
-    quad.corners[0].vertex = 0;
-    g_7ad8c0[0].z = g_7ad8c0[1].z = g_7ad8c0[2].z = g_7ad8c0[3].z = 0x898;
     quad.corners[2].vertex = 1;
     quad.corners[3].vertex = 3;
-    quad.corners[4].vertex = 0;
+    g_7ad8c0[0].z = g_7ad8c0[1].z = g_7ad8c0[2].z = g_7ad8c0[3].z = 0x898;
     g_7ad8c0[3].pos.x = g_4734d8 / 2;
     g_7ad8c0[3].pos.y = g_4734dc / 2;
     for (i = 0; i < 64; i += 2)
     {
-        g_7ad8c0[0].pos.x = g_challenge_51a434[i].vx + g_4734d8 / 2;
-        g_7ad8c0[0].pos.y = g_challenge_51a434[i].vy + g_4734dc / 2;
-        g_7ad8c0[1].pos.x = g_challenge_51a434[(i + 2) % 64].vx + g_4734d8 / 2;
-        g_7ad8c0[1].pos.y = g_challenge_51a434[(i + 2) % 64].vy + g_4734dc / 2;
-        g_7ad8c0[2].pos.x = g_challenge_51a434[(i + 1) % 64].vx + g_4734d8 / 2;
-        g_7ad8c0[2].pos.y = g_challenge_51a434[(i + 1) % 64].vy + g_4734dc / 2;
+        g_7ad8c0[0].pos.x = g_challenge_51a234.screen[i].vx + g_4734d8 / 2;
+        g_7ad8c0[0].pos.y = g_challenge_51a234.screen[i].vy + g_4734dc / 2;
+        g_7ad8c0[1].pos.x = g_challenge_51a234.screen[(i + 2) % 64].vx + g_4734d8 / 2;
+        g_7ad8c0[1].pos.y = g_challenge_51a234.screen[(i + 2) % 64].vy + g_4734dc / 2;
+        g_7ad8c0[2].pos.x = g_challenge_51a234.screen[(i + 1) % 64].vx + g_4734d8 / 2;
+        g_7ad8c0[2].pos.y = g_challenge_51a234.screen[(i + 1) % 64].vy + g_4734dc / 2;
         if (g_4734c8)
             sub_443590(&quad, g_7ad8c0, colours);
         else

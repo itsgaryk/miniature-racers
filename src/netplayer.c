@@ -157,7 +157,7 @@ void sub_45d9f0(void)
     }
 }
 
-// STUB: 0x0045dca0
+// FUNCTION: 0x0045dca0
 void sub_45dca0(car_t *car, s32 event)
 {
     s32 i = car->index;
@@ -198,10 +198,21 @@ void sub_45dca0(car_t *car, s32 event)
 
     switch (event)
     {
-    case 4:
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        car->unk_148 = 1;
         car->unk_94 = 0;
         car->speed = 0;
+        sub_427670(car);
+        g_race.unk_430++;
+        g_4f7210[i].done = 1;
+        break;
+    case 4:
         car->unk_148 = 1;
+        car->unk_94 = 0;
+        car->speed = 0;
         sub_427670(car);
         sub_41d070(0x35, car->index, 0, 0x80, &car->world);
         g_race.unk_430++;
@@ -228,8 +239,8 @@ void sub_45dca0(car_t *car, s32 event)
         car->unk_148 = 1;
         car->unk_94 = 0;
         car->speed = 0;
-        g_4f7210[i].done = 1;
         g_race.unk_430++;
+        g_4f7210[i].done = 1;
         break;
     case 8:
         car->unk_148 = 1;
@@ -245,14 +256,17 @@ void sub_45dca0(car_t *car, s32 event)
         car->unk_148 = 1;
         car->unk_94 = 0;
         car->speed = 0;
-        g_4f7210[i].done = 1;
         g_race.unk_430++;
+        g_4f7210[i].done = 1;
         break;
-    case 0:
-    case 1:
-    case 2:
-    case 3:
     case 13:
+        car->unk_148 = 1;
+        car->unk_94 = 0;
+        car->speed = 0;
+        sub_427670(car);
+        g_race.unk_430++;
+        g_4f7210[i].done = 1;
+        break;
     case 14:
         car->unk_148 = 1;
         car->unk_94 = 0;

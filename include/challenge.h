@@ -10,6 +10,13 @@
 #include "sound.h"
 #include "text.h"
 
+/* The outline of the sunburst that sub_417ce0 draws */
+typedef struct
+{
+    SVECTOR     points[64];             /* 0x000 */
+    SVECTOR     screen[64];             /* 0x200 projected */
+} sunburst_t;                               /* 0x400 */
+
 extern s32 g_46da48;
 extern u8 g_46db48[][8]; /* colour ramps */
 extern MATRIX g_519b78;  /* camera */
@@ -27,9 +34,8 @@ extern textBox_t g_challenge_519e40;
 extern textBox_t g_challenge_519e64[24]; /* three columns of eight */
 extern image_t *g_challenge_51a1c4;
 extern u8 g_challenge_51a1ce;
-extern SVECTOR g_challenge_51a234[64]; /* shares its memory with the text boxes of other screens */
+extern sunburst_t g_challenge_51a234; /* shares its memory with the text boxes of other screens */
 extern u8 g_challenge_51a3fb;
-extern SVECTOR g_challenge_51a434[64];
 extern s16 g_challenge_51a634;
 extern s32 g_challenge_51a638;
 extern textBox_t g_challenge_51a63c;
