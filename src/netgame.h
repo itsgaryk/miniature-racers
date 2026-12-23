@@ -18,6 +18,14 @@ typedef struct
     s16         y;
 } screenPos_t;
 
+/* A VECTOR without the pad; the local of sub_425690 proves the size */
+typedef struct
+{
+    s32         x;
+    s32         y;
+    s32         z;
+} vec3_t;
+
 /* A rectangle of a texture page */
 typedef struct
 {
@@ -65,6 +73,7 @@ typedef struct
 
 /* Task ids */
 #define TASK_START          1
+#define TASK_2              2
 #define TASK_OUT            3
 #define TASK_4              4
 #define TASK_WIN            5
@@ -136,6 +145,12 @@ typedef struct task_s
             s32     unk_34;         /* 0x34 */
             s32     moving;         /* 0x38 */
         } mover;
+        struct                      /* TASK_2 */
+        {
+            s16     timer;          /* 0x0c */
+            car_t   *car;           /* 0x10 the car that won the point */
+            s32     unk_14;         /* 0x14 */
+        } point;
         struct                      /* sub_426e60; not seen being started yet */
         {
             s16     timer;          /* 0x0c */
@@ -155,11 +170,29 @@ extern placedObject_t g_4cdcf8[];
 extern texRect_t *g_5934e4;
 extern textureBases_t *g_5940f8;
 
+/* A message about to be sent to the other machines (the size is not known) */
+typedef struct
+{
+    u8          unk_0[4];           /* 0x0 */
+    u8          unk_4;              /* 0x4 */
+    u8          unk_5;              /* 0x5 the sound, for message 9 */
+    u8          unk_6;              /* 0x6 */
+} message_t;
+
+/* What sub_425420 needs of the entries at 0x004f7200 or nearby; another unit owns them. */
+typedef struct
+{
+    s32         unk_0;              /* 0x0 */
+    u8          unk_4[0x1c];        /* 0x4 */
+} gridEntry_t;                      /* 0x20 */
+
 /* end INTERIM SHARED TYPES */
 
+extern s32 g_471de0;
 extern s32 g_4734c8;
 extern s32 g_4734cc;  /* high resolution screen */
 extern char *g_473588[];
+extern gridEntry_t g_4f7214[];
 extern s32 g_50d1c4;
 extern s32 g_50d224;
 extern s32 g_50d228;
@@ -178,6 +211,7 @@ extern s32 g_50d2f8;  /* team game */
 extern s32 g_50d314;  /* players still in the race */
 extern s32 g_50d318;
 extern s32 g_50d31c;  /* number of players in the race */
+extern s32 g_50d334;
 extern s32 g_50d378;
 extern s32 g_50d51c;
 extern s32 g_50d520;
@@ -187,6 +221,7 @@ extern s32 g_50d608;  /* sides still to place */
 extern s32 g_50d61c;
 extern s32 g_50d620;
 extern s16 g_50d7c0[8];  /* score of each side */
+extern s32 g_50d7d0;                /* points needed to win, probably */
 extern s32 g_50d7d4;
 extern s32 g_516838;
 extern s32 g_51683c;
@@ -195,6 +230,8 @@ extern s32 g_516844;  /* frames the task list has run */
 extern s32 g_51684c;  /* which banner is on screen, 0 = none */
 extern u8 g_519b0a;
 extern u8 g_519b0b;
+extern u32 g_58f864;                /* time of the last network update */
+extern message_t *g_58fcd4;
 extern s32 g_590e24;
 extern s16 g_592e00;  /* C runtime */
 
@@ -205,6 +242,8 @@ void sub_408f00(sprite_t *sprite);
 s32 sub_40c8d0(s32 x, s32 y, s32 angle);
 void sub_40da10(car_t *car);
 void sub_410870(car_t *car);
+void sub_4117b0(void);
+s32 sub_412830(car_t *car, car_t *other);
 void sub_4132b0(car_t *car);
 s32 sub_41c380(s32 model, SVECTOR *pos, SVECTOR *rotation, s32 a4, s32 a5, s32 a6);
 void sub_41d070(s32 sound, s32 a2, s32 a3, s32 a4, s32 a5);
@@ -218,6 +257,10 @@ quad_t *sub_420cd0(s16 frame, screenPos_t *pos, s16 a3);
 void sub_420e30(quad_t *sprite, screenPos_t *pos);
 void sub_420eb0(quad_t *sprite);
 void sub_423000(s32 event);
+void sub_423040(void);
+void sub_423270(void);
+void sub_423c20(void);
+s32 sub_423cb0(s32 timeout);
 void sub_427930(void);
 void sub_42d000(car_t *car);
 void sub_42f720(car_t *car);
@@ -227,6 +270,8 @@ void sub_43d250(car_t *car, s32 a2, s32 a3);
 void sub_43e270(car_t *car);
 void sub_442340(s32 x, s32 y, s32 angle);
 void sub_44e0f0(VECTOR *world, car_t *car);
+void sub_4495b0(SVECTOR *rotation, MATRIX *m);
+void sub_449870(MATRIX *m, vec3_t *scale);
 void sub_4578d0(s32 *camera, s32 a2, s32 a3, s32 a4, s32 a5);
 void sub_457b00(s32 *camera);
 void sub_457bc0(s32 *a1, s32 a2);
@@ -253,6 +298,9 @@ void sub_424830(task_t *task);
 void sub_424b70(task_t *task);
 void sub_424d80(void);
 void sub_424dc0(tileRef_t *ref, s16 id);
+void sub_424ea0(task_t *task);
+s32 sub_425420(s16 *leader, s16 *loser, s32 a3);
+void sub_425690(void);
 s32 sub_425940(s32 player);
 s32 sub_425960(s32 player);
 s32 sub_4259b0(s32 player);

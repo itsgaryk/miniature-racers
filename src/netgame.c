@@ -3,6 +3,9 @@
    The countdown at the start, the banners that slide across the screen, blinking score sprites
    and the view of the finish. (The unit's name is from an early guess: no network code so far.) */
 
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <mmsystem.h>
 
 #include "netgame.h"
 
@@ -120,6 +123,143 @@ task_t *sub_424810(s32 id)
         }
     }
     return 0;
+}
+
+// FUNCTION: 0x00424830
+void sub_424830(task_t *task)
+{
+    s32 i;
+    s32 timer;
+    s32 last;
+    car_t *car;
+    message_t *message;
+
+    timer = ++task->u.count.timer;
+    if (timer == 1)
+    {
+        if (g_game->mode == 4)
+        {
+            sub_423000(0);
+            while (!sub_423cb0(10000))
+            {
+                sub_423040();
+                Sleep(40);
+                g_58f864 = timeGetTime();
+                sub_423270();
+            }
+            sub_423c20();
+            sub_423000(1);
+        }
+        if (g_4734c8)
+        {
+            if (g_track > 0 && g_track < 10)
+            {
+                sub_442340(168, 56, 0);
+            }
+            else if (g_track > 50 && g_track < 60)
+            {
+                sub_442340(217, 202, 170);
+            }
+            else if (g_track > 70 && g_track < 80)
+            {
+                sub_442340(180, 180, 180);
+            }
+            else
+            {
+                sub_442340(0, 0, 0);
+            }
+        }
+        else
+        {
+            if (g_track > 0 && g_track < 10)
+            {
+                g_590e24 = sub_40c8d0(168, 56, 0);
+            }
+            else if (g_track > 50 && g_track < 60)
+            {
+                g_590e24 = sub_40c8d0(217, 202, 170);
+            }
+            else if (g_track > 70 && g_track < 80)
+            {
+                g_590e24 = sub_40c8d0(180, 180, 180);
+            }
+            else
+            {
+                g_590e24 = 0;
+            }
+        }
+    }
+    if (timer == 184)
+    {
+        if (!g_50d2cc)
+        {
+            g_50d620 = g_50d61c = 1;
+        }
+        g_50d51c = 1;
+        sub_4117b0();
+        g_50d520 = 0;
+        g_50d230 = 1000;
+        sub_424790(task);
+        sub_423000(2);
+    }
+    if (timer < 3)
+    {
+        sub_457bc0(&g_50d23c, 500);
+        if (g_track == 2)
+        {
+            sub_457bc0(&g_50d250, 500);
+        }
+        else
+        {
+            sub_457bc0(&g_50d250, 300);
+        }
+        sub_457bc0(&g_50d264, 2048);
+        sub_457b00(&g_50d1c4);
+    }
+    if (timer == 3)
+    {
+        if (g_track / 10 == 2)
+        {
+            sub_4578d0(&g_50d1c4, 300, 300, 1400, 70);
+        }
+        else
+        {
+            sub_4578d0(&g_50d1c4, 300, 250, 1400, 70);
+        }
+        g_471de0 = 1;
+    }
+    if (timer == 80)
+    {
+        sub_4578d0(&g_50d1c4, 0, 800, 0, 70);
+    }
+    if (timer > 128)
+    {
+        for (i = 0; i < g_humanCount; i++)
+        {
+            car = &g_cars[i];
+            if (timer & 8)
+            {
+                car->unk_284 = 0;
+            }
+            else
+            {
+                car->unk_284 = 1;
+            }
+        }
+    }
+    if (timer >= 103 && !g_50d2cc && (timer - 104) % 40 == 0)
+    {
+        last = (timer - 104) / 40 >= 2;
+        if (g_game->mode == 4 && g_netActive)
+        {
+            message = g_58fcd4;
+            message->unk_5 = last;
+            message->unk_6 = 0x80;
+            message->unk_4 = 0xff;
+            sub_43a3f0(9);
+        }
+        sub_41d070(last, 0, 0, 128, 0);
+    }
 }
 
 // FUNCTION: 0x00424b70
@@ -268,6 +408,121 @@ void sub_424dc0(tileRef_t *ref, s16 id)
     }
 }
 
+// FUNCTION: 0x00425690
+void sub_425690(void)
+{
+    s16 i;
+    s16 team;
+    s16 leader;
+    car_t *car;
+    vec3_t scale;
+    s16 loser;
+    task_t *task;
+    message_t *message;
+    s32 sameTeam;
+
+    do
+    {
+        if (!g_50d51c || !sub_425420(&leader, &loser, 1))
+        {
+            return;
+        }
+        if (g_50d314 > 2)
+        {
+            sub_425a40(loser);
+        }
+        else
+        {
+            sub_45e370(loser);
+            sub_45e370(leader);
+            if (loser != leader)
+            {
+                sub_425a80(loser);
+                if (g_50d608 > 2)
+                {
+                    sub_4259b0(loser);
+                }
+            }
+            g_50d51c = 0;
+            g_50d2a4 = leader;
+            if (sub_4259b0(leader) < g_50d7d0 && !g_50d520)
+            {
+                task = sub_424740();
+                task->id = TASK_2;
+                task->run = sub_424ea0;
+                task->u.point.car = &g_cars[leader];
+                task->u.point.timer = 250;
+                if (g_50d334)
+                {
+                    task->u.point.timer = 101;
+                }
+                task->u.point.unk_14 = 0;
+                sub_425c70(leader);
+            }
+            else
+            {
+                sub_426080(leader);
+                sub_426350(1);
+                g_50d520 = 0;
+            }
+            for (i = 0; i < g_50d31c; i++)
+            {
+                car = &g_cars[i];
+                if (!car->unk_150 && !car->unk_154)
+                {
+                    car->unk_78 = 0;
+                    car->unk_7a = 0;
+                    sub_4495b0((SVECTOR *)&car->unk_78, &car->matrix);
+                    scale.x = car->unk_21c;
+                    scale.y = car->unk_21c;
+                    scale.z = car->unk_21c;
+                    sub_449870(&car->matrix, &scale);
+                    car->unk_24a = 0;
+                    sub_42f720(car);
+                    sub_410870(car);
+                    car->speed = 0;
+                    car->unk_84 = 0;
+                    car->velocity.vx = 0;
+                    car->velocity.vy = 0;
+                    car->velocity.vz = 0;
+                    car->unk_a4 = 0;
+                    car->unk_92 = 0;
+                }
+            }
+            sub_41d070(2, 0, 0, 128, 0);
+            if (g_game->mode == 4 && g_netActive)
+            {
+                message = g_58fcd4;
+                message->unk_5 = 2;
+                message->unk_6 = 0x80;
+                message->unk_4 = 0xff;
+                sub_43a3f0(9);
+            }
+        }
+        if (g_50d314 != 2 || !g_50d2f8)
+        {
+            return;
+        }
+        team = -1;
+        sameTeam = 0;
+        for (i = 0; i < g_50d31c; i++)
+        {
+            car = &g_cars[i];
+            if (!car->unk_150 && !car->unk_154)
+            {
+                if (team < 0)
+                {
+                    team = i >> 1;
+                }
+                else if (i >> 1 == team)
+                {
+                    sameTeam = 1;
+                }
+            }
+        }
+    } while (sameTeam);
+}
+
 // FUNCTION: 0x00425940
 s32 sub_425940(s32 player)
 {
@@ -307,22 +562,22 @@ s32 sub_4259b0(s32 player)
     {
         if (sub_425940(player) || (sub_425960(player) && g_50d608 == 2))
         {
-place = &g_50d7d4;
-result = sub_420010(player, *place);
-if (++*place == 0 && !(g_50d608 & 1))
-{
-(*place)++;
-}
+            place = &g_50d7d4;
+            result = sub_420010(player, *place);
+            if (++*place == 0 && !(g_50d608 & 1))
+            {
+                (*place)++;
+            }
         }
     }
     else
     {
-place = &g_50d7d4;
-result = sub_420010(player, *place);
-if (++*place == 0 && !(g_50d318 & 1))
-{
-(*place)++;
-}
+        place = &g_50d7d4;
+        result = sub_420010(player, *place);
+        if (++*place == 0 && !(g_50d318 & 1))
+        {
+            (*place)++;
+        }
     }
     return result;
 }
@@ -570,8 +825,7 @@ void sub_425f00(void)
                 swapped = 1;
             }
         }
-    }
-    while (swapped == 1);
+    } while (swapped == 1);
 
     if (g_50d2f8)
     {
