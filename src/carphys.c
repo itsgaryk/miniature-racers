@@ -1,7 +1,6 @@
 /* carphys.c -- car movement, collisions and lap counting */
 
 #include "carphys.h"
-#include "winmain.h"
 #include "carctrl.h"
 #include "carupdate.h"
 #include "draw2d.h"

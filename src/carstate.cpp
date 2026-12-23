@@ -375,20 +375,20 @@ void sub_43e1d0(car_t *car)
     car->state = 0;
 }
 
-/* builds the matrix for a placement and passes it on */
+/* builds the matrix of an object and passes it on */
 // FUNCTION: 0x0043e1f0
-void sub_43e1f0(s32 unused, placement_t *placement, SVECTOR *point, VECTOR *out)
+void sub_43e1f0(car_t *car, object_t *object, SVECTOR *point, VECTOR *out)
 {
     SVECTOR rotation;
     MATRIX matrix;
 
-    rotation.vx = placement->rotation.vx;
-    rotation.vy = placement->rotation.vy;
-    rotation.vz = placement->rotation.vz;
+    rotation.vx = object->rotation.vx;
+    rotation.vy = object->rotation.vy;
+    rotation.vz = object->rotation.vz;
     RotMatrix(&rotation, &matrix);
-    matrix.t[0] = placement->position.vx;
-    matrix.t[1] = placement->position.vy;
-    matrix.t[2] = placement->position.vz;
+    matrix.t[0] = object->position.vx;
+    matrix.t[1] = object->position.vy;
+    matrix.t[2] = object->position.vz;
     SetTransMatrix(&matrix);
     SetRotMatrix(&matrix);
     sub_4491c0(point, &g_5445a0, out);

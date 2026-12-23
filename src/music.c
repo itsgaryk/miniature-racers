@@ -3,6 +3,8 @@
 #include <stdio.h>
 
 #include "music.h"
+#include "carstate.h"
+#include "gamemath.h"
 #include "racecamera.h"
 #include "racesetup.h"
 
@@ -23,6 +25,383 @@ void sub_45e3d0(void)
 void sub_45e3e0(void)
 {
     g_race.unk_43c = 0;
+}
+
+// FUNCTION: 0x0045e3f0
+void sub_45e3f0(void)
+{
+    scriptCommand_t *command;
+    SVECTOR point;
+    VECTOR out;
+    s32 heading;
+    int i;
+
+    if (g_race.unk_41c > 0)
+    {
+        g_race.unk_41c--;
+        return;
+    }
+    if (g_race.camera.moving)
+    {
+        return;
+    }
+    command = &g_4746e8[g_race.unk_418++];
+    switch (command->op)
+    {
+    case 0:
+        if (command->d == 1)
+        {
+            g_race.camera.targetX = command->a;
+            g_race.camera.targetY = command->b;
+            g_race.camera.targetZ = command->c;
+            g_race.camera.preset = 10000;
+            g_race.camera.unk_5c = 1;
+        }
+        else
+        {
+            sub_457e20(command->a, command->b, command->c, 0, command->d);
+            g_race.unk_1b4 = 0;
+        }
+        break;
+    case 1:
+        /* BUG: the second coordinate is offset by the third origin, not the second */
+        sub_457e20(command->a + g_race.camera.targetX, command->b + g_race.camera.targetZ,
+                   command->c + g_race.camera.targetZ, 0, command->d);
+        break;
+    case 2:
+    {
+        s32 placed = 0;
+
+        for (i = 0; i < MAX_CARS; i++)
+        {
+            if (g_4f7210[i].busy && g_race.unk_e4 == 1)
+            {
+                car_t *car = &g_cars[i];
+
+                car->rotation.vz = command->d;
+                car->x = command->a << 8;
+                car->y = command->b << 8;
+                car->z = command->c << 8;
+                if (g_race.unk_42c > 4)
+                {
+                    if (g_race.track == 34)
+                    {
+                        heading = 3072;
+                    }
+                    else
+                    {
+                        heading = car->rotation.vz;
+                    }
+                    if (placed & 1)
+                    {
+                        car->x += Cos(heading);
+                        car->y += Sin(heading);
+                    }
+                    else
+                    {
+                        car->x -= Cos(heading);
+                        car->y -= Sin(heading);
+                    }
+                }
+                car->lastX = car->x;
+                car->lastY = car->y;
+                car->lastZ = car->z;
+                car->world.vx = car->x >> 8;
+                car->world.vy = car->y >> 8;
+                car->world.vz = car->z >> 8;
+                placed++;
+            }
+        }
+        break;
+    }
+    case 3:
+        for (i = 0; i < MAX_CARS; i++)
+        {
+            if (g_4f7210[i].busy && g_race.unk_e4 == 1)
+            {
+                car_t *car = &g_cars[i];
+
+                car->velocity.vx = command->a;
+                car->velocity.vy = command->b;
+                car->velocity.vz = command->c;
+            }
+        }
+        g_race.unk_440 = 3;
+        g_race.unk_418 = -1;
+        break;
+    case 4:
+        g_race.unk_41c = command->d;
+        break;
+    case 5:
+    {
+        s32 placed = 0;
+
+        for (i = 0; i < MAX_CARS; i++)
+        {
+            car_t *car = &g_cars[i];
+
+            if (g_4f7210[i].busy)
+            {
+                point.vx = command->a;
+                point.vy = command->b;
+                point.vz = command->c;
+                sub_43e1f0(car, g_4f7210[i].object, &point, &out);
+                if (g_race.unk_e4 == 1)
+                {
+                    car->x = out.vx << 8;
+                    car->y = out.vy << 8;
+                    car->z = out.vz << 8;
+                    car->rotation.vz = 3072;
+                    if (g_race.unk_42c > 4)
+                    {
+                        if (placed & 1)
+                        {
+                            car->x += Cos(3072);
+                            car->y += Sin(3072);
+                        }
+                        else
+                        {
+                            car->x -= Cos(3072);
+                            car->y -= Sin(3072);
+                        }
+                    }
+                    car->lastX = car->x;
+                    car->lastY = car->y;
+                    car->lastZ = car->z;
+                    car->world.vx = car->x >> 8;
+                    car->world.vy = car->y >> 8;
+                    car->world.vz = car->z >> 8;
+                    placed++;
+                }
+            }
+        }
+        g_race.unk_1b4 = 0;
+        sub_457e20(out.vx, out.vy, out.vz, 1, command->d);
+        break;
+    }
+    case 6:
+        for (i = 0; i < MAX_CARS; i++)
+        {
+            if (g_4f7210[i].busy && g_race.unk_e4 == 1)
+            {
+                car_t *car = &g_cars[i];
+
+                car->velocity.vx = ((command->a - car->world.vx) << 8) / command->d;
+                car->velocity.vy = ((command->b - car->world.vy) << 8) / command->d;
+                car->velocity.vz = ((command->c - car->world.vz) << 8) / command->d
+                                   - command->d * GRAVITY / 2;
+            }
+        }
+        g_race.unk_440 = 3;
+        g_race.unk_418 = -1;
+        break;
+    case 7:
+        g_race.unk_1b4 = 0;
+        sub_457e20(command->a, command->b, command->c, 1, command->d);
+        break;
+    case 8:
+        sub_4578d0(&g_race.camera, command->a, command->b, command->c, command->d);
+        break;
+    case 9:
+        sub_4271d0(command->a, command->b, command->c);
+        break;
+    case 10:
+        sub_4272b0();
+        break;
+    case 11:
+        sub_4579a0(&g_race.camera, command->a, command->b, command->c);
+        break;
+    case 12:
+        sub_4273b0(command->d, command->c);
+        break;
+    case 13:
+        sub_42b2f0();
+        if (g_game->mode == MODE_NETWORK && g_netActive)
+        {
+            sub_43a3f0(15);
+        }
+        break;
+    case 14:
+        sub_41d070(command->d, 0, 0, 128, 0);
+        break;
+    case 15:
+        if (g_race.unk_e8 == 0)
+        {
+            if (command->d)
+            {
+                sub_45ee40();
+            }
+            else
+            {
+                sub_45ee00();
+            }
+        }
+        break;
+    case 16:
+        if (command->d)
+        {
+            if (g_race.unk_43c)
+            {
+                sub_45e3e0();
+                sub_427a80();
+            }
+        }
+        else
+        {
+            if (!g_race.unk_43c)
+            {
+                sub_45e3d0();
+                sub_427a30();
+            }
+        }
+        break;
+    }
+}
+
+// FUNCTION: 0x0045e9e0
+void sub_45e9e0(s16 slot, s16 type)
+{
+    scriptCommand_t *command;
+    SVECTOR point;
+    VECTOR out;
+    car_t *car;
+    int time = 0;
+    int i;
+    int script;
+
+    script = g_474d00[type];
+    do
+    {
+        command = &g_4746e8[script++];
+        switch (command->op)
+        {
+        case 0:
+            time += command->d;
+            break;
+        case 1:
+            time += command->d;
+            break;
+        case 2:
+            car = &g_cars[slot];
+            car->x = command->a << 8;
+            car->y = command->b << 8;
+            car->z = command->c << 8;
+            car->lastX = car->x;
+            car->lastY = car->y;
+            car->lastZ = car->z;
+            car->world.vx = car->x >> 8;
+            car->world.vy = car->y >> 8;
+            car->world.vz = car->z >> 8;
+            car->rotation.vz = command->d;
+            break;
+        case 3:
+            g_4f7210[slot].velocity[0] = command->a;
+            g_4f7210[slot].velocity[1] = command->b;
+            g_4f7210[slot].velocity[2] = command->c;
+            break;
+        case 4:
+            time += command->d;
+            break;
+        case 5:
+            car = &g_cars[slot];
+            point.vx = command->a;
+            point.vy = command->b;
+            point.vz = command->c;
+            sub_43e1f0(car, g_4f7210[slot].object, &point, &out);
+            car->x = out.vx << 8;
+            car->y = out.vy << 8;
+            car->z = out.vz << 8;
+            car->lastX = car->x;
+            car->lastY = car->y;
+            car->lastZ = car->z;
+            car->world.vx = car->x >> 8;
+            car->world.vy = car->y >> 8;
+            car->world.vz = car->z >> 8;
+            car->rotation.vz = 3072;
+            time += command->d;
+            break;
+        case 6:
+            car = &g_cars[slot];
+            g_4f7210[slot].velocity[0] = ((command->a - car->world.vx) << 8) / command->d;
+            g_4f7210[slot].velocity[1] = ((command->b - car->world.vy) << 8) / command->d;
+            g_4f7210[slot].velocity[2] = ((command->c - car->world.vz) << 8) / command->d
+                                         - command->d * GRAVITY / 2;
+            break;
+        case 7:
+            time += command->d;
+            break;
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+            break;
+        }
+    } while (command->op != 3 && command->op != 6);
+    for (i = 0; i < 8; i++)
+    {
+        if (g_4f7210[i].busy && g_4f7210[i].event == type)
+        {
+            if (time - g_race.unk_434 < g_4f7210[i].time)
+            {
+                time = g_4f7210[i].time + g_race.unk_434;
+            }
+        }
+    }
+    g_4f7210[slot].time = time;
+    if ((type == 11 || type == 12) && slot == 0 && g_race.unk_e8 == 0)
+    {
+        sub_45ece0(type);
+    }
+}
+
+// FUNCTION: 0x0045ece0
+void sub_45ece0(int type)
+{
+    s16 index[8];
+    s16 time[8];
+    int count = 0;
+    int sorted;
+    int i;
+    int next;
+
+    for (i = 0; i < 8; i++)
+    {
+        if (g_4f7210[i].busy && g_4f7210[i].event == type)
+        {
+            time[count] = g_4f7210[i].time;
+            index[count] = count; /* BUG: the slot number i was probably meant */
+            count++;
+        }
+    }
+    do
+    {
+        sorted = 1;
+        for (i = 0; i < count - 1; i++)
+        {
+            if (time[i + 1] < time[i])
+            {
+                s16 oldTime = time[i];
+                s16 oldIndex;
+
+                time[i] = time[i + 1];
+                time[i + 1] = oldTime;
+                oldIndex = index[i];
+                index[i] = index[i + 1];
+                index[i + 1] = oldIndex;
+                sorted = 0;
+            }
+        }
+    } while (!sorted);
+    next = g_4f7210[0].time;
+    for (i = 0; i < count; i++)
+    {
+        g_4f7210[index[i]].time = next;
+        next += g_race.unk_434;
+    }
 }
 
 // FUNCTION: 0x0045eda0
@@ -214,7 +593,7 @@ void sub_45f170(void)
     }
 }
 
-// STUB: 0x0045f190
+// FUNCTION: 0x0045f190
 void sub_45f190(HWND window)
 {
     AUXCAPSA caps;
@@ -355,6 +734,43 @@ void sub_45f340(int track)
     {
         sub_45f300(0x3000);
         sub_45f060(g_4cd868);
+    }
+}
+
+// FUNCTION: 0x0045f420
+void sub_45f420(void)
+{
+    overlay_t *overlay = &g_543ae0[g_592df8];
+    int frames;
+    int i;
+
+    if (overlay->unk_11c == 0)
+    {
+        frames = 1;
+        g_race.unk_418 = g_474d00[overlay->state.unk_a];
+        g_race.unk_41c = 0;
+        g_race.unk_1b4 = 1;
+    }
+    else
+    {
+        frames = overlay->unk_11c - overlay->state.rotation.pad; // pad: a heading or a time, see netmsg.h
+    }
+    overlay->unk_11c = overlay->state.rotation.pad; // pad: a heading or a time, see netmsg.h
+    for (i = 0; i < frames; i++)
+    {
+        if (g_race.unk_41c > 0)
+        {
+            g_race.unk_41c--;
+        }
+        else if (g_race.camera.moving == 0 && g_race.unk_418 >= 0)
+        {
+            sub_45f4d0();
+        }
+        if (g_race.camera.moving)
+        {
+            sub_457f40(&g_race.camera);
+        }
+        sub_457b00(&g_race.camera);
     }
 }
 

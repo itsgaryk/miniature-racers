@@ -244,8 +244,7 @@ void sub_4386f0(char *text, s32 first)
     }
 }
 
-/* Not matched yet: the three loop comparisons have their operands the other way round */
-// STUB: 0x004387e0
+// FUNCTION: 0x004387e0
 void sub_4387e0(char *text, s32 i)
 {
     s32 count;

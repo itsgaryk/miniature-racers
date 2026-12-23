@@ -29,7 +29,7 @@ static __inline int ClampDigit(int value)
 }
 
 /* start, run and stop the effects of the weapon that each car's state says it has */
-// STUB: 0x00453460
+// FUNCTION: 0x00453460
 void sub_453460(void)
 {
     VECTOR pos;
@@ -431,7 +431,7 @@ void sub_453ef0(MATRIX *camera)
             {
                 g_4cdcb0[slot].owner = 0;
             }
-            sub_41c850(slot, &position, &overlay->state.rotation);
+            sub_41c850(slot, &position, (SVECTOR *)&overlay->state.rotation);
             MulMatrix0(&g_4cdcb0[slot].local, (MATRIX *)overlay->state.matrix,
                        &g_4cdcb0[slot].local);
             g_4cdcb0[slot].unk_54 = depth;

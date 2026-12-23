@@ -6,6 +6,129 @@
 #include "video.h"
 #include "directx.h"
 #include "carupdate.h"
+#include "comm.h"
+#include "gamemode.h"
+#include "netgame.h"
+#include "netmsg.h"
+#include "overlay.h"
+#include "racecamera.h"
+#include "racehud.h"
+
+/* Follow the state that the host sent: its phase, engine sounds, places, energy bars and icons */
+// FUNCTION: 0x0045bba0
+void sub_45bba0(void)
+{
+    s32 *packed = g_592630.race.unk_24;
+    s32 phase = g_592630.header.frame;
+    VECTOR pos;
+    s32 i;
+    s32 car;
+    s16 place;
+
+    for (car = 0; car < g_race.carCount; car++)
+    {
+        if (g_543ae0[car].engineVoice >= 0)
+        {
+            pos.vx = g_543ae0[car].state.position.x;
+            pos.vy = g_543ae0[car].state.position.y;
+            pos.vz = g_543ae0[car].state.position.z;
+            sub_41d230(g_543ae0[car].engineVoice, g_cars[car].index,
+                       g_543ae0[car].state.enginePitch);
+            sub_41d250(g_543ae0[car].engineVoice, g_cars[car].index, &pos,
+                       g_543ae0[car].state.engineVolume);
+        }
+    }
+    if (phase == g_4cd980)
+    {
+        switch (phase)
+        {
+        case 0:
+            sub_423000(0);
+            break;
+        case 2:
+        case 3:
+        case 4:
+            for (i = 0; i < g_race.carCount; i++)
+            {
+                if (g_game->unk_6e == 1)
+                {
+                    if (g_race.unk_61c[i] != g_543ae0[i].state.rank)
+                    {
+                        place = g_543ae0[i].state.rank;
+                        g_race.unk_61c[i] = place;
+                        if (g_592df8 == place)
+                        {
+                            g_race.unk_5f8->u.gfx =
+                                &g_levelData.images[g_levelData.marks->unk_20 + 25];
+                            sub_420e40(g_race.unk_5f8, 18, i * 14 + 32);
+                        }
+                        g_race.unk_4f8[i]->u.gfx = &g_levelData.images[
+                            g_game->players[place].controller + g_levelData.marks->unk_54];
+                        sub_420e40(g_race.unk_4f8[i], 20, i * 14 + 34);
+                    }
+                }
+                else if (g_race.unk_5fc[i] != g_543ae0[i].state.rank)
+                {
+                    sub_420010(i, g_543ae0[i].state.rank - g_race.unk_5fc[i]);
+                }
+                g_race.unk_96c[i] = g_543ae0[i].state.energy >> 7;
+                g_race.unk_94c[i] = g_543ae0[i].state.energy & 0x7f;
+                if (g_543ae0[i].state.unk_41 > 14 || g_543ae0[i].state.unk_41 < 0)
+                {
+                    g_543ae0[i].state.unk_41 = 0;
+                }
+                if (g_543ae0[i].icon)
+                {
+                    g_543ae0[i].icon->u.gfx = &g_levelData.images[
+                        g_474d28[g_543ae0[i].state.unk_41] + g_levelData.marks->unk_24];
+                }
+            }
+            break;
+        }
+    }
+    else
+    {
+        switch (phase)
+        {
+        case 1:
+        case 2:
+            sub_423000(phase);
+            break;
+        case 3:
+            sub_425c70(packed[0] & 0xff);
+            break;
+        case 4:
+            if (g_game->unk_6e == 1)
+            {
+                sub_426080(g_543ae0[g_race.carCount - 1].state.rank & 0xff);
+                sub_426350(0);
+                sub_4578d0(&g_race.camera, 400, 400, 512, 120);
+            }
+            else
+            {
+                sub_426080(packed[0] & 0xff);
+            }
+            break;
+        case 5:
+            sub_426810();
+            break;
+        case 6:
+            sub_4265a0();
+            break;
+        case 7:
+            sub_423000(phase);
+            g_race.unk_10c = 1;
+            break;
+        }
+        g_4cd980 = phase;
+    }
+    if (g_516840 != -1)
+    {
+        /* BUG: the height is in the upper half, which the cast has already cut off */
+        g_4cdcb0[g_516840].pos.vy = (s16)packed[1] >> 16;
+        g_sheetPool[8].position.vy = packed[1];
+    }
+}
 
 // FUNCTION: 0x0045bee0
 void sub_45bee0(u32 *out)
@@ -54,6 +177,30 @@ static __inline void StepCycle(faceAnim_t *anim, int which, s16 pauseState)
 
 /* Index of a frame of the second cycle: its frames follow the first cycle's. */
 static __inline int FrameIndex(int first, int frame) { return first + frame; }
+
+// FUNCTION: 0x0045bf30
+void sub_45bf30(faceAnim_t *anim, int frame)
+{
+    u32 *offsets;
+    u32 offset;
+    image_t *image;
+    int row;
+    u8 *src;
+    u8 *dst;
+
+    offsets = anim->offsets;
+    offset = offsets[frame];
+    image = &g_levelData.images[anim->sprite];
+    g_4cd880[image->flags.all & 0xff] = 1;
+    src = (u8 *)&offsets[(offset >> 2) + 2];
+    dst = g_levelData.pages[image->flags.all & 0xff] + (image->v << 8) + image->u;
+    for (row = 0; row < image->size.h; row++)
+    {
+        memcpy(dst, src, image->size.w);
+        dst += 0x100;
+        src += image->size.w;
+    }
+}
 
 // FUNCTION: 0x0045bfd0
 void sub_45bfd0(faceAnim_t *anim)
@@ -135,6 +282,20 @@ void sub_45c200(u8 character)
         anim->state = 4;
         anim->timer = 0;
     }
+}
+
+// FUNCTION: 0x0045c250
+void sub_45c250(u16 current)
+{
+    portrait_t *face;
+
+    sub_45c200(g_519248[g_519234].track);
+    face = &g_4d5340[sub_445cc0(g_519248[g_519234].track)];
+    face->activeStep = 0;
+    sub_45c1b0(g_519248[current].track);
+    face = &g_4d5340[sub_445cc0(g_519248[current].track)];
+    face->activeStep = 0;
+    g_519234 = current;
 }
 
 // FUNCTION: 0x0045c300
@@ -356,6 +517,20 @@ void sub_45c660(u16 face, u16 slot, int active)
     }
 }
 
+// FUNCTION: 0x0045c720
+void sub_45c720(u16 current)
+{
+    u16 i;
+    mapRace_t *entrants;
+
+    g_519234 = current;
+    entrants = g_519248;
+    for (i = 0; i < g_519b08; i++)
+    {
+        sub_45c660(sub_445cc0(entrants[i].track), i, i == current);
+    }
+}
+
 // FUNCTION: 0x0045c780
 void sub_45c780(u16 face)
 {
@@ -476,6 +651,28 @@ int sub_45c9c0(character_t *player, int group, int track)
         return (player->unk_375[race] & 0xc) >> 2;
     default:
         return 3;
+    }
+}
+
+// FUNCTION: 0x0045ca40
+void sub_45ca40(character_t *player, int group, int track, int result)
+{
+    u8 race = sub_45c870(group, track);
+
+    switch (g_game->gameType)
+    {
+    case 0:
+        player->unk_375[race] &= ~3;
+        player->unk_375[race] |= result;
+        break;
+    case 1:
+        player->unk_375[race] &= ~0x30;
+        player->unk_375[race] |= result << 4;
+        break;
+    case 2:
+        player->unk_375[race] &= ~0xc;
+        player->unk_375[race] |= result << 2;
+        break;
     }
 }
 

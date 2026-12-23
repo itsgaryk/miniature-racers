@@ -412,7 +412,7 @@ s32 sub_408480(void)
 {
     memcpy(&g_592630, &g_590e30, RACE_HEADER_SIZE);
     sub_454090(g_590e30.host.race.cars);
-    sub_43a6d0(&g_590e30.host.race.cars[g_592af0.playerCount]);
+    sub_43a6d0((netMsg_t *)&g_590e30.host.race.cars[g_592af0.playerCount]);
     return 0;
 }
 
