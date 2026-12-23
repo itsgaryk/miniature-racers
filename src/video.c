@@ -54,6 +54,24 @@ static __inline void StepCycle(faceAnim_t *anim, int which, s16 pauseState)
 /* Index of a frame of the second cycle: its frames follow the first cycle's. */
 static __inline int FrameIndex(int first, int frame) { return first + frame; }
 
+// FUNCTION: 0x0045bf30
+void sub_45bf30(faceAnim_t *anim, int frame)
+{
+    image_t *image = &g_levelData.images[anim->sprite];
+    u8 *src = (u8 *)anim->offsets + (anim->offsets[frame] & ~3) + 8;
+    u8 *dst;
+    int row;
+
+    g_4cd880[image->flags.all & 0xff] = 1;
+    dst = g_levelData.pages[image->flags.all & 0xff] + (image->v << 8) + image->u;
+    for (row = 0; row < image->size.h; row++)
+    {
+        memcpy(dst, src, image->size.w);
+        dst += 0x100;
+        src += image->size.w;
+    }
+}
+
 // FUNCTION: 0x0045bfd0
 void sub_45bfd0(faceAnim_t *anim)
 {
@@ -134,6 +152,16 @@ void sub_45c200(u8 character)
         anim->state = 4;
         anim->timer = 0;
     }
+}
+
+// FUNCTION: 0x0045c250
+void sub_45c250(u16 current)
+{
+    sub_45c200(g_519248[g_519234].track);
+    g_4d5340[sub_445cc0(g_519248[g_519234].track)].activeStep = 0;
+    sub_45c1b0(g_519248[current].track);
+    g_4d5340[sub_445cc0(g_519248[current].track)].activeStep = 0;
+    g_519234 = current;
 }
 
 // FUNCTION: 0x0045c300
@@ -355,6 +383,18 @@ void sub_45c660(u16 face, u16 slot, int active)
     }
 }
 
+// FUNCTION: 0x0045c720
+void sub_45c720(u16 current)
+{
+    u16 i;
+
+    g_519234 = current;
+    for (i = 0; i < g_519b08; i++)
+    {
+        sub_45c660(sub_445cc0(g_519248[i].track), i, i == current);
+    }
+}
+
 // FUNCTION: 0x0045c780
 void sub_45c780(u16 face)
 {
@@ -475,6 +515,28 @@ int sub_45c9c0(character_t *player, int group, int track)
         return (player->unk_375[race] & 0xc) >> 2;
     default:
         return 3;
+    }
+}
+
+// FUNCTION: 0x0045ca40
+void sub_45ca40(character_t *player, int group, int track, u8 result)
+{
+    u8 race = sub_45c870(group, track);
+
+    switch (g_game->gameType)
+    {
+    case 0:
+        player->unk_375[race] &= ~3;
+        player->unk_375[race] |= result;
+        break;
+    case 1:
+        player->unk_375[race] &= ~0x30;
+        player->unk_375[race] |= result << 4;
+        break;
+    case 2:
+        player->unk_375[race] &= ~0xc;
+        player->unk_375[race] |= result << 2;
+        break;
     }
 }
 
