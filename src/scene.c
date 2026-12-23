@@ -38,7 +38,7 @@ void sub_404880(void)
     rotation.vx = 0x800 - g_race.unk_3d4;
     rotation.vy = 0;
     rotation.vz = 0;
-    shadow = g_594d44 - 1;
+    shadow = g_levelData.shadowCount - 1;
     sub_4495b0(&rotation, &heightMatrix);
     rotation.vx = 0;
     rotation.vy = 0;
@@ -53,13 +53,13 @@ void sub_404880(void)
     slopeY = (light.vy << 16) / light.vz;
     for (object = g_race.objects; object; object = object->next)
     {
-        if (g_5934e8[object->model])
+        if (g_levelData.models[object->model])
         {
             g_race.unk_410 = 0;
             g_race.unk_414 = 0;
-            for (i = 0; i < g_5934e8[object->model]->vertexCount; i++)
+            for (i = 0; i < g_levelData.models[object->model]->vertexCount; i++)
             {
-                sub_404bb0(&g_5934e8[object->model]->vertices[i]);
+                sub_404bb0(&g_levelData.models[object->model]->vertices[i]);
             }
             object->radius = MODEL_RADIUS();
             if (object->castsShadow)
@@ -68,41 +68,41 @@ void sub_404880(void)
                 {
                     break;
                 }
-                if (g_594574[shadow].model)
+                if (g_levelData.shadows[shadow].model)
                 {
                     sprintf(text, "%d   %d,%d,%d\n", object->model, object->position.vx,
                             object->position.vy, object->position.vz);
                     height = object->position.vz - object->sheet->position.vz;
-                    g_594574[shadow].position = object->position;
+                    g_levelData.shadows[shadow].position = object->position;
                     if (height != 0)
                     {
-                        g_594574[shadow].position.vz = object->sheet->position.vz;
-                        g_594574[shadow].position.vx -= (height * slopeX) >> 16;
-                        g_594574[shadow].position.vy -= (height * slopeY) >> 16;
+                        g_levelData.shadows[shadow].position.vz = object->sheet->position.vz;
+                        g_levelData.shadows[shadow].position.vx -= (height * slopeX) >> 16;
+                        g_levelData.shadows[shadow].position.vy -= (height * slopeY) >> 16;
                     }
-                    if (g_5930e0 == 35 && shadow == 21)
+                    if (g_levelData.number == 35 && shadow == 21)
                     {
-                        g_594574[shadow].depthBias = object->depthBias + 60;
+                        g_levelData.shadows[shadow].depthBias = object->depthBias + 60;
                     }
                     else
                     {
-                        g_594574[shadow].depthBias = object->depthBias + 50;
+                        g_levelData.shadows[shadow].depthBias = object->depthBias + 50;
                     }
-                    if (g_5930e0 == 62 && g_594574[shadow].position.vz == 1500)
+                    if (g_levelData.number == 62 && g_levelData.shadows[shadow].position.vz == 1500)
                     {
                         object->depthBias = 50;
-                        g_594574[shadow].depthBias = 50;
+                        g_levelData.shadows[shadow].depthBias = 50;
                     }
                     g_race.unk_410 = 0;
                     g_race.unk_414 = 0;
-                    for (i = 0; i < g_594574[shadow].model->vertexCount; i++)
+                    for (i = 0; i < g_levelData.shadows[shadow].model->vertexCount; i++)
                     {
-                        sub_404bb0(&g_594574[shadow].model->vertices[i]);
+                        sub_404bb0(&g_levelData.shadows[shadow].model->vertices[i]);
                     }
-                    g_594574[shadow].radius = MODEL_RADIUS();
-                    if (g_5930e0 == 3 && object->model == 21)
+                    g_levelData.shadows[shadow].radius = MODEL_RADIUS();
+                    if (g_levelData.number == 3 && object->model == 21)
                     {
-                        g_594574[shadow].depthBias = 50;
+                        g_levelData.shadows[shadow].depthBias = 50;
                     }
                     shadow--;
                 }
@@ -141,7 +141,7 @@ void sub_404bf0(MATRIX *m)
         SetTransMatrix(&g_4734f8);
         SetRotMatrix(m);
         sub_4491c0(&g_47b5f0, &g_5445a0, (VECTOR *)g_47b5f8.t);
-        for (shadow = g_594574; shadow < g_594574 + MAX_SHADOWS; shadow++)
+        for (shadow = g_levelData.shadows; shadow < g_levelData.shadows + MAX_SHADOWS; shadow++)
         {
             SetTransMatrix(&g_47b5f8);
             if (shadow->model)
@@ -192,8 +192,7 @@ s32 sub_404d20(s32 track)
 }
 
 /* Leave a network game. */
-/* NOT MATCHING: the original copies the palette with rep movsb, ours with rep movsd. */
-// STUB: 0x00404d40
+// FUNCTION: 0x00404d40
 void sub_404d40(s32 toMenu)
 {
     s32 i;
@@ -220,7 +219,7 @@ void sub_404d40(s32 toMenu)
         }
         else
         {
-            memcpy(g_5940e8, g_594568, 0x3d4);
+            memcpy(g_levelData.palette, g_levelData.epal[9], 0x3d4);
             g_58f868 = 1;
             g_471ddc = 5;
             sub_404e50(1);

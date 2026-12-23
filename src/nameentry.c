@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "loader.h"
 #include "draw2d.h"
 #include "game.h"
 #include "menu.h"
@@ -62,7 +63,7 @@ void sub_432100(s32 selected)
     }
     sprintf(buf, ">%s", g_519188);
     if (g_47045c < 8)
-        sub_43c1b0(&g_5934e4[g_5940fc->first[2] + 63], 1,
+        sub_43c1b0(&g_levelData.images[g_levelData.groups->first[2] + 63], 1,
                    (sub_40cb40(&g_51763c, buf) >> 1) + x - 111, 82);
     if (g_517690 == 0 && g_51919a == 2)
         sub_40cca0(&g_517694, x, 0);

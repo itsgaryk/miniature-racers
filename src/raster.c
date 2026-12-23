@@ -167,10 +167,10 @@ void sub_40a250(poly_t *poly)
     g_594d4c->flags = poly->corners[0].texture;
     if (g_594d4c->flags & POLY_TEXTURED)
     {
-        g_594d4c->texture = g_5930e4[poly->corners[0].texture & 0xff];
+        g_594d4c->texture = g_levelData.pages[poly->corners[0].texture & 0xff];
         if (g_594d4c->texture == 0)
         {
-            g_594d4c->texture = g_5930e4[0];
+            g_594d4c->texture = g_levelData.pages[0];
         }
     }
     g_594d4c->layer = (u16)(poly->corners[0].texture >> 8);
@@ -1545,7 +1545,7 @@ void sub_40c110(image_t *image, s16 x, s16 y, s32 depth)
     y *= 2;
     if (flags & POLY_TEXTURED)
     {
-        src = g_5930e4[flags & 0xff];
+        src = g_levelData.pages[flags & 0xff];
         if (src == 0)
         {
             return;
@@ -1702,7 +1702,7 @@ void sub_40c4e0(image_t *image, s16 x, s16 y, s32 depth)
     }
     if (flags & POLY_TEXTURED)
     {
-        src = g_5930e4[flags & 0xff];
+        src = g_levelData.pages[flags & 0xff];
         if (src == 0)
         {
             return;
@@ -1837,7 +1837,7 @@ s32 sub_40c8d0(u8 r, u8 g, u8 b)
 
     best = 0;
     bestDistance = 255 * 255 * 3;
-    entry = g_5940e8;
+    entry = (u8 *)g_levelData.palette;
     for (i = 0; i < 256; i++)
     {
         d = r - entry[2];
@@ -1866,7 +1866,7 @@ void sub_40c960(void)
 
     for (i = 0; i < 256; i++)
     {
-        entry = &g_5940e8[i * 4];
+        entry = &((u8 *)g_levelData.palette)[i * 4];
         b = entry[0] * 3 / 5;
         g = entry[1] * 3 / 5;
         r = entry[2] * 3 / 5;

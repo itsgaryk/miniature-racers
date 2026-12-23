@@ -1,6 +1,7 @@
 /* effect.c -- short-lived effects: spawn and update. One original unit: its static data is laid
  * out in function order from 0x4720d8 to 0x47227c. */
 
+#include "loader.h"
 #include "effect.h"
 
 #include "carctrl.h"
@@ -27,7 +28,7 @@ effect_t *sub_44c090(VECTOR *pos, SVECTOR *velocity)
         if (e != NULL)
         {
             e->unk_42 = g_58f8c2;
-            id = g_5940f8->unk_c + 0x16;
+            id = g_levelData.marks->unk_c + 0x16;
             e->u.s.sprite = sub_408630(id, pos, g_4720d8, 20, 20, g_4720e4, 1, 1, 0);
             e->x = pos->vx << 8;
             e->y = pos->vy << 8;
@@ -40,7 +41,7 @@ effect_t *sub_44c090(VECTOR *pos, SVECTOR *velocity)
             e->velocity.vz = velocity->vz;
             e->unk_30 = 0;
             e->unk_3c = 1;
-            id = g_5940f8->unk_c + 0x17;
+            id = g_levelData.marks->unk_c + 0x17;
             e->shadow = sub_408630(id, pos, g_4720d8, 20, 20, g_4720e4, 0, 0, 1);
             e->u.s.life = 0;
             e->unk_38 = 1;
@@ -66,7 +67,7 @@ void sub_44c190(effect_t *e)
         if (e->u.s.life != 0)
         {
             e->u.s.life++;
-            id = g_5940f8->unk_4 + ((e->u.s.life & 2) >> 1) + 0x21;
+            id = g_levelData.marks->unk_4 + ((e->u.s.life & 2) >> 1) + 0x21;
             sub_408cd0(e->u.s.sprite, id);
         }
     }
@@ -126,7 +127,7 @@ void sub_44c250(VECTOR *pos)
                 avgX = sumX / (i - 10);
                 avgY = sumY / (i - 10);
                 e->unk_38 = 1;
-                id = g_5940f8->unk_4;
+                id = g_levelData.marks->unk_4;
                 e->u.s.sprite = sub_408630(id, pos, g_4720f0, 15, 15, g_4720f8, 1, 1, 4);
                 sub_408cc0(e->u.s.sprite, 0);
                 e->u.s.life = sub_409b00() / 0x800 + 50;
@@ -235,7 +236,7 @@ void sub_44c560(VECTOR *pos, int speed)
                 e->unk_30 = 0;
                 e->type = 0x11;
                 e->unk_38 = 1;
-                id = g_5940f8->unk_30;
+                id = g_levelData.marks->unk_30;
                 e->u.s.sprite = sub_408630(id, pos, g_472120, 15, 15, g_472128, 1, 1, 4);
                 if (e->u.s.sprite != NULL)
                 {
@@ -282,8 +283,8 @@ void sub_44c6f0(VECTOR *pos, int height, int angle, int unk)
             e->unk_30 = 0;
             e->type = 5;
             g_472130.vz = angle;
-            g_472140 = g_5940f8->unk_4 + sub_409b00() / 0x199b + 2;
-            g_472140 = g_5940f8->unk_4 + 3;
+            g_472140 = g_levelData.marks->unk_4 + sub_409b00() / 0x199b + 2;
+            g_472140 = g_levelData.marks->unk_4 + 3;
             e->u.s.sprite = sub_408630(g_472140, pos, &g_472130, 75, 75, g_472138, 1, 1, 3);
             if (e->u.s.sprite != NULL)
             {
@@ -345,7 +346,7 @@ void sub_44c870(VECTOR *pos, int height, int angle, int unk)
             e->unk_30 = 0;
             e->type = 5;
             g_472148.vz = angle;
-            g_472158 = g_5940f8->unk_4 + 32;
+            g_472158 = g_levelData.marks->unk_4 + 32;
             e->u.s.sprite = sub_408630(g_472158, pos, &g_472148, 75, 75, g_472150, 1, 1, 4);
             if (e->u.s.sprite != NULL)
             {
@@ -412,7 +413,7 @@ void sub_44c9f0(VECTOR *pos, void *tex)
             e->world.vz = e->z >> 8;
             e->unk_30 = 0;
             e->type = 11;
-            g_47216c = g_5940f8->unk_4 + 2;
+            g_47216c = g_levelData.marks->unk_4 + 2;
             e->u.s.sprite = sub_408630(g_47216c, pos, &g_472160, 80, 80, tex, 1, 1, 4);
             if (e->u.s.sprite != NULL)
             {
@@ -513,7 +514,7 @@ void sub_44cc30(VECTOR *pos, int angle, int speed, int side)
             e->velocity.vz = 0;
             e->unk_30 = 0;
             e->type = 6;
-            g_472180 = g_5940f8->unk_30 + 1;
+            g_472180 = g_levelData.marks->unk_30 + 1;
             g_472170.vz = angle - 0x400;
             if (speed > 40)
             {
@@ -571,11 +572,11 @@ void sub_44cde0(effect_t *e)
         r = sub_409b00();
         if (r < 0x1000)
         {
-            id = g_5940f8->unk_30 + r / 0x800 + 2;
+            id = g_levelData.marks->unk_30 + r / 0x800 + 2;
         }
         else
         {
-            id = g_5940f8->unk_30 + 1;
+            id = g_levelData.marks->unk_30 + 1;
         }
         if (e->u.trail.unk_50)
         {
@@ -627,7 +628,7 @@ effect_t *sub_44cf10(int i)
             e->world.vz = e->z / 256;
             e->unk_30 = 0;
             e->type = 0x1b;
-            g_472198 = g_5940f8->unk_30 + 5;
+            g_472198 = g_levelData.marks->unk_30 + 5;
             g_472188.vz = angle - 0x400;
             w = (s16)(speed / 50);
             e->u.skid.sprite = sub_408630(g_472198, &e->world, &g_472188, w, 40, g_472190, 0, 1, 4);
@@ -765,7 +766,7 @@ void sub_44d3e0(VECTOR *pos, int heading, int side, int speed)
             e->velocity.vz = 0;
             e->unk_30 = 0;
             e->type = 0x1a;
-            g_4721ac = g_5940f8->unk_30 + 6;
+            g_4721ac = g_levelData.marks->unk_30 + 6;
             g_4721a0.vz = heading - 0x400;
             e->u.s.sprite = sub_408630(g_4721ac, pos, &g_4721a0, 0, 0, g_4721a8, 0, 1, 4);
             if (e->u.s.sprite != NULL)
@@ -805,7 +806,7 @@ void sub_44d580(effect_t *e)
             SET_RGB(g_4cd22c, c, c, c);
             sub_408e40(e->u.trail.sprite, &g_4cd22c);
         }
-        id = g_5940f8->unk_30 + ((e->u.trail.size & 0x18) >> 3) + 6;
+        id = g_levelData.marks->unk_30 + ((e->u.trail.size & 0x18) >> 3) + 6;
         sub_408cd0(e->u.trail.sprite, id);
         e->u.trail.sprite->corners[0].texture |= 0x400;
         if (e->u.trail.size <= 10)
@@ -835,7 +836,7 @@ void sub_44d680(VECTOR *pos, int speed)
             e->unk_30 = 0;
             e->type = 7;
             g_4721c0 = 3;
-            g_4721c0 = g_5940f8->unk_4 + 10;
+            g_4721c0 = g_levelData.marks->unk_4 + 10;
             e->u.s.sprite = sub_408630(g_4721c0, pos, &g_4721b0, 70, 70, g_4721b8, 0, 1, 4);
             if (e->u.s.sprite != NULL)
             {
@@ -870,12 +871,12 @@ void sub_44d770(effect_t *e)
     {
         id = (e->u.s.frame & 0xc) >> 2;
         e->u.s.frame++;
-        id += g_5940f8->unk_4;
+        id += g_levelData.marks->unk_4;
         id += 7;
     }
     else
     {
-        id = g_5940f8->unk_4 + 10;
+        id = g_levelData.marks->unk_4 + 10;
     }
     sub_408cd0(e->u.s.sprite, id);
     e->u.s.sprite->corners[0].texture |= 0x400;
@@ -935,7 +936,7 @@ void sub_44d890(VECTOR *pos, int angle, int speed)
             e->unk_30 = 0;
             e->type = 8;
             e->unk_38 = 1;
-            g_4721d8 = g_5940f8->unk_30 + 4;
+            g_4721d8 = g_levelData.marks->unk_30 + 4;
             e->u.trail.sprite = sub_408630(g_4721d8, pos, &g_4721c8, 20, 20, g_4721d0, 1, 1, 0);
             if (e->u.trail.sprite != NULL)
             {
@@ -1129,7 +1130,7 @@ effect_t *sub_44dd10(VECTOR *pos, int unk, int height)
             e->velocity.vy = sub_409b00() / 4 - 0x1000;
             e->velocity.vz = -(sub_409b00() / 8);
             e->type = 10;
-            id = g_5940f8->unk_48 + 1;
+            id = g_levelData.marks->unk_48 + 1;
             e->u.debris.sprite = sub_408630(id, pos, &g_472200, 15, 15, g_472208, 1, 1, 0);
             if (e->u.debris.sprite != NULL)
             {
@@ -1186,7 +1187,7 @@ void sub_44dee0(VECTOR *pos, int owner, int height, s16 angle, int life)
             e->world.vz = e->z >> 8;
             e->unk_30 = 0;
             e->type = 12;
-            id = g_5940f8->unk_4c;
+            id = g_levelData.marks->unk_4c;
             e->u.s.life = 0;
             g_472210.vz = angle - 0x800;
             e->u.s.sprite = sub_408630(id, pos, &g_472210, 100, 100, g_472218, 0, 1, 0);
@@ -1220,7 +1221,7 @@ void sub_44dfd0(effect_t *e)
     {
         frame = 15;
     }
-    sub_408cd0(e->u.s.sprite, g_5940f8->unk_4c + frame);
+    sub_408cd0(e->u.s.sprite, g_levelData.marks->unk_4c + frame);
     if (e->u.s.life & 4)
     {
         sub_408e80(e->u.s.sprite, 100, -100);
@@ -1272,7 +1273,7 @@ void sub_44e0f0(VECTOR *pos, car_t *car)
             e->velocity.vz += car->velocity.vz;
             e->unk_30 = 0;
             e->type = 0x10;
-            g_472238 = g_5940f8->unk_4 + sub_409b00() / 0x199b + 12;
+            g_472238 = g_levelData.marks->unk_4 + sub_409b00() / 0x199b + 12;
             e->u.s.sprite = sub_408630(g_472238, pos, &g_472228, 20, 20, g_472230, 1, 1, 0);
             if (e->u.s.sprite != NULL)
             {
@@ -1302,7 +1303,7 @@ void sub_44e220(effect_t *e)
     {
         sub_408e80(e->u.s.sprite, 20, 20);
         e->u.s.life = 2;
-        sub_408cd0(e->u.s.sprite, g_5940f8->unk_4 + (e->u.s.frame++ & 7) + 12);
+        sub_408cd0(e->u.s.sprite, g_levelData.marks->unk_4 + (e->u.s.frame++ & 7) + 12);
     }
     if (++e->u.s.unk_50 >= 100)
     {
@@ -1337,7 +1338,7 @@ void sub_44e320(VECTOR *pos, car_t *car)
             e->velocity.vz += car->velocity.vz;
             e->unk_30 = 0;
             e->type = 0x1c;
-            g_47224c = g_5940f8->unk_4 + 3;
+            g_47224c = g_levelData.marks->unk_4 + 3;
             e->u.s.sprite = sub_408630(g_47224c, pos, &g_472240, 50, 50, g_472248, 0, 1, 4);
             if (e->u.s.sprite != NULL)
             {
@@ -1399,7 +1400,7 @@ effect_t *sub_44e540(VECTOR *pos)
             e->velocity.vz = 100;
             e->unk_30 = 0;
             e->type = 0x14;
-            g_472260 = g_5940f8->unk_4 + sub_409b00() % 5 + 12;
+            g_472260 = g_levelData.marks->unk_4 + sub_409b00() % 5 + 12;
             e->u.drop.sprite = sub_408630(g_472260, pos, &g_472250, 40, 40, g_472258, 1, 1, 0);
             if (e->u.drop.sprite != NULL)
             {
@@ -1436,7 +1437,7 @@ void sub_44e630(effect_t *e)
     if (--e->u.drop.life == 0)
     {
         e->u.drop.life = 2;
-        sub_408cd0(e->u.drop.sprite, g_5940f8->unk_4 + (e->u.drop.frame++ & 7) + 12);
+        sub_408cd0(e->u.drop.sprite, g_levelData.marks->unk_4 + (e->u.drop.frame++ & 7) + 12);
     }
     if (e->world.vz < e->u.drop.ceiling)
     {
@@ -1462,7 +1463,7 @@ void sub_44e710(VECTOR *pos)
             e->world.vz = pos->vz;
             e->unk_30 = 0;
             e->type = 0x18;
-            g_472278 = g_5940f8->unk_38;
+            g_472278 = g_levelData.marks->unk_38;
             e->u.s.sprite = sub_408630(g_472278, pos, &g_472268, 80, 80, g_472270, 1, 1, 4);
             if (e->u.s.sprite != NULL)
             {
@@ -1487,7 +1488,7 @@ void sub_44e7c0(effect_t *e)
     }
     if (!(e->u.s.life & 1) && e->u.s.frame < 7)
     {
-        sub_408cd0(e->u.s.sprite, g_5940f8->unk_38 + e->u.s.frame++);
+        sub_408cd0(e->u.s.sprite, g_levelData.marks->unk_38 + e->u.s.frame++);
         e->u.s.sprite->corners[0].texture |= 0x400;
     }
 }

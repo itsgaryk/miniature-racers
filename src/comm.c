@@ -628,7 +628,7 @@ int sub_4233d0(int a) {
     sub_423c20();
     start = timeGetTime();
     sub_4135d0(a);
-    if (!sub_4133f0(&g_590e30, 0)) {
+    if (!sub_4133f0((char *)&g_590e30, 0)) {
         free(g_591640);
         return -1;
     }
@@ -717,7 +717,7 @@ int sub_4236d0(void) {
     DWORD size;
 
     g_591640 = (BlockMsg *)malloc(sizeof(BlockMsg));
-    if (!sub_4133f0(&g_590e30, 0))
+    if (!sub_4133f0((char *)&g_590e30, 0))
         goto error; /* closes a file not yet opened, as shipped */
     strcat(g_590e30.data, "levels\\cached.bin");
     file = _open(g_590e30.data, _O_BINARY | _O_CREAT | _O_TRUNC | _O_RDWR, 0x180);

@@ -70,7 +70,7 @@ typedef struct
     u32 flags;
 } spriteDef_t;
 
-/* First image of each group of menu pictures in g_5934e4 */
+/* First image of each group of menu pictures in level_t.images */
 typedef struct
 {
     s32 first[24];              /* 0x00 the length is a guess */
@@ -88,9 +88,6 @@ extern prim_t g_4f3210[];       /* pool of list entries */
 extern prim_t *g_51fc78;        /* next free list entry */
 extern image_t *g_52007c;      /* next free one-off sprite */
 extern prim_t *g_543570[DEPTH_MAX + 1];
-extern image_t *g_5934e4;       /* image table */
-extern imageBases_t *g_5940f8;
-extern imageGroups_t *g_5940fc;
 
 void sub_43c1b0(image_t *spr, s32 depth, s32 x, s32 y);
 void sub_43c240(s32 depth, s32 x, s32 y, s32 frame);
