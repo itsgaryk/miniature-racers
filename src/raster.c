@@ -711,11 +711,12 @@ void sub_40b2b0(void)
 }
 
 /* Make the spans of the opaque faces, line by line. */
-// STUB: 0x0040b2f0
+// FUNCTION: 0x0040b2f0
 void sub_40b2f0(void)
 {
     s32 x;
     s32 line;
+    u32 depth;
     face_t *out;
     face_t *in;
     face_t *f;
@@ -723,19 +724,19 @@ void sub_40b2f0(void)
     edge_t *e;
     edge_t *at;
 
+    g_59d230.prev = 0;
     g_59d230.next = &g_8b6be0;
-    g_8b6bb0.left = &g_59d230;
-    g_8b6bb0.flags = g_590e24;
+    g_59d230.x = -0xffff;
+    g_59d230.enter.face = &g_8b6bb0;
+    g_8b6be0.prev = &g_59d230;
     g_8b6be0.leave.face = &g_8b6bb0;
     g_8b6be0.x = g_46cdbc << 16;
-    g_59d230.enter.face = &g_8b6bb0;
     g_8b6bb0.prev = &g_8b6bb0;
-    g_59d230.prev = 0;
-    g_8b6bb0.right = &g_8b6be0;
-    g_59d230.x = -0xffff;
-    g_8b6be0.prev = &g_59d230;
-    g_8b6be0.next = 0;
     g_8b6bb0.next = &g_8b6bb0;
+    g_8b6be0.next = 0;
+    g_8b6bb0.flags = g_590e24;
+    g_8b6bb0.left = &g_59d230;
+    g_8b6bb0.right = &g_8b6be0;
     g_8b6bb0.depth = 0x7fffffff;
     for (line = 0; line < g_46cdc0; line++)
     {
@@ -780,8 +781,9 @@ void sub_40b2f0(void)
             in = e->enter.face;
             if (in && ++in->open == 1)
             {
+                depth = in->depth;
                 f = g_8b6bb0.next;
-                if (f->depth >= in->depth)
+                if (f->depth >= depth)
                 {
                     x = (e->x + 0xffff) >> 16;
                     g_8b6ba4->length = x - f->spanX;
@@ -813,7 +815,7 @@ void sub_40b2f0(void)
                     do
                     {
                         f = f->next;
-                    } while (f->depth < in->depth);
+                    } while (f->depth < depth);
                     in->next = f;
                     in->prev = f->prev;
                     f->prev->next = in;
