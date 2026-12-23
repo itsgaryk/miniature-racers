@@ -379,7 +379,7 @@ void sub_43ada0(void)
 }
 
 /* Run the tournament map for a frame. Return the letter of the screen to go to, or -1. */
-// STUB: 0x0043ae00
+// FUNCTION: 0x0043ae00
 s32 sub_43ae00(void)
 {
     u16 pressed = sub_409bb0(sub_450eb0(), 3);
