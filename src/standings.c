@@ -690,8 +690,9 @@ void sub_415ef0(void)
     s32 time;
     s32 face;
 
-    saved = (player_t *)malloc(sizeof(g_game->players));
-    memcpy(saved, g_game->players, sizeof(g_game->players));
+    /* BUG: copies 64 starters; there are 8, so the first records go with them */
+    saved = (player_t *)malloc(STANDINGS_ENTRIES * sizeof(player_t));
+    memcpy(saved, g_game->players, STANDINGS_ENTRIES * sizeof(player_t));
     if (g_race.unk_134)
     {
         g_standings.face = 3;
@@ -727,7 +728,7 @@ void sub_415ef0(void)
         }
     }
     face = sub_409870(0);
-    memcpy(g_game->players, saved, sizeof(g_game->players));
+    memcpy(g_game->players, saved, STANDINGS_ENTRIES * sizeof(player_t));
     free(saved);
     g_standings.faceImage = &g_standings.faces[g_standings.face + face];
     g_standings.unk_656 = 1;
@@ -772,25 +773,24 @@ void sub_4160b0(void)
 }
 
 /* lays out the results screen's text */
-/* NON-MATCHING: duplicate switch arms not merged */
-// STUB: 0x00416100
+// FUNCTION: 0x00416100
 void sub_416100(void)
 {
     g_standings.faces = &g_5934e4[g_5940fc->first[21]];
     switch (g_game->gameType)
     {
     case 1: sub_416350(); break;
-    case 8: break;
     case 2:
     case 3:
     case 4:
     case 11:
         if (!g_game->mode)
-        {
             sub_4163b0();
-            break;
-        }
-    case 7:
+        else
+            sub_4162e0();
+        break;
+    case 7: sub_4162e0(); break;
+    case 8: break;
     default: sub_4162e0(); break;
     }
     sub_4323f0(&g_standings.unk_194, &g_51763c, 64, 88, 48, 24);
@@ -930,8 +930,7 @@ s32 sub_4164a0(void)
 }
 
 /* runs the announcer: waits, speaks, and changes face */
-/* NON-MATCHING: register allocation */
-// STUB: 0x004165e0
+// FUNCTION: 0x004165e0
 void sub_4165e0(void)
 {
     s16 line;
@@ -956,12 +955,14 @@ void sub_4165e0(void)
     if (g_51b61c && !sub_45ccc0())
     {
         g_51b61c = 0;
-        if (g_standings.unk_698 < 1 || g_standings.unk_698 > 2)
+        switch (g_standings.unk_698)
         {
-            g_standings.delay = -1;
-            return;
+        case 1:
+        case 2:
+            g_standings.delay = sub_409b00() % 75 + 75;
+            g_standings.unk_698 = 2;
+            break;
+        default: g_standings.delay = -1; break;
         }
-        g_standings.unk_698 = 2;
-        g_standings.delay = sub_409b00() % 75 + 75;
     }
 }
