@@ -23,7 +23,7 @@
 #include "tween.h"
 #include "video.h"
 
-// STUB: 0x00404e50
+// FUNCTION: 0x00404e50
 void sub_404e50(s32 join)
 {
     s32 i;
@@ -57,12 +57,11 @@ void sub_404e50(s32 join)
     memset(g_8c0930, 0, sizeof(g_8c0930));
     memset(g_8c0928, -1, sizeof(g_8c0928));
     memset(g_592a40, 0, sizeof(g_592a40));
-    y = -13;
     for (i = 0; i < 8; i++)
     {
+        y = i * 12 - 13;
         sub_40cd30(&g_netlobby_51a338[i], &g_51763c, 0, 0, -0x90, y, 0x60, 0xc);
         sub_40cd30(&g_netlobby_51a338[i + 8], &g_51763c, 2, 0, -0x54, y, 0x14, 0xc);
-        y += 12;
     }
     sub_40cd30(&g_netlobby_51a314, &g_51763c, 0, 0, -0x9c, -0x25, 0x60, 0x80);
     sub_40cd30(&g_netlobby_51a284, &g_51763c, 2, 0, -0xa0, -0x47, 0x130, 0xc);
@@ -71,11 +70,10 @@ void sub_404e50(s32 join)
     sub_40cd30(&g_netlobby_51a698, &g_51763c, 0, 0, -0x32, 0x43, 200, 0xc);
     sub_40cd30(&g_netlobby_51a2a8, &g_517650, 1, 1, -0xa0, -0x20, 0x140, 0x30);
     sub_40cd30(&g_netlobby_51a6bc, &g_517650, 1, 1, -0xa0, -0x40, 0x140, 0x80);
-    y = 0x35;
     for (i = 0; i < 8; i++)
     {
+        y = 0x35 - i * 12;
         sub_40cd30(&g_netlobby_51a578[i], &g_51763c, 0, 0, -0x27, y, 200, 0xc);
-        y -= 12;
     }
     sub_4323f0(&g_netlobby_519f3c, &g_51763c, -0x80, 0x65, 0x38, 0x18);
     sub_4323f0(&g_netlobby_519f7c, &g_51763c, -0x17, 0x65, 0x40, 0x18);
@@ -103,11 +101,10 @@ void sub_404e50(s32 join)
             sub_458210(&g_netlobby_51a27f, 2, 12, 0, 0x140, 0, 1);
             sub_458210(&g_netlobby_51a27c, 2, 12, 0, 0x140, 0, 1);
         }
-        y = -0x3a;
         for (i = 0; i < 7; i++)
         {
+            y = i * 18 - 58;
             sub_4323f0(&g_netlobby_51a0bc[i], &g_51763c, 0, y, 0xa0, 0x10);
-            y += 0x12;
         }
         sub_4323f0(&g_netlobby_51a03c, &g_51763c, -0x36, 0x58, 0x58, 0x18);
         sub_4323f0(&g_netlobby_51a07c, &g_51763c, 0x36, 0x58, 0x58, 0x18);
@@ -120,10 +117,10 @@ void sub_404e50(s32 join)
             sub_423f30();
             g_8c08e0 = g_46e668;
             sub_423e80();
-            strcpy(g_8c08f0, "NO GAMES FOUND");
             g_51a6e8 = 4;
             g_51a6e0 = sub_406760;
             g_8c0ac0 = 10;
+            strcpy(g_8c08f0, "NO GAMES FOUND");
             g_8c0930[0][0] = 0;
             sub_458210(&g_netlobby_51a27d, 2, 12, 0, 0x140, 0, 1);
             sub_458210(&g_netlobby_51a27e, 2, 12, 0, -0x140, 0, 1);
@@ -205,14 +202,12 @@ void sub_405460(void)
     sub_43c1b0(&g_levelData.images[g_levelData.groups->first[22] + 0x146], 1, x - 0x33, -0x22);
     sub_43c1b0(&g_levelData.images[g_levelData.groups->first[22] + 0x147], 1, x - 0x33, 0x4f);
     sub_43c1b0(&g_levelData.images[g_levelData.groups->first[22] + 0x147], 1, x - 0x33, 0x42);
-    y = -0x18;
     for (i = 0; i < 8; i++)
     {
         if (g_592af0.players[i].character != -1)
             sub_43c1b0(&g_levelData.images[g_levelData.groups->first[3] + 0xc0 +
                                            g_592af0.players[i].character],
-                       1, (-0x9c - x) * 2, y);
-        y += 0x18;
+                       1, (-0x9c - x) * 2, i * 0x18 - 0x18);
     }
     sub_4323c0(&g_netlobby_519f3c, 0, slide);
     sub_4323c0(&g_netlobby_519f7c, 0, slide);

@@ -47,11 +47,10 @@ void sub_42c070(void)
         sub_455190("TIME TRIAL\nSTATS", 0x24, 0);
 }
 
-/* Not matched yet: the original compares al without reusing it for the switch below, and reloads g_stats_517971
-   into al before subtracting 4. */
-// STUB: 0x0042c230
+// FUNCTION: 0x0042c230
 s32 sub_42c230(void)
 {
+    u8 *tweens = g_stats_517973;
     u16 buttons;
     s32 i;
 
@@ -65,7 +64,7 @@ s32 sub_42c230(void)
         sub_4557c0(6, 3);
         sub_41d3b0(10, 0);
         for (i = 0; i < 4; i++)
-            sub_458210(&g_stats_517973[i], 3, 12, i * 4, 0, 320, 1);
+            sub_458210(&tweens[i], 3, 12, i * 4, 0, 320, 1);
         return 0;
     }
     switch (g_stats_517970)
@@ -75,7 +74,7 @@ s32 sub_42c230(void)
             g_stats_517970 = 3;
         break;
     case 1:
-        if (!sub_458010(g_stats_517973[3]))
+        if (!sub_458010(tweens[3]))
         {
             if (g_5191cc == 0 && (g_520084 == 2 || g_520084 == 3))
             {
@@ -98,7 +97,7 @@ s32 sub_42c230(void)
             sub_41d3b0(10, 0);
             g_stats_517970 = 5;
             for (i = 0; i < 4; i++)
-                sub_458210(&g_stats_517973[i], 3, 12, i * 4, 0, 320, 1);
+                sub_458210(&tweens[i], 3, 12, i * 4, 0, 320, 1);
         }
         break;
     case 3:
@@ -120,7 +119,7 @@ s32 sub_42c230(void)
             sub_4557c0(6, 3);
             sub_41d3b0(10, 0);
             for (i = 0; i < 4; i++)
-                sub_458210(&g_stats_517973[i], 3, 12, i * 4, 0, 320, 1);
+                sub_458210(&tweens[i], 3, 12, i * 4, 0, 320, 1);
         }
         break;
     case 4:
@@ -135,11 +134,11 @@ s32 sub_42c230(void)
             sub_41d3b0(10, 0);
             g_stats_517970 = 7;
             for (i = 0; i < 4; i++)
-                sub_458210(&g_stats_517973[i], 3, 12, i * 4, 0, -320, 1);
+                sub_458210(&tweens[i], 3, 12, i * 4, 0, -320, 1);
         }
         break;
     case 5:
-        if (!sub_458010(g_stats_517973[3]))
+        if (!sub_458010(tweens[3]))
         {
             sub_41d3b0(9, 0);
             g_stats_517970 = 6;
@@ -147,15 +146,15 @@ s32 sub_42c230(void)
             if (g_stats_517971 < 0)
                 g_stats_517971 = 40;
             for (i = 0; i < 4; i++)
-                sub_458210(&g_stats_517973[i], 2, 12, i * 4, -320, 0, 1);
+                sub_458210(&tweens[i], 2, 12, i * 4, -320, 0, 1);
         }
         break;
     case 6:
-        if (!sub_458010(g_stats_517973[3]))
+        if (!sub_458010(tweens[3]))
             g_stats_517970 = 2;
         break;
     case 7:
-        if (!sub_458010(g_stats_517973[3]))
+        if (!sub_458010(tweens[3]))
         {
             sub_41d3b0(9, 0);
             g_stats_517970 = 8;
@@ -163,11 +162,11 @@ s32 sub_42c230(void)
             if (g_stats_517971 > 40)
                 g_stats_517971 = 0;
             for (i = 0; i < 4; i++)
-                sub_458210(&g_stats_517973[i], 2, 12, i * 4, 320, 0, 1);
+                sub_458210(&tweens[i], 2, 12, i * 4, 320, 0, 1);
         }
         break;
     case 8:
-        if (!sub_458010(g_stats_517973[3]))
+        if (!sub_458010(tweens[3]))
             g_stats_517970 = 4;
         break;
     }

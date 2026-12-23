@@ -81,9 +81,12 @@ void sub_434240(void)
 }
 
 /* Not matched yet: the loop counter and the two induction pointers are in different registers. */
-// STUB: 0x004343a0
+// FUNCTION: 0x004343a0
 void sub_4343a0(void)
 {
+    race_t *race = &g_race;
+    textBox_t *boxes = g_ladder_519ea0;
+    preview_t *previews = g_frontend_519f24;
     s32 i, n, start, car;
     preview_t *preview;
 
@@ -91,16 +94,16 @@ void sub_4343a0(void)
     sub_4098f0();
     sub_41b780();
     sub_4085f0();
-    g_race.unk_3d4 = 0;
-    g_race.unk_3d0 = 0x800;
-    g_race.unk_3e4 = g_race.unk_3d8 = 500;
-    g_race.unk_3dc = 1800;
-    g_race.unk_3e0 = 800;
+    race->unk_3d4 = 0;
+    race->unk_3d0 = 0x800;
+    race->unk_3e4 = race->unk_3d8 = 500;
+    race->unk_3dc = 1800;
+    race->unk_3e0 = 800;
     sub_41c470();
 
-    for (i = 0; i < g_race.carCount; i++)
+    for (i = 0; i < race->carCount; i++)
     {
-        preview = &g_frontend_519f24[i];
+        preview = &previews[i];
         sub_434840(i);
         preview->positionX = 0;
         preview->positionY = 0;
@@ -163,13 +166,13 @@ void sub_4343a0(void)
         sub_40cd30(&g_frontend_519ecc, &g_517650, 1, 1, -128, 88, 128, 16);
         break;
     case 9:
-        sub_40cd30(&g_ladder_519ea0[0], &g_51763c, 1, 1, -32, -56, 64, 64);
+        sub_40cd30(&boxes[0], &g_51763c, 1, 1, -32, -56, 64, 64);
         g_frontend_519f22 = 0;
         break;
     }
 
     n = 0;
-    if (g_race.unk_130)
+    if (race->unk_130)
     {
         start = sub_409b00();
         for (i = 0; i < 4; i++)
@@ -183,10 +186,10 @@ void sub_4343a0(void)
 
     if (g_game->gameType == 9)
     {
-        g_race.carCount = g_game->playerCount;
+        race->carCount = g_game->playerCount;
         sub_4043a0();
         sub_414c20();
-        g_race.carCount = 2;
+        race->carCount = 2;
     }
     else
     {
@@ -194,7 +197,7 @@ void sub_4343a0(void)
         sub_414c20();
     }
 
-    for (i = 0; i < g_race.carCount; i++)
+    for (i = 0; i < race->carCount; i++)
         sub_434770(&g_frontend_519f24[i], g_game->players[i].team, g_game->players[i].controller);
 }
 

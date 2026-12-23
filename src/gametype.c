@@ -289,20 +289,15 @@ void sub_433080(void)
     }
 }
 
-/* Not matched yet: the original reserves 8 bytes of stack and stores the angles before loading
-   the position constant. */
-// STUB: 0x00433390
+// FUNCTION: 0x00433390
 void sub_433390(void)
 {
-    SVECTOR angle;
+    SVECTOR angle = {0, 0, 0}; /* never read; the original keeps its 8 bytes of stack */
 
-    angle.vx = 0;
-    angle.vy = 0;
-    angle.vz = 0;
-    g_gametype_5176f8.angle.vx = angle.vx;
-    g_gametype_5176f8.angle.vy = angle.vy;
+    g_gametype_5176f8.angle.vx = 0;
+    g_gametype_5176f8.angle.vy = 0;
     g_gametype_5176f8.scale.vx = 0x3000;
-    g_gametype_5176f8.angle.vz = angle.vz;
+    g_gametype_5176f8.angle.vz = 0;
     g_gametype_5176f8.scale.vy = 0x3000;
     g_gametype_5176f8.scale.vz = 0x3000;
     g_gametype_5176f8.pos.vx = 0;

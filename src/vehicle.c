@@ -48,9 +48,10 @@ void sub_451430(void)
     SetGeomOffset(220, 270);
 }
 
-// STUB: 0x004515b0
+// FUNCTION: 0x004515b0
 void sub_4515b0(void)
 {
+    u16 *available = g_vehicle_517f80;
     s32 i;
 
     sub_448df0(50, 50, 50);
@@ -74,7 +75,7 @@ void sub_4515b0(void)
     for (i = 0; i < CAR_COUNT; i++)
     {
         if (g_game->characters[g_game->players[g_5191a0].character].carStats[i].unk_1)
-            g_vehicle_517f80[g_vehicle_517fcb++] = i;
+            available[g_vehicle_517fcb++] = i;
     }
     g_vehicle_517694.count = g_vehicle_517fcb;
     for (i = 0; i < MAX_VEHICLES; i++)
@@ -109,7 +110,7 @@ void sub_4515b0(void)
     {
         if (i < g_vehicle_517fcb)
         {
-            sub_414420(g_vehicle_517f80[i], i, sub_409870(g_5191a0));
+            sub_414420(available[i], i, sub_409870(g_5191a0));
             g_vehicle_517694.models[i].model = 0x80 + i * 2;
         }
     }

@@ -249,11 +249,12 @@ void sub_418950(s32 screen, s16 x, s16 y)
 
 /* The OK button (and EXIT), returns nonzero when the screen is finished with. */
 /* Not matched yet: the original reloads g_challenge_51a663 twice inside the last test, and swaps esi and edi. */
-// STUB: 0x004192e0
+// FUNCTION: 0x004192e0
 s32 sub_4192e0(s32 withExit)
 {
     s16 x = sub_458060(g_51b5e4);
     u16 buttons;
+    u8 *state = &g_challenge_51a663;
 
     sub_4323c0(&g_challenge_519d4c, 0, x);
     sub_4328f0(&g_challenge_519d4c, g_51b60a == 0, 0x1800);
@@ -274,10 +275,10 @@ s32 sub_4192e0(s32 withExit)
         else if (g_51b60d != 0 && g_51b60d != 1 && g_51b60d != 2)
         {
             buttons = sub_450eb0();
-            if ((g_challenge_51a663 == 0 && (buttons & 0x140)) ||
-                (g_challenge_51a663 != 0 && g_challenge_51a663 != 6))
+            if ((*state == 0 && (buttons & 0x140)) ||
+                (*state != 0 && *state != 6))
             {
-                if (g_challenge_51a663 == 0 && (buttons & 0x140))
+                if (*state == 0 && (buttons & 0x140))
                     sub_415420();
                 return !sub_419410();
             }
@@ -506,7 +507,6 @@ void sub_419a60(void)
 }
 
 /* The trophy car in the corner of the collection. */
-/* Not matched yet: stack slots of the two local vectors are swapped (13 bytes). */
 // FUNCTION: 0x00419ad0
 void sub_419ad0(worldObject_t *model, MATRIX *camera)
 {
