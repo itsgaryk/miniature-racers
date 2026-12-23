@@ -202,14 +202,12 @@ void sub_405460(void)
     sub_43c1b0(&g_levelData.images[g_levelData.groups->first[22] + 0x146], 1, x - 0x33, -0x22);
     sub_43c1b0(&g_levelData.images[g_levelData.groups->first[22] + 0x147], 1, x - 0x33, 0x4f);
     sub_43c1b0(&g_levelData.images[g_levelData.groups->first[22] + 0x147], 1, x - 0x33, 0x42);
-    y = -0x18;
     for (i = 0; i < 8; i++)
     {
         if (g_592af0.players[i].character != -1)
             sub_43c1b0(&g_levelData.images[g_levelData.groups->first[3] + 0xc0 +
                                            g_592af0.players[i].character],
-                       1, (-0x9c - x) * 2, y);
-        y += 0x18;
+                       1, (-0x9c - x) * 2, i * 0x18 - 0x18);
     }
     sub_4323c0(&g_netlobby_519f3c, 0, slide);
     sub_4323c0(&g_netlobby_519f7c, 0, slide);
