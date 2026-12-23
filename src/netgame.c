@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <mmsystem.h>
 
+#include "ctrlsel.h"
 #include "music.h"
 #include "netgame.h"
 #include "racecamera.h"
@@ -201,39 +202,39 @@ void sub_424830(task_t *task)
         g_race.unk_358 = 1;
         sub_4117b0();
         g_race.unk_35c = 0;
-        g_race.unk_0.unk_6c = 1000;
+        g_race.camera.preset = 1000;
         sub_424790(task);
         sub_423000(2);
     }
     if (timer < 3)
     {
-        sub_457bc0(g_race.unk_78, 500);
+        sub_457bc0(&g_race.camera.distanceEase, 500);
         if (g_race.track == 2)
         {
-            sub_457bc0(g_race.unk_8c, 500);
+            sub_457bc0(&g_race.camera.heightEase, 500);
         }
         else
         {
-            sub_457bc0(g_race.unk_8c, 300);
+            sub_457bc0(&g_race.camera.heightEase, 300);
         }
-        sub_457bc0(g_race.unk_a0, 2048);
-        sub_457b00(&g_race.unk_0);
+        sub_457bc0(&g_race.camera.headingEase, 2048);
+        sub_457b00(&g_race.camera);
     }
     if (timer == 3)
     {
         if (g_race.track / 10 == 2)
         {
-            sub_4578d0(&g_race.unk_0, 300, 300, 1400, 70);
+            sub_4578d0(&g_race.camera, 300, 300, 1400, 70);
         }
         else
         {
-            sub_4578d0(&g_race.unk_0, 300, 250, 1400, 70);
+            sub_4578d0(&g_race.camera, 300, 250, 1400, 70);
         }
         g_471de0 = 1;
     }
     if (timer == 80)
     {
-        sub_4578d0(&g_race.unk_0, 0, 800, 0, 70);
+        sub_4578d0(&g_race.camera, 0, 800, 0, 70);
     }
     if (timer > 128)
     {
@@ -320,38 +321,38 @@ void sub_424b70(task_t *task)
         }
         g_race.unk_358 = 1;
         g_race.unk_35c = 0;
-        g_race.unk_0.unk_6c = 1000;
+        g_race.camera.preset = 1000;
         sub_424790(task);
         sub_423000(2);
     }
     if (timer < 3)
     {
-        sub_457bc0(g_race.unk_78, 500);
+        sub_457bc0(&g_race.camera.distanceEase, 500);
         if (g_race.track == 2)
         {
-            sub_457bc0(g_race.unk_8c, 500);
+            sub_457bc0(&g_race.camera.heightEase, 500);
         }
         else
         {
-            sub_457bc0(g_race.unk_8c, 300);
+            sub_457bc0(&g_race.camera.heightEase, 300);
         }
-        sub_457bc0(g_race.unk_a0, 2048);
-        sub_457b00(&g_race.unk_0);
+        sub_457bc0(&g_race.camera.headingEase, 2048);
+        sub_457b00(&g_race.camera);
     }
     if (timer == 3)
     {
         if (g_race.track / 10 == 2)
         {
-            sub_4578d0(&g_race.unk_0, 300, 300, 1400, 70);
+            sub_4578d0(&g_race.camera, 300, 300, 1400, 70);
         }
         else
         {
-            sub_4578d0(&g_race.unk_0, 300, 250, 1400, 70);
+            sub_4578d0(&g_race.camera, 300, 250, 1400, 70);
         }
     }
     if (timer == 80)
     {
-        sub_4578d0(&g_race.unk_0, 0, 800, 0, 70);
+        sub_4578d0(&g_race.camera, 0, 800, 0, 70);
     }
 }
 
@@ -916,7 +917,7 @@ void sub_426150(task_t *task)
         if (!car->state && !task->u.finish.followed && task->u.finish.follow == 1)
         {
             sub_457e00(0, 60);
-            sub_457be0(&g_race.unk_0, car->x / 256, car->y / 256, car->z / 256);
+            sub_457be0(&g_race.camera, car->x / 256, car->y / 256, car->z / 256);
             sub_42d000(car);
             car->scale = g_race.unk_368;
             task->u.finish.followed = 1;
@@ -954,7 +955,7 @@ void sub_426150(task_t *task)
             }
         }
     }
-    g_race.unk_0.unk_64 -= 20;
+    g_race.camera.heading -= 20;
     if (task->u.finish.timer == -1000)
     {
         sub_424790(task);
@@ -973,8 +974,8 @@ void sub_426350(s32 follow)
     task->u.finish.timer = 250;
     task->u.finish.followed = 0;
     task->u.finish.follow = follow;
-    sub_4578d0(&g_race.unk_0, 400, 400, 512, 70);
-    g_race.unk_0.unk_60 = 1;
+    sub_4578d0(&g_race.camera, 400, 400, 512, 70);
+    g_race.camera.unk_60 = 1;
     if (g_game->mode != 4 || g_netActive)
     {
         car = &g_cars[g_race.unk_e0];

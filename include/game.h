@@ -80,9 +80,9 @@ typedef struct
     u8          unk_64;             /* 0x064 */
     u8          unk_65[5];          /* 0x065 cheats, switched on and off by a name in g_470420 */
     s8          playerCount;        /* 0x06a */
-    u8          unk_6b;             /* 0x06b */
+    s8          unk_6b;             /* 0x06b */
     s8          gameType;           /* 0x06c 2 to 11; see sub_409b40 */
-    u8          mode;               /* 0x06d 4 for a network game */
+    s8          mode;               /* 0x06d 4 for a network game */
     u8          unk_6e;             /* 0x06e */
     u8          unk_6f;             /* 0x06f */
     u8          unk_70;             /* 0x070 */
@@ -123,8 +123,8 @@ typedef struct
     u8          unk_299e;           /* 0x299e */
     u8          unk_299f;           /* 0x299f */
     u8          unk_29a0;           /* 0x29a0 */
-    u8          unk_29a1;           /* 0x29a1 */
-    u8          unk_29a2;           /* 0x29a2 */
+    s8          unk_29a1;           /* 0x29a1 */
+    s8          unk_29a2;           /* 0x29a2 */
     u8          unk_29a3;           /* 0x29a3 */
     s32         unk_29a4;           /* 0x29a4 a time */
     player_t    players[8];         /* 0x29a8 */

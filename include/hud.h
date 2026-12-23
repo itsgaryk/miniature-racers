@@ -21,13 +21,6 @@
 #include "option.h"
 #include "menumodel.h"
 
-/* where sub_4576c0 says a camera is */
-typedef struct viewpoint_t
-{
-    SVECTOR angle;
-    VECTOR pos;
-} viewpoint_t;
-
 typedef struct pickup_t
 {
     u16 type;
@@ -105,7 +98,6 @@ void sub_42ef00(car_t *car);
 void sub_42f060(car_t *car);
 void sub_42f380(car_t *car);
 void sub_42f6b0(void);
-void sub_4576c0(camera_t *camera, viewpoint_t *out);
 
 /* this unit */
 void sub_40cff0(void);
@@ -134,6 +126,7 @@ void sub_40e470(car_t *car);
 void sub_40e610(car_t *car, s32 scale);
 s32 sub_40e760(car_t *car, s32 scale);
 
+void sub_40cf90(void);
 void sub_40cfa0(u16 kind, SVECTOR *position, sheet_t *sheet);
 
 #endif

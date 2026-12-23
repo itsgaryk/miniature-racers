@@ -151,7 +151,7 @@ void sub_454360(camera_t *view)
     int y;
     int z;
 
-    if (view->unk_54 != 0)
+    if (view->moving != 0)
     {
         sub_457f40(view);
         return;

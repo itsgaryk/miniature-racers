@@ -23,6 +23,7 @@
 #include "trackcol.h"
 #include "trackmap.h"
 #include "video.h"
+#include "ctrlsel.h"
 
 // FUNCTION: 0x0044f0a0
 void sub_44f0a0(effect_t *cup)
@@ -1441,7 +1442,7 @@ s32 sub_4512c0(void)
 }
 
 // FUNCTION: 0x004512f0
-void sub_4512f0(trackObj_t *object)
+void sub_4512f0(menuModel_t *object)
 {
     MATRIX m;
     model_t *model;
@@ -1449,12 +1450,12 @@ void sub_4512f0(trackObj_t *object)
     s32 vertices;
     s32 i;
 
-    RotMatrix(&object->rot, &m);
+    RotMatrix(&object->angle, &m);
     ScaleMatrix(&m, &object->scale);
     TransMatrix(&m, &object->pos);
     if (g_4734c8 != 0)
     {
-        if (object->light == NULL)
+        if (object->colours == NULL)
         {
             model = g_5934e8[object->model];
             if (model == NULL)
@@ -1473,14 +1474,14 @@ void sub_4512f0(trackObj_t *object)
                 }
                 part = (poly_t *)((u8 *)part + part->size);
             }
-            object->light = malloc(vertices * 4);
-            memset(object->light, 0, vertices * 4);
+            object->colours = malloc(vertices * 4);
+            memset(object->colours, 0, vertices * 4);
         }
-        sub_41bce0(object->model, object->light, &m, 1);
+        sub_41bce0(object->model, object->colours, &m, 1);
         SetRotMatrix(&m);
         SetTransMatrix(&m);
         sub_442a50();
-        sub_40adb0(g_5934e8[object->model], 0, object->light);
+        sub_40adb0(g_5934e8[object->model], 0, object->colours);
         sub_442aa0();
     }
     else

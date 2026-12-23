@@ -448,7 +448,7 @@ int sub_45c8b0(void)
 }
 
 // FUNCTION: 0x0045c990
-s32 sub_45c990(int group)
+char *sub_45c990(int group)
 {
     switch (g_game->gameType)
     {
@@ -557,7 +557,7 @@ s32 sub_45cc20(int group, int track)
     u8 race = sub_45c870(group, track);
     u8 name = sub_404d20(g_473f90[race]);
 
-    return g_46c5e0[name].unk_4[3];
+    return g_46c5e0[name].unk_8[2];
 }
 
 // FUNCTION: 0x0045cc50

@@ -16,6 +16,7 @@
 #include "trackcol.h"
 #include "view.h"
 #include "racehud.h"
+#include "powerup.h"
 
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 
@@ -303,7 +304,7 @@ void sub_412940(car_t *car)
                                     }
                                     sub_426350(0);
                                     sub_426ae0(350, sub_412930, 999);
-                                    sub_4578d0(&g_race.unk_0, 400, 400, 512, 120);
+                                    sub_4578d0(&g_race.camera, 400, 400, 512, 120);
                                     sub_4133c0(car);
                                 }
                             }

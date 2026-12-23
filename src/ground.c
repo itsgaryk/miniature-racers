@@ -14,6 +14,7 @@
 #include "carupdate.h"
 #include "netname.h"
 #include "netgame.h"
+#include "squarefx.h"
 
 #define CELL_SHIFT      13                      /* a cell is 0x2000 units of a line_t wide */
 #define OBSTACLE_REACH  0x9600
@@ -88,17 +89,17 @@ void sub_401090(s32 collisionMap, MATRIX *toObject, MATRIX *toWorld)
 // FUNCTION: 0x00401280
 void sub_401280(car_t *car)
 {
-    obstacle_t *obstacle;
+    placedQuad_t *obstacle;
     s32 x, y;
 
     for (obstacle = g_516870; obstacle; obstacle = obstacle->next)
     {
-        if (car->world.vz - obstacle->z > -100)
+        if (car->world.vz - obstacle->position.vz > -100)
         {
             g_5168ac.hasHitObject = 0;
-            x = obstacle->x << 8;
+            x = obstacle->position.vx << 8;
             g_5168ac.position.vx -= x;
-            y = obstacle->y << 8;
+            y = obstacle->position.vy << 8;
             g_5168ac.position.vy -= y;
             if (g_5168ac.position.vx > -OBSTACLE_REACH && g_5168ac.position.vx < OBSTACLE_REACH
                 && g_5168ac.position.vy > -OBSTACLE_REACH && g_5168ac.position.vy < OBSTACLE_REACH)
@@ -276,7 +277,7 @@ void sub_401600(VECTOR *position, s32 loudness, s32 player)
 void sub_401730(walker_t *walker)
 {
     object_t *object;
-    obstacle_t *obstacle;
+    placedQuad_t *obstacle;
     s32 x, y, reach;
 
     g_5168ac.velocity.vx = walker->velocityX;
@@ -353,12 +354,12 @@ void sub_401730(walker_t *walker)
     }
     for (obstacle = g_516870; obstacle; obstacle = obstacle->next)
     {
-        if (walker->position.vz - obstacle->z > -100)
+        if (walker->position.vz - obstacle->position.vz > -100)
         {
             g_5168ac.hasHitObject = 0;
-            x = obstacle->x << 8;
+            x = obstacle->position.vx << 8;
             g_5168ac.position.vx -= x;
-            y = obstacle->y << 8;
+            y = obstacle->position.vy << 8;
             g_5168ac.position.vy -= y;
             if (g_5168ac.position.vx > -OBSTACLE_REACH && g_5168ac.position.vx < OBSTACLE_REACH
                 && g_5168ac.position.vy > -OBSTACLE_REACH && g_5168ac.position.vy < OBSTACLE_REACH)

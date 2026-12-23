@@ -2,10 +2,10 @@
 
 #include <string.h>
 #include <windows.h>
+#include "hud.h"
 #include "geometry.h"
 #include "game.h"
 #include "racehud.h"
-#include "hud.h"
 #include "loader.h"
 #include "music.h"
 #include "raceflow.h"
@@ -693,7 +693,6 @@ void InitClip(EVECTOR *work, s32 hw, s32 vw, s32 h, s32 nearZ, s32 farZ)
     g_544854 = farZ;
 }
 
-
 // STUB: 0x00449f30
 s32 Clip4F(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, EVECTOR **corners)
 {
@@ -730,7 +729,6 @@ s32 sub_449fa0(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, EVECTOR **cor
     }
     return sub_44a070(4, corners);
 }
-
 
 // FUNCTION: 0x0044a6e0
 void sub_44a6e0(EVECTOR *a, EVECTOR *b, EVECTOR *out, s32 part, s32 whole)

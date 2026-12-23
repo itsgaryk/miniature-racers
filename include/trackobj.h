@@ -23,6 +23,7 @@
 #include "sheet.h"
 #include "sprite.h"
 #include "effect.h"
+#include "gametype.h"
 
 /* A screen of the menu tables. */
 typedef struct
@@ -45,15 +46,6 @@ typedef struct
     u16 unk_0a;
     s32 unk_0c;
 } nameDecor_t;
-
-typedef struct
-{
-    s32 model;                  /* 0x00 */
-    VECTOR scale;                /* 0x04 */
-    SVECTOR rot;                /* 0x10 */
-    VECTOR pos;                  /* 0x18 */
-    void *light;                /* 0x24 */
-} trackObj_t;
 
 void sub_44f0a0(effect_t *cup);
 effect_t *sub_44f160(object_t *object, object_t *object2, s16 speed, s32 unk_4);
@@ -98,7 +90,6 @@ void sub_451060(s32 split, s32 slot, u16 keys, s32 connected);
 u16 sub_451180(s32 index);
 void sub_451190(void);
 s32 sub_4512c0(void);
-void sub_4512f0(trackObj_t *object);
 
 /* This unit's data. */
 extern s16 g_472288;            /* lid angle */
@@ -139,7 +130,6 @@ extern u16 g_4cd2b0;
 extern s32 g_5171a4;            /* distance to the nearest exit */
 extern s32 g_5171a8;            /* name entry camera */
 extern s32 g_5171ac;
-extern u16 *g_519214;
 extern nameDecor_t *g_519240;
 extern u16 g_519244;
 extern u16 g_5200b4[];
@@ -150,7 +140,9 @@ extern s32 g_544530[];
 extern char *g_544574;
 extern u8 g_544578;
 extern u8 g_544580[8];
-extern u16 *g_594504;
+extern gridPoint_t *g_594504;
 extern u16 *g_594508;
+
+void sub_4512f0(menuModel_t *object);
 
 #endif
