@@ -485,7 +485,7 @@ void sub_40da20(car_t *car)
 }
 
 /* aim the chase camera so that all the cars still racing stay on screen */
-/* NOT MATCHING: two compares with their operands swapped, and where minY is set (16 bytes) */
+/* NOT MATCHING: two compares with their operands swapped, and where minY is set (14 bytes) */
 // STUB: 0x0040da40
 void sub_40da40(camera_t *camera)
 {
