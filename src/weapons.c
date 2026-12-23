@@ -1,7 +1,6 @@
 /* Weapons: what each one does when a car collects, holds, fires and loses it. */
 #include "weapons.h"
 
-
 /* FUNCTION: 0x0042dcd0 */
 void sub_42dcd0(Car *car)
 {
@@ -34,21 +33,6 @@ void sub_42dcd0(Car *car)
     }
     weapon->pulse.radius = weapon->pulse.power * 2;
     weapon->pulse.unk10 = 1;
-}
-
-/* FUNCTION: 0x0042ddf0 */
-void sub_42ddf0(void)
-{
-    s32 i;
-    Car *car;
-
-    for (i = 0; i < g_50d2b4; i++) {
-        car = &g_522b60[i];
-        if (car->unk150 == 0 && car->unk158 == 0) {
-            sub_41d070(49, car->id, 0, 128, &car->position);
-            sub_42dcd0(car);
-        }
-    }
 }
 
 /* FUNCTION: 0x0042de60 */
@@ -90,6 +74,32 @@ void sub_42de80(Car *car)
     car->weapon.pulse.unk16 = 0;
     car->weapon.pulse.delay = car->weapon.pulse.power * 4 / 10;
     car->weapon.pulse.radius = car->weapon.pulse.power * 2;
+}
+
+/* FUNCTION: 0x0042dfb0 */
+void sub_42dfb0(Car *car)
+{
+    s32 i;
+    s32 id;
+    s32 distance;
+    s32 dx;
+    s32 dy;
+    s32 angle;
+
+    id = car->id;
+    for (i = 0; i < g_50d2b4; i++) {
+        if (id != i) {
+            distance = id > i ? g_50d0c0[i][id] : g_50d0c0[id][i];
+            if (distance < 100 && car->weapon.pulse.delay == 0) {
+                dx = g_522b60[i].position.x - car->position.x;
+                dy = g_522b60[i].position.y - car->position.y;
+                angle = (sub_429670(dx, dy) - car->rotation.z + 0x400) & 0xFFF;
+                if ((angle > 0x31C) & (angle < 0xCE3)) {
+                    sub_42de80(car);
+                }
+            }
+        }
+    }
 }
 
 /* FUNCTION: 0x0042e090 */
@@ -187,37 +197,6 @@ void sub_42e400(Car *car)
     if (car->weapon.cloak.flicker == 0) {
         car->weapon.cloak.flicker = 14;
     }
-}
-
-/* FUNCTION: 0x0042e420 */
-void sub_42e420(Car *car)
-{
-    s32 model = car->weapon.hammer.model;
-    SVec3 rotation;
-    SVec3 offset;
-    SVec3 carRotation;
-    Vec3 position;
-    Matrix carMatrix;
-    Matrix hammerMatrix;
-
-    SET_VECTOR(rotation, car->weapon.hammer.angle, 0, 0);
-    sub_4495b0(&rotation, &hammerMatrix);
-    COPY_VECTOR(rotation, car->rotation);
-    sub_4495b0(&rotation, &carMatrix);
-    sub_449940(&carMatrix, &car->unk58);
-    sub_449940(&carMatrix, &hammerMatrix);
-    SET_VECTOR(offset, 0, -80, 0);
-    SET_TRANSLATION(carMatrix, car->position);
-    sub_448fe0(&carMatrix);
-    sub_448fa0(&carMatrix);
-    sub_4491c0(&offset, &g_5445a0, &position);
-    COPY_VECTOR(offset, position);
-    COPY_VECTOR(carRotation, car->rotation);
-    sub_41c850(model, &offset, &carRotation);
-    sub_41c8f0(model, &car->unk58);
-    sub_41c8f0(model, &hammerMatrix);
-    g_4cdca0[model].depth = car->sprite->depth;
-    sub_41c910(model, car->unk168);
 }
 
 /* FUNCTION: 0x0042e590 */
@@ -400,41 +379,6 @@ void sub_42ec20(Car *car)
     }
 }
 
-/* FUNCTION: 0x0042edd0 */
-void sub_42edd0(Car *car, s32 range)
-{
-    s32 i;
-    s32 id;
-    s32 distance;
-    s32 dx;
-    s32 dy;
-    s32 angle;
-
-    id = car->id;
-    if (car->weapon.gun.aiDelay != 0) {
-        car->weapon.gun.aiDelay--;
-    }
-    for (i = 0; i < g_50d2b4; i++) {
-        if (id != i) {
-            distance = id > i ? g_50d0c0[i][id] : g_50d0c0[id][i];
-            if (range - 100 < distance && range + 100 > distance && car->weapon.gun.aiDelay == 0) {
-                dx = g_522b60[i].position.x - car->position.x;
-                dy = g_522b60[i].position.y - car->position.y;
-                angle = (sub_429670(dx, dy) - car->rotation.z + 0x400) & 0xFFF;
-                if (angle < 0xE3 || angle > 0xF1D) {
-                    if (car->weaponType == WEAPON_8) {
-                        sub_42ea70(car);
-                        car->weapon.gun.aiDelay = 10;
-                    } else {
-                        sub_42ec20(car);
-                        car->weapon.gun.aiDelay = 30;
-                    }
-                }
-            }
-        }
-    }
-}
-
 /* FUNCTION: 0x0042ef70 */
 void sub_42ef70(Car *car)
 {
@@ -514,36 +458,6 @@ void sub_42f3d0(Car *car)
     }
 }
 
-/* FUNCTION: 0x0042f4c0 */
-void sub_42f4c0(Car *car)
-{
-    s32 i;
-    s32 id;
-    s32 distance;
-    s32 dx;
-    s32 dy;
-    s32 angle;
-
-    id = car->id;
-    if (car->weapon.gun.aiDelay != 0) {
-        car->weapon.gun.aiDelay--;
-    }
-    for (i = 0; i < g_50d2b4; i++) {
-        if (id != i) {
-            distance = id > i ? g_50d0c0[i][id] : g_50d0c0[id][i];
-            if (distance < 700 && car->weapon.gun.aiDelay == 0) {
-                dx = car->position.x - g_522b60[i].position.x;
-                dy = car->position.y - g_522b60[i].position.y;
-                angle = (g_522b60[i].rotation.z - sub_429670(dx, dy) - 0x400) & 0xFFF;
-                if (angle < 0xE3 || angle > 0xF1D) {
-                    car->weapon.gun.aiDelay = 30;
-                    sub_42f3d0(car);
-                }
-            }
-        }
-    }
-}
-
 /* FUNCTION: 0x0042f5d0 */
 void sub_42f5d0(Car *car)
 {
@@ -593,18 +507,6 @@ void sub_42f720(Car *car)
     }
 }
 
-/* FUNCTION: 0x0042f750 */
-void sub_42f750(Car *car)
-{
-    s32 pitch;
-
-    if (car->unk262 != -1) {
-        pitch = ((car->id & 4) + 216) * 32 - (car->velocity.z >> 7);
-        sub_41d230(car->unk262, 0, pitch);
-        car->unk264 = pitch;
-    }
-}
-
 /* FUNCTION: 0x0042f7a0 */
 void sub_42f7a0(void)
 {
@@ -618,3 +520,19 @@ void sub_42f7a0(void)
     g_50db4c = 0;
 }
 
+/* FUNCTION: 0x0042f7d0 */
+void sub_42f7d0(Car *car)
+{
+    SavedWeapon *saved;
+
+    saved = g_50db48;
+    if (saved != 0) {
+        g_50db48 = saved->next;
+        saved->type = car->weaponType;
+        saved->ammo = car->weapon.ammo;
+        saved->carId = car->id;
+        saved->next = g_50db4c;
+        g_50db4c = saved;
+        sub_40d5b0(car);
+    }
+}

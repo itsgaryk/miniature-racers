@@ -1,6 +1,6 @@
 #ifndef WEAPONS_H
 #define WEAPONS_H
-#include <windows.h>
+#include <stdlib.h>
 
 /* INTERIM SHARED TYPES: to be replaced by the shared headers in include/ */
 
