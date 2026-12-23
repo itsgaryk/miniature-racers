@@ -1534,11 +1534,11 @@ void sub_410f50(car_t *car, s32 excess)
 }
 
 /* Move the cars, then the view. */
-// STUB: 0x00411140
+// FUNCTION: 0x00411140
 void sub_411140(void)
 {
-    s32 i;
     car_t *car;
+    s32 i;
 
     for (i = 0; i < g_race.carCount; i++)
     {
