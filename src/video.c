@@ -35,6 +35,37 @@ void sub_45bf30(FaceAnim *anim, int frame)
     }
 }
 
+static __inline int RandomPause(u16 min, u16 max)
+{
+    return min + sub_409b00() % (max - min);
+}
+
+/* Advance one frame of a portrait cycle; at its end, wait a random pause. */
+static __inline void StepCycle(FaceAnim *anim, int which, s16 pauseState)
+{
+    FaceCycle *cycle = &anim->cycle[which];
+
+    anim->frame++;
+    if (anim->frame >= cycle->frames) {
+        if (cycle->minPause == cycle->maxPause) {
+            anim->timer = cycle->delay;
+            anim->frame = 0;
+        } else {
+            anim->timer = RandomPause(cycle->minPause, cycle->maxPause);
+            anim->state = pauseState;
+            anim->frame = 0;
+        }
+    } else {
+        anim->timer = cycle->delay;
+    }
+}
+
+/* Index of a frame of the second cycle: its frames follow the first cycle's. */
+static __inline int FrameIndex(int first, int frame)
+{
+    return first + frame;
+}
+
 /* FUNCTION: 0x0045bfd0 */
 void sub_45bfd0(FaceAnim *anim)
 {
@@ -50,22 +81,7 @@ void sub_45bfd0(FaceAnim *anim)
         sub_45bf30(anim, 0);
         break;
     case 2:
-        anim->frame++;
-        if (anim->cycle[0].frames <= anim->frame) {
-            u16 min = anim->cycle[0].minPause;
-            u16 max = anim->cycle[0].maxPause;
-
-            if (min == max) {
-                anim->frame = 0;
-                anim->timer = anim->cycle[0].delay;
-            } else {
-                anim->state = 3;
-                anim->frame = 0;
-                anim->timer = min + sub_409b00() % (max - min);
-            }
-        } else {
-            anim->timer = anim->cycle[0].delay;
-        }
+        StepCycle(anim, 0, 3);
         sub_45bf30(anim, anim->frame);
         break;
     case 3:
@@ -81,23 +97,8 @@ void sub_45bfd0(FaceAnim *anim)
         sub_45bf30(anim, anim->cycle[0].frames);
         break;
     case 5:
-        anim->frame++;
-        if (anim->cycle[1].frames <= anim->frame) {
-            u16 min = anim->cycle[1].minPause;
-            u16 max = anim->cycle[1].maxPause;
-
-            if (min == max) {
-                anim->frame = 0;
-                anim->timer = anim->cycle[1].delay;
-            } else {
-                anim->state = 6;
-                anim->frame = 0;
-                anim->timer = min + sub_409b00() % (max - min);
-            }
-        } else {
-            anim->timer = anim->cycle[1].delay;
-        }
-        sub_45bf30(anim, anim->cycle[0].frames + anim->frame);
+        StepCycle(anim, 1, 6);
+        sub_45bf30(anim, FrameIndex(anim->cycle[0].frames, anim->frame));
         break;
     case 6:
         anim->state = 5;
@@ -585,17 +586,17 @@ int sub_45cd10(void)
     if (SmackWait(g_475468))
         return 0;
     if (g_475470 && g_475468->NewPalette) {
-        u8 *rgb = g_475468->Palette;
-        u8 *entry = (u8 *)g_5940e8;
+        u8 *rgb;
+        PALETTEENTRY *entry;
         int i;
 
         g_47563c++;
-        for (i = 0; i < 0xff; i++) {
-            entry[0] = rgb[2];
-            entry[1] = rgb[1];
-            entry[2] = rgb[0];
-            rgb += 3;
-            entry += 4;
+        rgb = g_475468->Palette;
+        entry = (PALETTEENTRY *)g_5940e8;
+        for (i = 0; i < 0xff; i++, rgb += 3) {
+            entry[i].peRed = rgb[2];
+            entry[i].peGreen = rgb[1];
+            entry[i].peBlue = rgb[0];
         }
         paletteChanged = 1;
     }
