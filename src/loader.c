@@ -162,14 +162,13 @@ static __inline void scaleModel(model_t *model)
 }
 
 /* loads level g_levelData.number and its tile file and indexes the chunks */
-/* NON-MATCHING: register allocation and a few block placements differ; level-name branch 2 bytes short */
+/* NON-MATCHING: which table pointers of the chunk loop get registers differs */
 // STUB: 0x00413840
 void sub_413840(void)
 {
     char path[512];
     char drive[512];
     u8 *ptr;
-    char *name;
     s32 tag;
     int i;
     int modelCount = 0;
@@ -207,10 +206,9 @@ void sub_413840(void)
         return;
     }
     if (g_levelData.number >= LEVEL_FILE_COUNT)
-        name = g_levelNames[g_levelData.number];
+        strcat(path, g_levelNames[g_levelData.number]);
     else
-        name = "levels\\cached.bin";
-    strcat(path, name);
+        strcat(path, "levels\\cached.bin");
     strcat(drive, g_levelNames[g_levelData.number]);
     if (!sub_413580(path, drive, (void **)&g_levelFile, &g_levelFileSize))
     {
@@ -647,24 +645,30 @@ void sub_414630(s32 slot, s32 colour)
 }
 
 /* paints a car's silhouette, upside down, in one colour */
-/* NON-MATCHING: inner copy loop spills; original likely used a helper */
-// STUB: 0x004148f0
+// FUNCTION: 0x004148f0
 void sub_4148f0(int slot, u8 colour)
 {
     u8 *src;
     u8 *dst;
     int i;
     int j;
+    int x;
+    int y;
 
     if (!g_carSlots[slot].buffer)
         return;
-    dst = g_carCache.buffer + 0x28000 + ((slot & 3) << 6) + (slot / 4 << 14);
+    x = (slot & 3) << 6;
+    y = (slot / 4) << 6;
+    dst = g_carCache.buffer + 0x28000 + (y << 8) + x;
     src = g_carSlots[slot].pages[2] + 0xbf00;
     for (i = 0; i < 64; i++)
     {
         for (j = 0; j < 64; j++)
         {
-            *dst++ = *src++ ? colour : 0;
+            if (*src++)
+                *dst++ = colour;
+            else
+                *dst++ = 0;
         }
         dst += 256 - 64;
         src -= 256 + 64;

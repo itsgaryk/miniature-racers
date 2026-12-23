@@ -38,7 +38,8 @@ s32 sub_414ca0(void)
 { return g_standings_519b78.frame < 12; }
 
 /* saves the sound settings (guess) and sets the race's own */
-/* NON-MATCHING: the original steps a pointer through the 9-word copy */
+/* NON-MATCHING: the copy addresses both arrays from one pointer, with no relocation on the distance:
+   the original has g_race and this memory in one variable. Exact when both are in one struct. */
 // STUB: 0x00414cc0
 void sub_414cc0(void)
 {
@@ -71,7 +72,8 @@ s32 sub_414d90(s32 mesh)
 }
 
 /* puts the saved settings back */
-/* NON-MATCHING: the original steps a pointer through the 9-word copy */
+/* NON-MATCHING: the copy addresses both arrays from one pointer, with no relocation on the distance:
+   the original has g_race and this memory in one variable. Exact when both are in one struct. */
 // STUB: 0x00414de0
 void sub_414de0(void)
 {
