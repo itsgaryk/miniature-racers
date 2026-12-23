@@ -4,12 +4,14 @@
     link.py build [--output FILE] [--try NAME ...] [--original NAME ...]
     link.py missing
 
-The program is linked by Visual C++ 4.1's own linker from three parts:
+The program is linked by Visual C++ 4.1's own linker from four parts:
 
   1. the finished functions in src/
   2. gap.obj, which this tool makes from ~/.mm3/MICRO.ENG: the functions that are not
      finished, the initial values and memory of the variables that src/ does not define, and the icon
-  3. the libraries: the C runtime, DirectX, Smacker and Windows
+  3. platform/, which is new code and not part of the original: it replaces what today's Windows
+     no longer has
+  4. the libraries: the C runtime, DirectX, Smacker and Windows
 
 Part 2 shrinks as the source grows. It holds code and data of the original game, so neither
 gap.obj nor the program may be committed or shared. Both stay in build/, which Git ignores.
@@ -41,12 +43,13 @@ import decomp
 from decomp import HOME, ROOT, Error, Object, REL_DIR32, REL_REL32, plain_name
 
 BUILD = ROOT / "build" / "link"
+PLATFORM = ROOT / "platform"
 TOOLS = HOME / "msvc-4.10-6038"
 SDK = HOME / "dxsdk-6.0"
 
 SYSTEM_LIBRARIES = ["libc.lib", "kernel32.lib", "user32.lib", "gdi32.lib", "advapi32.lib",
                     "ole32.lib", "winmm.lib"]
-SDK_LIBRARIES = ["ddraw.lib", "dsound.lib", "dinput.lib", "dplayx.lib", "dxguid.lib"]
+SDK_LIBRARIES = ["ddraw.lib", "dsound.lib", "dinput.lib", "dxguid.lib"]
 
 REL_DIR32NB = 7
 EXTERNAL, STATIC, FUNCTION_TYPE = 2, 3, 0x20
@@ -198,6 +201,19 @@ def compile_source(source):
 
     with ThreadPoolExecutor() as pool:
         return dict(zip(source.files, pool.map(compile_one, source.files)))
+
+
+def compile_platform():
+    """Compile the files that replace parts of Windows. Return the names of the objects."""
+    objects = []
+    for path in sorted(PLATFORM.glob("*.c")):
+        name = f"platform_{path.stem}.obj"
+        (BUILD / name).unlink(missing_ok=True)
+        _, output = run_tool("cl.exe", *decomp.FLAGS, f"/Fo{name}", f"..\\..\\platform\\{path.name}")
+        if not (BUILD / name).exists():
+            raise Error(f"{path.name} does not compile\n{output}")
+        objects.append(name)
+    return objects
 
 
 class Program:
@@ -531,10 +547,11 @@ def command_build(args):
         print(f"problem: {problem}")
     (BUILD / "gap.obj").write_bytes(gap.writer.bytes())
     (BUILD / "micro.exe").unlink(missing_ok=True)
+    replacements = compile_platform()
     libraries = [f"Z:{SDK}/lib/{n}".replace("/", "\\") for n in SDK_LIBRARIES]
     (BUILD / "link.rsp").write_text("\n".join([
         "/nologo", "/machine:ix86", "/subsystem:windows,4.0", "/map:micro.map", "/out:micro.exe",
-        "/nodefaultlib", *(f"{unit}.obj" for unit in units), "gap.obj",
+        "/nodefaultlib", *(f"{unit}.obj" for unit in units), "gap.obj", *replacements,
         *libraries, "smackw32.lib", *SYSTEM_LIBRARIES]) + "\n")
     code, messages = run_tool("link.exe", "@link.rsp")
     print(messages, end="")
