@@ -43,7 +43,9 @@ typedef struct
     viewPoint_t view;               /* 0x08 */
     s16 offsetX;                    /* 0x1c */
     s16 offsetY;                    /* 0x1e */
-} msgView_t;                        /* 0x20 */
+    s16 eventCount;                 /* 0x20 events that follow the cars' states */
+    u8 unk_22[0xa];                 /* 0x22 */
+} msgView_t;                        /* 0x2c */
 
 typedef union
 {

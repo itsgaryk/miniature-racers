@@ -1,9 +1,17 @@
 /* sndevent.c -- network events for weapons, and the sounds they make */
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "carupdate.h"
+#include "music.h"
 #include "netgame.h"
+#include "netmsg.h"
 #include "overlay.h"
+#include "racesetup.h"
+#include "shot.h"
 #include "sndevent.h"
+#include "winner.h"
 
 // FUNCTION: 0x0043a3f0
 void sub_43a3f0(s32 type)
@@ -123,6 +131,227 @@ void sub_43a580(overlay_t *car)
             sub_41d070(31, car->car, 0, 128, &pos);
         }
     }
+}
+
+/* Carry out the events that came with a frame of the race. */
+// FUNCTION: 0x0043a6d0
+void sub_43a6d0(netMsg_t *event)
+{
+    netMsg_t *first = event;
+    soundEvent_t *soundEvent;
+    shotEvent_t *shot;
+    dropEvent_t *drop;
+    effect_t *effect;
+    VECTOR pos;
+    s32 type;
+    s32 sequence;
+    s32 i;
+
+    if (g_592630.view.eventCount == 0)
+    {
+        return;
+    }
+    for (i = 0; i < g_592630.view.eventCount; i++)
+    {
+        sequence = event->sequence;
+        type = event->type;
+        if (type <= 0 || type >= NET_EVENT_TYPES)
+        {
+            break;
+        }
+        /* BUG: this does not step over the known event, so the ones after it are lost */
+        if (sub_43a450(event))
+        {
+            continue;
+        }
+        g_58f8c2 = sequence;
+        switch (type)
+        {
+        case 1:
+            shot = (shotEvent_t *)event;
+            sub_44c870(&shot->position, 0, 0, 120);
+            sub_44b9e0(&shot->position, (SVECTOR *)&shot->velocity, shot->car,
+                       g_543ae0[shot->car].unk_88);
+            sub_41d070(44, shot->car, 0, 128, &shot->position);
+            break;
+        case 2:
+            effect = sub_44b2d0(event->car);
+            if (effect != NULL)
+            {
+                sub_44c250(&effect->world);
+                sub_44b8d0(effect);
+            }
+            break;
+        case 3:
+            drop = (dropEvent_t *)event;
+            sub_44bce0(&drop->position, drop->car, g_543ae0[drop->car].unk_88);
+            sub_41d070(43, drop->car, 0, 128, &drop->position);
+            break;
+        case 4:
+            effect = sub_44b2d0(event->car);
+            if (effect != NULL)
+            {
+                sub_44c250(&effect->world);
+                sub_44b8d0(effect);
+            }
+            break;
+        case 5:
+            shot = (shotEvent_t *)event;
+            sub_44bf90(&shot->position, (SVECTOR *)&shot->velocity);
+            sub_41d070(44, shot->car, 0, 128, &shot->position);
+            break;
+        case 6:
+            shot = (shotEvent_t *)event;
+            effect = sub_44c090(&shot->position, (SVECTOR *)&shot->velocity);
+            if (effect->u.s.sprite != NULL)
+            {
+                effect->u.s.sprite->unk_96 = g_543ae0[shot->car].unk_88;
+            }
+            effect->shadow->unk_96 = effect->u.s.sprite->unk_96 + 15;
+            sub_41d070(44, shot->car, 0, 128, &shot->position);
+            break;
+        case 7:
+            if (event->sound == 47)
+            {
+                sub_41d070(47, event->car, 6, 100, 0);
+            }
+            else if (event->sound)
+            {
+                sub_41d070(event->sound, event->car, 0, 100, 0);
+            }
+            pos.vx = g_543ae0[event->car].state.position.x;
+            pos.vy = g_543ae0[event->car].state.position.y;
+            pos.vz = g_543ae0[event->car].state.position.z;
+            switch (event->kind)
+            {
+            case 1:
+                if (g_race.track / 10 == 3)
+                {
+                    sub_41d070(52, 0, 0, 128, &pos);
+                }
+                else if (abs(event->unk_8) > 2000)
+                {
+                    sub_41d070(56, 0, 0, 100, &pos);
+                }
+                else
+                {
+                    sub_41d070(55, 0, 0, 100, &pos);
+                }
+                sub_44c560(&pos, (s16)(event->unk_8 / 2) + 1800);
+                sub_44d680(&pos, 500);
+                break;
+            case 2:
+                sub_44c430(&pos);
+                break;
+            case 3:
+                sub_44c250(&pos);
+                break;
+            }
+            break;
+        case 8:
+            sub_41cdc0(1800);
+            pos.vx = g_543ae0[event->car].state.position.x;
+            pos.vy = g_543ae0[event->car].state.position.y;
+            pos.vz = g_543ae0[event->car].state.position.z;
+            sub_41d070(35, event->car, 0, 128, &pos);
+            break;
+        case 9:
+            soundEvent = (soundEvent_t *)event;
+            if (soundEvent->car == 0xff)
+            {
+                sub_41d070(soundEvent->sound, 0, 0, soundEvent->volume, 0);
+            }
+            else
+            {
+                pos.vx = g_543ae0[soundEvent->car].state.position.x;
+                pos.vy = g_543ae0[soundEvent->car].state.position.y;
+                pos.vz = g_543ae0[soundEvent->car].state.position.z;
+                if (soundEvent->sound >= 10 && soundEvent->sound <= 15)
+                {
+                    sub_41d070(soundEvent->sound, soundEvent->car, sub_409b00() % 3,
+                               soundEvent->volume, &pos);
+                }
+                else
+                {
+                    sub_41d070(soundEvent->sound, soundEvent->car, 0, soundEvent->volume, &pos);
+                }
+            }
+            sprintf(g_58f890, "Playing sample %d,%d\n", soundEvent->sound, soundEvent->volume);
+            break;
+        case 10:
+            soundEvent = (soundEvent_t *)event;
+            pos.vx = g_543ae0[event->car].state.position.x;
+            pos.vy = g_543ae0[event->car].state.position.y;
+            pos.vz = g_543ae0[event->car].state.position.z;
+            sub_41d070(55, soundEvent->car, 0, 128, &pos);
+            if (g_race.carCount > 2)
+            {
+                sub_44d680(&pos, 500);
+            }
+            else
+            {
+                sub_44d680(&pos, (10 - g_race.carCount) * 50);
+            }
+            break;
+        case 11:
+            sub_446a20(&g_4735b8[event->car]);
+            break;
+        case 12:
+            sub_43a4c0(event->car);
+            break;
+        case 13:
+            sub_43a580(&g_543ae0[event->car]);
+            break;
+        case 14:
+            pos.vx = g_543ae0[event->car].state.position.x;
+            pos.vy = g_543ae0[event->car].state.position.y;
+            pos.vz = g_543ae0[event->car].state.position.z;
+            if (event->car == g_592df8)
+            {
+                while (g_race.unk_418 >= 0)
+                {
+                    sub_45f4d0();
+                }
+            }
+            switch (event->kind)
+            {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 14:
+                sub_41d070(7, event->car, 0, 60, &pos);
+                break;
+            case 7:
+                if (event->car == g_592df8)
+                {
+                    g_race.unk_1bc = 1;
+                    sub_4577a0(&g_race.camera, 0);
+                }
+                break;
+            case 8:
+                if (event->car == g_592df8)
+                {
+                    g_race.unk_1bc = 0;
+                    sub_4577a0(&g_race.camera, 0);
+                }
+                break;
+            case 13:
+                sub_41d070(7, event->car, 0, 60, &pos);
+                break;
+            }
+            break;
+        case 15:
+            sub_42b2f0();
+            break;
+        case 16:
+            sub_45ce60(112);
+            break;
+        }
+        event = (netMsg_t *)((u8 *)event + g_470928[type]);
+    }
+    g_58f888 = g_592630.view.eventCount;
+    memcpy(g_58f8d0, first, (u8 *)event - (u8 *)first);
 }
 
 // FUNCTION: 0x0043ada0

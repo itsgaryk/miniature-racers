@@ -57,7 +57,7 @@ typedef struct overlay_s
     s16         frontSlot;          /* 0x082 draw slot used when in front */
     s16         unk_84;             /* 0x084 countdown */
     s16         unk_86;             /* 0x086 */
-    u8          unk_88[2];          /* 0x088 */
+    s16         unk_88;             /* 0x088 drawing depth, given to the effects of its weapons */
     s16         car;                /* 0x08a car number */
     s16         lastWeapon;         /* 0x08c */
     u8          unk_8e[0x8c];       /* 0x08e */

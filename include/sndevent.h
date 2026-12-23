@@ -20,7 +20,7 @@ struct overlay_s;
 typedef struct
 {
     s16         type;               /* 0x0 */
-    u16         sequence;           /* 0x2 */
+    s16         sequence;           /* 0x2 */
     s16         car;                /* 0x4 */
     s16         kind;               /* 0x6 */
     s16         unk_8;              /* 0x8 */
@@ -59,6 +59,7 @@ void sub_43a3f0(s32 type);
 s32 sub_43a450(netMsg_t *event);
 void sub_43a4c0(s16 arg1);
 void sub_43a580(struct overlay_s *overlay);
+void sub_43a6d0(netMsg_t *event);
 void sub_43ada0(void);
 void sub_43bcc0(s32 command);
 s32 sub_43bd80(void);
