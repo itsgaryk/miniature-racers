@@ -48,11 +48,11 @@ void sub_4575b0(camera_t *camera)
     if (g_race.unk_1c4)
     {
         if (((g_race.unk_1c8 + 0x400) & 0xfff) < 0x800)
-            g_race.unk_1cc = (camera->targetX - g_race.unk_238) * abs(g_race.unk_1c8) * 2 /
-                             (g_race.unk_23c - g_race.unk_238);
+            g_race.unk_1cc = (camera->targetX - g_race.minX) * abs(g_race.unk_1c8) * 2 /
+                             (g_race.maxX - g_race.minX);
         else
-            g_race.unk_1cc = (g_race.unk_23c - camera->targetX) * (0x800 - abs(g_race.unk_1c8)) *
-                             2 / (g_race.unk_23c - g_race.unk_238);
+            g_race.unk_1cc = (g_race.maxX - camera->targetX) * (0x800 - abs(g_race.unk_1c8)) *
+                             2 / (g_race.maxX - g_race.minX);
     }
     sub_457740(camera);
     distance = camera->distance;
@@ -60,7 +60,7 @@ void sub_4575b0(camera_t *camera)
     if (g_race.unk_1c4)
         angle = g_race.unk_1cc - angle;
     camera->angle.vz = -angle;
-    camera->angle.vx = sub_449510(camera->z, distance) - 0x400;
+    camera->angle.vx = ratan2(camera->z, distance) - 0x400;
     if (g_race.shake.active && !g_race.unk_11c)
     {
         camera->angle.vz += (sub_409b00() - 0x8000) / ((g_race.shake.time * 5 + 50) * 40);
@@ -95,8 +95,8 @@ void sub_457740(camera_t *camera)
     if (g_race.unk_1c4)
         angle = g_race.unk_1cc - angle;
     angle = (-0x800 - angle) & 0xfff;
-    camera->x = sub_429550(angle) * camera->distance / 4096;
-    camera->y = sub_4295b0(angle) * camera->distance / 4096;
+    camera->x = Sin(angle) * camera->distance / 4096;
+    camera->y = Cos(angle) * camera->distance / 4096;
 }
 
 // FUNCTION: 0x004577a0
@@ -179,7 +179,7 @@ void sub_457a20(s32 target, ease_t *ease, s16 frames)
     s32 gap = (target - ease->value / 256) * 2;
     s32 speed = ease->speed / 256;
     s32 drift = speed * frames;
-    s32 root = sub_429710(sub_429750(drift - gap) + sub_429750(drift));
+    s32 root = SquareRoot(sub_429750(drift - gap) + sub_429750(drift));
     s32 remaining = gap - drift;
     s32 a = ((remaining - root) << 8) / (frames * frames);
     s32 b = ((remaining + root) << 8) / (frames * frames);
@@ -282,7 +282,7 @@ void sub_457c70(camera_t *camera, s32 x, s32 y, s32 z)
         camera->targetZ = z;
         return;
     }
-    distance = sub_448f40(sub_429760(dx, dy));
+    distance = SquareRoot12(SumOfSquares(dx, dy));
     if (g_race.unk_20c > distance)
     {
         camera->targetX = x;
@@ -296,9 +296,9 @@ void sub_457c70(camera_t *camera, s32 x, s32 y, s32 z)
     else
     {
         distance = (distance - g_race.unk_20c) / 16 + g_race.unk_20c;
-        angle = sub_429670(dx, dy);
-        camera->targetX -= sub_4295b0(angle) * distance / 4096;
-        camera->targetY -= sub_429550(angle) * distance / 4096;
+        angle = ArcTan(dx, dy);
+        camera->targetX -= Cos(angle) * distance / 4096;
+        camera->targetY -= Sin(angle) * distance / 4096;
     }
     if (g_race.unk_20c > dz)
         camera->targetZ = z;

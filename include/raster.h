@@ -5,6 +5,7 @@
 
 #include "draw2d.h"
 #include "geometry.h"
+#include "sheet.h"
 #include "sprite.h"
 
 #define MAX_LINES               500
@@ -49,7 +50,7 @@ typedef struct placedQuad_s
     u16         texture;            /* 0x02 index into g_5934e4 */
     SVECTOR     position;           /* 0x04 */
     struct placedQuad_s *next;      /* 0x0c */
-    s32         unk_10;             /* 0x10 */
+    sheet_t     *sheet;             /* 0x10 the one it lies on */
     s16         depthBias;          /* 0x14 in units of 4 */
     SVECTOR     vertices[4];        /* 0x16 */
     u8          unk_36[2];          /* 0x36 */
@@ -64,6 +65,8 @@ typedef struct
     s32         unk_c;              /* 0x0c */
     SVECTOR     *vertices;          /* 0x10 */
     poly_t      *polygons;          /* 0x14 */
+    void        *unk_18;            /* 0x18 offset in the file, like the two above */
+    void        *unk_1c;            /* 0x1c the same */
 } model_t;
 
 /* A polygon being drawn. While its left edge has been passed and its right edge has not, it is

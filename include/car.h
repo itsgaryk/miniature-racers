@@ -39,24 +39,24 @@ typedef struct car_s
     s32         lastZ;              /* 0x014 */
     s32         fallZ;              /* 0x018 z when it last touched the ground */
     s32         groundGap;          /* 0x01c ground z minus z */
-    s32         unk_20;             /* 0x020 */
-    s32         unk_24;             /* 0x024 */
+    s32         surfaceMap;         /* 0x020 from the road tile */
+    s32         groundKind;         /* 0x024 roadTile_t.ground of the tile below */
     s32         unk_28;             /* 0x028 */
     s32         unk_2c;             /* 0x02c */
     s32         unk_30;             /* 0x030 */
     s32         unk_34;             /* 0x034 */
     s32         unk_38;             /* 0x038 */
     SVECTOR     velocity;           /* 0x03c */
-    SVECTOR     unk_44;             /* 0x044 */
-    s32         unk_4c;             /* 0x04c */
-    s32         unk_50;             /* 0x050 */
-    s32         unk_54;             /* 0x054 */
+    SVECTOR     newVelocity;        /* 0x044 collisions change these copies, */
+    s32         newX;               /* 0x04c which are then copied back */
+    s32         newY;               /* 0x050 */
+    s32         newZ;               /* 0x054 */
     MATRIX      matrix;             /* 0x058 */
-    SVECTOR     unk_78;             /* 0x078 a rotation */
+    SVECTOR     lean;               /* 0x078 matrix is made from this */
     s32         speed;              /* 0x080 */
-    s32         unk_84;             /* 0x084 */
-    s32         unk_88;             /* 0x088 */
-    s16         unk_8c;             /* 0x08c */
+    s32         groundSpeed;        /* 0x084 length of velocity */
+    s32         idleSpeed;          /* 0x088 speed settles here without the pedals */
+    s16         velocityAngle;      /* 0x08c */
     s16         unk_8e;             /* 0x08e */
     s16         unk_90;             /* 0x090 */
     s16         unk_92;             /* 0x092 */
@@ -64,13 +64,13 @@ typedef struct car_s
     s32         onGround;           /* 0x098 */
     s32         unk_9c;             /* 0x09c */
     s32         unk_a0;             /* 0x0a0 */
-    s32         unk_a4;             /* 0x0a4 */
+    s32         falling;            /* 0x0a4 */
     s32         unk_a8;             /* 0x0a8 */
     s32         unk_ac;             /* 0x0ac */
     s32         unk_b0;             /* 0x0b0 */
     s32         unk_b4;             /* 0x0b4 */
     s32         unk_b8;             /* 0x0b8 */
-    s32         unk_bc;             /* 0x0bc */
+    s32         collided;           /* 0x0bc with another car, this frame */
     s32         unk_c0;             /* 0x0c0 */
     s16         unk_c4;             /* 0x0c4 */
     s16         unk_c6;             /* 0x0c6 */
@@ -79,10 +79,10 @@ typedef struct car_s
     s32         maxFall;            /* 0x0cc falling further than this wrecks the car */
     s16         unk_d0;             /* 0x0d0 */
     s16         unk_d2;             /* 0x0d2 */
-    s16         unk_d4;             /* 0x0d4 */
+    s16         sheetAngle;         /* 0x0d4 sheet->rotation.vz */
     s16         unk_d6;             /* 0x0d6 */
     s16         unk_d8;             /* 0x0d8 */
-    s16         unk_da;             /* 0x0da */
+    s16         turn;               /* 0x0da */
     s16         unk_dc;             /* 0x0dc */
     s16         unk_de;             /* 0x0de */
     SVECTOR     unk_e0;             /* 0x0e0 */
@@ -93,7 +93,7 @@ typedef struct car_s
     s32         unk_100;            /* 0x100 */
     sprite_t    *sprite;            /* 0x104 */
     struct icon_s *unk_108;         /* 0x108 from sub_420cd0 */
-    s32         unk_10c;            /* 0x10c */
+    struct effect_s *unk_10c;       /* 0x10c */
     groundHit_t ground;             /* 0x110 what is under the car */
     s16         model;              /* 0x138 index into character_t.carStats */
     s16         team;               /* 0x13a 0 or 1 in team races */
@@ -107,28 +107,28 @@ typedef struct car_s
     s32         unk_14c;            /* 0x14c */
     s32         unk_150;            /* 0x150 */
     s32         unk_154;            /* 0x154 */
-    s32         unk_158;            /* 0x158 */
+    s32         finished;           /* 0x158 */
     s32         unk_15c;            /* 0x15c */
     s16         unk_160;            /* 0x160 */
     s16         character;          /* 0x162 */
     s16         unk_164;            /* 0x164 */
     s16         unk_166;            /* 0x166 */
     sheet_t     *sheet;             /* 0x168 */
-    s16         unk_16c;            /* 0x16c */
-    s16         unk_16e;            /* 0x16e */
-    s16         unk_170;            /* 0x170 */
-    s16         unk_172;            /* 0x172 */
+    s16         checkpoint;         /* 0x16c next in g_5207e0, or -1 */
+    s16         lap;                /* 0x16e */
+    s16         respawnLap;         /* 0x170 */
+    s16         progress;           /* 0x172 round the lap, from the road tile */
     s16         unk_174;            /* 0x174 */
     s16         unk_176;            /* 0x176 */
     tileRef_t   lastTile;           /* 0x178 */
     s32         lastGroundX;        /* 0x184 where it last touched the ground, on lastGroundSheet */
     s32         lastGroundY;        /* 0x188 */
     sheet_t     *lastGroundSheet;   /* 0x18c */
-    u16         unk_190;            /* 0x190 the effect running on the car */
-    s16         unk_192;            /* 0x192 */
-    s16         unk_194;            /* 0x194 */
-    s16         unk_196;            /* 0x196 */
-    carEffect_t effect;             /* 0x198 live member depends on unk_190 */
+    u16         state;              /* 0x190 the effect running on it, 0 for none; see sub_40f040 */
+    u16         unk_192;            /* 0x192 */
+    u16         unk_194;            /* 0x194 */
+    s16         unk_196;            /* 0x196 respawn direction, 0 to 15 */
+    carEffect_t effect;             /* 0x198 live member depends on state */
     s16         unk_1e8;            /* 0x1e8 */
     s16         unk_1ea;            /* 0x1ea */
     s16         unk_1ec;            /* 0x1ec */
@@ -137,51 +137,51 @@ typedef struct car_s
     s16         unk_1f2;            /* 0x1f2 */
     s16         unk_1f4;            /* 0x1f4 */
     s16         unk_1f6;            /* 0x1f6 */
-    s32         unk_1f8;            /* 0x1f8 */
+    s32         surface;            /* 0x1f8 */
     s16         unk_1fc;            /* 0x1fc 0x1fc to 0x218 come from carStats_t */
     s16         unk_1fe;            /* 0x1fe */
-    s16         unk_200;            /* 0x200 */
+    s16         braking;            /* 0x200 */
     s16         unk_202;            /* 0x202 */
-    s32         unk_204;            /* 0x204 */
-    s32         unk_208;            /* 0x208 */
-    s16         unk_20c;            /* 0x20c */
+    s32         topSpeed;           /* 0x204 */
+    s32         minSpeed;           /* 0x208 */
+    s16         turnRate;           /* 0x20c */
     s16         unk_20e;            /* 0x20e */
-    s32         unk_210;            /* 0x210 */
-    s32         unk_214;            /* 0x214 */
+    s32         slipSlowdown;       /* 0x210 */
+    s32         acceleration;       /* 0x214 */
     s32         unk_218;            /* 0x218 */
-    s32         unk_21c;            /* 0x21c */
-    s32         unk_220;            /* 0x220 */
+    s32         scale;              /* 0x21c 4096 = 1.0 */
+    s32         oldScale;           /* 0x220 */
     s16         unk_224;            /* 0x224 */
     s16         unk_226;            /* 0x226 */
-    s32         unk_228;            /* 0x228 */
+    s32         gripSquared;        /* 0x228 */
     s32         unk_22c;            /* 0x22c */
     s32         unk_230;            /* 0x230 */
     s32         unk_234;            /* 0x234 */
     s32         unk_238;            /* 0x238 */
     s16         unk_23c;            /* 0x23c */
     s16         index;              /* 0x23e position in g_cars */
-    s32         unk_240;            /* 0x240 */
-    s16         unk_244;            /* 0x244 */
-    s16         unk_246;            /* 0x246 */
+    s32         buttons;            /* 0x240 */
+    s16         engineSound;        /* 0x244 */
+    s16         engineVoice;        /* 0x246 */
     s16         unk_248;            /* 0x248 */
-    s16         unk_24a;            /* 0x24a */
-    s32         unk_24c;            /* 0x24c */
-    s16         unk_250;            /* 0x250 */
+    s16         engineVolume;       /* 0x24a */
+    s32         engineWobble;       /* 0x24c */
+    s16         engineWobbleSign;   /* 0x250 */
     s16         unk_252;            /* 0x252 */
     s32         unk_254;            /* 0x254 */
-    s32         unk_258;            /* 0x258 */
-    s16         unk_25c;            /* 0x25c */
-    s16         unk_25e;            /* 0x25e */
-    s16         unk_260;            /* 0x260 */
+    s32         skidPlaying;        /* 0x258 */
+    s16         skidVoice;          /* 0x25c */
+    s16         surfaceSound;       /* 0x25e */
+    s16         surfaceVoice;       /* 0x260 */
     s16         unk_262;            /* 0x262 */
     s16         unk_264;            /* 0x264 */
-    s16         unk_266;            /* 0x266 */
+    s16         enginePitch;        /* 0x266 */
     s16         unk_268;            /* 0x268 */
-    s16         unk_26a;            /* 0x26a */
-    s32         unk_26c;            /* 0x26c */
-    s32         unk_270;            /* 0x270 */
-    s32         unk_274;            /* 0x274 */
-    s16         unk_278;            /* 0x278 */
+    s16         spinVoice;          /* 0x26a */
+    s32         lapStart;           /* 0x26c */
+    s32         bestLap;            /* 0x270 */
+    s32         finishTime;         /* 0x274 */
+    s16         place;              /* 0x278 */
     s16         unk_27a;            /* 0x27a */
     struct icon_s *unk_27c;         /* 0x27c the player's HUD icon */
     s16         weapon;             /* 0x280 0 for none; the members below depend on it */
@@ -193,7 +193,11 @@ typedef struct car_s
     s16         unk_292;            /* 0x292 */
     s16         unk_294;            /* 0x294 */
     s16         unk_296;            /* 0x296 */
-    s32         unk_298;            /* 0x298 sub_40d280 stores a dword */
+    union                           /* 0x298 */
+    {
+        s16     half[2];
+        s32     whole;
+    } unk_298;
     s16         unk_29c;            /* 0x29c */
     s16         unk_29e;            /* 0x29e */
     s32         unk_2a0;            /* 0x2a0 */

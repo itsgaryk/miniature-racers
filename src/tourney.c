@@ -45,7 +45,7 @@ void sub_43f050(void)
     sub_448cf0(&g_tourney_5179cc);
     sub_448e50(0);
     sub_43c710(25, 320, 240);
-    sub_448f80(320, 240);
+    SetGeomOffset(320, 240);
     sub_4557c0(5, 3);
     sub_43f2c0();
     sub_40cd30(&g_517694, &g_51763c, 2, 1, -160, -70, 304, 12);
@@ -89,12 +89,12 @@ void sub_43f2c0(void)
         g_tourney_51791c[i].angle.vx = rot.vx;
         g_tourney_51791c[i].angle.vy = rot.vy;
         g_tourney_51791c[i].angle.vz = rot.vz;
-        g_tourney_51791c[i].scaleX = 0x2666;
-        g_tourney_51791c[i].scaleY = 0x2666;
-        g_tourney_51791c[i].scaleZ = 0x2666;
-        g_tourney_51791c[i].x = 240;
-        g_tourney_51791c[i].y = 64;
-        g_tourney_51791c[i].z = 1000;
+        g_tourney_51791c[i].scale.vx = 0x2666;
+        g_tourney_51791c[i].scale.vy = 0x2666;
+        g_tourney_51791c[i].scale.vz = 0x2666;
+        g_tourney_51791c[i].pos.vx = 240;
+        g_tourney_51791c[i].pos.vy = 64;
+        g_tourney_51791c[i].pos.vz = 1000;
         g_tourney_51791c[i].model = i;
         g_tourney_51791c[i].colours = 0;
     }
@@ -208,7 +208,7 @@ s32 sub_43f600(void)
     case 1:
     case 2:
         i = g_tourney_5179f8 == 7 ? 2 : g_tourney_5179f8 == 5;
-        g_tourney_51791c[i].scaleX = g_tourney_51791c[i].scaleY = g_tourney_51791c[i].scaleZ =
+        g_tourney_51791c[i].scale.vx = g_tourney_51791c[i].scale.vy = g_tourney_51791c[i].scale.vz =
             scale;
         g_tourney_51791c[i].angle.vx = sub_43f720();
         g_tourney_51791c[i].angle.vy = sub_43f750();
@@ -230,12 +230,12 @@ s32 sub_43f600(void)
 u16 sub_43f720(void)
 {
     g_470aec += 32;
-    return sub_429550(g_470aec) >> 4;
+    return Sin(g_470aec) >> 4;
 }
 
 // FUNCTION: 0x0043f750
 u16 sub_43f750(void)
 {
     g_470af0 += 32;
-    return sub_429550(g_470af0) >> 4;
+    return Sin(g_470af0) >> 4;
 }

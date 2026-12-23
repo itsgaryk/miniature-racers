@@ -351,7 +351,7 @@ void sub_4179b0(void)
         g_challenge_519cd4.vz += 45;
         g_challenge_51a634 -= 2;
     }
-    sub_448f80(g_4734d8 / 2, g_4734dc / 2);
+    SetGeomOffset(g_4734d8 / 2, g_4734dc / 2);
     if (g_challenge_51a663 == 2 || g_challenge_51a663 == 3 || g_challenge_51a663 == 4)
     {
         position.vx = g_challenge_519cdc.vx;
@@ -422,16 +422,16 @@ void sub_417ce0(s16 angle, s32 distance)
         c |= (g << 8) | sub_417fa0(g_46db48[2]);
         colours[0] = colours[1] = colours[2] = c;
     }
-    sub_448f80(0, 0);
-    sub_4495b0(&rotation, &matrix);
-    sub_4494f0(&matrix, &translation);
+    SetGeomOffset(0, 0);
+    RotMatrix(&rotation, &matrix);
+    TransMatrix(&matrix, &translation);
     SetRotMatrix(&matrix);
     SetTransMatrix(&matrix);
     for (i = 0; i < 64; i++)
     {
         SVECTOR *out = &g_challenge_51a434[i];
 
-        sub_449250(&g_challenge_51a234[i], &g_5445a0, &out->vx, &flag);
+        RotTransPers(&g_challenge_51a234[i], &g_5445a0, &out->vx, &flag);
         out->vy = out->vy * 3 / 4;
     }
     quad.corners[0].texture = 0x40;

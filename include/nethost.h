@@ -3,6 +3,7 @@
 #ifndef NETHOST_H
 #define NETHOST_H
 
+#include "types.h"
 #include "menu.h"
 
 extern panel_t g_nethost_5176b8;

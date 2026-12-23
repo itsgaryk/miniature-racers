@@ -22,14 +22,14 @@ void sub_422590(void)
     {
         for (i = 0; i < g_game->playerCount; i++)
         {
-            if (g_4d12a0[i].unk_38 == 0 && g_4d12a0[i].unk_24 == 0x1000)
+            if (g_4d12a0[i].state == 0 && g_4d12a0[i].heading == 0x1000)
             {
-                g_4d1500[g_46e618].unk_0 = g_4d12a0[i].unk_0;
-                g_4d1500[g_46e618].unk_4 = g_4d12a0[i].unk_4;
+                g_4d1500[g_46e618].x = g_4d12a0[i].x;
+                g_4d1500[g_46e618].y = g_4d12a0[i].y;
                 g_4d1500[g_46e618].unk_8 = -26;
                 g_4d1500[g_46e618].unk_c = -14;
                 g_4d1500[g_46e618].unk_10 = 0;
-                g_4d1500[g_46e618].unk_11 = 0;
+                g_4d1500[g_46e618].sprite = 0;
                 g_46e618 = (g_46e618 + 1) % MAX_PARTICLES;
             }
         }
@@ -39,15 +39,15 @@ void sub_422590(void)
     g_46e614 = (g_46e614 + 1) % 4;
     for (i = 0; i < MAX_PARTICLES; i++)
     {
-        if (g_4d1500[i].unk_11 != 0xff)
+        if (g_4d1500[i].sprite != 0xff)
         {
-            g_4d1500[i].unk_4 += (sub_409b00() & 1) * 0x100 + 0x200;
+            g_4d1500[i].y += (sub_409b00() & 1) * 0x100 + 0x200;
             g_4d1500[i].unk_c += ((sub_409b00() & 3) + g_4d1500[i].unk_10) / 8;
             g_4d1500[i].unk_10++;
             if (g_46e610 == 0)
-                g_4d1500[i].unk_11++;
+                g_4d1500[i].sprite++;
             if (g_4d1500[i].unk_10 >= 16)
-                g_4d1500[i].unk_11 = 0xff;
+                g_4d1500[i].sprite = 0xff;
         }
     }
 }
@@ -60,9 +60,9 @@ void sub_422700(void)
 // FUNCTION: 0x00422710
 void sub_422710(s32 car, s16 value)
 {
-    carAnim_t *c = &g_4d12a0[car];
+    mapCar_t *c = &g_4d12a0[car];
 
-    c->unk_46 = value;
+    c->character = value;
     g_game->players[car].controller = value;
 }
 

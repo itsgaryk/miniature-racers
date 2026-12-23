@@ -35,5 +35,6 @@ char *sub_4097e0(s32 slot); /* player name */
 void sub_4098f0(void);
 
 char *sub_409af0(s32 car);
+s32 sub_409b40(void);
 
 #endif

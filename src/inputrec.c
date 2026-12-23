@@ -71,8 +71,8 @@ void sub_41dc80(s32 value)
         sub_41dcd0(value, g_5169a8.recCount);
     else
         g_5169a8.recCount++;
-    if (g_cars[0].unk_158)
-        g_53a650.time = g_cars[0].unk_274;
+    if (g_cars[0].finished)
+        g_53a650.time = g_cars[0].finishTime;
 }
 
 // FUNCTION: 0x0041dcd0

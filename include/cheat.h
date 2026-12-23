@@ -9,12 +9,12 @@
 
 typedef struct particle_t
 {
-    s32 unk_0;
-    s32 unk_4;
+    s32 x;
+    s32 y;
     s32 unk_8;
     s32 unk_c;
     u8 unk_10;
-    u8 unk_11;
+    u8 sprite;
     u8 unk_12[2];
 } particle_t; /* 0x14 */
 

@@ -355,7 +355,7 @@ class Source:
 # contexts reproduces it. Operand order was measured to repeat about every 17 declarations and
 # register choice about every 32.
 CONTEXTS = 40
-MORE_CONTEXTS = 128      # tried only when a finished function still differs in all other contexts
+MORE_CONTEXTS = 160      # tried only when a finished function still differs in all other contexts
 # The distance between a global and a function's locals matters too, which declarations in front of
 # everything leave unchanged. So a finished function that is still inexact is also compiled with
 # 1, 2, 3... declarations between the last #include and the code. Those contexts count from LATE.

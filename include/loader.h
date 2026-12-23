@@ -38,5 +38,13 @@ void sub_415440(void);
 void sub_415480(void);
 
 void sub_414f50(void);
+void sub_413eb0(void);
+void sub_413f10(s32 *textures, s32 *unk);
+void sub_413f50(s32 car);
+void sub_413f60(void);
+void sub_414630(s32 car, s32 controller);
+void sub_4148f0(s32 player, s32 unk);
+void sub_414980(void);
+extern s16 g_539d80[];              /* car of each player */
 
 #endif

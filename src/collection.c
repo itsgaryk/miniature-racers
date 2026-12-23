@@ -515,8 +515,8 @@ void sub_419ad0(worldObject_t *model, MATRIX *camera)
     screenPoint_t screen;
     SVECTOR v;
 
-    sub_448f90(0x100);
-    sub_449cd0(camera, &model->local, &model->world);
+    SetGeomScreen(0x100);
+    MulMatrix0(camera, &model->local, &model->world);
     SetTransMatrix(camera);
     SetRotMatrix(&g_4734f8);
     sub_4491c0(&model->pos, &g_5445a0, model->world.t);
@@ -532,9 +532,9 @@ void sub_419ad0(worldObject_t *model, MATRIX *camera)
     v.vx = 0;
     v.vy = 0;
     v.vz = 0;
-    sub_449250(&v, &g_5445a0, &screen.x, &flag);
+    RotTransPers(&v, &g_5445a0, &screen.x, &flag);
     PopMatrix();
     sub_43c1b0(&g_5934e4[1086], 1, screen.x - 390, screen.y - 279);
     sub_43c1b0(&g_5934e4[1085], 0xfa, screen.x - 390, screen.y - 310);
-    sub_448f90(0x200);
+    SetGeomScreen(0x200);
 }

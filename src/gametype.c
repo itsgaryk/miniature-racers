@@ -221,7 +221,7 @@ void sub_433080(void)
 
     sub_43c700(160, 120);
     sub_43c710(25, 320, 240);
-    sub_448f80(320, 240);
+    SetGeomOffset(320, 240);
     sub_448df0(50, 50, 50);
     sub_448cd0(&g_gametype_517720);
     sub_448d10(&g_gametype_517720, 318, 225);
@@ -301,13 +301,13 @@ void sub_433390(void)
     angle.vz = 0;
     g_gametype_5176f8.angle.vx = angle.vx;
     g_gametype_5176f8.angle.vy = angle.vy;
-    g_gametype_5176f8.scaleX = 0x3000;
+    g_gametype_5176f8.scale.vx = 0x3000;
     g_gametype_5176f8.angle.vz = angle.vz;
-    g_gametype_5176f8.scaleY = 0x3000;
-    g_gametype_5176f8.scaleZ = 0x3000;
-    g_gametype_5176f8.x = 0;
-    g_gametype_5176f8.y = 0;
-    g_gametype_5176f8.z = 1000;
+    g_gametype_5176f8.scale.vy = 0x3000;
+    g_gametype_5176f8.scale.vz = 0x3000;
+    g_gametype_5176f8.pos.vx = 0;
+    g_gametype_5176f8.pos.vy = 0;
+    g_gametype_5176f8.pos.vz = 1000;
     g_gametype_5176f8.model = 3;
     g_gametype_5176f8.colours = 0;
 }

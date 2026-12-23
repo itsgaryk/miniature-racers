@@ -22,8 +22,8 @@ void sub_41c470(void)
     rot.vx = -g_race.unk_3d4;
     rot.vy = 0;
     rot.vz = 0;
-    sub_4495b0(&rot, &m);
-    sub_449760(g_race.unk_3d0, &m);
+    RotMatrix(&rot, &m);
+    RotMatrixZ(g_race.unk_3d0, &m);
     SetTransMatrix(&g_4734f8);
     SetRotMatrix(&m);
     sub_4491c0(&forward, &g_5445a0, &dir);
@@ -35,8 +35,8 @@ void sub_41c470(void)
     rot.vx = -g_race.unk_3dc;
     rot.vy = 0;
     rot.vz = 0;
-    sub_4495b0(&rot, &m);
-    sub_449760(g_race.unk_3d8, &m);
+    RotMatrix(&rot, &m);
+    RotMatrixZ(g_race.unk_3d8, &m);
     SetTransMatrix(&g_4734f8);
     SetRotMatrix(&m);
     sub_4491c0(&forward, &g_5445a0, &dir);
@@ -47,8 +47,8 @@ void sub_41c470(void)
     rot.vx = -g_race.unk_3e4;
     rot.vy = 0;
     rot.vz = 0;
-    sub_4495b0(&rot, &m);
-    sub_449760(g_race.unk_3e0, &m);
+    RotMatrix(&rot, &m);
+    RotMatrixZ(g_race.unk_3e0, &m);
     SetTransMatrix(&g_4734f8);
     SetRotMatrix(&m);
     sub_4491c0(&forward, &g_5445a0, &dir);
@@ -109,7 +109,7 @@ void sub_41c710(worldObject_t *object, MATRIX *view)
 {
     SVECTOR pos;
 
-    sub_449cd0(view, &object->local, &object->world);
+    MulMatrix0(view, &object->local, &object->world);
     SetTransMatrix(view);
     SetRotMatrix(&g_4734f8);
     if (object->unk_60 != 0)
@@ -163,7 +163,7 @@ void sub_41c850(s32 index, SVECTOR *pos, SVECTOR *rot)
     object->rot.vx = rot->vx;
     object->rot.vy = rot->vy;
     object->rot.vz = rot->vz;
-    sub_4495b0(&object->rot, &object->local);
+    RotMatrix(&object->rot, &object->local);
     object->pos.vx = pos->vx;
     object->pos.vy = pos->vy;
     object->pos.vz = pos->vz;
@@ -175,14 +175,14 @@ void sub_41c8b0(s32 index, SVECTOR *rot)
     worldObject_t *object = &g_4cdcb0[index];
     MATRIX m;
 
-    sub_4495b0(rot, &m);
-    sub_449940(&object->local, &m);
+    RotMatrix(rot, &m);
+    MulMatrix(&object->local, &m);
 }
 
 // FUNCTION: 0x0041c8f0
 void sub_41c8f0(s32 object, MATRIX *m)
 {
-    sub_449940(&g_4cdcb0[object].local, m);
+    MulMatrix(&g_4cdcb0[object].local, m);
 }
 
 // FUNCTION: 0x0041c910
@@ -316,7 +316,7 @@ object_t *sub_41cb00(s32 model, SVECTOR *rot, SVECTOR *pos, sheet_t *sheet)
     object->model = model;
     if (g_50ca30[model].counts != NULL)
     {
-        scale = g_50ca30[model].unk_c;
+        scale = g_50ca30[model].scale;
     }
     else
     {
@@ -327,14 +327,14 @@ object_t *sub_41cb00(s32 model, SVECTOR *rot, SVECTOR *pos, sheet_t *sheet)
     angle.vx = 0;
     angle.vy = 0;
     angle.vz = -object->rotation.vz;
-    sub_4495b0(&angle, &object->unk_24);
+    RotMatrix(&angle, &object->unk_24);
     inverse.vz = inverse.vy = inverse.vx = 0x1000000 / scale;
-    sub_449870(&object->unk_24, &inverse);
+    ScaleMatrix(&object->unk_24, &inverse);
     angle.vx = 0;
     angle.vy = 0;
     angle.vz = object->rotation.vz;
-    sub_4495b0(&angle, &object->unk_44);
-    g_50ca30[model].scale = scale;
+    RotMatrix(&angle, &object->unk_44);
+    g_50ca30[model].drawnScale = scale;
     depthBias = sheet->depthBias;
     if (sheet->unk_c0 != 0)
     {
@@ -365,7 +365,7 @@ void sub_41cc40(object_t *object, SVECTOR *pos, SVECTOR *rot)
     angle.vx = 0;
     angle.vy = 0;
     angle.vz = object->rotation.vz;
-    sub_4495b0(&angle, &object->unk_44);
+    RotMatrix(&angle, &object->unk_44);
     if (g_4734c8 != 0)
     {
         sub_41bce0(object->model, object->unk_78, &object->unk_44, 0);
@@ -377,7 +377,7 @@ void sub_41ccc0(void)
 {
     if (g_race.unk_15c != 0)
     {
-        g_race.shake.pos.vz = sub_429550(g_race.shake.time << 5) - 32000;
+        g_race.shake.pos.vz = Sin(g_race.shake.time << 5) - 32000;
     }
     else
     {
@@ -424,9 +424,9 @@ void sub_41ce00(void)
     s32 x;
     s32 slope;
 
-    slope = sub_429610(0x400 - g_race.unk_3d4);
-    x = sub_429550(g_race.unk_3d0) * slope;
-    y = sub_4295b0(g_race.unk_3d0);
+    slope = Tan(0x400 - g_race.unk_3d4);
+    x = Sin(g_race.unk_3d0) * slope;
+    y = Cos(g_race.unk_3d0);
     g_race.shake.dirX = -(x / 4096);
     g_race.shake.dirY = slope * y / 4096;
     g_race.shake.active = 0;
@@ -467,8 +467,8 @@ void sub_41cf20(object_t *object, MATRIX *view)
 
     if (g_5934e8[object->model] != NULL)
     {
-        sub_4495b0(&object->rotation, &g_47b830);
-        sub_449cd0(view, &g_47b830, &g_47b810);
+        RotMatrix(&object->rotation, &g_47b830);
+        MulMatrix0(view, &g_47b830, &g_47b810);
         SetTransMatrix(view);
         SetRotMatrix(&g_4734f8);
         object->position.vz += g_race.shake.offset.vz;
@@ -749,9 +749,9 @@ void sub_41d4b0(u8 *data, collisionMap_t *map)
     {
         exit(1);
     }
-    map->unk_4 = sub_41d480(data, 2);
-    map->unk_6 = sub_41d480(data + 2, 2);
-    map->unk_c = sub_41d480(data + 4, 2) << 2;
+    map->centreX = sub_41d480(data, 2);
+    map->centreY = sub_41d480(data + 2, 2);
+    map->scale = sub_41d480(data + 4, 2) << 2;
     data += 6 + cells * 2;
     for (y = 0; y < height; y++)
     {
@@ -768,10 +768,10 @@ void sub_41d4b0(u8 *data, collisionMap_t *map)
                 }
                 line = &g_53b610[g_race.collision.lines];
                 line->bounds = *(bounds_t *)data;
-                line->unk_4 = data[4];
+                line->kind = data[4];
                 data += 5;
-                line->unk_6 = sub_41d480(data, 2);
-                line->unk_8 = sub_41d480(data + 2, 2);
+                line->slope = sub_41d480(data, 2);
+                line->angle = sub_41d480(data + 2, 2);
                 data += 4;
                 g_race.collision.lines++;
             }

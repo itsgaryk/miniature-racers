@@ -32,8 +32,8 @@ s32 sub_433860(void)
     number = g_ctrlsel_517787 + 1;
     sub_40cca0(&g_517694, slide, 0);
     sub_4323c0(&g_ctrlsel_5176b8, 0, slide);
-    g_ctrlsel_5176f8.scaleX = g_ctrlsel_5176f8.scaleY = g_ctrlsel_5176f8.scaleZ = spin;
-    g_ctrlsel_5176f8.x = 0;
+    g_ctrlsel_5176f8.scale.vx = g_ctrlsel_5176f8.scale.vy = g_ctrlsel_5176f8.scale.vz = spin;
+    g_ctrlsel_5176f8.pos.vx = 0;
     if (spin == 0x3000)
         g_ctrlsel_5176f8.angle.vy += 45;
     sub_4512f0(&g_ctrlsel_5176f8);

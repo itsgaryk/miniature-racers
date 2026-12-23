@@ -2,11 +2,11 @@
 
 #include <stdio.h>
 
+#include "game.h"
 #include "challenge.h"
 #include "chalresult.h"
 #include "credits.h"
 #include "draw2d.h"
-#include "game.h"
 #include "geometry.h"
 #include "loader.h"
 #include "menu.h"

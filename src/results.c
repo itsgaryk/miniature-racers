@@ -3,11 +3,11 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "game.h"
 #include "challenge.h"
 #include "chalresult.h"
 #include "collection.h"
 #include "draw2d.h"
-#include "game.h"
 #include "loader.h"
 #include "option.h"
 #include "postrace.h"

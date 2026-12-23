@@ -37,6 +37,7 @@ extern s32 g_51a2b0;
 /* Functions of other units */
 
 s16 sub_4166d0(s16 *out);
+void sub_416780(void);
 void sub_417100(s32 set);
 void sub_417190(void);
 image_t *sub_417220(void);

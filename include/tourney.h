@@ -3,6 +3,7 @@
 #ifndef TOURNEY_H
 #define TOURNEY_H
 
+#include "sheet.h"
 #include "gametype.h"
 #include "geometry.h"
 #include "menu.h"

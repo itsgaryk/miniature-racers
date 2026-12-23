@@ -22,12 +22,12 @@ typedef struct sprite_s
     u16         cornerCount;        /* 0x02 */
     corner_t    corners[5];         /* 0x04 the last repeats the first */
     u8          unk_40[0x18];       /* 0x40 */
-    SVECTOR     unk_58;             /* 0x58 */
-    SVECTOR     unk_60;             /* 0x60 */
+    SVECTOR     position;           /* 0x58 */
+    SVECTOR     rotation;           /* 0x60 */
     s16         width;              /* 0x68 */
     s16         height;             /* 0x6a */
     s16         unk_6c;             /* 0x6c */
-    s16         unk_6e;             /* 0x6e */
+    s16         visible;            /* 0x6e */
     SVECTOR     vertices[4];        /* 0x70 */
     struct sprite_s *next;          /* 0x90 */
     s16         unk_94;             /* 0x94 */

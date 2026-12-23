@@ -39,12 +39,12 @@ void sub_404880(void)
     rotation.vy = 0;
     rotation.vz = 0;
     shadow = g_594d44 - 1;
-    sub_4495b0(&rotation, &heightMatrix);
+    RotMatrix(&rotation, &heightMatrix);
     rotation.vx = 0;
     rotation.vy = 0;
     rotation.vz = g_race.unk_3d0;
-    sub_4495b0(&rotation, &directionMatrix);
-    sub_449cd0(&directionMatrix, &heightMatrix, &matrix);
+    RotMatrix(&rotation, &directionMatrix);
+    MulMatrix0(&directionMatrix, &heightMatrix, &matrix);
     ApplyMatrix(&light, &matrix, (VECTOR *)turned);
     light.vx = turned[0];
     light.vy = turned[1];

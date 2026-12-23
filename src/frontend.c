@@ -816,7 +816,7 @@ void sub_435ef0(preview_t *preview, s32 buttons)
     }
     g_4705a8.vz = (preview->heading << 12) / 360;
     g_4705b0.vy = preview->speed;
-    sub_4495b0(&g_4705a8, &matrix);
+    RotMatrix(&g_4705a8, &matrix);
     ApplyMatrix(&g_4705b0, &matrix, &move);
     preview->positionX += move.vx;
     preview->positionY += move.vy;

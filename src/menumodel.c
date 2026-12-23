@@ -105,9 +105,9 @@ u32 sub_41b950(SVECTOR *normal, s32 r, s32 g, s32 b)
         light[1] = 0;
     if (light[2] < 0)
         light[2] = 0;
-    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa.vx, light);
-    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa.vy, light);
-    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa.vz, light);
+    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa[0], light);
+    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa[1], light);
+    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa[2], light);
     if (cr > 0x8000)
         cr = 0x8000;
     if (cg > 0x8000)
@@ -159,9 +159,9 @@ void sub_41bae0(SVECTOR *normal, s32 r, s32 g, s32 b, u32 *out)
         light[1] = 0;
     if (light[2] < 0)
         light[2] = 0;
-    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa.vx, light);
-    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa.vy, light);
-    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa.vz, light);
+    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa[0], light);
+    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa[1], light);
+    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa[2], light);
     if (cr > 0x8000)
         cr = 0x8000;
     if (cg > 0x8000)
@@ -243,7 +243,7 @@ void sub_41bce0(s32 mesh, s32 *colours, MATRIX *rotation, s32 draw)
     {
         vertices = g_5938e8[mesh];
         sub_44a7c0(&g_race.unk_2f8, &matrix);
-        sub_449940(&matrix, rotation);
+        MulMatrix(&matrix, rotation);
         matrix.t[0] = 0;
         matrix.t[1] = 0;
         matrix.t[2] = 0;
@@ -377,7 +377,7 @@ s32 sub_41c380(s32 mesh, SVECTOR *position, SVECTOR *angle, s16 a, s16 b, s32 c)
     model->rot.vx = angle->vx;
     model->rot.vy = angle->vy;
     model->rot.vz = angle->vz;
-    sub_4495b0(&model->rot, &model->local);
+    RotMatrix(&model->rot, &model->local);
     model->pos.vx = position->vx;
     model->pos.vy = position->vy;
     model->pos.vz = position->vz;

@@ -51,7 +51,7 @@ extern s8 g_collection_51a2c2;  /* state of the screen */
 extern s8 g_collection_51a2c3;  /* player being shown */
 extern u8 g_challenge_51a660;   /* the car just unlocked */
 extern u8 g_challenge_51a662;
-extern s16 g_539d80[];    /* car of each slot */
+
 extern model_t *g_5936e8; /* the mesh of the car just loaded */
 extern u8 *g_59456c;
 

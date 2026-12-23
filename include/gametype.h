@@ -3,6 +3,8 @@
 #ifndef GAMETYPE_H
 #define GAMETYPE_H
 
+#include "panel.h"
+#include "types.h"
 #include "draw2d.h"
 #include "geometry.h"
 #include "menu.h"
@@ -12,13 +14,9 @@
 typedef struct menuModel_t
 {
     s32 model; /* index into g_5934e8 */
-    s32 scaleX;
-    s32 scaleY;
-    s32 scaleZ;
+    VECTOR scale;
     SVECTOR angle;
-    s32 x;
-    s32 y;
-    s32 z;
+    VECTOR pos;
     u32 *colours;
 } menuModel_t; /* 0x28 */
 

@@ -43,7 +43,7 @@ void sub_4363a0(s32 unused, s32 time, s32 *record)
     g_470620.vx = sub_458060(g_frontend_519e80) * 4 + 0xc0;
     g_470620.vy = 0x40;
     sub_41c850(g_frontend_519e7c, &g_470620, &angle);
-    sub_448f80(0x140, 0xf0);
+    SetGeomOffset(0x140, 0xf0);
     sub_41c710(&g_4cdcb0[g_frontend_519e7c], &g_519b78);
     if (g_470620.vx <= 0xc8)
     {
@@ -124,7 +124,7 @@ void sub_436670(void)
     sub_40cda0(sub_4097e0(g_frontend_519f22 * 2), &g_frontend_519c50, 0xfb);
     if (g_frontend_51a854 == 8 && sub_414ca0())
         sub_40cda0("PRESS\nFIRE", &g_ladder_519ea0[0], 0xfb);
-    sub_448f80(g_4734d8 / 2, g_4734dc / 2);
+    SetGeomOffset(g_4734d8 / 2, g_4734dc / 2);
     angle.vx = sub_458060(g_frontend_519f14);
     angle.vy = sub_458060(g_frontend_519f15);
     angle.vz = sub_458060(g_frontend_519f16);
@@ -209,9 +209,9 @@ s32 sub_436850(preview_t *preview)
         pos.vy = body->y - preview->height;
         pos.vz = body->z;
         if (g_game->gameType == 9)
-            sub_448f80(preview->drawX * 2 + 64, preview->drawY * 2 + 72);
+            SetGeomOffset(preview->drawX * 2 + 64, preview->drawY * 2 + 72);
         else
-            sub_448f80(preview->drawX * 2 + 64, preview->drawY * 2 + 128);
+            SetGeomOffset(preview->drawX * 2 + 64, preview->drawY * 2 + 128);
         sub_41c850(preview->model, &pos, &preview->ref->angle);
         sub_41c710(preview->ref->model, &g_519b78);
         break;
@@ -236,7 +236,7 @@ void sub_436b30(preview_t *preview)
     point.vx = preview->tileX;
     point.vz = 0;
 
-    sub_4495b0(&light, &m);
+    RotMatrix(&light, &m);
     ApplyMatrix(&point, &m, &out);
     if (g_46c5b0[g_game->unk_72] == 16 || g_46c5b0[g_game->unk_72] == 17)
         memcpy(sprite, &g_5934e4[1083], sizeof(image_t));

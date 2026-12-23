@@ -7,6 +7,7 @@
 #include "geometry.h"
 #include "menu.h"
 #include "menumodel.h"
+#include "sound.h"
 #include "text.h"
 
 extern s32 g_46da48;

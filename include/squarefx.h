@@ -18,7 +18,7 @@ extern model_t *g_594d48;
 
 void sub_43f780(void);
 placedQuad_t *sub_43f800(void);
-void sub_43f830(SVECTOR *pos, s32 unk_10, s32 unused);
+void sub_43f830(SVECTOR *pos, sheet_t *sheet, u16 unused);
 void sub_43f8a0(void);
 void sub_43f8c0(placedQuad_t *square);
 void sub_43fa70(MATRIX *matrix);

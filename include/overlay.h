@@ -80,9 +80,7 @@ extern overlay_t g_543ae0[MAX_CARS];
 
 /* other units */
 void sub_411d40(groundHit_t *ground, s32 column, s32 row);
-void sub_456320(sheet_t *sheet, s32 z);
-void sub_4577a0(camera_t *view, u16 value);
-void sub_457f40(camera_t *view);
+s32 sub_456320(sheet_t *sheet, s32 angle);
 
 /* this unit */
 void sub_453ef0(MATRIX *camera);

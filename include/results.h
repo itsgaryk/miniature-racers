@@ -3,6 +3,11 @@
 #ifndef RESULTS_H
 #define RESULTS_H
 
+#include "netgame.h"
+#include "sound.h"
+#include "menumodel.h"
+#include "types.h"
+#include "geometry.h"
 #include "draw2d.h"
 #include "text.h"
 

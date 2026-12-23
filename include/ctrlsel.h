@@ -3,6 +3,7 @@
 #ifndef CTRLSEL_H
 #define CTRLSEL_H
 
+#include "types.h"
 #include "gametype.h"
 #include "menu.h"
 

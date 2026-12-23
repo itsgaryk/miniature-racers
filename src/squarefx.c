@@ -44,7 +44,7 @@ placedQuad_t *sub_43f800(void)
 }
 
 // FUNCTION: 0x0043f830
-void sub_43f830(SVECTOR *pos, s32 unk_10, s32 unused)
+void sub_43f830(SVECTOR *pos, sheet_t *sheet, u16 unused)
 {
     placedQuad_t *square = sub_43f800();
 
@@ -53,7 +53,7 @@ void sub_43f830(SVECTOR *pos, s32 unk_10, s32 unused)
     square->position.vz = pos->vz;
     square->texture = g_5940f8->unk_28 + g_58f86c + 3;
     square->unk_0 = 1;
-    square->unk_10 = unk_10;
+    square->sheet = sheet;
     square->depthBias = -30;
     g_58f86c += 2;
     if (g_58f86c == 8)
