@@ -374,8 +374,7 @@ void sub_420430(void)
 }
 
 /* The two-sided version of the HUD. */
-/* NOT MATCHING: register assignment of the loop pointers and load order. */
-// STUB: 0x00420600
+// FUNCTION: 0x00420600
 void sub_420600(void)
 {
     s32 i;
@@ -384,10 +383,12 @@ void sub_420600(void)
 
     pos.x = 14;
     pos.y = 20;
-    sub_420cd0(g_5940f8->unk_20 + 23, &pos, ICON_VISIBLE);
+    frame = g_5940f8->unk_20 + 23;
+    sub_420cd0(frame, &pos, ICON_VISIBLE);
     pos.x = 14;
     pos.y = 121;
-    sub_420cd0(g_5940f8->unk_20 + 24, &pos, ICON_VISIBLE);
+    frame = g_5940f8->unk_20 + 24;
+    sub_420cd0(frame, &pos, ICON_VISIBLE);
     for (i = 0; i < 2; i++)
     {
         sub_420a40(i, 0, 0, 0);
@@ -401,10 +402,13 @@ void sub_420600(void)
             pos.x = 20;
             pos.y = 125;
         }
-        frame = g_5940f8->unk_24;
         if (g_race.unk_134)
         {
-            frame += 11;
+            frame = g_5940f8->unk_24 + 11;
+        }
+        else
+        {
+            frame = g_5940f8->unk_24;
         }
         if (g_game->mode == 4 && !g_netActive)
         {
