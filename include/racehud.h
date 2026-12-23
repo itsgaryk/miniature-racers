@@ -7,7 +7,7 @@
 #include "draw2d.h"
 #include "comm.h"
 #include "game.h"
-#include "globals.h"
+#include "race.h"
 #include "overlay.h"
 #include "raster.h"
 #include "savefile.h"
@@ -47,10 +47,6 @@ extern char g_46e4d0[];             /* glyph widths, indexed from the start of t
 extern int g_473560[8];             /* base of each clock digit, most significant first */
 
 extern icon_t g_4d0a00[ICON_COUNT];
-extern icon_t *g_50d60c;  /* free icons */
-extern icon_t *g_50d610;  /* icons in use */
-extern icon_t *g_50d6bc[8];  /* score pips / ranking icons */
-extern icon_t *g_50d7bc;  /* "this is you" ranking marker */
 extern icon_t *g_543970[60];          /* glyph icons */
 
 void sub_4269c0(s32 colour_a, s32 colour_b, icon_t *icon, s16 unk);

@@ -33,7 +33,7 @@ typedef struct
     s32         flags;              /* 0x00 */
     shortVec_t  position;           /* 0x04 */
     s16         unk_a;              /* 0x0a */
-    SVECTOR     rotation;           /* 0x0c */
+    SVECTOR     rotation;           /* 0x0c pad holds a heading */
     s16         height;             /* 0x14 subtracted from z, 256 = one unit */
     s16         depth;              /* 0x16 drawing depth override, 0 for none */
     u8          unk_18[6];          /* 0x18 */
@@ -43,7 +43,8 @@ typedef struct
     s16         matrix[3][3];       /* 0x24 rotation part of a MATRIX */
     s16         unk_36;             /* 0x36 */
     s16         size;               /* 0x38 */
-    u8          unk_3a[4];          /* 0x3a */
+    s16         unk_3a;             /* 0x3a speed */
+    s16         unk_3c;             /* 0x3c speed */
     s8          sheet;              /* 0x3e index into g_sheetPool, -1 for none */
     u8          unk_3f[5];          /* 0x3f */
 } overlayState_t;                   /* 0x44 */
@@ -55,7 +56,7 @@ typedef struct
     sprite_t    *sprite;            /* 0x06c */
     u8          unk_70[4];          /* 0x070 */
     struct icon_s *icon;            /* 0x074 the car's ranking icon */
-    u8          unk_78[4];          /* 0x078 */
+    s32         unk_78;             /* 0x078 set to 0 by sub_44cde0 */
     s32         lastSize;           /* 0x07c */
     s16         slot;               /* 0x080 draw slot */
     s16         frontSlot;          /* 0x082 draw slot used when in front */

@@ -145,6 +145,9 @@ extern DPID g_592df0;                           /* local player */
 extern LPDIRECTPLAY3A g_592e08;
 extern void *g_592e10[2];                       /* service provider address: TCP/IP, IPX */
 
+/* netgame.c: reports a failed call. It is declared here because only comm.c needs it. */
+void sub_4241b0(HRESULT hr, const char *file, int line);
+
 HRESULT sub_422be0(char *name, int maxPlayers);
 HRESULT sub_422d20(GUID *instance);
 HRESULT sub_422ef0(DWORD user2);

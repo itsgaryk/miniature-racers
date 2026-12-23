@@ -13,28 +13,28 @@ void sub_41fe20(s32 ticks)
     s32 n;
     s32 left;
 
-    if (g_50d61c)
+    if (g_race.unk_458)
     {
-        g_50d63c[7] += ticks;
+        g_race.unk_478[7] += ticks;
         i = 7;
-        while (g_50d63c[i] > g_473560[i] + 0x2f)
+        while (g_race.unk_478[i] > g_473560[i] + 0x2f)
         {
-            n = g_50d63c[i] - '0';
-            g_50d63c[i] = n % g_473560[i] + '0';
-            if (!g_50d63c[i - 1])
+            n = g_race.unk_478[i] - '0';
+            g_race.unk_478[i] = n % g_473560[i] + '0';
+            if (!g_race.unk_478[i - 1])
             {
-                g_50d63c[i - 1] = '0';
+                g_race.unk_478[i - 1] = '0';
             }
-            g_50d63c[i - 1] += n / g_473560[i];
+            g_race.unk_478[i - 1] += n / g_473560[i];
             i--;
         }
     }
-    if (g_50d620)
+    if (g_race.unk_45c)
     {
-        g_50d628 += ticks;
-        if (g_50d61c && g_50d2ac && g_50d630 != 0x7fffffff)
+        g_race.unk_464 += ticks;
+        if (g_race.unk_458 && g_race.unk_e8 && g_race.unk_46c != 0x7fffffff)
         {
-            left = g_50d630 - g_50d628;
+            left = g_race.unk_46c - g_race.unk_464;
             if (left >= 0 && left <= 1000)
             {
                 left &= ~1;
@@ -57,8 +57,7 @@ void sub_41fe20(s32 ticks)
 }
 
 /* Split time: clock minus the previous split, digit by digit. */
-/* NOT MATCHING: the original reloads counts after array stores; see globals.h. */
-// STUB: 0x0041ff50
+// FUNCTION: 0x0041ff50
 void sub_41ff50(void)
 {
     s16 i;
@@ -67,13 +66,13 @@ void sub_41ff50(void)
 
     borrow = 0;
     i = 7;
-    while (g_50d63c[i])
+    while (g_race.unk_478[i])
     {
-        if (!g_50d64c[i])
+        if (!g_race.unk_488[i])
         {
-            g_50d64c[i] = '0';
+            g_race.unk_488[i] = '0';
         }
-        digit = g_50d63c[i] - g_50d64c[i] - borrow + '0';
+        digit = g_race.unk_478[i] - g_race.unk_488[i] - borrow + '0';
         if (digit < '0')
         {
             borrow = 1;
@@ -83,17 +82,17 @@ void sub_41ff50(void)
         {
             borrow = 0;
         }
-        g_50d644[i] = digit;
-        g_50d64c[i] = g_50d63c[i];
+        g_race.unk_480[i] = digit;
+        g_race.unk_488[i] = g_race.unk_478[i];
         i--;
     }
     for (i = 0; i < 3; i++)
     {
-        if (g_50d644[i] && g_50d644[i] != '0')
+        if (g_race.unk_480[i] && g_race.unk_480[i] != '0')
         {
             break;
         }
-        g_50d644[i] = 0;
+        g_race.unk_480[i] = 0;
     }
 }
 
@@ -112,11 +111,11 @@ s32 sub_420010(s32 side, s32 points)
     s32 i;
     s32 max;
 
-    if (g_50d2f8)
+    if (g_race.unk_134)
     {
         side >>= 1;
     }
-    if (g_50d608 == 2)
+    if (g_race.unk_444 == 2)
     {
         if (g_game->mode == 4 && !g_netActive)
         {
@@ -124,16 +123,16 @@ s32 sub_420010(s32 side, s32 points)
             {
                 return 0;
             }
-            g_50d7c0[side] += points;
-            g_50d7c0[side ^ 1] -= points;
+            g_race.unk_5fc[side] += points;
+            g_race.unk_5fc[side ^ 1] -= points;
         }
         else
         {
-            g_50d7c0[side]++;
-            g_50d7c0[side ^ 1]--;
+            g_race.unk_5fc[side]++;
+            g_race.unk_5fc[side ^ 1]--;
         }
         a = g_game->players[0].controller;
-        if (g_50d2f8)
+        if (g_race.unk_134)
         {
             b = g_game->players[2].controller;
         }
@@ -143,87 +142,85 @@ s32 sub_420010(s32 side, s32 points)
         }
         if (side == 0)
         {
-            sub_4269c0(a, b, g_50d6bc[g_50d7c0[0] - 1], 0);
+            sub_4269c0(a, b, g_race.unk_4f8[g_race.unk_5fc[0] - 1], 0);
         }
         else
         {
-            sub_4269c0(b, a, g_50d6bc[8 - g_50d7c0[1]], 0);
+            sub_4269c0(b, a, g_race.unk_4f8[8 - g_race.unk_5fc[1]], 0);
         }
     }
     else
     {
-        if (g_50d608 / 2 != points)
+        if (g_race.unk_444 / 2 != points)
         {
-            max = g_50d7d0 - 1;
+            max = g_race.unk_60c - 1;
         }
         else
         {
-            max = g_50d7d0;
+            max = g_race.unk_60c;
         }
         for (i = 0; i < abs(points); i++)
         {
             if (points > 0)
             {
-                if (g_50d7c0[side] < max)
+                if (g_race.unk_5fc[side] < max)
                 {
-                    sub_420410(g_50d7c0[side], side, 0);
-                    sub_426a60(g_50d7c0[side], side, 0);
-                    g_50d7c0[side]++;
+                    sub_420410(g_race.unk_5fc[side], side, 0);
+                    sub_426a60(g_race.unk_5fc[side], side, 0);
+                    g_race.unk_5fc[side]++;
                 }
             }
             else
             {
-                if (g_50d7c0[side] > 0)
+                if (g_race.unk_5fc[side] > 0)
                 {
-                    g_50d7c0[side]--;
-                    sub_420410(g_50d7c0[side], side, 1);
-                    sub_426a60(g_50d7c0[side], side, 1);
+                    g_race.unk_5fc[side]--;
+                    sub_420410(g_race.unk_5fc[side], side, 1);
+                    sub_426a60(g_race.unk_5fc[side], side, 1);
                 }
             }
         }
     }
-    return g_50d7c0[side];
+    return g_race.unk_5fc[side];
 }
 
 /* Set up the pip scores: everyone starts half way to winning. */
-/* NOT MATCHING: the original reloads counts after array stores; see globals.h. */
-// STUB: 0x00420190
+// FUNCTION: 0x00420190
 void sub_420190(void)
 {
     s32 i;
 
-    if (g_50d608 > 1)
+    if (g_race.unk_444 > 1)
     {
-        g_50d7d0 = ((g_50d608 - 2) & 0x7f) * 2 + 8;
+        g_race.unk_60c = ((g_race.unk_444 - 2) & 0x7f) * 2 + 8;
     }
     else
     {
-        g_50d7d0 = 8;
+        g_race.unk_60c = 8;
     }
-    if (g_50d7d0 > 24)
+    if (g_race.unk_60c > 24)
     {
         sub_462a20(1);
     }
-    for (i = 0; i < g_50d608; i++)
-        g_50d7c0[i] = g_50d7d0 / 2;
-    if (g_50d2f8)
+    for (i = 0; i < g_race.unk_444; i++)
+        g_race.unk_5fc[i] = g_race.unk_60c / 2;
+    if (g_race.unk_134)
     {
-        g_50d7d4 = -(g_50d31c / 4);
+        g_race.unk_610 = -(g_race.unk_158 / 4);
     }
     else
     {
-        g_50d7d4 = -(g_50d31c / 2);
+        g_race.unk_610 = -(g_race.unk_158 / 2);
     }
 }
 
-/* NOT MATCHING: the original reloads counts after array stores; see globals.h. */
-// STUB: 0x00420230
+// FUNCTION: 0x00420230
 void sub_420230(void)
 {
     s32 i;
 
-    for (i = 0; g_carCount > i; i++)
-        g_50d7e0[i] = i;
+    for (i = 0; g_race.carCount > i; i++)
+        g_race.unk_61c[i] = i;
 }
 
 /* Sort the cars into ranking order and update the ranking icons. */
@@ -243,22 +240,22 @@ void sub_420250(void)
     do
     {
         swapped = 0;
-        for (i = 0; i < g_carCount - 1; i++)
+        for (i = 0; i < g_race.carCount - 1; i++)
         {
-            a = g_50d7e0[i];
-            b = g_50d7e0[i + 1];
+            a = g_race.unk_61c[i];
+            b = g_race.unk_61c[i + 1];
             if (!g_cars[a].unk_158 && !g_cars[b].unk_158 &&
                 (g_cars[a].unk_16e > g_cars[b].unk_16e ||
                  (g_cars[a].unk_16e == g_cars[b].unk_16e &&
                   g_cars[a].unk_172 > g_cars[b].unk_172)))
             {
                 swapped = 1;
-                g_50d7e0[i] = b;
-                g_50d7e0[i + 1] = a;
+                g_race.unk_61c[i] = b;
+                g_race.unk_61c[i + 1] = a;
             }
         }
     } while (swapped);
-    if (!g_50d2ac && !g_50d2cc)
+    if (!g_race.unk_e8 && !g_race.unk_108)
     {
         if (g_game->mode == 4)
         {
@@ -269,16 +266,17 @@ void sub_420250(void)
             me = 0;
         }
         y = 32;
-        for (i = 0; i < g_carCount; i++)
+        for (i = 0; i < g_race.carCount; i++)
         {
-            j = g_carCount - i - 1;
-            if (g_50d7e0[j] == me)
+            j = g_race.carCount - i - 1;
+            if (g_race.unk_61c[j] == me)
             {
-                g_50d7bc->u.gfx = &g_5934e4[g_5940f8->unk_20 + 25];
-                sub_420e40(g_50d7bc, 18, y);
+                g_race.unk_5f8->u.gfx = &g_5934e4[g_5940f8->unk_20 + 25];
+                sub_420e40(g_race.unk_5f8, 18, y);
             }
-            g_50d6bc[i]->u.gfx = &g_5934e4[g_game->players[g_50d7e0[j]].controller + g_5940f8->unk_54];
-            sub_420e40(g_50d6bc[i], 20, y + 2);
+            g_race.unk_4f8[i]->u.gfx = &g_5934e4[g_game->players[g_race.unk_61c[j]].controller
+                + g_5940f8->unk_54];
+            sub_420e40(g_race.unk_4f8[i], 20, y + 2);
             y += 14;
         }
     }
@@ -287,7 +285,7 @@ void sub_420250(void)
 // FUNCTION: 0x00420410
 void sub_420410(s32 pip, s32 side, s32 state)
 {
-    g_50d7f0[side][pip] = state;
+    g_race.unk_62c[side][pip] = state;
 }
 
 /* Lay out the pip-score HUD: pips, energy bars and player icons. */
@@ -301,39 +299,39 @@ void sub_420430(void)
     s32 frame;
     iconPos_t pos;
 
-    if (g_50d608 < 4)
+    if (g_race.unk_444 < 4)
     {
-        for (i = 0; i < g_50d608; i++)
-            g_50daf0[i] = 0;
+        for (i = 0; i < g_race.unk_444; i++)
+            g_race.unk_92c[i] = 0;
     }
     else
     {
-        for (i = 0; i < g_50d608; i++)
+        for (i = 0; i < g_race.unk_444; i++)
         {
-            g_50daf0[i] = 0;
+            g_race.unk_92c[i] = 0;
             if (i & 1)
             {
-                g_50daf0[i] = 1;
+                g_race.unk_92c[i] = 1;
             }
         }
     }
     if (g_4734cc)
     {
-        g_50d7d8 = 8;
+        g_race.unk_614 = 8;
     }
     else
     {
-        g_50d7d8 = 8;
-        if (g_50d7d0 > 14)
+        g_race.unk_614 = 8;
+        if (g_race.unk_60c > 14)
         {
-            g_50d7d8 = 4;
+            g_race.unk_614 = 4;
         }
     }
-    for (i = 0; i < g_50d608; i++)
-        for (j = 0; j < g_50d7d0; j++)
+    for (i = 0; i < g_race.unk_444; i++)
+        for (j = 0; j < g_race.unk_60c; j++)
        
         {
-            if (j < g_50d7d0 / 2)
+            if (j < g_race.unk_60c / 2)
             {
                 sub_420410(j, i, 0);
             }
@@ -342,12 +340,12 @@ void sub_420430(void)
                 sub_420410(j, i, 1);
             }
         }
-    for (i = 0; i < g_50d608; i++)
+    for (i = 0; i < g_race.unk_444; i++)
         sub_420a40(i, 0, 0, 0);
     pos.y = g_4734dc - 32;
-    for (i = 0; i < g_50d608; i++)
+    for (i = 0; i < g_race.unk_444; i++)
     {
-        if (g_50daf0[i])
+        if (g_race.unk_92c[i])
         {
             pos.x = g_4734d8 - 25;
         }
@@ -356,7 +354,7 @@ void sub_420430(void)
             pos.x = 10;
         }
         frame = g_5940f8->unk_24;
-        if (g_50d2f8)
+        if (g_race.unk_134)
         {
             frame += 11;
         }
@@ -368,7 +366,7 @@ void sub_420430(void)
         {
             g_cars[i].unk_27c = sub_420cd0(frame, &pos, ICON_VISIBLE);
         }
-        if (g_50d608 < 4 || (i & 1))
+        if (g_race.unk_444 < 4 || (i & 1))
         {
             pos.y -= 13;
         }
@@ -404,7 +402,7 @@ void sub_420600(void)
             pos.y = 125;
         }
         frame = g_5940f8->unk_24;
-        if (g_50d2f8)
+        if (g_race.unk_134)
         {
             frame += 11;
         }
@@ -465,13 +463,13 @@ void sub_420a40(s32 player, s32 length, s32 value, s32 style)
     {
         length = 15;
     }
-    g_50db20[player] = length;
+    g_race.unk_95c[player] = length;
     if (value > length)
     {
         value = length;
     }
-    g_50db10[player] = value;
-    g_50db30[player] = style;
+    g_race.unk_94c[player] = value;
+    g_race.unk_96c[player] = style;
 }
 
 /* Change the value shown on a car's energy bar. */
@@ -490,10 +488,10 @@ void sub_420a80(car_t *car, s32 value)
     {
         value = 0;
     }
-    shown = g_50db10[player];
-    if (value > g_50db20[player])
+    shown = g_race.unk_94c[player];
+    if (value > g_race.unk_95c[player])
     {
-        value = g_50db20[player];
+        value = g_race.unk_95c[player];
     }
     if (value < 0)
     {
@@ -501,7 +499,7 @@ void sub_420a80(car_t *car, s32 value)
     }
     if (shown != value)
     {
-        g_50db10[player] = value;
+        g_race.unk_94c[player] = value;
     }
 }
 
@@ -516,7 +514,7 @@ void sub_420ad0(char *text, s32 x, s32 y, s32 unk)
 
     while ((c = *text++) != 0)
     {
-        if (g_50db40 >= 60)
+        if (g_race.unk_97c >= 60)
         {
             break;
         }
@@ -553,7 +551,7 @@ void sub_420ad0(char *text, s32 x, s32 y, s32 unk)
         {
             pos.x = x;
             pos.y = y;
-            g_543970[g_50db40++] = sub_420cd0(c, &pos, ICON_VISIBLE);
+            g_543970[g_race.unk_97c++] = sub_420cd0(c, &pos, ICON_VISIBLE);
         }
         x += g_46e4d0[c - g_5940f8->unk_40];
     }
@@ -601,15 +599,14 @@ void sub_420bd0(char *text, s32 y, s32 unk)
 }
 
 /* Remove all the glyph icons. */
-/* NOT MATCHING: the original reloads counts after array stores; see globals.h. */
-// STUB: 0x00420c50
+// FUNCTION: 0x00420c50
 void sub_420c50(void)
 {
     s32 i;
 
-    for (i = 0; i < g_50db40; i++)
+    for (i = 0; i < g_race.unk_97c; i++)
         sub_420eb0(g_543970[i]);
-    g_50db40 = 0;
+    g_race.unk_97c = 0;
 }
 
 /* Put every icon on the free list. */
@@ -620,10 +617,10 @@ void sub_420c90(void)
 
     for (i = 0; i < ICON_COUNT - 1; i++)
         g_4d0a00[i].next = &g_4d0a00[i + 1];
-    g_50d60c = g_4d0a00;
-    g_50d614 = ICON_COUNT;
+    g_race.unk_448 = g_4d0a00;
+    g_race.unk_450 = ICON_COUNT;
     g_4d0a00[ICON_COUNT - 1].next = 0;
-    g_50d610 = 0;
+    g_race.unk_44c = 0;
 }
 
 /* Allocate an icon showing graphic number frame. */
@@ -632,13 +629,13 @@ icon_t *sub_420cd0(s32 frame, iconPos_t *pos, s16 flags)
 {
     icon_t *icon;
 
-    icon = g_50d60c;
+    icon = g_race.unk_448;
     if (icon)
     {
-        g_50d60c = icon->next;
-        icon->next = g_50d610;
-        g_50d610 = icon;
-        g_50d614--;
+        g_race.unk_448 = icon->next;
+        icon->next = g_race.unk_44c;
+        g_race.unk_44c = icon;
+        g_race.unk_450--;
         icon->x = pos->x;
         icon->y = pos->y;
         icon->flags = flags;
@@ -654,13 +651,13 @@ icon_t *sub_420d40(u16 attr, iconPos_t *pos, s16 flags,
 {
     icon_t *icon;
 
-    icon = g_50d60c;
+    icon = g_race.unk_448;
     if (icon)
     {
-        g_50d60c = icon->next;
-        icon->next = g_50d610;
-        g_50d610 = icon;
-        g_50d614--;
+        g_race.unk_448 = icon->next;
+        icon->next = g_race.unk_44c;
+        g_race.unk_44c = icon;
+        g_race.unk_450--;
         icon->x = pos->x;
         icon->y = pos->y;
         icon->flags = flags | ICON_BOX;
@@ -691,7 +688,7 @@ void sub_420e50(void)
 {
     icon_t *icon;
 
-    for (icon = g_50d610; icon; icon = icon->next)
+    for (icon = g_race.unk_44c; icon; icon = icon->next)
     {
         if (g_4734cc)
         {
@@ -724,10 +721,10 @@ void sub_420eb0(icon_t *icon)
 {
     icon_t *p;
 
-    p = g_50d610;
+    p = g_race.unk_44c;
     if (icon == p)
     {
-        g_50d610 = p->next;
+        g_race.unk_44c = p->next;
     }
     else
     {
@@ -738,7 +735,7 @@ void sub_420eb0(icon_t *icon)
             p->next = icon->next;
         }
     }
-    icon->next = g_50d60c;
-    g_50d60c = icon;
-    g_50d614++;
+    icon->next = g_race.unk_448;
+    g_race.unk_448 = icon;
+    g_race.unk_450++;
 }

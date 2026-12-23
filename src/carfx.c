@@ -14,7 +14,6 @@
 #include "hud.h"
 #include "lapmenu.h"
 #include "netgame.h"
-#include "netlobby.h"
 #include "option.h"
 #include "sndevent.h"
 #include "sound.h"
@@ -63,40 +62,40 @@ void sub_43cd80(car_t *car)
     }
     else if (car->effect.sink.timer == 1)
     {
-        if (car->index == g_50d2a4)
+        if (car->index == g_race.unk_e0)
         {
             car->rotation.vz++;
         }
-        if (!sub_43d130(car) && g_50d2a8 == 1)
+        if (!sub_43d130(car) && g_race.unk_e4 == 1)
         {
             car->effect.sink.timer = 2;
-            g_50d584 = 1;
+            g_race.unk_3c0 = 1;
         }
         else
         {
             car->unk_160 = 0;
-            if (g_50d584)
+            if (g_race.unk_3c0)
             {
                 sub_43cf70();
-                g_50d378 = 1;
-                g_50d584 = 0;
+                g_race.unk_1b4 = 1;
+                g_race.unk_3c0 = 0;
             }
             else
             {
                 sub_412340(car);
-                if (g_50d2a4 == car->index)
+                if (g_race.unk_e0 == car->index)
                 {
-                    g_50d1c4.unk_5c = 1;
-                    g_50d1c4.unk_6c = 1000;
+                    g_race.unk_0.unk_5c = 1;
+                    g_race.unk_0.unk_6c = 1000;
                     sub_4118e0(&car->world, &car->ground);
-                    g_50d1c4.started = 0;
-                    sub_457be0(&g_50d1c4, car->x / 256, car->y / 256, car->z / 256);
+                    g_race.unk_0.started = 0;
+                    sub_457be0(&g_race.unk_0, car->x / 256, car->y / 256, car->z / 256);
                 }
-                else if (car->index < g_50d31c)
+                else if (car->index < g_race.unk_158)
                 {
                     if (g_game->mode != 4 || g_game->unk_6e != 1)
                     {
-                        g_50d378 = 1;
+                        g_race.unk_1b4 = 1;
                     }
                 }
             }
@@ -128,10 +127,10 @@ void sub_43cf70(void)
     car_t *car;
 
     sub_425420(&leader, &unused, 0);
-    g_50d528++;
+    g_race.unk_364++;
     lead = -1;
     active = 0;
-    for (i = 0; i < g_carCount; i++)
+    for (i = 0; i < g_race.carCount; i++)
     {
         if (!g_cars[i].unk_150)
         {
@@ -139,14 +138,14 @@ void sub_43cf70(void)
         }
     }
     slot = 0;
-    for (i = 0; g_carCount > i; i++)
+    for (i = 0; g_race.carCount > i; i++)
     {
         car = &g_cars[i];
         if (!car->unk_150)
         {
             sub_412850(car, &g_cars[leader].lastTile,
-                       g_473518[(g_50d528 + slot) % active & 7],
-                       g_473528[(g_50d528 + slot) % active & 7]);
+                       g_473518[(g_race.unk_364 + slot) % active & 7],
+                       g_473528[(g_race.unk_364 + slot) % active & 7]);
             sub_444d40(car);
             if (lead == -1)
             {
@@ -170,9 +169,9 @@ void sub_43cf70(void)
             car->unk_160 = 0;
         }
     }
-    g_50d378 = 1;
-    g_50d37c = 1;
-    g_50d2a4 = -1;
+    g_race.unk_1b4 = 1;
+    g_race.unk_1b8 = 1;
+    g_race.unk_e0 = -1;
 }
 
 /* Returns 0 once every car still in play has asked; 1 while waiting. */
@@ -193,7 +192,7 @@ s32 sub_43d130(car_t *car)
     {
         return 1;
     }
-    for (i = 0; i < g_50d31c; i++)
+    for (i = 0; i < g_race.unk_158; i++)
     {
         other = &g_cars[i];
         if (!other->unk_150 && !other->unk_154 && !other->unk_a4
@@ -204,12 +203,12 @@ s32 sub_43d130(car_t *car)
     }
     if (!all)
     {
-        g_50d584 = 0;
+        g_race.unk_3c0 = 0;
         return 1;
     }
     /* the same flag again, now for "every car has asked"; two variables do not match */
     all = 1;
-    for (i = 0; i < g_50d31c; i++)
+    for (i = 0; i < g_race.unk_158; i++)
     {
         other = &g_cars[i];
         if (!other->unk_150 && !other->unk_154)
@@ -246,7 +245,7 @@ void sub_43d250(car_t *car, s16 kind, s16 sound)
         sub_41d070(sound, car->index, 0, 100, 0);
     }
 
-    if (!car->unk_a8 && !car->unk_148 && g_50d51c)
+    if (!car->unk_a8 && !car->unk_148 && g_race.unk_358)
     {
         if (car->unk_190)
         {
@@ -269,7 +268,7 @@ void sub_43d250(car_t *car, s16 kind, s16 sound)
             sub_44c560(&car->world, (s16)(car->velocity.vz / 2) + 1800);
             msgKind = 1;
             sub_44d680(&car->world, 500);
-            if (g_track / 10 == 3)
+            if (g_race.track / 10 == 3)
             {
                 sub_41d070(0x34, 0, 0, 0x80, &car->world);
             }
@@ -401,10 +400,10 @@ void sub_43d4e0(car_t *car)
         }
         for (i = 0; i < car->unk_1ec; i++)
         {
-            effectPart_t *part = car->effect.parts[i];
+            effect_t *part = car->effect.parts[i];
             if (part)
             {
-                part->unk_54 = size;
+                part->u.debris.unk_54 = size;
             }
         }
     }

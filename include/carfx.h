@@ -6,7 +6,7 @@
 #include "types.h"
 #include "car.h"
 #include "game.h"
-#include "globals.h"
+#include "race.h"
 
 /* Values of car_t.unk_190 that this unit sets; sub_43cd20 dispatches 1, 3 and 6 to 9. */
 #define CARFX_NONE   0

@@ -3,7 +3,7 @@
 #ifndef TRACKOBJ_H
 #define TRACKOBJ_H
 
-#include "types.h"
+#include "effect.h"
 
 #define MAX_JOYSTICKS   16
 #define NUM_CONTROLS    16
@@ -11,9 +11,10 @@
 typedef struct
 {
     s32 count;
-    u32 state[MAX_JOYSTICKS];   /* JOY_ bits, see directx.h */
+    u32 state[MAX_JOYSTICKS];   /* JOY_ bits, see directx_local.h */
 } joystickState_t;
 
+void sub_44fc10(effect_t *e, groundHit_t *hit);
 void sub_44ffb0(void);
 u8 *sub_450bc0(void);                           /* the state of the keyboard */
 joystickState_t *sub_450bd0(void);

@@ -10,12 +10,7 @@
 #define MAX_CARS        8
 #define EFFECT_PARTS    20
 
-/* One particle of the burst effect; layout partial */
-typedef struct
-{
-    u8          unk_0[0x54];
-    s16         unk_54;
-} effectPart_t;
+struct effect_s;
 
 /* The sinking effect's use of carEffect_t */
 typedef struct
@@ -29,7 +24,7 @@ typedef struct
 typedef union
 {
     sinkEffect_t sink;
-    effectPart_t *parts[EFFECT_PARTS];
+    struct effect_s *parts[EFFECT_PARTS];
 } carEffect_t;                      /* 0x50 */
 
 struct icon_s;
@@ -95,7 +90,9 @@ typedef struct car_s
     s16         unk_de;             /* 0x0de */
     SVECTOR     unk_e0;             /* 0x0e0 */
     SVECTOR     rotation;           /* 0x0e8 vz is the heading, 4096 = full turn */
-    VECTOR      world;              /* 0x0f0 x, y, z in whole world units */
+    VECTOR      world;              /* 0x0f0 in whole world units */
+    s16         screenX;            /* 0x0fc */
+    s16         screenY;            /* 0x0fe */
     s32         unk_100;            /* 0x100 */
     sprite_t    *sprite;            /* 0x104 */
     u16         *unk_108;           /* 0x108 from sub_420cd0 */
@@ -207,8 +204,6 @@ typedef struct car_s
     s16         unk_2a6;            /* 0x2a6 */
 } car_t;                            /* 0x2a8 */
 
-extern s32 g_carCount;                          // 0x0050d2b4
-extern s32 g_humanCount;                        // 0x0050d2b0
 extern car_t g_cars[MAX_CARS];                  // 0x00522b60
 
 #endif
