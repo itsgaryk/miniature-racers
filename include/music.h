@@ -25,15 +25,6 @@ typedef struct
     s16         d;                  /* 0x8 */
 } scriptCommand_t;                  /* 0xa */
 
-typedef struct
-{
-    s32         time;               /* 0x00 */
-    s32         active;             /* 0x04 */
-    u8          unk_8[4];           /* 0x08 */
-    s16         type;               /* 0x0c */
-    u8          unk_e[0x12];        /* 0x0e */
-} unk4f7210_t;                      /* 0x20 */
-
 void sub_45e3b0(int script);
 void sub_45e3d0(void);
 void sub_45e3e0(void);
@@ -60,8 +51,6 @@ void sub_45f420(void);
 void sub_45f4d0(void);
 
 /* Functions of other units, to move to their owners' headers */
-void sub_427a30(void);
-void sub_427a80(void);
 
 extern s16 g_474d00[];              /* first command of each script */
 extern scriptCommand_t g_4746e8[];
@@ -81,6 +70,5 @@ extern s32 g_47a580;                /* the CD is playing */
 extern char *g_47a588[];            /* tune file names */
 extern DWORD g_47a5e4[];            /* per CD track, where to stop */
 extern s32 g_47a604[];              /* per CD track, its length */
-extern unk4f7210_t g_4f7210[8];
 
 #endif

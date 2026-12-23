@@ -43,7 +43,7 @@ typedef struct
     s32 unk_20;                 /* 0x20 HUD panels */
     s32 unk_24;                 /* 0x24 the player's HUD icon */
     s32 unk_28;                 /* 0x28 squares that fade out */
-    u8 unk_2c[4];               /* 0x2c */
+    s32 unk_2c;                 /* 0x2c smoke, four images */
     s32 unk_30;                 /* 0x30 */
     s32 unk_34;                 /* 0x34 */
     s32 unk_38;                 /* 0x38 */
