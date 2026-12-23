@@ -1716,7 +1716,7 @@ MATRIX *RotMatrix(SVECTOR *r, MATRIX *m)
 MATRIX *RotMatrixZ(s32 r, MATRIX *m)
 {
     s32 *out = (s32 *)m;
-    s32 s, c, a, b, d, a0, a1, b0, b1, d0, d1;
+    s32 b, b1, a0, a, s, d, c;
 
     if (r < 0)
     {
@@ -1731,16 +1731,13 @@ MATRIX *RotMatrixZ(s32 r, MATRIX *m)
     c >>= 16;
     a = out[0];
     b = out[1];
+    b1 = b >> 16;
     d = out[2];
     a0 = (s16)a;
-    a1 = a >> 16;
-    b0 = (s16)b;
-    b1 = b >> 16;
-    d0 = (s16)d;
-    d1 = d >> 16;
-    out[0] = (((c * a0 - s * b1) >> 12) & 0xffff) | ((c * a1 - s * d0) >> 12 << 16);
-    out[1] = (((c * b0 - s * d1) >> 12) & 0xffff) | ((c * b1 + s * a0) >> 12 << 16);
-    out[2] = (((c * d0 + s * a1) >> 12) & 0xffff) | ((c * d1 + s * b0) >> 12 << 16);
+    out[0] = (((a0 * c - s * b1) >> 12) & 0xffff) | ((c * (a >> 16) - (s16)d * s) >> 12 << 16);
+    out[1] = (((c * (s16)b - (d >> 16) * s) >> 12) & 0xffff) | ((b1 * c + s * a0) >> 12 << 16);
+    out[2] = ((((s16)d * c + (a >> 16) * s) >> 12) & 0xffff)
+        | ((c * (d >> 16) + s * (s16)b) >> 12 << 16);
     return m;
 }
 

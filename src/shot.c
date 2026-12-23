@@ -358,51 +358,65 @@ void sub_44b5d0(effect_t *shot, groundHit_t *ground)
     shot->world.vy = shot->y >> 8;
 }
 
-// STUB: 0x0044b700
-s32 sub_44b700(groundHit_t *ground, s32 dx, s32 dy)
+// FUNCTION: 0x0044b700
+s32 sub_44b700(groundHit_t *ground, s32 across, s32 down)
 {
-    sheet_t *sheet = ground->sheet;
-    s32 x = ground->x / sheet->tileWidth;
-    s32 y = ground->y / sheet->tileHeight;
-    s32 tile = ground->road->surfaceMap;
-    s16 solid;
+    sheet_t     *sheet = ground->sheet;
+    s32          x, y, column, row;
+    s32          surfaceMap;
+    s16          surface;
 
-    dx += (ground->tileX << 3) / sheet->tileWidth;
-    if (dx < 0)
+    column = ground->x / sheet->tileWidth;
+    row = ground->y / sheet->tileHeight;
+    surfaceMap = ground->road->surfaceMap;
+    x = ground->tileX * 8 / sheet->tileWidth + across;
+    if (x < 0)
     {
-        if (x == 0)
+        if (column == 0)
+        {
             return 0;
-        x--;
-        tile = sheet->road[sheet->rows * x + y].surfaceMap;
-        dx = 7;
+        }
+        column--;
+        surfaceMap = sheet->road[column * sheet->rows + row].surfaceMap;
+        x = 7;
     }
-    else if (dx >= 8)
+    else if (x >= 8)
     {
-        if (sheet->columns - x == 1)
+        if (sheet->columns - column == 1)
+        {
             return 0;
-        x++;
-        tile = sheet->road[sheet->rows * x + y].surfaceMap;
-        dx = 0;
+        }
+        column++;
+        surfaceMap = sheet->road[column * sheet->rows + row].surfaceMap;
+        x = 0;
     }
-    dy += (ground->tileY << 3) / sheet->tileHeight;
-    if (dy < 0)
+    y = ground->tileY * 8 / sheet->tileHeight + down;
+    if (y < 0)
     {
-        if (y == 0)
+        if (row == 0)
+        {
             return 0;
-        tile = sheet->road[y - 1 + sheet->rows * x].surfaceMap;
-        dy = 7;
+        }
+        row--;
+        surfaceMap = sheet->road[column * sheet->rows + row].surfaceMap;
+        y = 7;
     }
-    else if (dy >= 8)
+    else if (y >= 8)
     {
-        if (sheet->rows - y == 1)
+        if (sheet->rows - row == 1)
+        {
             return 0;
-        tile = sheet->road[y + 1 + sheet->rows * x].surfaceMap;
-        dy = 0;
+        }
+        row++;
+        surfaceMap = sheet->road[column * sheet->rows + row].surfaceMap;
+        y = 0;
     }
-    solid = g_surfaceMaps[tile][dx][dy];
-    if (solid != 1 && solid != 32)
-        return 0;
-    return 1;
+    surface = g_surfaceMaps[surfaceMap][x][y];
+    if (surface == 1 || surface == 32)
+    {
+        return 1;
+    }
+    return 0;
 }
 
 // FUNCTION: 0x0044b880

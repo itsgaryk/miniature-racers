@@ -84,30 +84,30 @@ void sub_41b8e0(s32 id)
 }
 
 /* One row of the light matrix applied to the lit intensities. */
-static __inline s32 lit(s16 *row, s16 back, s32 *light)
+static __inline s32 lit(s16 *row, s16 back, VECTOR *light)
 {
-    return (row[0] * light[0] + row[1] * light[1] + row[2] * light[2] + (back << 16)) >> 12;
+    return (row[0] * light->vx + row[1] * light->vy + row[2] * light->vz + (back << 16)) >> 12;
 }
 
 /* Colour of a flat corner under the menu lights. */
 // FUNCTION: 0x0041b950
 u32 sub_41b950(SVECTOR *normal, s32 r, s32 g, s32 b)
 {
-    s32 light[3];
+    VECTOR light;
     s32 cr;
     s32 cg;
     s32 cb;
 
-    sub_4491c0(normal, &g_5445a0, light);
-    if (light[0] < 0)
-        light[0] = 0;
-    if (light[1] < 0)
-        light[1] = 0;
-    if (light[2] < 0)
-        light[2] = 0;
-    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa.vx, light);
-    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa.vy, light);
-    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa.vz, light);
+    sub_4491c0(normal, &g_5445a0, &light);
+    if (light.vx < 0)
+        light.vx = 0;
+    if (light.vy < 0)
+        light.vy = 0;
+    if (light.vz < 0)
+        light.vz = 0;
+    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa.vx, &light);
+    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa.vy, &light);
+    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa.vz, &light);
     if (cr > 0x8000)
         cr = 0x8000;
     if (cg > 0x8000)
@@ -144,7 +144,7 @@ u32 sub_41b950(SVECTOR *normal, s32 r, s32 g, s32 b)
 // STUB: 0x0041bae0
 void sub_41bae0(SVECTOR *normal, s32 r, s32 g, s32 b, u32 *out)
 {
-    s32 light[3];
+    VECTOR light;
     s32 cr;
     s32 cg;
     s32 cb;
@@ -152,16 +152,16 @@ void sub_41bae0(SVECTOR *normal, s32 r, s32 g, s32 b, u32 *out)
     s32 hg;
     s32 hb;
 
-    sub_4491c0(normal, &g_5445a0, light);
-    if (light[0] < 0)
-        light[0] = 0;
-    if (light[1] < 0)
-        light[1] = 0;
-    if (light[2] < 0)
-        light[2] = 0;
-    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa.vx, light);
-    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa.vy, light);
-    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa.vz, light);
+    sub_4491c0(normal, &g_5445a0, &light);
+    if (light.vx < 0)
+        light.vx = 0;
+    if (light.vy < 0)
+        light.vy = 0;
+    if (light.vz < 0)
+        light.vz = 0;
+    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa.vx, &light);
+    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa.vy, &light);
+    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa.vz, &light);
     if (cr > 0x8000)
         cr = 0x8000;
     if (cg > 0x8000)

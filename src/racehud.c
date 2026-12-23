@@ -576,15 +576,16 @@ void sub_420a80(car_t *car, s32 value)
 }
 
 /* Put a string on screen as one icon per glyph. */
-/* NOT MATCHING: 6 bytes, all from the frame, which is 8 bytes with pos in the upper half.
-   The 8-byte SVECTOR of the functions above puts pos in the lower half, and an inline helper
-   gets a 4-byte frame. */
-// STUB: 0x00420ad0
+// FUNCTION: 0x00420ad0
 void sub_420ad0(char *text, s32 x, s32 y, s32 unk)
 {
     s32 c;
     s32 space;
-    screenPoint_t pos;
+    struct
+    {
+        s32 unk_0;          /* not used here, but the original keeps room for it */
+        screenPoint_t pos;
+    } glyph;
 
     while ((c = *text++) != 0)
     {
@@ -623,9 +624,9 @@ void sub_420ad0(char *text, s32 x, s32 y, s32 unk)
         }
         if (!space)
         {
-            pos.x = x;
-            pos.y = y;
-            g_543970[g_race.unk_97c++] = sub_420cd0(c, &pos, ICON_VISIBLE);
+            glyph.pos.x = x;
+            glyph.pos.y = y;
+            g_543970[g_race.unk_97c++] = sub_420cd0(c, &glyph.pos, ICON_VISIBLE);
         }
         x += g_46e4d0[c - g_levelData.marks->unk_40];
     }

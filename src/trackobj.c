@@ -1011,13 +1011,15 @@ void sub_4505a0(s32 cameraX, s32 cameraY)
 
 /* The last return but one loads g_5171a0 into eax here, into ecx in the original. The other
    differences follow from that: its instruction is one byte longer and moves the switch table. */
-// STUB: 0x00450810
+// FUNCTION: 0x00450810
 image_t *sub_450810(s32 col, s32 row)
 {
+    u8 *map = g_472438;
     s32 u, v;
     u16 i;
     u8 c;
     s32 tile;
+    s32 distance;
 
     u = col * 80 - (g_5171a8 >> 8);
     v = row * 80 - (g_5171ac >> 8);
@@ -1025,7 +1027,7 @@ image_t *sub_450810(s32 col, s32 row)
     row += 25;
     if (col >= 0 && col < 30 && row >= 0 && row < 51)
     {
-        c = g_472438[row * MAP_COLUMNS + col];
+        c = map[row * MAP_COLUMNS + col];
     }
     else
     {
@@ -1052,8 +1054,6 @@ image_t *sub_450810(s32 col, s32 row)
             tile = i + 160;
             if (tile >= 185 && tile <= 193)
             {
-                s32 distance;
-
                 distance = SquareRoot12(u * u + v * v);
                 if (distance < g_5171a4)
                 {
