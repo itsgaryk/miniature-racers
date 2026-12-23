@@ -51,8 +51,7 @@ static void WriteFolders()
     RegCloseKey(key);
 }
 
-/* Points the program's import of one Windows function at another function. */
-static void ReplaceImport(const char *library, const char *name, void *replacement)
+void ReplaceImport(const char *library, const char *name, void *replacement)
 {
     BYTE *base = (BYTE *)GetModuleHandleA(NULL);
     auto *headers = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);

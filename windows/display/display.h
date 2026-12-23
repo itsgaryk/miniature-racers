@@ -11,6 +11,8 @@ constexpr int GAME_HEIGHT = 480;
 
 void StartLog(HMODULE self);
 void Log(const char *format, ...) __attribute__((format(printf, 1, 2)));
+/* Also logs the files that the game does not find, and from where it ends itself. */
+void WatchProgram();
 
 /* -- window.cpp: the window, the screen mode and display.ini -- */
 
@@ -28,6 +30,8 @@ extern void (*g_repaint)(HDC dc);
 /* -- registry.cpp: tells the game where its files are -- */
 
 void RedirectRegistry();
+/* Points the program's import of one Windows function at another function. */
+void ReplaceImport(const char *library, const char *name, void *replacement);
 
 /* -- smacker.cpp: mends a fault in the video library -- */
 

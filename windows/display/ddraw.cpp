@@ -653,6 +653,7 @@ extern "C" BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, void *)
         StartLog(self);
         LoadSettings(self);
         RedirectRegistry();
+        WatchProgram();
     }
     else if (reason == DLL_PROCESS_DETACH)
         Log("The program ended");

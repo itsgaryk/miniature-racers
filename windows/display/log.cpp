@@ -44,6 +44,22 @@ static void Name(const void *address, char *text, size_t size)
         snprintf(text, size, "0x%p", address);
 }
 
+/* Logs every value on the stack that points into the program's code: each is likely a caller. */
+static void LogCallers(const DWORD *stack)
+{
+    BYTE *base = (BYTE *)GetModuleHandleA(NULL);
+    const auto *headers = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
+    const DWORD first = (DWORD)base + headers->OptionalHeader.BaseOfCode;
+    const DWORD last = first + headers->OptionalHeader.SizeOfCode;
+    for (int i = 0, found = 0; i < 1024 && found < 16 && !IsBadReadPtr(stack + i, 4); i++)
+    {
+        if (stack[i] < first || stack[i] >= last)
+            continue;
+        Log("  from micro.exe+0x%lx", stack[i] - (DWORD)base);
+        found++;
+    }
+}
+
 static LONG WINAPI Crashed(EXCEPTION_POINTERS *info)
 {
     const EXCEPTION_RECORD *record = info->ExceptionRecord;
@@ -53,20 +69,36 @@ static LONG WINAPI Crashed(EXCEPTION_POINTERS *info)
     if (record->ExceptionCode == EXCEPTION_ACCESS_VIOLATION && record->NumberParameters >= 2)
         Log("  %s address 0x%08lx", record->ExceptionInformation[0] ? "writing" : "reading",
             (DWORD)record->ExceptionInformation[1]);
-    /* Every value on the stack that points into the program's code is likely a caller. */
-    BYTE *base = (BYTE *)GetModuleHandleA(NULL);
-    const auto *headers = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
-    const DWORD first = (DWORD)base + headers->OptionalHeader.BaseOfCode;
-    const DWORD last = first + headers->OptionalHeader.SizeOfCode;
-    const DWORD *stack = (const DWORD *)info->ContextRecord->Esp;
-    for (int i = 0, found = 0; i < 1024 && found < 16 && !IsBadReadPtr(stack + i, 4); i++)
-    {
-        if (stack[i] < first || stack[i] >= last)
-            continue;
-        Log("  from micro.exe+0x%lx", stack[i] - (DWORD)base);
-        found++;
-    }
+    LogCallers((const DWORD *)info->ContextRecord->Esp);
     return EXCEPTION_CONTINUE_SEARCH;
+}
+
+static HANDLE WINAPI OpenFileLogged(LPCSTR name, DWORD access, DWORD share, LPSECURITY_ATTRIBUTES security,
+                                    DWORD creation, DWORD flags, HANDLE other)
+{
+    static LONG missing;
+    HANDLE file = CreateFileA(name, access, share, security, creation, flags, other);
+    if (file == INVALID_HANDLE_VALUE)
+    {
+        const DWORD error = GetLastError();
+        if (InterlockedIncrement(&missing) <= 100)      /* a file may be tried again and again */
+            Log("Could not open %s (Windows error %lu)", name, error);
+        SetLastError(error);
+    }
+    return file;
+}
+
+static void WINAPI ExitLogged(UINT code)
+{
+    Log("The game ends itself, with code %d", (int)code);
+    LogCallers((const DWORD *)__builtin_frame_address(0));
+    ExitProcess(code);
+}
+
+void WatchProgram()
+{
+    ReplaceImport("kernel32.dll", "CreateFileA", (void *)OpenFileLogged);
+    ReplaceImport("kernel32.dll", "ExitProcess", (void *)ExitLogged);
 }
 
 void StartLog(HMODULE self)
