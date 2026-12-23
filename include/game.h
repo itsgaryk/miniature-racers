@@ -36,9 +36,9 @@ typedef struct
     u8          unk_2e7[TRACK_COUNT];   /* 0x2e7 */
     u8          unk_312[TRACK_COUNT];   /* 0x312 */
     u8          unk_33d[TRACK_COUNT];   /* 0x33d */
-    s16         unk_368;            /* 0x368 */
-    s16         unk_36a;            /* 0x36a */
-    s16         unk_36c;            /* 0x36c */
+    u16         unk_368;            /* 0x368 */
+    u16         unk_36a;            /* 0x36a */
+    u16         unk_36c;            /* 0x36c */
     u16         wins;               /* 0x36e shown as "WINS %d" */
     u16         points;             /* 0x370 shown as "PTS %d" */
     u8          unk_372[3];         /* 0x372 */
@@ -66,6 +66,14 @@ typedef struct
     s32         time;               /* 0x0 */
     char        name[12];           /* 0x4 */
 } record_t;                         /* 0x10 */
+
+/* The memory-card file of one character. The key and seed make up its name. */
+typedef struct
+{
+    u8          port;               /* 0x0 */
+    u8          key[3];             /* 0x1 */
+    u8          seed;               /* 0x4 */
+} saveId_t;                         /* 0x5 */
 
 typedef struct
 {
@@ -113,7 +121,7 @@ typedef struct
     u8          unk_b9[8];          /* 0x0b9 */
     u8          unk_c1[11];         /* 0x0c1 */
     character_t characters[8];      /* 0x0cc */
-    u8          unk_294c[0x28];     /* 0x294c */
+    saveId_t    saveIds[8];         /* 0x294c by character */
     u8          unk_2974;           /* 0x2974 */
     u8          unk_2975;           /* 0x2975 */
     u8          unk_2976;           /* 0x2976 */
