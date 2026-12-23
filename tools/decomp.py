@@ -38,6 +38,13 @@ MARKER = re.compile(r"^// (FUNCTION|STUB|GLOBAL): 0x([0-9a-f]{8})\s*$")
 TRAILING = re.compile(r"//.*?\b0x([0-9a-f]{8})\b")
 
 
+# Imports that the original takes by ordinal, with the names the source uses.
+ORDINAL_NAMES = {f"smackw32.dll#{ordinal}": name for ordinal, name in (
+    (14, "SmackOpen"), (18, "SmackClose"), (19, "SmackDoFrame"), (21, "SmackNextFrame"),
+    (23, "SmackToBuffer"), (27, "SmackGoto"), (31, "SmackSoundCheck"), (32, "SmackWait"),
+    (38, "SmackSoundUseDirectSound"))}
+
+
 class Error(Exception):
     pass
 
@@ -80,6 +87,7 @@ class Image:
                 if not value:
                     break
                 name = f"{self._string(dll)}#{value & 0xFFFF}" if value >> 31 else self._string(value + 2)
+                name = ORDINAL_NAMES.get(name.lower(), name)
                 slots[self.base + table + i * 4] = name
             entry += 20
 

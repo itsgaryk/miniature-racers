@@ -621,18 +621,19 @@ int sub_45cd10(void)
         return 0;
     if (g_475470 && g_475468->NewPalette)
     {
-        u8 *rgb;
         PALETTEENTRY *entry;
+        u8 *rgb;
         int i;
 
         g_47563c++;
         rgb = g_475468->Palette;
         entry = (PALETTEENTRY *)g_5940e8;
-        for (i = 0; i < 0xff; i++, rgb += 3)
+        for (i = 0; i < 0xff; i++)
         {
             entry[i].peRed = rgb[2];
             entry[i].peGreen = rgb[1];
             entry[i].peBlue = rgb[0];
+            rgb += 3;
         }
         paletteChanged = 1;
     }
