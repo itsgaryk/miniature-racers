@@ -3,7 +3,16 @@
 #ifndef COMM_H
 #define COMM_H
 
+#include "race.h"
 #include "types.h"
+
+/* the view as it is received from the network host */
+typedef struct
+{
+    viewpoint_t view;                   /* 0x00 */
+    s16         offsetX;                /* 0x14 */
+    s16         offsetY;                /* 0x16 */
+} netView_t;                            /* 0x18 */
 
 extern s16 g_46e65c;                            /* mask of dropped players */
 extern s32 g_46e660;                            /* size of the host's sync message */
@@ -12,8 +21,10 @@ extern s32 g_591e38;                            /* time waited */
 extern s32 g_591e3c;                            /* bit 0 TCP/IP works, bit 1 IPX works */
 extern s16 g_592620;                            /* message sequence number */
 extern s32 g_592624;                            /* number of entries in g_591e40 */
+extern netView_t g_592638;
 extern s32 g_592a34;                            /* non-zero while waiting */
 extern s16 g_592ae0;
+extern s32 g_592b08;
 extern s32 g_592df4;                            /* time out in ms */
 extern s32 g_592df8;                            /* local player index, -1 if none */
 extern s32 g_592dfc;                            /* when the current wait began, 0 if none */

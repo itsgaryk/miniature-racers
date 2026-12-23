@@ -5,6 +5,9 @@
 
 #include "race.h"
 
+void sub_4574d0(camera_t *camera);
+void sub_4575b0(camera_t *camera);
+void sub_457b00(camera_t *camera);
 void sub_457be0(camera_t *camera, s32 x, s32 y, s32 z);
 
 #endif

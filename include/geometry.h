@@ -36,6 +36,8 @@ typedef struct
     s16         y;                  /* 0x2 */
 } screenPoint_t;                    /* 0x4 */
 
+void sub_448ad0(void);
+void sub_448b30(void);
 int sub_448c30(void);
 void sub_448da0(SVECTOR *v, u8 r, u8 g, u8 b);
 void sub_448f80(s32 x, s32 y);                              /* projection centre */

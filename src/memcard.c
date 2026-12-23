@@ -73,7 +73,7 @@ void sub_42fbb0(s32 party, s32 player)
     sub_4323f0(&g_517f98, &g_51763c, -44, 100, 140, 16);
     sub_4323f0(&g_517f18, &g_51763c, 108, 72, 80, 32);
     sub_4323f0(&g_518058, &g_51763c, 108, 100, 80, 16);
-    for (i = 0; i < CARD_FILES; i++)
+    for (i = 0; i < SAVE_MAX_FILES; i++)
     {
         sub_4323f0(&g_memcard_517910[i], &g_51763c, i % (s8)2 * 105 - 96, i / (s8)2 * 17 - 44, 104, 16);
         g_memcard_517910[i].text.alignX = 0;
@@ -87,7 +87,7 @@ void sub_42fbb0(s32 party, s32 player)
         sub_4323f0(&g_517cf4[i], &g_51763c, 108, i * 17 - 44, 80, 16);
     for (i = 0; i < CARD_PORTS; i++)
     {
-        g_5180a0[i].freeSlots = CARD_FILES;
+        g_5180a0[i].freeSlots = SAVE_MAX_FILES;
         g_5180a0[i].count = 0;
         g_5180a0[i].cardType = 3;
     }
@@ -344,7 +344,7 @@ void sub_430520(u16 port)
 {
     s8 i;
 
-    g_5180a0[port].freeSlots = CARD_FILES;
+    g_5180a0[port].freeSlots = SAVE_MAX_FILES;
     g_5180a0[port].count = 0;
     for (i = 0; i < g_5189c8.count; i++)
     {
@@ -965,7 +965,7 @@ void sub_431970(s16 dx)
         else
             g_47bda0 = 0;
     }
-    for (i = 0; i < CARD_FILES; i++)
+    for (i = 0; i < SAVE_MAX_FILES; i++)
     {
         if (g_5180a0[0].count > i)
         {

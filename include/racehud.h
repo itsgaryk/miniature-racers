@@ -49,6 +49,11 @@ extern int g_473560[8];             /* base of each clock digit, most significan
 extern icon_t g_4d0a00[ICON_COUNT];
 extern icon_t *g_543970[60];          /* glyph icons */
 
+void sub_420000(void);
+void sub_420c50(void);
+void sub_420c90(void);
+void sub_420db0(void);
+void sub_420e50(void);
 void sub_4269c0(s32 colour_a, s32 colour_b, icon_t *icon, s16 unk);
 void sub_426a60(s32 pip, s16 side, s32 down);
 

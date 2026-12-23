@@ -26,7 +26,7 @@ typedef struct
 
 typedef struct
 {
-    cardEntry_t entries[CARD_FILES];    /* 0x00 */
+    cardEntry_t entries[SAVE_MAX_FILES];    /* 0x00 */
     u8          freeSlots;              /* 0xe1 */
     u8          count;                  /* 0xe2 */
     u8          unk_e3;                 /* 0xe3 */
@@ -74,7 +74,7 @@ extern spriteDef_t g_470288;
 extern s32 g_47bda0;                            // the card is full
 extern textBox_t g_memcard_5178a4;              // 0x005178a4
 extern textBox_t g_memcard_5178c8;              // 0x005178c8
-extern panel_t g_memcard_517910[CARD_FILES];    // 0x00517910
+extern panel_t g_memcard_517910[SAVE_MAX_FILES];    // 0x00517910
 extern image_t *g_memcard_517748;               // 0x00517748 10 on characters, 18 on cars
 extern textBox_t g_517cd0;
 extern panel_t g_517cf4[CHARACTER_COUNT];
@@ -84,7 +84,7 @@ extern panel_t g_517f98;
 extern panel_t g_518058;
 extern cardPort_t g_5180a0[CARD_PORTS];
 extern saveHeader_t g_5187c8;
-extern cardDirectory_t g_5189c8;
+extern saveList_t g_5189c8;
 extern cardScreen_t g_518b14;
 extern char g_518b23[60];
 extern char g_518b5f[60];
