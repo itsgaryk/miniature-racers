@@ -65,16 +65,6 @@ typedef struct
     u8          unk_11e[2];         /* 0x11e */
 } overlay_t;                        /* 0x120 */
 
-/* what sub_454360 uses of a camera */
-typedef struct
-{
-    u8          unk_0[0x1c];        /* 0x00 */
-    s32         z;                  /* 0x1c */
-    u8          unk_20[0x34];       /* 0x20 */
-    s32         unk_54;             /* 0x54 */
-    s32         started;            /* 0x58 */
-} overlayView_t;
-
 extern SVECTOR g_4cd300;
 extern VECTOR g_4cd308;
 extern VECTOR g_4cd318;
@@ -88,14 +78,14 @@ extern overlay_t g_543ae0[MAX_CARS];
 void sub_408e80(sprite_t *sprite, s32 width, s32 height);
 void sub_411d40(groundHit_t *ground, s32 column, s32 row);
 void sub_456320(sheet_t *sheet, s32 z);
-void sub_4577a0(overlayView_t *view, u16 value);
-void sub_457be0(overlayView_t *view, s32 x, s32 y, s32 z);
-void sub_457f40(overlayView_t *view);
+void sub_4577a0(camera_t *view, u16 value);
+void sub_457be0(camera_t *view, s32 x, s32 y, s32 z);
+void sub_457f40(camera_t *view);
 
 /* this unit */
 void sub_453ef0(MATRIX *camera);
 void sub_454090(overlayState_t *states);
-void sub_454360(overlayView_t *view);
+void sub_454360(camera_t *view);
 void sub_454400(overlay_t *overlay, MATRIX *camera);
 s32 sub_454540(overlay_t *overlay);
 void sub_4545e0(overlay_t *overlay);

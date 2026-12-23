@@ -459,6 +459,179 @@ void sub_40da20(car_t *car)
     sub_42d020(car);
 }
 
+/* aim the chase camera so that all the cars still racing stay on screen */
+/* NOT MATCHING: same frame and blocks; compare operand order, two register choices in the
+ * second car loop and the closing clamp (1164 bytes against 1155) */
+// STUB: 0x0040da40
+void sub_40da40(camera_t *camera)
+{
+    SVECTOR shift = {0, 0, 0};
+    int tries = 0;
+    vec3_t offset = {0, 0, 0};
+    viewpoint_t view;
+    SVECTOR v;
+    SVECTOR p;
+    car_t *car;
+    int i;
+    int minX, minY, maxX, maxY;
+    int nearest, low, high;
+    int sum;
+    s16 count;
+    int depth;
+    int average;
+    int x, y;
+    int step;
+    int dx, dy;
+    s32 z;
+
+    sub_4576c0(camera, &view);
+    v.vx = 0;
+    v.vy = 0;
+    v.vz = -view.angle.vz;
+    sub_4495b0(&v, &g_47b6f0);
+    sub_4495b0(&view.angle, &g_47b778);
+    sub_4494f0(&g_47b778, &view.pos);
+    if (g_50d2a4 == -1 && camera->unk_54 == 0)
+    {
+        sub_448f80(g_4734e0 * 2, g_4734e4 * 2);
+        sub_448f90(g_4734e8 * 2);
+        do
+        {
+            v.vx = offset.vx + g_47b778.t[0];
+            v.vy = offset.vy + g_47b778.t[1];
+            v.vz = g_47b778.t[2];
+            SetTransMatrix(&g_4734f8);
+            SetRotMatrix(&g_47b778);
+            sub_4491c0(&v, &g_5445a0, (VECTOR *)g_47b688.t);
+            SetTransMatrix(&g_47b688);
+            minX = 1000000;
+            minY = 1000000;
+            maxX = -1000000;
+            maxY = -1000000;
+            nearest = 1000000;
+            low = 1000000;
+            high = -1000000;
+            sum = 0;
+            count = 0;
+            for (i = 0; i < g_50d31c; i++)
+            {
+                car = &g_cars[i];
+                if (car->unk_150 == 0 && car->world.vz < nearest)
+                {
+                    nearest = car->world.vz;
+                }
+            }
+            for (i = 0; i < g_50d31c; i++)
+            {
+                car = &g_cars[i];
+                if (car->unk_150 == 0)
+                {
+                    p.vx = car->world.vx;
+                    p.vy = car->world.vy;
+                    p.vz = nearest;
+                    depth = sub_449250(&p, &g_5445a0, (screenXY_t *)&car->world.pad, &z);
+                    if (((screenXY_t *)&car->world.pad)->x < minX)
+                    {
+                        minX = ((screenXY_t *)&car->world.pad)->x;
+                    }
+                    if (((screenXY_t *)&car->world.pad)->y < minY)
+                    {
+                        minY = ((screenXY_t *)&car->world.pad)->y;
+                    }
+                    if (((screenXY_t *)&car->world.pad)->x > maxX)
+                    {
+                        maxX = ((screenXY_t *)&car->world.pad)->x;
+                    }
+                    if (((screenXY_t *)&car->world.pad)->y > maxY)
+                    {
+                        maxY = ((screenXY_t *)&car->world.pad)->y;
+                    }
+                    if (car->onGround && car->world.vz < low)
+                    {
+                        low = car->world.vz;
+                    }
+                    if (car->onGround && car->world.vz > high)
+                    {
+                        high = car->world.vz;
+                    }
+                    count++;
+                    sum += depth;
+                }
+            }
+            if (count == 0)
+            {
+                return;
+            }
+            average = sum * 2 / count;
+            x = (maxX + minX) / 2 - g_4734e0 * 2;
+            y = (maxY + minY) / 2 - g_4734e4 * 2;
+            shift.vy -= y * average / g_4734e8;
+            shift.vx -= x * average / g_4734e8;
+            SetTransMatrix(&g_4734f8);
+            SetRotMatrix(&g_47b6f0);
+            sub_4491c0(&shift, &g_5445a0, (VECTOR *)&offset);
+            tries++;
+        } while ((abs(x) > 2 || abs(y) > 2) && tries < 8);
+        if (g_4734cc != 0)
+        {
+            sub_448f80(320, 240);
+        }
+        else
+        {
+            sub_448f80((s16)(g_50d3a0 / 2), (s16)(g_50d3a2 / 2));
+        }
+        sub_448f90(g_4734e8);
+        if (tries < 8)
+        {
+            g_46ce68 = 0;
+        }
+        else
+        {
+            g_46ce68++;
+        }
+        if (!(minY >= 60 && maxY <= g_4734d8 * 2 - 60 && minX >= 60 && maxX <= g_4734d8 * 2 - 60
+                && high - low <= g_50d57c))
+        {
+            if ((tries < 8 || g_46ce68 > 2) && g_50d2a8 == 1)
+            {
+                sub_425690();
+            }
+        }
+    }
+    else
+    {
+        offset.vx = 0;
+        offset.vy = 0;
+    }
+    dx = g_50d3a8 - offset.vx;
+    dy = g_50d3aa - offset.vy;
+    step = g_50d2a4 == -1 ? 5 : 15;
+    if (abs(dx) < step)
+    {
+        g_50d3a8 = offset.vx;
+    }
+    else if (dx < 0)
+    {
+        g_50d3a8 += step;
+    }
+    else
+    {
+        g_50d3a8 -= step;
+    }
+    if (abs(dy) < step)
+    {
+        g_50d3aa = offset.vy;
+    }
+    else if (dy < 0)
+    {
+        g_50d3aa += step;
+    }
+    else
+    {
+        g_50d3aa -= step;
+    }
+}
+
 /* car height on screen, with a bounce while landing */
 // FUNCTION: 0x0040ded0
 int sub_40ded0(car_t *car)

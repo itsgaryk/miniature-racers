@@ -18,6 +18,26 @@ typedef struct vec3_t
     s32 vx, vy, vz;
 } vec3_t;
 
+/* a race camera */
+typedef struct camera_t
+{
+    SVECTOR angle;          /* 0x00 */
+    s32 x, y, z;            /* 0x08 */
+    s32 targetX;            /* 0x14 */
+    s32 targetY;            /* 0x18 */
+    s32 targetZ;            /* 0x1c */
+    u8 pad_20[0x54 - 0x20];
+    s32 unk_54;             /* 0x54 */
+    s32 started;            /* 0x58 */
+} camera_t;
+
+/* where sub_4576c0 says a camera is */
+typedef struct viewpoint_t
+{
+    SVECTOR angle;
+    vec3_t pos;
+} viewpoint_t;
+
 typedef struct screenXY_t
 {
     s16 x, y;
@@ -118,14 +138,14 @@ extern s32 g_4734d8;
 extern s32 g_4734e0;
 extern s32 g_4734e4;
 extern s32 g_4734e8;
+extern s32 g_4734cc;
 extern handling_t g_4741a8[];
 extern handling_t g_474270[];
 extern u8 g_474580[];
 extern upgrade_t g_4745d8[];
-extern vec3_t g_47b69c;
-extern s32 g_47b78c;
-extern s32 g_47b790;
-extern s32 g_47b794;
+extern MATRIX g_47b688;
+extern MATRIX g_47b6f0;
+extern MATRIX g_47b778;          /* the camera's view */
 extern pickupSpawn_t g_4cd990[];
 extern trail_t g_4cdcb0[];
 extern char g_4d3700[];
@@ -138,6 +158,8 @@ extern s32 g_50d2f8;
 extern s32 g_50d31c;
 extern s32 g_50d328;
 extern s32 g_50d370;
+extern s16 g_50d3a0;          /* screen width */
+extern s16 g_50d3a2;          /* screen height */
 extern s16 g_50d3a8;          /* camera offset, x */
 extern s16 g_50d3aa;          /* camera offset, y */
 extern s32 g_50d3dc;
@@ -192,8 +214,11 @@ void sub_42f6b0(void);
 void sub_43a3f0(s32 message);
 void sub_4456c0(car_t *car, SVECTOR *at, s32 a, s32 b);
 s32 sub_448f40(s32 value);
-void sub_448f80(s32 a);
+void sub_448f80(s32 x, s32 y);
 void sub_448f90(s32 a);
+void sub_4494f0(MATRIX *m, vec3_t *v);                  /* set the translation */
+void sub_4495b0(SVECTOR *angle, MATRIX *m);             /* rotation matrix */
+void sub_4576c0(camera_t *camera, viewpoint_t *out);
 s32 sub_449250(SVECTOR *in, MATRIX *m, screenXY_t *out, s32 *z);
 void sub_449cd0(trail_t *a, MATRIX *b, trail_t *out);
 pickupObj_t *sub_44da00(vec3_t *pos, s32 type, s32 a, s32 index);
@@ -215,7 +240,7 @@ void sub_40d800(car_t *car, s32 depth, SVECTOR *pos);
 void sub_40d9e0(car_t *car);
 void sub_40da10(car_t *car);
 void sub_40da20(car_t *car);
-void sub_40da40(MATRIX *camera);
+void sub_40da40(camera_t *camera);
 s32 sub_40ded0(car_t *car);
 s32 sub_40dfe0(s32 x, s32 y, s32 z);
 s32 sub_40e000(car_t *car);

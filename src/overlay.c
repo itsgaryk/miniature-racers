@@ -144,7 +144,7 @@ void sub_454090(overlayState_t *states)
 
 /* point a camera at the car it follows */
 // FUNCTION: 0x00454360
-void sub_454360(overlayView_t *view)
+void sub_454360(camera_t *view)
 {
     int x;
     int y;
@@ -161,7 +161,7 @@ void sub_454360(overlayView_t *view)
         y = g_543ae0[g_50d2a4].state.position.y;
         if (view->started != 0)
         {
-            z = (g_543ae0[g_50d2a4].state.position.z - view->z) / 10 + view->z;
+            z = (g_543ae0[g_50d2a4].state.position.z - view->targetZ) / 10 + view->targetZ;
         }
         else
         {
