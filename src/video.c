@@ -411,6 +411,7 @@ int sub_45c8b0(void)
     case 0:
         return sub_404d20(g_473f90[race]);
     case 4:
+        return sub_404d20(g_473fd8[race]);
     case 6:
         return sub_404d20(g_473fd8[race]);
     default:
