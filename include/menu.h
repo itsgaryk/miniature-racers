@@ -4,36 +4,7 @@
 #define MENU_H
 
 #include "draw2d.h"
-
-typedef struct
-{
-    s32         unk_0;              /* 0x00 */
-    u8          *widths;            /* 0x04 of each character, from ' ' */
-    s32         unk_8;              /* 0x08 */
-    s32         unk_c;              /* 0x0c */
-    image_t     *glyphs;            /* 0x10 from ' ' */
-} font_t;                           /* 0x14 */
-
-typedef struct
-{
-    s16         x;                  /* 0x00 */
-    s16         y;                  /* 0x02 */
-    s16         width;              /* 0x04 */
-    s16         height;             /* 0x06 */
-    s8          alignX;             /* 0x08 0 left, 1 centre, 2 right */
-    s8          alignY;             /* 0x09 */
-    u8          color[3];           /* 0x0a */
-    u8          unk_d;              /* 0x0d */
-    s16         drawX;              /* 0x0e */
-    s16         drawY;              /* 0x10 */
-    s16         offsetX;            /* 0x12 */
-    s16         offsetY;            /* 0x14 */
-    s16         unk_16;             /* 0x16 */
-    s32         unk_18;             /* 0x18 */
-    s16         scale;              /* 0x1c 4096 = 1.0 */
-    s16         unk_1e;             /* 0x1e */
-    font_t      *font;              /* 0x20 */
-} textBox_t;                        /* 0x24 */
+#include "text.h"
 
 /* A framed box with text in it */
 typedef struct
