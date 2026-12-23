@@ -4,6 +4,7 @@
 
 #include "music.h"
 #include "racecamera.h"
+#include "racesetup.h"
 
 // FUNCTION: 0x0045e3b0
 void sub_45e3b0(int script)

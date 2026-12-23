@@ -1,9 +1,35 @@
-/* Track pickups, chase camera and car handling values (0x40cff0-0x40e85e). */
+/* Track pickups, chase camera and car handling values (0x40cf90-0x40e85e). */
+#include <stdlib.h>
+
+#include "netgame.h"
 #include "hud.h"
 #include "racecamera.h"
 #include "menumodel.h"
-#include "netgame.h"
+#include "racesetup.h"
 #include "carupdate.h"
+
+/* forget where the pickups of the last track were */
+// FUNCTION: 0x0040cf90
+void sub_40cf90(void)
+{
+    g_race.unk_994 = 0;
+}
+
+/* note a place where a pickup appears; the pickups are made later, by sub_40cff0 */
+// FUNCTION: 0x0040cfa0
+void sub_40cfa0(u16 type, SVECTOR *position, sheet_t *sheet)
+{
+    pickupSpawn_t *spawn;
+
+    spawn = &g_4cd990[g_race.unk_994];
+    g_race.unk_994++;
+    spawn->type = type;
+    spawn->unk_2 = 1;
+    spawn->unk_c = sheet;
+    spawn->position.vx = position->vx;
+    spawn->position.vy = position->vy;
+    spawn->position.vz = position->vz;
+}
 
 /* reset the pickup lists and spawn the pickups of the track */
 // FUNCTION: 0x0040cff0
@@ -135,8 +161,7 @@ void sub_40d260(void)
 }
 
 /* apply a collected pickup to a car that holds none */
-/* NOT MATCHING: the original builds the message word in cl and ch; ours masks and shifts */
-// STUB: 0x0040d280
+// FUNCTION: 0x0040d280
 void sub_40d280(car_t *car, pickup_t *pickup)
 {
     int holding;
@@ -159,7 +184,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     case 1: sub_42d4e0(car); break;
     case 2: sub_42dcd0(car); break;
     case 3: sub_42ea00(car); break;
-    case 5: sub_42e1e0(car); car->weaponState.timed.unk_8 = 1; break;
+    case 5: sub_42e1e0(car); car->weaponState.shield.unk_8 = 1; break;
     case 6: sub_42e370(car); break;
     case 7: sub_42e5b0(car); break;
     case 8: sub_42ea00(car); break;
@@ -170,7 +195,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     case 13: sub_42ddf0(); sub_4270c0(); break;
     case 14: sub_42e630(); sub_4270c0(); break;
     case 15: sub_42f6b0(); sub_4270c0(); break;
-    default: sub_462a20(1); break;     /* CRT _exit */
+    default: exit(1); break;
     }
     if (pickup->obj)
     {
@@ -189,7 +214,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     sub_41d070(30, car->index, 0, 0x80, &car->world);
     if (g_game->mode == 4 && g_netActive != 0)
     {
-        g_58fcd4->car = pickup->obj->u.pickup.unk_6a | (car->index << 8);
+        g_58fcd4->car = (pickup->obj->u.pickup.unk_6a & 0xff) | (car->index << 8);
         sub_43a3f0(12);
     }
 }
@@ -466,7 +491,7 @@ void sub_40da20(car_t *car)
 }
 
 /* aim the chase camera so that all the cars still racing stay on screen */
-/* NOT MATCHING: registers of x and y and of the closing clamp, two compare operand orders */
+/* NOT MATCHING: two compares with their operands swapped, and where minY is set (14 bytes) */
 // STUB: 0x0040da40
 void sub_40da40(camera_t *camera)
 {
@@ -491,8 +516,8 @@ void sub_40da40(camera_t *camera)
 
     shift.vx = 0;
     shift.vy = 0;
-    shift.vz = 0;
     tries = 0;
+    shift.vz = 0;
     offset.vx = 0;
     offset.vy = 0;
     offset.vz = 0;
@@ -615,9 +640,16 @@ void sub_40da40(camera_t *camera)
         offset.vx = 0;
         offset.vy = 0;
     }
+    if (g_race.unk_e0 == -1)
+    {
+        step = 5;
+    }
+    else
+    {
+        step = 15;
+    }
     dx = g_race.unk_1e4 - offset.vx;
     dy = g_race.unk_1e6 - offset.vy;
-    step = g_race.unk_e0 == -1 ? 5 : 15;
     if (abs(dx) < step)
     {
         g_race.unk_1e4 = offset.vx;
@@ -724,13 +756,11 @@ int sub_40e000(car_t *car)
 }
 
 /* load a car's handling values */
-/* NOT MATCHING: the original keeps the two tuning-table lookups apart; ours shares their
-   tail (381 bytes against 405) */
-// STUB: 0x0040e0d0
+// FUNCTION: 0x0040e0d0
 void sub_40e0d0(car_t *car)
 {
     carStats_t *t;
-    int kind;
+    handling_t *h;
 
     if (g_game->gameType != 11 && g_game->gameType != 7)
     {
@@ -745,13 +775,13 @@ void sub_40e0d0(car_t *car)
     }
     if (g_race.unk_e8 != 0 && car->index == 1)
     {
-        kind = g_cars[0].model;
-        t = &g_game->characters[g_cars[0].character].carStats[kind];
+        t = &g_game->characters[g_cars[0].character].carStats[g_cars[0].model];
+        h = &g_474270[g_cars[0].model];
     }
     else
     {
-        kind = car->model;
-        t = &g_game->characters[car->character].carStats[kind];
+        t = &g_game->characters[car->character].carStats[car->model];
+        h = &g_474270[car->model];
     }
     car->acceleration = t->unk_1;
     car->topSpeed = t->unk_2 * 100;
@@ -761,11 +791,11 @@ void sub_40e0d0(car_t *car)
     car->braking = t->unk_6 << 2;
     car->slipSlowdown = t->unk_7;
     car->unk_218 = t->unk_8 * 30;
-    car->minSpeed = g_474270[kind].unk_08 * g_race.unk_368 / 4096;
+    car->minSpeed = h->unk_08 * g_race.unk_368 / 4096;
     car->unk_230 = car->slipSlowdown;
+    car->unk_22c = car->unk_1fe;
     car->unk_234 = car->topSpeed;
     car->unk_238 = car->acceleration;
-    car->unk_22c = car->unk_1fe;
 }
 
 /* rubber-banding: nudge one trailing or leading computer car per frame */
@@ -926,11 +956,10 @@ void sub_40e610(car_t *car, int scale)
 }
 
 /* use the bought upgrade's values instead of the class defaults */
-/* NOT MATCHING: esi and edi are swapped between scale and the upgrade pointer */
-// STUB: 0x0040e760
+// FUNCTION: 0x0040e760
 int sub_40e760(car_t *car, int scale)
 {
-    int i;
+    int i;                      /* the track, then the upgrade that belongs to it */
     upgrade_t *u;
 
     i = g_race.track;
@@ -938,7 +967,8 @@ int sub_40e760(car_t *car, int scale)
     {
         i = g_race.unk_250;
     }
-    u = &g_4745d8[g_474580[i]];
+    i = g_474580[i];
+    u = &g_4745d8[i];
     if (u->unk_00 == 0)
     {
         return 0;

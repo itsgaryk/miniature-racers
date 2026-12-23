@@ -21,8 +21,34 @@
 #define TASK_CALL           8
 #define TASK_FINISH         9
 #define TASK_10             10
+#define TASK_SPIN           11
 #define TASK_BLINK_TILE     12
+#define TASK_13             13
+#define TASK_DROP           14
+#define TASK_PUSH_DOWN      15
+#define TASK_16             16
+#define TASK_FADE           17
+#define TASK_18             18
+#define TASK_MAGNET         20
+#define TASK_21             21
+#define TASK_SOUND          22      /* two run functions share it */
+#define TASK_WIND           23
 #define TASK_BANNER_24      24
+#define TASK_FLASH          26
+#define TASK_27             27
+#define TASK_MESSAGE        28      /* two run functions share it */
+
+/* A pair of looped samples; the second one wanders in pitch and volume */
+typedef struct
+{
+    s16         steadyHandle;       /* 0x0 */
+    s16         handle;             /* 0x2 */
+    s16         pitch;              /* 0x4 */
+    s16         pitchStep;          /* 0x6 */
+    s16         volume;             /* 0x8 */
+    s16         volumeStep;         /* 0xa */
+    s16         volumeMax;          /* 0xc */
+} wind_t;                           /* 0xe */
 
 /* The members after next belong to the task and differ with run. Their names are guesses. */
 typedef struct task_s
@@ -33,7 +59,7 @@ typedef struct task_s
     struct task_s *next;            /* 0x08 */
     union
     {
-        struct                      /* TASK_START, TASK_4 */
+        struct                      /* TASK_START, TASK_4, TASK_MESSAGE */
         {
             s16     timer;          /* 0x0c */
         } count;
@@ -91,13 +117,63 @@ typedef struct task_s
             car_t   *car;           /* 0x10 the car that won the point */
             s32     unk_14;         /* 0x14 */
         } point;
-        struct                      /* sub_426e60; not seen being started yet */
+        struct                      /* TASK_SPIN, TASK_FLASH */
         {
             s16     timer;          /* 0x0c */
             s16     frame;          /* 0x0e */
             car_t   *car;           /* 0x10 */
             sprite_t *sprite;       /* 0x14 */
         } spin;
+        struct                      /* TASK_DROP, TASK_PUSH_DOWN */
+        {
+            VECTOR  pos;            /* 0x0c */
+            s16     timer;          /* 0x18 */
+            s16     car;            /* 0x1a the next one */
+        } drop;
+        struct                      /* TASK_16 */
+        {
+            s32     time;           /* 0x0c */
+        } clock;
+        struct                      /* TASK_FADE */
+        {
+            s32     frame;          /* 0x0c */
+            s32     step;           /* 0x10 */
+            s32     level;          /* 0x14 0 to 255 */
+            s32     frames;         /* 0x18 */
+        } fade;
+        struct                      /* TASK_18 */
+        {
+            car_t   *car;           /* 0x0c */
+        } speedUp;
+        struct                      /* TASK_MAGNET*/
+        {
+            s16     life;           /* 0x0c */
+            s16     frame;          /* 0x0e */
+            s16     slot;           /* 0x10 index into g_516850 */
+            s16     unk_12;         /* 0x12 */
+            sprite_t *sprites[2];   /* 0x14 */
+            s16     handle;         /* 0x1c of its sound */
+        } magnet;
+        struct                      /* TASK_21 */
+        {
+            s16     value;          /* 0x0c */
+            s16     unk_e;          /* 0x0e */
+            car_t   *car;           /* 0x10 */
+        } sink;
+        struct                      /* TASK_SOUND */
+        {
+            s16     volume;         /* 0x0c */
+            s16     handle;         /* 0x0e -1 until it plays */
+            s16     sample;         /* 0x10 */
+            s16     pitch;          /* 0x12 */
+            VECTOR  pos;            /* 0x14 */
+        } sound;
+        wind_t      wind;           /* 0x0c TASK_WIND */
+        struct                      /* sub_427ae0 */
+        {
+            u8      frame;          /* 0x0c */
+            s32     unk_10;         /* 0x10 */
+        } animate;
     } u;
 } task_t;                           /* 0x3c */
 

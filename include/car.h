@@ -83,9 +83,7 @@ typedef union
     struct effect_s *parts[EFFECT_PARTS];
 } carEffect_t;                      /* 0x50 */
 
-struct icon_s;
-
-/* The members of carWeapon_t. The names come from what the code does with them. */
+/* WEAPON_1: a mallet that swings round */
 typedef struct
 {
     s16         swings;             /* 0x00 left */
@@ -97,48 +95,63 @@ typedef struct
     s16         headX;              /* 0x10 */
     s16         headY;              /* 0x12 */
     s16         headZ;              /* 0x14 */
-} hammer_t;                         /* 0x18 weapon 1 */
+} mallet_t;                         /* 0x18 */
 
+/* WEAPON_PULSE */
 typedef struct
 {
     s16         unk_0;              /* 0x00 */
-    s16         limit;              /* 0x02 size at rest */
+    s16         power;              /* 0x02 size at rest */
     sprite_t    *sprite;            /* 0x04 */
     s16         size;               /* 0x08 */
-    s16         maxSize;            /* 0x0a */
-    s16         growth;             /* 0x0c */
+    s16         radius;             /* 0x0a largest size */
+    s16         delay;              /* 0x0c growth, or frames until it can go off */
     s16         unk_e;              /* 0x0e */
-    s32         isNew;              /* 0x10 until it has reached its limit */
+    s32         isNew;              /* 0x10 until it has grown to its power */
     s16         frame;              /* 0x14 */
     s16         shade;              /* 0x16 */
-} bubble_t;                         /* 0x18 weapon 2 */
+} pulse_t;                          /* 0x18 */
 
-typedef struct
-{
-    s16         timeLeft;           /* 0x00 frames, or shots */
-    s16         voice;              /* 0x02 */
-    sprite_t    *sprite;            /* 0x04 */
-    s32         unk_8;              /* 0x08 */
-} timedWeapon_t;                    /* the others */
-
-typedef struct
-{
-    s16         shots;              /* 0x00 left */
-    s16         unk_2;              /* 0x02 */
-    s16         reach;              /* 0x04 0 to 600 */
-    s16         speed;              /* 0x06 */
-    s16         endX;               /* 0x08 */
-    s16         endY;               /* 0x0a */
-    s16         endZ;               /* 0x0c */
-} springWeapon_t;                   /* 0x10 weapon 7 */
-
+/* What a weapon keeps in the car. The names are guesses from the use. */
 typedef union
 {
-    hammer_t    hammer;
-    bubble_t    bubble;
-    timedWeapon_t timed;
-    springWeapon_t spring;
-} carWeapon_t;                      /* 0x18 */
+    s16         ammo;               /* 0x00 all weapons: shots or time left */
+    mallet_t    mallet;             /* WEAPON_1 */
+    pulse_t     pulse;              /* WEAPON_PULSE */
+    struct                          /* WEAPON_SHIELD */
+    {
+        s16     timer;              /* 0x00 */
+        s16     frame;              /* 0x02 */
+        sprite_t *sprite;           /* 0x04 */
+        s32     unk_8;              /* 0x08 sub_40d280 sets it */
+    } shield;
+    struct                          /* WEAPON_CLOAK */
+    {
+        s16     timer;              /* 0x00 */
+        s16     flicker;            /* 0x02 frames of flickering left */
+    } cloak;
+    struct                          /* WEAPON_HAMMER */
+    {
+        s16     ammo;               /* 0x00 */
+        s16     model;              /* 0x02 index into g_4cdcb0 */
+        s16     angle;              /* 0x04 */
+        s16     speed;              /* 0x06 */
+        SVECTOR head;               /* 0x08 position */
+    } hammer;
+    struct                          /* WEAPON_8, WEAPON_10, WEAPON_11 */
+    {
+        s16     ammo;               /* 0x00 */
+        s16     reload;             /* 0x02 */
+        s16     aiDelay;            /* 0x04 */
+    } gun;
+    struct                          /* WEAPON_TRAIL, WEAPON_12 */
+    {
+        s16     timer;              /* 0x00 */
+        s16     distance;           /* 0x02 driven since the last piece */
+    } trail;
+} weaponState_t;                    /* 0x18 */
+
+struct icon_s;
 
 typedef struct car_s
 {
@@ -295,12 +308,12 @@ typedef struct car_s
     s16         place;              /* 0x278 */
     s16         unk_27a;            /* 0x27a */
     struct icon_s *unk_27c;         /* 0x27c the player's HUD icon */
-    u16         weapon;             /* 0x280 0 for none; the members below depend on it */
+    u16         weapon;             /* 0x280 WEAPON_NONE or another of weapon.h */
     s16         unk_282;            /* 0x282 */
     s32         unk_284;            /* 0x284 */
     s32         unk_288;            /* 0x288 */
     s32         unk_28c;            /* 0x28c */
-    carWeapon_t weaponState;             /* 0x290 live member depends on weapon */
+    weaponState_t weaponState;      /* 0x290 live member depends on weapon */
 } car_t;                            /* 0x2a8 */
 
 extern car_t g_cars[MAX_CARS];                  // 0x00522b60

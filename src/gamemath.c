@@ -990,15 +990,15 @@ void sub_42ad50(void)
     sub_427ac0();
 }
 
-// STUB: 0x0042ae00
+// FUNCTION: 0x0042ae00
 void sub_42ae00(void)
 {
     object_t *object;
-    SVECTOR *vertices;
+    SVECTOR *vertex;
     s32 i;
     s32 found44 = 0;
-    s32 count = 0;
     s32 found45 = 0;
+    s32 count = 0;
 
     sub_42a2d0();
     for (object = g_race.objects; object; object = object->next)
@@ -1042,25 +1042,27 @@ void sub_42ae00(void)
     }
     g_516054[0] = g_levelData.models[44];
     g_516054[1] = g_levelData.models[45];
-    vertices = g_516054[0]->vertices;
+    vertex = g_516054[0]->vertices;
     for (i = 0; i < g_516054[0]->vertexCount; i++)
     {
-        if (vertices[i].vz < -30)
+        if (vertex->vz < -30)
         {
-            g_590dd0[count] = &vertices[i];
-            memcpy(&g_590d30[count], &vertices[i], sizeof(SVECTOR));
+            g_590dd0[count] = vertex;
+            memcpy(&g_590d30[count], vertex, sizeof(SVECTOR));
             count++;
         }
+        vertex++;
     }
-    vertices = g_516054[1]->vertices;
+    vertex = g_516054[1]->vertices;
     for (i = 0; i < g_516054[1]->vertexCount; i++)
     {
-        if (vertices[i].vz < -30)
+        if (vertex->vz < -30)
         {
-            g_590dd0[count] = &vertices[i];
-            memcpy(&g_590d30[count], &vertices[i], sizeof(SVECTOR));
+            g_590dd0[count] = vertex;
+            memcpy(&g_590d30[count], vertex, sizeof(SVECTOR));
             count++;
         }
+        vertex++;
     }
     sub_429990(5);
     sub_429990(6);

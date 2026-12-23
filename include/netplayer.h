@@ -9,14 +9,15 @@
 /* What is happening to one player's car */
 typedef struct
 {
-    s32 time;        /* 0x00 when it is due, or the frames left */
-    s32 busy;        /* 0x04 */
-    s32 done;        /* 0x08 */
-    s16 event;       /* 0x0c */
-    s16 velocity[3]; /* 0x0e given back to the car */
-    u8 unk_14[8];    /* 0x14 */
-    s32 unk_1c;      /* 0x1c g_race.unk_438 */
-} playerEvent_t;     /* 0x20 */
+    s32 time;                /* 0x00 when it is due, or the frames left */
+    s32 busy;                /* 0x04 */
+    s32 done;                /* 0x08 */
+    s16 event;               /* 0x0c */
+    s16 velocity[3];         /* 0x0e given back to the car */
+    u8 unk_14[4];            /* 0x14 */
+    struct effect_s *effect; /* 0x18 from sub_44e540 */
+    s32 unk_1c;              /* 0x1c g_race.unk_438 */
+} playerEvent_t;             /* 0x20 */
 
 extern playerEvent_t g_4f7210[MAX_CARS];
 

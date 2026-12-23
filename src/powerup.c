@@ -239,7 +239,7 @@ void sub_42cf10(car_t *car)
         break;
     }
     if (car->model == 14 && type != 0)
-        car->weaponState.hammer.length = 0;
+        car->weaponState.mallet.length = 0;
     sub_40d430(car);
     sub_4207f0(car);
     if (type >= 5 && type <= 6)
@@ -261,17 +261,17 @@ void sub_42d020(car_t *car)
     switch (car->weapon)
     {
     case 1:
-        car->weaponState.hammer.head->visible = 0;
-        car->weaponState.hammer.handle->visible = 0;
+        car->weaponState.mallet.head->visible = 0;
+        car->weaponState.mallet.handle->visible = 0;
         break;
     case 2:
-        car->weaponState.bubble.sprite->visible = 0;
+        car->weaponState.pulse.sprite->visible = 0;
         break;
     case 5:
-        car->weaponState.bubble.sprite->visible = 0;
+        car->weaponState.pulse.sprite->visible = 0;
         break;
     case 7:
-        sub_41c670(car->weaponState.hammer.length, 0);
+        sub_41c670(car->weaponState.mallet.length, 0);
         break;
     case 9:
         break;
@@ -290,22 +290,22 @@ void sub_42d0e0(car_t *car)
     switch (car->weapon)
     {
     case 1:
-        car->weaponState.hammer.head->visible = 1;
-        car->weaponState.hammer.handle->visible = 1;
+        car->weaponState.mallet.head->visible = 1;
+        car->weaponState.mallet.handle->visible = 1;
         break;
     case 2:
         car->unk_288 = 0x1e00;
-        car->weaponState.bubble.sprite->visible = 1;
+        car->weaponState.pulse.sprite->visible = 1;
         break;
     case 5:
         car->unk_288 = 0x3f80;
-        car->weaponState.bubble.sprite->visible = 1;
+        car->weaponState.pulse.sprite->visible = 1;
         break;
     case 6:
         car->unk_288 = 0x1068;
         break;
     case 7:
-        sub_41c670(car->weaponState.hammer.length, 1);
+        sub_41c670(car->weaponState.mallet.length, 1);
         break;
     case 9:
         car->unk_288 = 0x3f80;
@@ -323,34 +323,34 @@ void sub_42d1a0(car_t *car)
     switch (car->weapon)
     {
     case 1:
-        sub_420a80(car, car->weaponState.hammer.swings);
+        sub_420a80(car, car->weaponState.mallet.swings);
         break;
     case 2:
-        sub_420a80(car, (car->weaponState.bubble.limit - 70) / 10);
+        sub_420a80(car, (car->weaponState.pulse.power - 70) / 10);
         break;
     case 5:
-        sub_420a80(car, (s16)(car->weaponState.hammer.swings / 18));
+        sub_420a80(car, (s16)(car->weaponState.mallet.swings / 18));
         break;
     case 6:
-        sub_420a80(car, (s16)(car->weaponState.hammer.swings / 25));
+        sub_420a80(car, (s16)(car->weaponState.mallet.swings / 25));
         break;
     case 7:
-        sub_420a80(car, car->weaponState.hammer.swings);
+        sub_420a80(car, car->weaponState.mallet.swings);
         break;
     case 8:
-        sub_420a80(car, car->weaponState.hammer.swings);
+        sub_420a80(car, car->weaponState.mallet.swings);
         break;
     case 9:
-        sub_420a80(car, (s16)(car->weaponState.hammer.swings / 11));
+        sub_420a80(car, (s16)(car->weaponState.mallet.swings / 11));
         break;
     case 10:
-        sub_420a80(car, car->weaponState.hammer.swings);
+        sub_420a80(car, car->weaponState.mallet.swings);
         break;
     case 11:
-        sub_420a80(car, car->weaponState.hammer.swings);
+        sub_420a80(car, car->weaponState.mallet.swings);
         break;
     case 12:
-        sub_420a80(car, (s16)(car->weaponState.hammer.swings / 5));
+        sub_420a80(car, (s16)(car->weaponState.mallet.swings / 5));
         break;
     }
 }
@@ -365,17 +365,17 @@ void sub_42d2c0(car_t *car)
     }
 }
 
-/* Place the hammer's two models. */
+/* Place the mallet's two models. */
 // FUNCTION: 0x0042d2f0
 void sub_42d2f0(car_t *car)
 {
-    hammer_t *hammer = &car->weaponState.hammer;
-    sprite_t *sprite = hammer->head;
+    mallet_t *mallet = &car->weaponState.mallet;
+    sprite_t *sprite = mallet->head;
     SVECTOR angle;
     SVECTOR offset;
     VECTOR pos;
     MATRIX m;
-    s16 length = hammer->length;
+    s16 length = mallet->length;
     s32 height;
 
     angle.vx = car->rotation.vx;
@@ -394,18 +394,18 @@ void sub_42d2f0(car_t *car)
     sprite->position.vx = pos.vx;
     sprite->position.vy = pos.vy;
     sprite->position.vz = pos.vz;
-    height = 45 - (s16)(hammer->length / 9);
-    sub_408e80(sprite, hammer->length - 10, height);
+    height = 45 - (s16)(mallet->length / 9);
+    sub_408e80(sprite, mallet->length - 10, height);
     sprite->rotation.vz = car->rotation.vz + 0x400;
     sprite->rotation.vy = car->rotation.vy;
     sprite->rotation.vx = car->rotation.vx;
     sprite->unk_96 = car->sprite->unk_96;
 
-    sprite = car->weaponState.hammer.handle;
-    sub_408cd0(sprite, g_levelData.marks->unk_4 + hammer->length * (0.6 / 55) + 29.0);
-    sprite->position.vx = hammer->headX;
-    sprite->position.vy = hammer->headY;
-    sprite->position.vz = hammer->headZ;
+    sprite = car->weaponState.mallet.handle;
+    sub_408cd0(sprite, g_levelData.marks->unk_4 + mallet->length * (0.6 / 55) + 29.0);
+    sprite->position.vx = mallet->headX;
+    sprite->position.vy = mallet->headY;
+    sprite->position.vz = mallet->headZ;
     sprite->rotation.vz = car->rotation.vz - 0x400;
     sprite->rotation.vy = car->rotation.vy;
     sprite->rotation.vx = car->rotation.vx;
@@ -416,29 +416,29 @@ void sub_42d2f0(car_t *car)
 void sub_42d4b0(car_t *car)
 {
     car->weapon = 0;
-    sub_408f00(car->weaponState.hammer.head);
-    sub_408f00(car->weaponState.hammer.handle);
+    sub_408f00(car->weaponState.mallet.head);
+    sub_408f00(car->weaponState.mallet.handle);
 }
 
-/* Give the car a hammer. */
+/* Give the car a mallet. */
 // FUNCTION: 0x0042d4e0
 void sub_42d4e0(car_t *car)
 {
     VECTOR pos = {0, 0, 0};
-    hammer_t *hammer = &car->weaponState.hammer;
+    mallet_t *mallet = &car->weaponState.mallet;
     s16 id;
 
     sub_42d000(car);
     car->unk_28c = 1;
     car->weapon = 1;
-    hammer->length = 50;
-    hammer->speed = 0;
-    hammer->victim = -1;
-    hammer->swings = 5;
+    mallet->length = 50;
+    mallet->speed = 0;
+    mallet->victim = -1;
+    mallet->swings = 5;
     id = g_levelData.marks->unk_4 + 28;
-    hammer->head = sub_408630(id, &pos, &g_470010, 20, 20, &g_470018, 0, 1, 0);
+    mallet->head = sub_408630(id, &pos, &g_470010, 20, 20, &g_470018, 0, 1, 0);
     id = g_levelData.marks->unk_4 + 29;
-    hammer->handle = sub_408630(id, &pos, &g_470010, 60, 60, &g_47001c, 0, 1, 0);
+    mallet->handle = sub_408630(id, &pos, &g_470010, 60, 60, &g_47001c, 0, 1, 0);
     sub_4207f0(car);
 }
 
@@ -462,22 +462,22 @@ void sub_42d590(void)
 // FUNCTION: 0x0042d600
 void sub_42d600(car_t *car)
 {
-    hammer_t *hammer = &car->weaponState.hammer;
+    mallet_t *mallet = &car->weaponState.mallet;
 
-    hammer->length = 50;
-    hammer->speed = 0;
-    hammer->victim = -1;
+    mallet->length = 50;
+    mallet->speed = 0;
+    mallet->victim = -1;
 }
 
 // FUNCTION: 0x0042d630
 void sub_42d630(car_t *car)
 {
-    hammer_t *hammer = &car->weaponState.hammer;
+    mallet_t *mallet = &car->weaponState.mallet;
 
-    car->weaponState.hammer.length += hammer->speed;
-    if (car->weaponState.hammer.length > 250)
+    car->weaponState.mallet.length += mallet->speed;
+    if (car->weaponState.mallet.length > 250)
     {
-        car->weaponState.hammer.speed = -car->weaponState.hammer.speed;
+        car->weaponState.mallet.speed = -car->weaponState.mallet.speed;
         sub_41d070(0x25, car->index, 0, 0x80, &car->world);
         if (g_game->mode == 4 && g_netActive)
         {
@@ -489,26 +489,26 @@ void sub_42d630(car_t *car)
             sub_43a3f0(9);
         }
     }
-    if (car->weaponState.hammer.length < 50)
+    if (car->weaponState.mallet.length < 50)
     {
-        car->weaponState.hammer.length = 50;
-        car->weaponState.hammer.speed = 0;
-        car->weaponState.hammer.victim = -1;
+        car->weaponState.mallet.length = 50;
+        car->weaponState.mallet.speed = 0;
+        car->weaponState.mallet.victim = -1;
     }
     sub_42d730(car);
-    if (car->weaponState.hammer.speed > 0 && car->weaponState.hammer.victim < 0)
+    if (car->weaponState.mallet.speed > 0 && car->weaponState.mallet.victim < 0)
         sub_42d890(car);
-    if (car->weaponState.hammer.victim >= 0)
+    if (car->weaponState.mallet.victim >= 0)
         sub_42d930(car);
-    if (car->weaponState.hammer.swings == 0 && car->weaponState.hammer.speed == 0)
+    if (car->weaponState.mallet.swings == 0 && car->weaponState.mallet.speed == 0)
         sub_42cf10(car);
 }
 
-/* Find where the head of the hammer is. */
+/* Find where the head of the mallet is. */
 // FUNCTION: 0x0042d730
 void sub_42d730(car_t *car)
 {
-    s16 length = car->weaponState.hammer.length;
+    s16 length = car->weaponState.mallet.length;
     SVECTOR angle;
     SVECTOR offset;
     VECTOR pos;
@@ -527,22 +527,22 @@ void sub_42d730(car_t *car)
     offset.vy = -length;
     offset.vz = 0;
     sub_4491c0(&offset, &g_5445a0, &pos);
-    car->weaponState.hammer.headX = pos.vx;
-    car->weaponState.hammer.headY = pos.vy;
-    car->weaponState.hammer.headZ = pos.vz;
+    car->weaponState.mallet.headX = pos.vx;
+    car->weaponState.mallet.headY = pos.vy;
+    car->weaponState.mallet.headZ = pos.vz;
 }
 
-/* Swing the hammer. */
+/* Swing the mallet. */
 // FUNCTION: 0x0042d7f0
 void sub_42d7f0(car_t *car)
 {
-    if (car->weaponState.hammer.length < 250)
+    if (car->weaponState.mallet.length < 250)
     {
-        car->weaponState.hammer.speed = 20;
-        if (car->weaponState.hammer.swings > 0)
+        car->weaponState.mallet.speed = 20;
+        if (car->weaponState.mallet.swings > 0)
         {
-            car->weaponState.hammer.swings--;
-            sub_420a80(car, car->weaponState.hammer.swings);
+            car->weaponState.mallet.swings--;
+            sub_420a80(car, car->weaponState.mallet.swings);
             sub_41d070(0x24, car->index, 0, 0x80, &car->world);
             if (g_game->mode == 4 && g_netActive)
             {
@@ -562,10 +562,10 @@ void sub_42d7f0(car_t *car)
 // STUB: 0x0042d890
 void sub_42d890(car_t *car)
 {
-    hammer_t *hammer = &car->weaponState.hammer;
-    s32 x = hammer->headX;
-    s32 y = hammer->headY;
-    s32 z = hammer->headZ;
+    mallet_t *mallet = &car->weaponState.mallet;
+    s32 x = mallet->headX;
+    s32 y = mallet->headY;
+    s32 z = mallet->headZ;
     s32 i;
 
     for (i = 0; i < g_race.carCount; i++)
@@ -576,23 +576,23 @@ void sub_42d890(car_t *car)
             s32 dy = y - g_cars[i].world.vy;
 
             if (SumOfSquares(dx, dy) < 1500)
-                car->weaponState.hammer.victim = i;
+                car->weaponState.mallet.victim = i;
         }
     }
 }
 
-/* Carry the car that was hit on the end of the hammer. */
+/* Carry the car that was hit on the end of the mallet. */
 // FUNCTION: 0x0042d930
 void sub_42d930(car_t *car)
 {
-    hammer_t *hammer = &car->weaponState.hammer;
-    s16 victim = hammer->victim;
+    mallet_t *mallet = &car->weaponState.mallet;
+    s16 victim = mallet->victim;
 
-    g_cars[victim].x = hammer->headX << 8;
-    g_cars[victim].y = hammer->headY << 8;
+    g_cars[victim].x = mallet->headX << 8;
+    g_cars[victim].y = mallet->headY << 8;
     g_cars[victim].velocity.vx = car->velocity.vx + Sin(car->rotation.vz) * -1706 / 4096;
     g_cars[victim].velocity.vy = car->velocity.vy + Cos(car->rotation.vz) * 1706 / 4096;
-    if (hammer->length < 100 && hammer->speed < 0 && car->velocity.vz > -100)
+    if (mallet->length < 100 && mallet->speed < 0 && car->velocity.vz > -100)
     {
         g_cars[victim].velocity.vz = -1000;
         g_cars[victim].z -= 5000;
@@ -616,7 +616,7 @@ void sub_42da20(car_t *car)
                 distance = g_50d0c0[i][index];
             else
                 distance = g_50d0c0[index][i];
-            if (distance < 200 && car->weaponState.hammer.speed == 0)
+            if (distance < 200 && car->weaponState.mallet.speed == 0)
             {
                 s32 dx = g_cars[i].world.vx - car->world.vx;
                 s32 dy = g_cars[i].world.vy - car->world.vy;
@@ -633,36 +633,36 @@ void sub_42da20(car_t *car)
 // FUNCTION: 0x0042db00
 void sub_42db00(car_t *car)
 {
-    bubble_t *bubble = &car->weaponState.bubble;
-    sprite_t *sprite = bubble->sprite;
+    pulse_t *pulse = &car->weaponState.pulse;
+    sprite_t *sprite = pulse->sprite;
     color_t colour;
 
     sprite->position.vx = car->world.vx;
     sprite->position.vy = car->world.vy;
     sprite->position.vz = car->world.vz;
-    sub_408e80(sprite, car->weaponState.bubble.size, car->weaponState.bubble.size);
-    colour.r = bubble->shade;
-    colour.g = bubble->shade;
-    colour.b = bubble->shade;
+    sub_408e80(sprite, car->weaponState.pulse.size, car->weaponState.pulse.size);
+    colour.r = pulse->shade;
+    colour.g = pulse->shade;
+    colour.b = pulse->shade;
     sub_408e40(sprite, &colour);
-    if (bubble->growth != 0 && bubble->isNew == 0)
+    if (pulse->delay != 0 && pulse->isNew == 0)
     {
         sub_408cc0(sprite, 0);
-        bubble->shade = 250;
+        pulse->shade = 250;
     }
     else
     {
-        bubble->shade = 100;
+        pulse->shade = 100;
         sub_408cc0(sprite, 1);
     }
-    sub_408cd0(sprite, bubble->frame / 4 + g_levelData.marks->unk_4 + 20);
+    sub_408cd0(sprite, pulse->frame / 4 + g_levelData.marks->unk_4 + 20);
     sprite->rotation.vz = 0;
-    if (bubble->growth)
-        bubble->frame += 4;
+    if (pulse->delay)
+        pulse->frame += 4;
     else
-        bubble->frame++;
-    if (bubble->frame >= 32)
-        bubble->frame = 0;
+        pulse->frame++;
+    if (pulse->frame >= 32)
+        pulse->frame = 0;
     sprite->rotation.vy = car->rotation.vy;
     sprite->rotation.vx = car->rotation.vx;
     sprite->unk_96 = car->sprite->unk_96;
@@ -671,25 +671,25 @@ void sub_42db00(car_t *car)
 // FUNCTION: 0x0042dc10
 void sub_42dc10(car_t *car)
 {
-    bubble_t *bubble = &car->weaponState.bubble;
+    pulse_t *pulse = &car->weaponState.pulse;
 
-    bubble->size += bubble->growth;
-    if (bubble->size > bubble->maxSize)
-        bubble->growth = -bubble->growth;
-    if (bubble->size < bubble->limit && bubble->isNew == 0)
+    pulse->size += pulse->delay;
+    if (pulse->size > pulse->radius)
+        pulse->delay = -pulse->delay;
+    if (pulse->size < pulse->power && pulse->isNew == 0)
     {
-        bubble->size = bubble->limit;
-        bubble->growth = 0;
-        car->weaponState.bubble.limit -= 10;
-        sub_420a80(car, (bubble->limit - 70) / 10);
-        if (car->weaponState.bubble.limit <= 70)
+        pulse->size = pulse->power;
+        pulse->delay = 0;
+        car->weaponState.pulse.power -= 10;
+        sub_420a80(car, (pulse->power - 70) / 10);
+        if (car->weaponState.pulse.power <= 70)
             sub_42cf10(car);
     }
-    if (bubble->size > bubble->limit && bubble->isNew)
+    if (pulse->size > pulse->power && pulse->isNew)
     {
-        bubble->size = bubble->limit;
-        bubble->growth = 0;
-        bubble->isNew = 0;
+        pulse->size = pulse->power;
+        pulse->delay = 0;
+        pulse->isNew = 0;
     }
     sub_41d250(car->unk_268, car->index, &car->world, car->unk_288);
 }

@@ -6,6 +6,7 @@
 #include <stdlib.h>
 
 #include "car.h"
+#include "carstate.h"
 #include "comm.h"
 #include "game.h"
 #include "netplayer.h"
@@ -38,6 +39,7 @@ typedef struct
     u8          volume;             /* 0x6 */
 } soundEvent_t;
 
+extern SVECTOR g_4d10b2;       /* angle of the start camera, probably */
 extern s32 g_516838;
 extern s32 g_51683c;
 extern s32 g_516844;  /* frames the task list has run */
@@ -55,8 +57,8 @@ void sub_41fdf0(void);
 s32 sub_420010(s32 player, s32 place);
 void sub_420bd0(char *text, s32 y, s32 player);
 void sub_420c50(void);
-void sub_427930(void);
 
+void sub_4241b0(s32 result, char *file, s32 line);
 void sub_424660(s32 a1, s32 a2, u8 a3);
 void sub_424680(void);
 void sub_424690(u8 a1, s32 a2, s32 a3);

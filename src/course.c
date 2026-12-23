@@ -635,7 +635,7 @@ s32 sub_4397e0(s32 group)
     return group;
 }
 
-// STUB: 0x00439810
+// FUNCTION: 0x00439810
 s32 sub_439810(void)
 {
     u16 pressed = sub_409bb0(sub_450eb0(), 5);

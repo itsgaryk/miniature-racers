@@ -20,13 +20,6 @@
 #include "sound.h"
 #include "trackobj.h"
 
-static __inline void setVector(VECTOR *v, s32 x, s32 y, s32 z)
-{
-    v->vx = x;
-    v->vy = y;
-    v->vz = z;
-}
-
 // FUNCTION: 0x0044b060
 void sub_44b060(void)
 {

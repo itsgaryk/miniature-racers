@@ -409,9 +409,9 @@ HRESULT sub_423090(void) {
     sub_450fd0(0);
     msg = &g_590e30.keys;
     msg->type = MSG_KEYS;
-    msg->input.buttons = sub_451180(0);
-    msg->input.frame = g_592e00;
-    msg->input.seq = g_592620;
+    msg->keys = sub_451180(0);
+    msg->frame = g_592e00;
+    msg->seq = g_592620;
     msg->player = g_592df8;
     return sub_423980(msg, sizeof(KeysMsg));
 }

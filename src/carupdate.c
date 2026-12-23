@@ -14,6 +14,7 @@
 #include "stats.h"
 #include "weapon.h"
 #include "netgame.h"
+#include "powerup.h"
 
 // FUNCTION: 0x00444720
 void sub_444720(void)
@@ -465,8 +466,8 @@ void sub_444d40(car_t *car)
                 sub_42f7d0(car);
                 sub_42cf10(car);
                 sub_42e1e0(car);
-                car->weaponState.timed.unk_8 = 0;
-                car->weaponState.timed.timeLeft = 90;
+                car->weaponState.shield.unk_8 = 0;
+                car->weaponState.ammo = 90;
             }
             car->surface = 1;
         }
@@ -479,7 +480,7 @@ void sub_444d40(car_t *car)
                 sub_42f7d0(car);
                 sub_42cf10(car);
                 sub_42e370(car);
-                car->weaponState.timed.timeLeft = 240;
+                car->weaponState.ammo = 240;
             }
             car->surface = 1;
         }
@@ -1353,13 +1354,13 @@ void sub_446a20(magnet_t *magnet)
 {
     if (g_516850[magnet->number])
     {
-        sub_41d250(g_516850[magnet->number]->voice, 0, &magnet->position, 11520);
-        g_516850[magnet->number]->timer = 10;
+        sub_41d250(g_516850[magnet->number]->u.magnet.handle, 0, &magnet->position, 11520);
+        g_516850[magnet->number]->u.magnet.life = 10;
     }
     else
     {
         g_516850[magnet->number] = sub_4274e0(magnet);
-        g_516850[magnet->number]->voice = sub_41d140(0, 55, 0, 0, 0, &magnet->position);
+        g_516850[magnet->number]->u.magnet.handle = sub_41d140(0, 55, 0, 0, 0, &magnet->position);
     }
     if (g_game->mode == 4 && g_netActive)
     {

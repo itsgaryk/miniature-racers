@@ -20,7 +20,7 @@
     {
       "name": "M4 Playable on Windows",
       "goal": "A full race plays from start to finish, using the player's own copy",
-      "status": "not-started"
+      "status": "in-progress"
     },
     {
       "name": "M5 Other platforms",

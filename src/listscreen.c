@@ -1,7 +1,7 @@
 /* listscreen.c -- a screen with a table of results */
 
 #include "comm.h"
-#include "comment.h"
+#include "particles.h"
 #include "draw2d.h"
 #include "game.h"
 #include "listscreen.h"

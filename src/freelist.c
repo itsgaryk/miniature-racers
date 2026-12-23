@@ -4,32 +4,33 @@
 
 /* Move a free node to the used ones. */
 // FUNCTION: 0x00408540
-node_t *sub_408540(nodeList_t *list)
+void *sub_408540(pool_t *pool)
 {
-    node_t *node = list->free;
+    poolItem_t *node = pool->free;
 
     if (node)
     {
-        list->free = node->next;
-        node->next = list->used;
-        list->used = node;
+        pool->free = node->next;
+        node->next = pool->used;
+        pool->used = node;
     }
     return node;
 }
 
 /* Move a used node back to the free ones. */
 // FUNCTION: 0x00408560
-void sub_408560(nodeList_t *list, node_t *node)
+void sub_408560(pool_t *pool, void *item)
 {
-    node_t *prev = list->used;
+    poolItem_t *node = item;
+    poolItem_t *prev = pool->used;
 
     if (!prev)
         return;
     if (prev == node)
     {
-        list->used = prev->next;
-        prev->next = list->free;
-        list->free = prev;
+        pool->used = prev->next;
+        prev->next = pool->free;
+        pool->free = prev;
         return;
     }
     for (; prev->next; prev = prev->next)
@@ -38,8 +39,8 @@ void sub_408560(nodeList_t *list, node_t *node)
         {
             node = prev->next;
             prev->next = node->next;
-            node->next = list->free;
-            list->free = node;
+            node->next = pool->free;
+            pool->free = node;
             return;
         }
     }
@@ -47,10 +48,10 @@ void sub_408560(nodeList_t *list, node_t *node)
 
 /* Call a function for every used node. */
 // FUNCTION: 0x004085a0
-void sub_4085a0(nodeList_t *list, void (*visit)(node_t *node))
+void sub_4085a0(pool_t *pool, void (*visit)(void *item))
 {
-    node_t *node = list->used;
-    node_t *next;
+    poolItem_t *node = pool->used;
+    poolItem_t *next;
 
     while (node)
     {
@@ -62,15 +63,16 @@ void sub_4085a0(nodeList_t *list, void (*visit)(node_t *node))
 
 /* Make every node of an array free. */
 // FUNCTION: 0x004085c0
-void sub_4085c0(nodeList_t *list, node_t *node, s32 count, s32 size)
+void sub_4085c0(pool_t *pool, void *items, s32 count, s32 size)
 {
+    poolItem_t *node = items;
     s32 i;
 
-    list->free = node;
-    list->used = 0;
+    pool->free = node;
+    pool->used = 0;
     for (i = count - 1; i > 0; i--)
     {
-        node->next = (node_t *)((u8 *)node + size);
+        node->next = (poolItem_t *)((u8 *)node + size);
         node = node->next;
     }
     node->next = 0;

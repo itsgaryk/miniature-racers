@@ -1,14 +1,14 @@
 /* racehud.c - in-race overlay (the unit starts before 0x41fe20; only the
    functions from there on are here). */
 #include <stdlib.h>
+
+#include <stdlib.h>
 #include "loader.h"
 #include "racehud.h"
 #include "netgame.h"
 
 /* Add ticks to the race clock and the countdown, with beeps near the end. */
-/* NOT MATCHING: the original reloads the digit base from g_473560 and keeps a pointer
-   to it; this code caches it in a register. */
-// STUB: 0x0041fe20
+// FUNCTION: 0x0041fe20
 void sub_41fe20(s32 ticks)
 {
     s32 i;
@@ -17,18 +17,18 @@ void sub_41fe20(s32 ticks)
 
     if (g_race.unk_458)
     {
-        g_race.unk_478[7] += ticks;
         i = 7;
+        g_race.unk_478[i] += ticks;
         while (g_race.unk_478[i] > g_473560[i] + 0x2f)
         {
             n = g_race.unk_478[i] - '0';
             g_race.unk_478[i] = n % g_473560[i] + '0';
-            if (!g_race.unk_478[i - 1])
-            {
-                g_race.unk_478[i - 1] = '0';
-            }
-            g_race.unk_478[i - 1] += n / g_473560[i];
             i--;
+            if (!g_race.unk_478[i])
+            {
+                g_race.unk_478[i] = '0';
+            }
+            g_race.unk_478[i] += n / g_473560[i + 1];
         }
     }
     if (g_race.unk_45c)
@@ -202,7 +202,7 @@ void sub_420190(void)
     }
     if (g_race.unk_60c > 24)
     {
-        sub_462a20(1);
+        exit(1);
     }
     for (i = 0; i < g_race.unk_444; i++)
         g_race.unk_5fc[i] = g_race.unk_60c / 2;
@@ -226,8 +226,8 @@ void sub_420230(void)
 }
 
 /* Sort the cars into ranking order and update the ranking icons. */
-/* NOT MATCHING: register assignment in the sort, and the ranking loop keeps the
-   local car number and an icon pointer elsewhere. */
+/* NOT MATCHING: registers of the ranking loop (car number, icon position and icon pointer),
+   and which side of the first unk_16e compare is loaded. */
 // STUB: 0x00420250
 void sub_420250(void)
 {
@@ -237,7 +237,6 @@ void sub_420250(void)
     s16 a;
     s16 b;
     s32 me;
-    s32 y;
 
     do
     {
@@ -267,19 +266,17 @@ void sub_420250(void)
         {
             me = 0;
         }
-        y = 32;
         for (i = 0; i < g_race.carCount; i++)
         {
             j = g_race.carCount - i - 1;
             if (g_race.unk_61c[j] == me)
             {
                 g_race.unk_5f8->u.gfx = &g_levelData.images[g_levelData.marks->unk_20 + 25];
-                sub_420e40(g_race.unk_5f8, 18, y);
+                sub_420e40(g_race.unk_5f8, 18, i * 14 + 32);
             }
             g_race.unk_4f8[i]->u.gfx = &g_levelData.images[g_game->players[g_race.unk_61c[j]].controller
                 + g_levelData.marks->unk_54];
-            sub_420e40(g_race.unk_4f8[i], 20, y + 2);
-            y += 14;
+            sub_420e40(g_race.unk_4f8[i], 20, i * 14 + 34);
         }
     }
 }
@@ -291,8 +288,9 @@ void sub_420410(s32 pip, s32 side, s32 state)
 }
 
 /* Lay out the pip-score HUD: pips, energy bars and player icons. */
-/* NOT MATCHING: register assignment, and the original does not hoist the two stores
-   of 8. */
+/* NOT MATCHING: the original has an 8-byte frame with pos in the lower half, sets its first
+   zero before the test of unk_444, does not merge the two stores of 8, and assigns the
+   loop registers differently. */
 // STUB: 0x00420430
 void sub_420430(void)
 {
@@ -376,8 +374,7 @@ void sub_420430(void)
 }
 
 /* The two-sided version of the HUD. */
-/* NOT MATCHING: register assignment of the loop pointers and load order. */
-// STUB: 0x00420600
+// FUNCTION: 0x00420600
 void sub_420600(void)
 {
     s32 i;
@@ -386,10 +383,12 @@ void sub_420600(void)
 
     pos.x = 14;
     pos.y = 20;
-    sub_420cd0(g_levelData.marks->unk_20 + 23, &pos, ICON_VISIBLE);
+    frame = g_levelData.marks->unk_20 + 23;
+    sub_420cd0(frame, &pos, ICON_VISIBLE);
     pos.x = 14;
     pos.y = 121;
-    sub_420cd0(g_levelData.marks->unk_20 + 24, &pos, ICON_VISIBLE);
+    frame = g_levelData.marks->unk_20 + 24;
+    sub_420cd0(frame, &pos, ICON_VISIBLE);
     for (i = 0; i < 2; i++)
     {
         sub_420a40(i, 0, 0, 0);
@@ -403,10 +402,13 @@ void sub_420600(void)
             pos.x = 20;
             pos.y = 125;
         }
-        frame = g_levelData.marks->unk_24;
         if (g_race.unk_134)
         {
-            frame += 11;
+            frame = g_levelData.marks->unk_24 + 11;
+        }
+        else
+        {
+            frame = g_levelData.marks->unk_24;
         }
         if (g_game->mode == 4 && !g_netActive)
         {
@@ -420,23 +422,25 @@ void sub_420600(void)
 }
 
 /* The single-player panel. */
-/* NOT MATCHING: the original has an 8-byte frame and zeroes a counter before the
-   first call. */
+/* NOT MATCHING: the original has an 8-byte frame with pos in the lower half, and keeps k in
+   ebx where this uses edi. */
 // STUB: 0x00420710
 void sub_420710(void)
 {
-    s32 i;
     s32 k;
+    s32 i;
     s32 frame;
     screenPoint_t pos;
 
+    k = 0;
     pos.x = 14;
     pos.y = 20;
-    sub_420cd0(g_levelData.marks->unk_20 + 23, &pos, ICON_VISIBLE);
+    frame = g_levelData.marks->unk_20 + 23;
+    sub_420cd0(frame, &pos, ICON_VISIBLE);
     if (g_game->mode == 4)
     {
         i = g_592df8;
-        for (k = 0; k < 8; k++)
+        for (; k < 8; k++)
             sub_420a40(k, 0, 0, 0);
     }
     else
@@ -444,8 +448,8 @@ void sub_420710(void)
         i = 0;
         sub_420a40(i, 0, 0, 0);
     }
-    pos.x = 18;
     pos.y = 20;
+    pos.x = 18;
     frame = g_levelData.marks->unk_24;
     if (g_game->mode == 4 && !g_netActive)
     {
@@ -557,7 +561,8 @@ void sub_420a80(car_t *car, s32 value)
 }
 
 /* Put a string on screen as one icon per glyph. */
-/* NOT MATCHING: 6 bytes; the original frame is 8 bytes with pos in the upper half. */
+/* NOT MATCHING: 6 bytes, all from the frame, which is 8 bytes with pos in the upper half.
+   An array of two positions with only the second used is exact, but nothing explains it. */
 // STUB: 0x00420ad0
 void sub_420ad0(char *text, s32 x, s32 y, s32 unk)
 {

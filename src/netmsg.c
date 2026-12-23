@@ -190,11 +190,11 @@ void sub_407ae0(void)
             {
             case 1:
                 msg->cars[i].weapon = 8;
-                msg->cars[i].unk_22 = g_cars[i].weaponState.hammer.length;
+                msg->cars[i].unk_22 = g_cars[i].weaponState.mallet.length;
                 break;
             case 2:
                 msg->cars[i].weapon = 5;
-                msg->cars[i].unk_22 = g_cars[i].weaponState.bubble.size;
+                msg->cars[i].unk_22 = g_cars[i].weaponState.pulse.size;
                 break;
             case 5:
                 msg->cars[i].weapon = 6;
@@ -204,7 +204,7 @@ void sub_407ae0(void)
                 break;
             case 7:
                 msg->cars[i].weapon = 4;
-                msg->cars[i].unk_22 = g_cars[i].weaponState.spring.reach;
+                msg->cars[i].unk_22 = g_cars[i].weaponState.hammer.angle;
                 break;
             case 9:
                 msg->cars[i].weapon = 7;
@@ -339,7 +339,7 @@ s32 sub_408220(void)
 s32 sub_408280(void)
 {
     if (g_592a40[g_590e30.keys.player].state < 2)
-        memcpy(&g_592a40[g_590e30.keys.player].input, &g_590e30.keys.input, sizeof(playerInput_t));
+        memcpy(&g_592a40[g_590e30.keys.player].input, &g_590e30.keys.keys, sizeof(playerInput_t));
     g_592a40[g_590e30.keys.player].time = g_592e04;
     return 0;
 }

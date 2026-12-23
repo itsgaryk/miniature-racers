@@ -1,10 +1,10 @@
 /* carctrl.c -- car placement, laps and finishing */
 
+#include "gamemath.h"
 #include "carctrl.h"
 #include "carphys.h"
 #include "carupdate.h"
 #include "draw2d.h"
-#include "gamemath.h"
 #include "hud.h"
 #include "netgame.h"
 #include "raceflow.h"

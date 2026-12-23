@@ -36,12 +36,6 @@ typedef struct
     s8 wins[8];         /* 0x20 */
 } msgResults_t;         /* 0x28 */
 
-/* a position without SVECTOR's padding word */
-typedef struct
-{
-    s16 x, y, z;
-} shortVec_t; /* 0x6 */
-
 /* one car's state as it is handed to sub_454090 */
 typedef struct
 {
@@ -66,7 +60,7 @@ typedef struct
     u8 rank;             /* 0x3f g_race.unk_61c or unk_5fc */
     u8 energy;           /* 0x40 value, 0x80 for the other style */
     u8 unk_41;           /* 0x41 car_t.weapon */
-    u8 lapsLeft;         /* 0x42 */
+    s8 lapsLeft;         /* 0x42 */
     u8 unk_43;           /* 0x43 */
 } overlayState_t;        /* 0x44 */
 

@@ -4,12 +4,12 @@
 #include <mmsystem.h>
 #include <string.h>
 
+#include "savefile.h"
 #include "raster.h"
 #include "comm.h"
 #include "directx.h"
 #include "game.h"
 #include "loader.h"
-#include "savefile.h"
 
 #define SWAP(a, b)      { (a) ^= (b); (b) ^= (a); (a) ^= (b); }
 
@@ -710,11 +710,12 @@ void sub_40b2b0(void)
 }
 
 /* Make the spans of the opaque faces, line by line. */
-// STUB: 0x0040b2f0
+// FUNCTION: 0x0040b2f0
 void sub_40b2f0(void)
 {
     s32 x;
     s32 line;
+    u32 depth;
     face_t *out;
     face_t *in;
     face_t *f;
@@ -722,19 +723,19 @@ void sub_40b2f0(void)
     edge_t *e;
     edge_t *at;
 
+    g_59d230.prev = 0;
     g_59d230.next = &g_8b6be0;
-    g_8b6bb0.left = &g_59d230;
-    g_8b6bb0.flags = g_590e24;
+    g_59d230.x = -0xffff;
+    g_59d230.enter.face = &g_8b6bb0;
+    g_8b6be0.prev = &g_59d230;
     g_8b6be0.leave.face = &g_8b6bb0;
     g_8b6be0.x = g_46cdbc << 16;
-    g_59d230.enter.face = &g_8b6bb0;
     g_8b6bb0.prev = &g_8b6bb0;
-    g_59d230.prev = 0;
-    g_8b6bb0.right = &g_8b6be0;
-    g_59d230.x = -0xffff;
-    g_8b6be0.prev = &g_59d230;
-    g_8b6be0.next = 0;
     g_8b6bb0.next = &g_8b6bb0;
+    g_8b6be0.next = 0;
+    g_8b6bb0.flags = g_590e24;
+    g_8b6bb0.left = &g_59d230;
+    g_8b6bb0.right = &g_8b6be0;
     g_8b6bb0.depth = 0x7fffffff;
     for (line = 0; line < g_46cdc0; line++)
     {
@@ -779,8 +780,9 @@ void sub_40b2f0(void)
             in = e->enter.face;
             if (in && ++in->open == 1)
             {
+                depth = in->depth;
                 f = g_8b6bb0.next;
-                if (f->depth >= in->depth)
+                if (f->depth >= depth)
                 {
                     x = (e->x + 0xffff) >> 16;
                     g_8b6ba4->length = x - f->spanX;
@@ -812,7 +814,7 @@ void sub_40b2f0(void)
                     do
                     {
                         f = f->next;
-                    } while (f->depth < in->depth);
+                    } while (f->depth < depth);
                     in->next = f;
                     in->prev = f->prev;
                     f->prev->next = in;
@@ -901,12 +903,13 @@ void sub_40b2f0(void)
 
 /* Make the spans of the masked faces, line by line. These are drawn over the
  * opaque ones, so every face gets its whole span. */
+/* NOT MATCHING: from the store of u1 on, the original uses ebx and ebp where ours has ebp and
+   eax, in 16 instructions; nothing else differs. */
 // STUB: 0x0040b7c0
 void sub_40b7c0(void)
 {
-    s32 x;
-    face_t *top;
     s32 line;
+    u32 depth;
     face_t *out;
     edge_t *e;
     face_t *f;
@@ -916,18 +919,18 @@ void sub_40b7c0(void)
 
     g_59d230.next = &g_8b6be0;
     g_59d230.prev = 0;
-    g_8b6be0.next = 0;
     g_59d230.x = -0xffff;
+    g_8b6be0.next = 0;
     g_59d230.enter.face = &g_8b6bb0;
     g_8b6be0.prev = &g_59d230;
     g_8b6be0.x = g_46cdbc << 16;
-    g_8b6bb0.flags = 0;
     g_8b6be0.leave.face = &g_8b6bb0;
-    g_8b6bb0.left = &g_59d230;
-    g_8b6bb0.right = &g_8b6be0;
     g_8b6bb0.prev = &g_8b6bb0;
+    g_8b6bb0.flags = 0;
     g_8b6bb0.next = &g_8b6bb0;
     g_8b6bb0.depth = 0xffffffff;
+    g_8b6bb0.left = &g_59d230;
+    g_8b6bb0.right = &g_8b6be0;
     for (line = 0; line < g_46cdc0; line++)
     {
         e = g_8b6c30[line].next;
@@ -967,11 +970,11 @@ void sub_40b7c0(void)
             in = e->enter.face;
             if (in && ++in->open == 1)
             {
+                depth = in->depth;
                 f = g_8b6bb0.next;
-                if (f->depth >= in->depth)
+                if (f->depth >= depth)
                 {
-                    x = (e->x + 0xffff) >> 16;
-                    g_8b6ba4->length = x - f->spanX;
+                    g_8b6ba4->length = ((e->x + 0xffff) >> 16) - f->spanX;
                     in->spanX = (e->x + 0xffff) >> 16;
                     in->next = f;
                     f->prev = in;
@@ -984,7 +987,7 @@ void sub_40b7c0(void)
                     do
                     {
                         f = f->next;
-                    } while (f->depth < in->depth);
+                    } while (f->depth < depth);
                     in->next = f;
                     in->prev = f->prev;
                     f->prev->next = in;
@@ -1105,6 +1108,7 @@ void sub_40bb70(u8 *dst, span_t *span)
     __asm   // asm: adc on al and ah, as a compiler never uses them
     {
         mov esi, dst
+        mov edi, span
         mov edi, [edi]span_t.texture
         push ebp
          /* al = u, ah = v, high halves of ebx and edx = their fractions */
@@ -1239,6 +1243,7 @@ void sub_40bdb0(u8 *dst, span_t *span)
     __asm   // asm: adc on al and ah, as a compiler never uses them
     {
         mov esi, dst
+        mov edi, span
         mov edi, [edi]span_t.texture
          /* al = u, ah = v, bx and dx = their fractions */
         mov eax, u
@@ -1452,24 +1457,22 @@ void sub_40bfe0(u8 *frame, s32 pitch)
 #define DOUBLE_PIXEL(c) (((c) << 8) | (c))
 
 /* Draw an image at twice its size. */
-/* NOT MATCHING: register choice, and one instruction is a byte longer. */
-// STUB: 0x0040c110
+// FUNCTION: 0x0040c110
 void sub_40c110(image_t *image, s16 x, s16 y, s32 depth)
 {
-    u8 *dst;
-    u8 *src;
-    u8 *texel;
-    u8 *below;
-    u16 *line1;
-    u16 *line2;
     u16 flags;
-    u16 c;
-    s32 u;
-    s32 v;
-    s32 width;
+    u8 *below;
     s32 height;
+    u8 *dst;
+    s32 u;
+    s32 width;
+    u8 *texel;
+    u16 *line2;
+    u8 *src;
+    s32 v;
     s32 i;
     s32 j;
+    u16 *line1;
 
     dst = g_59d274;
     if (image->flags.all & IMAGE_DOUBLE)
@@ -1553,19 +1556,17 @@ void sub_40c110(image_t *image, s16 x, s16 y, s32 depth)
         dst += y * g_8b6c24 + x;
         if (flags & POLY_MASKED)
         {
-            for (j = 0; j < height; j++)
+            for (j = height; j > 0; j--)
             {
                 line1 = (u16 *)dst;
                 line2 = line1 + (g_8b6c24 >> 1);
                 texel = src;
-                for (i = 0; i < width; i++)
+                for (i = width; i > 0; i--)
                 {
                     if (*texel)
                     {
-                        c = *texel;
-                        *line1 = DOUBLE_PIXEL(c);
-                        c = *texel;
-                        *line2 = DOUBLE_PIXEL(c);
+                        *line1 = DOUBLE_PIXEL(*texel);
+                        *line2 = DOUBLE_PIXEL(*texel);
                     }
                     texel++;
                     line1++;
@@ -1577,17 +1578,16 @@ void sub_40c110(image_t *image, s16 x, s16 y, s32 depth)
         }
         else
         {
-            for (j = 0; j < height; j++)
+            for (j = height; j > 0; j--)
             {
                 line1 = (u16 *)dst;
                 line2 = line1 + (g_8b6c24 >> 1);
                 texel = src;
-                for (i = 0; i < width; i++)
+                for (i = width; i > 0; i--)
                 {
-                    c = *texel;
-                    *line1++ = DOUBLE_PIXEL(c);
-                    c = *texel++;
-                    *line2++ = DOUBLE_PIXEL(c);
+                    *line1++ = DOUBLE_PIXEL(*texel);
+                    *line2++ = DOUBLE_PIXEL(*texel);
+                    texel++;
                 }
                 dst += g_8b6c24 * 2;
                 src += 256;
@@ -1625,8 +1625,7 @@ void sub_40c110(image_t *image, s16 x, s16 y, s32 depth)
 }
 
 /* Draw an image at its real size. */
-/* NOT MATCHING: the operands of one compare are swapped. */
-// STUB: 0x0040c4e0
+// FUNCTION: 0x0040c4e0
 void sub_40c4e0(image_t *image, s16 x, s16 y, s32 depth)
 {
     s32 v;
@@ -1763,14 +1762,14 @@ void sub_40c4e0(image_t *image, s16 x, s16 y, s32 depth)
 
 /* Hide the masked spans behind the opaque ones: copy the visible parts of each to the end of the
    opaque list. */
-/* NOT MATCHING: the original keeps span in eax and span->x in ebp. */
-// STUB: 0x0040c750
+// FUNCTION: 0x0040c750
 void sub_40c750(void)
 {
     span_t *out;
     span_t *span;
     s32 start;
     s32 end;
+    s32 x;
 
     out = g_594d50;
     start = -1;
@@ -1785,17 +1784,18 @@ void sub_40c750(void)
             end = g_8b6ba4->x + g_8b6ba4->length;
             for (span = g_59da50[g_8b6ba4->line]; span->flags != SPAN_NEXT_LINE; span++)
             {
-                if (span->x > end)
+                x = span->x;
+                if (x > end)
                 {
                     break;
                 }
-                if (span->x + span->length > g_8b6ba4->x)
+                if (x + span->length > g_8b6ba4->x)
                 {
                     if (start == -1)
                     {
                         if (span->depth > g_8b6ba4->depth)
                         {
-                            start = g_8b6ba4->x > span->x ? g_8b6ba4->x : span->x;
+                            start = g_8b6ba4->x > x ? g_8b6ba4->x : x;
                         }
                     }
                     else if (span->depth <= g_8b6ba4->depth)
@@ -1803,8 +1803,8 @@ void sub_40c750(void)
                         *out++ = *g_8b6ba4;
                         out[-1].x = start;
                         out[-1].skipLeft += start - g_8b6ba4->x;
-                        out[-1].skipRight += g_8b6ba4->x + g_8b6ba4->length - span->x;
-                        out[-1].length = span->x - start;
+                        out[-1].skipRight += g_8b6ba4->x + g_8b6ba4->length - x;
+                        out[-1].length = x - start;
                         start = -1;
                     }
                 }

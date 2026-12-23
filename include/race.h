@@ -19,6 +19,7 @@ struct sprite_s;
 struct window_s;
 struct icon_s;
 struct pickup_t;
+struct savedWeapon_s;
 
 /* A place to look from */
 typedef struct viewPoint_t
@@ -84,7 +85,7 @@ typedef struct camera_t
 /* What sub_411140 copies from the first car and hands to sub_4585e0, in the commentary code */
 typedef struct
 {
-    s16         unk_0;                  /* 0x00 car_t.unk_192 */
+    u16         unk_0;                  /* 0x00 car_t.unk_192 */
     s16         unk_2;                  /* 0x02 car_t.unk_196 */
     s32         x;                      /* 0x04 car_t.world */
     s32         y;                      /* 0x08 */
@@ -284,7 +285,7 @@ typedef struct
     struct icon_s *unk_448;             /* 0x448 free icons */
     struct icon_s *unk_44c;             /* 0x44c icons in use */
     s32         unk_450;                /* 0x450 number of free icons */
-    struct icon_s *unk_454;             /* 0x454 */
+    struct icon_s *unk_454;             /* 0x454 shows a number from 0 to 9 */
     s32         unk_458;                /* 0x458 clock is running */
     s32         unk_45c;                /* 0x45c countdown is running */
     s32         unk_460;                /* 0x460 */
@@ -315,8 +316,8 @@ typedef struct
     s16         unk_96c[8];             /* 0x96c energy bar: style */
     s32         unk_97c;                /* 0x97c number of glyph icons */
     s32         unk_980;                /* 0x980 */
-    s32         unk_984;                /* 0x984 */
-    s32         unk_988;                /* 0x988 */
+    struct savedWeapon_s *freeSavedWeapons;     /* 0x984 */
+    struct savedWeapon_s *savedWeapons;         /* 0x988 */
     struct pickup_t *unk_98c;           /* 0x98c free pickups */
     struct pickup_t *unk_990;           /* 0x990 live pickups */
     s32         unk_994;                /* 0x994 number of placement records */

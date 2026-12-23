@@ -11,7 +11,8 @@
 /* a player's buttons for one frame */
 typedef struct
 {
-    u32 buttons; /* 0x0 */
+    u16 buttons;                /* 0x0 */
+    u8 unk_2[2];
     s16 frame;   /* 0x4 */
     s16 seq;
 } playerInput_t; /* 0x8 */

@@ -299,8 +299,8 @@ void sub_45dfe0(car_t *car, s32 event)
             sub_42f7d0(car);
             sub_42cf10(car);
             sub_42e1e0(car);
-            car->weaponState.timed.unk_8 = 0;
-            car->weaponState.timed.timeLeft = 65;
+            car->weaponState.shield.unk_8 = 0;
+            car->weaponState.ammo = 65;
         }
         sub_41cdc0(1800);
         car->engineVolume = g_46de58[car->model];
@@ -312,8 +312,8 @@ void sub_45dfe0(car_t *car, s32 event)
             sub_42f7d0(car);
             sub_42cf10(car);
             sub_42e1e0(car);
-            car->weaponState.timed.unk_8 = 0;
-            car->weaponState.timed.timeLeft = 50;
+            car->weaponState.shield.unk_8 = 0;
+            car->weaponState.ammo = 50;
         }
         car->engineVolume = g_46de58[car->model];
         break;

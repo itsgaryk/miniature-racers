@@ -54,7 +54,7 @@ effect_t *sub_44c090(VECTOR *pos, SVECTOR *velocity)
 
 /* update: fall until something is hit, then burst. A stub although the bytes are the same,
  * because of the MATCH-PENDING arms below. */
-// FUNCTION: 0x0044c190
+// STUB: 0x0044c190
 void sub_44c190(effect_t *e)
 {
     s16 id;
@@ -78,8 +78,8 @@ void sub_44c190(effect_t *e)
         sub_44c250(&e->world);
         if (g_game->mode != 4 || g_netActive != 0)
         {
-            /* MATCH-PENDING: the original keeps a compare that does nothing; two identical
-             * arms reproduce it, probably two constants that were both 600. */
+            /* MATCH-PENDING: the original keeps a compare that does nothing. Of the forms tried
+             * only two calls, one in each arm, leave it: probably two constants, both 600. */
             if (e->u.s.life != 0)
             {
                 sub_413090(&e->world, 600);
@@ -94,8 +94,7 @@ void sub_44c190(effect_t *e)
 }
 
 /* burst of ten sparks whose velocities are steered to cancel out */
-/* NOT MATCHING: two stores (unk_30, type) are scheduled one pair earlier. */
-// STUB: 0x0044c250
+// FUNCTION: 0x0044c250
 void sub_44c250(VECTOR *pos)
 {
     effect_t *e;
@@ -120,12 +119,12 @@ void sub_44c250(VECTOR *pos)
                 e->velocity.vx = sub_409b00() / 4 + avgX - 0x1000;
                 e->velocity.vy = sub_409b00() / 4 + avgY - 0x1000;
                 e->velocity.vz = -(sub_409b00() / 8);
-                e->unk_30 = 0;
-                e->type = 4;
                 sumX += e->velocity.vx;
                 sumY += e->velocity.vy;
                 avgX = sumX / (i - 10);
                 avgY = sumY / (i - 10);
+                e->unk_30 = 0;
+                e->type = 4;
                 e->unk_38 = 1;
                 id = g_levelData.marks->unk_4;
                 e->u.s.sprite = sub_408630(id, pos, g_4720f0, 15, 15, g_4720f8, 1, 1, 4);
@@ -167,8 +166,6 @@ void sub_44c3a0(effect_t *e)
 }
 
 /* builds random transforms for four directions; the result is not used */
-/* NOT MATCHING: register or instruction order only here; byte-identical with
- * some other declaration counts in the unit, so recheck when shared headers land. */
 // FUNCTION: 0x0044c430
 void sub_44c430(VECTOR *pos)
 {
@@ -299,8 +296,6 @@ void sub_44c6f0(VECTOR *pos, int height, int angle, int unk)
     }
 }
 
-/* NOT MATCHING: register or instruction order only here; byte-identical with
- * some other declaration counts in the unit, so recheck when shared headers land. */
 // FUNCTION: 0x0044c7f0
 void sub_44c7f0(effect_t *e)
 {
@@ -361,8 +356,6 @@ void sub_44c870(VECTOR *pos, int height, int angle, int unk)
     }
 }
 
-/* NOT MATCHING: register or instruction order only here; byte-identical with
- * some other declaration counts in the unit, so recheck when shared headers land. */
 // FUNCTION: 0x0044c950
 void sub_44c950(effect_t *e)
 {
@@ -453,8 +446,6 @@ void sub_44cab0(effect_t *e)
 }
 
 /* spray from both sides of car i when it is fast enough */
-/* NOT MATCHING: register or instruction order only here; byte-identical with
- * some other declaration counts in the unit, so recheck when shared headers land. */
 // FUNCTION: 0x0044cb50
 void sub_44cb50(int i)
 {
@@ -489,14 +480,20 @@ void sub_44cb50(int i)
     }
 }
 
-/* NOT MATCHING: the original reloads g_race.carCount for the multiply arm (6 bytes). */
-// STUB: 0x0044cc30
+// FUNCTION: 0x0044cc30
 void sub_44cc30(VECTOR *pos, int angle, int speed, int side)
 {
     effect_t *e;
     int a;
 
-    speed /= g_race.carCount <= 2 ? 60 : g_race.carCount * 40;
+    if (g_race.carCount <= 2)
+    {
+        speed /= 60;
+    }
+    else
+    {
+        speed /= g_race.carCount * 40;
+    }
     if (speed >= 10 && g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
@@ -537,9 +534,7 @@ void sub_44cc30(VECTOR *pos, int angle, int speed, int side)
     }
 }
 
-/* NOT MATCHING: load order in the position update; the original zero-extends
- * the second size argument of sub_408e80. */
-// STUB: 0x0044cde0
+// FUNCTION: 0x0044cde0
 void sub_44cde0(effect_t *e)
 {
     s16 c;
@@ -554,9 +549,10 @@ void sub_44cde0(effect_t *e)
     e->world.vz = e->z / 256;
     if (--e->u.trail.life == 0)
     {
-        int size = e->u.trail.size;
+        u16 width = e->u.trail.size;
+        int height = e->u.trail.size;
 
-        sub_408e80(e->u.trail.sprite, size, size);
+        sub_408e80(e->u.trail.sprite, width, height);
         e->u.trail.life = 4;
         e->u.trail.size -= 4;
         if (e->u.trail.size < 50 && g_race.track > 10)
@@ -646,8 +642,6 @@ effect_t *sub_44cf10(int i)
     return NULL;
 }
 
-/* NOT MATCHING: register or instruction order only here; byte-identical with
- * some other declaration counts in the unit, so recheck when shared headers land. */
 // FUNCTION: 0x0044d110
 void sub_44d110(effect_t *e)
 {
@@ -816,7 +810,9 @@ void sub_44d580(effect_t *e)
     }
 }
 
-/* NOT MATCHING: register choice for e and speed, and `or byte` on the flags. */
+/* NOT MATCHING: one register, for g_levelData.marks (131 bytes differ because the code moves by one).
+ * The bytes come out right when a test that the compiler can decide itself stands between
+ * the two stores to g_4721c0, so the original has a constant condition there. */
 // STUB: 0x0044d680
 void sub_44d680(VECTOR *pos, int speed)
 {
@@ -858,28 +854,25 @@ void sub_44d680(VECTOR *pos, int speed)
     }
 }
 
-/* NOT MATCHING: register choice around the sprite id (same size). */
-// STUB: 0x0044d770
+// FUNCTION: 0x0044d770
 void sub_44d770(effect_t *e)
 {
-    s16 id;
+    s16 step;
     color_t rgb;
     s16 c;
 
     sub_408e80(e->u.s.sprite, e->u.s.unk_50, e->u.s.unk_50);
     if (e->u.s.unk_52 - e->u.s.unk_50 > 250)
     {
-        id = (e->u.s.frame & 0xc) >> 2;
-        e->u.s.frame++;
-        id += g_levelData.marks->unk_4;
-        id += 7;
+        step = (e->u.s.frame++ & 0xc) >> 2;
+        sub_408cd0(e->u.s.sprite, g_levelData.marks->unk_4 + step + 7);
+        e->u.s.sprite->corners[0].texture |= 0x400;
     }
     else
     {
-        id = g_levelData.marks->unk_4 + 10;
+        sub_408cd0(e->u.s.sprite, g_levelData.marks->unk_4 + 10);
+        e->u.s.sprite->corners[0].texture |= 0x400;
     }
-    sub_408cd0(e->u.s.sprite, id);
-    e->u.s.sprite->corners[0].texture |= 0x400;
     e->u.s.unk_50 += 6;
     if (e->u.s.unk_52 - e->u.s.unk_50 < 150)
     {
@@ -897,8 +890,6 @@ void sub_44d770(effect_t *e)
     }
 }
 
-/* NOT MATCHING: register or instruction order only here; byte-identical with
- * some other declaration counts in the unit, so recheck when shared headers land. */
 // FUNCTION: 0x0044d840
 void sub_44d840(car_t *car)
 {
@@ -911,8 +902,6 @@ void sub_44d840(car_t *car)
     }
 }
 
-/* NOT MATCHING: register or instruction order only here; byte-identical with
- * some other declaration counts in the unit, so recheck when shared headers land. */
 // FUNCTION: 0x0044d890
 void sub_44d890(VECTOR *pos, int angle, int speed)
 {
@@ -963,8 +952,6 @@ void sub_44d9c0(effect_t *e)
 }
 
 /* place a pickup of the given kind */
-/* NOT MATCHING: register or instruction order only here; byte-identical with
- * some other declaration counts in the unit, so recheck when shared headers land. */
 // FUNCTION: 0x0044da00
 effect_t *sub_44da00(VECTOR *pos, int kind, sheet_t *sheet, int index)
 {
@@ -1166,8 +1153,6 @@ void sub_44de50(effect_t *e)
     }
 }
 
-/* NOT MATCHING: register or instruction order only here; byte-identical with
- * some other declaration counts in the unit, so recheck when shared headers land. */
 // FUNCTION: 0x0044dee0
 void sub_44dee0(VECTOR *pos, int owner, int height, s16 angle, int life)
 {
@@ -1207,8 +1192,6 @@ void sub_44dee0(VECTOR *pos, int owner, int height, s16 angle, int life)
     }
 }
 
-/* NOT MATCHING: register or instruction order only here; byte-identical with
- * some other declaration counts in the unit, so recheck when shared headers land. */
 // FUNCTION: 0x0044dfd0
 void sub_44dfd0(effect_t *e)
 {
@@ -1379,7 +1362,7 @@ void sub_44e460(effect_t *e)
 }
 
 // FUNCTION: 0x0044e540
-effect_t *sub_44e540(VECTOR *pos)
+effect_t *sub_44e540(VECTOR *pos, int car)
 {
     effect_t *e;
 
@@ -1693,8 +1676,6 @@ effect_t *sub_44ed50(object_t *model, s16 first, s16 last)
     return e;
 }
 
-/* NOT MATCHING: register or instruction order only here; byte-identical with
- * some other declaration counts in the unit, so recheck when shared headers land. */
 // FUNCTION: 0x0044edd0
 void sub_44edd0(effect_t *e)
 {

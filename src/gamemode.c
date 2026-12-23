@@ -64,6 +64,7 @@
 #include "view.h"
 #include "winmain.h"
 #include "winner.h"
+#include "particles.h"
 
 // GLOBAL: 0x00471dd8
 s32 g_471dd8 = -1;               /* time at which the race clock started, 0 before */

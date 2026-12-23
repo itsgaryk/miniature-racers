@@ -43,7 +43,7 @@ void sub_4529a0(void)
         car->hornVoice = -1;
         car->spinVoice = -1;
         car->engineVoice = -1;
-        car->unk_108 = -1;
+        car->sound = -1;
         car->engineSound = g_46de58[car->model];
         car->surfaceVoice = -1;
         car->surfaceSound = 0;
@@ -70,7 +70,7 @@ void sub_4529a0(void)
 // FUNCTION: 0x00452bb0
 void sub_452bb0(overlay_t *car)
 {
-    s32 shadow = car->shot;
+    s32 shadow = car->unk_f2;
     MATRIX body;
     MATRIX turn;
     VECTOR moved;
@@ -114,15 +114,15 @@ void sub_452bb0(overlay_t *car)
 // FUNCTION: 0x00452d10
 void sub_452d10(overlay_t *car)
 {
-    sprite_t *object = car->unk_f4;
+    sprite_t *object = car->u.sprite;
 
     object->position.vx = car->state.position.x;
     object->position.vy = car->state.position.y;
     object->position.vz = car->state.position.z;
     sub_408e80(object, car->state.unk_22, car->state.unk_22);
-    sub_408cd0(object, g_levelData.marks->unk_4 + car->frame / 4 + 20);
-    if (++car->frame >= 32)
-        car->frame = 0;
+    sub_408cd0(object, g_levelData.marks->unk_4 + car->unk_104 / 4 + 20);
+    if (++car->unk_104 >= 32)
+        car->unk_104 = 0;
     object->rotation.vy = car->state.rotation.vy;
     object->rotation.vx = car->state.rotation.vx;
     object->rotation.vz = 0;
@@ -134,7 +134,7 @@ void sub_452d10(overlay_t *car)
 void sub_452dc0(overlay_t *car)
 {
     s16 size = car->state.unk_22;
-    sprite_t *object = car->unk_f4;
+    sprite_t *object = car->u.sprite;
     MATRIX body;
     VECTOR moved;
     SVECTOR rot;
