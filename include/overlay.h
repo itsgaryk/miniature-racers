@@ -9,8 +9,10 @@
 
 #include "geometry.h"
 #include "hud.h"
+#include "lapmenu.h"
 #include "sheet.h"
 #include "sprite.h"
+#include "option.h"
 
 /* overlayState_t.flags */
 #define OVERLAY_DRAW        0x20
@@ -51,7 +53,9 @@ typedef struct
     overlayState_t state;           /* 0x000 */
     groundHit_t ground;             /* 0x044 */
     sprite_t    *sprite;            /* 0x06c */
-    u8          unk_70[0xc];        /* 0x070 */
+    u8          unk_70[4];          /* 0x070 */
+    struct icon_s *icon;            /* 0x074 the car's ranking icon */
+    u8          unk_78[4];          /* 0x078 */
     s32         lastSize;           /* 0x07c */
     s16         slot;               /* 0x080 draw slot */
     s16         frontSlot;          /* 0x082 draw slot used when in front */
@@ -70,16 +74,12 @@ extern VECTOR g_4cd308;
 extern VECTOR g_4cd318;
 extern SVECTOR g_4cd328;
 extern SVECTOR g_4cd338;
-extern s32 g_50d514;                /* screen offset */
-extern s32 g_50d518;
 extern overlay_t g_543ae0[MAX_CARS];
 
 /* other units */
-void sub_408e80(sprite_t *sprite, s32 width, s32 height);
 void sub_411d40(groundHit_t *ground, s32 column, s32 row);
 void sub_456320(sheet_t *sheet, s32 z);
 void sub_4577a0(camera_t *view, u16 value);
-void sub_457be0(camera_t *view, s32 x, s32 y, s32 z);
 void sub_457f40(camera_t *view);
 
 /* this unit */

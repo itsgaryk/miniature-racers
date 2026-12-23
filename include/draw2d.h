@@ -13,12 +13,35 @@
 
 typedef struct
 {
-    u32 flags;
-    u8 unk_4;
-    u8 unk_5;
     u8 w;
     u8 h;
-} image_t;                     /* 8 bytes */
+} imageSize_t;
+
+typedef struct
+{
+    union
+    {
+        u32 all;
+        u16 colour;             /* all that a plain box sets */
+    } flags;
+    u8 u;
+    u8 v;
+    imageSize_t size;
+} image_t;                      /* 8 bytes */
+
+/* Number of the first image of each group */
+typedef struct
+{
+    s32 unk_0;                  /* 0x00 */
+    s32 unk_4;                  /* 0x04 the sinking effect */
+    u8 unk_8[0x18];             /* 0x08 */
+    s32 unk_20;                 /* 0x20 HUD panels */
+    s32 unk_24;                 /* 0x24 the player's HUD icon */
+    u8 unk_28[0x18];            /* 0x28 */
+    s32 unk_40;                 /* 0x40 font */
+    u8 unk_44[0x10];            /* 0x44 */
+    s32 unk_54;                 /* 0x54 score and ranking pips */
+} imageBases_t;
 
 typedef struct prim_t
 {
@@ -58,7 +81,8 @@ extern prim_t g_4f3210[];       /* pool of list entries */
 extern prim_t *g_51fc78;        /* next free list entry */
 extern image_t *g_52007c;      /* next free one-off sprite */
 extern prim_t *g_543570[DEPTH_MAX + 1];
-extern image_t *g_5934e4;
+extern image_t *g_5934e4;       /* image table */
+extern imageBases_t *g_5940f8;
 extern unk5940fc_t *g_5940fc;
 
 void sub_43c1b0(image_t *spr, s32 depth, s32 x, s32 y);

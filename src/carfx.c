@@ -86,11 +86,11 @@ void sub_43cd80(car_t *car)
                 sub_412340(car);
                 if (g_50d2a4 == car->index)
                 {
-                    g_50d220 = 1;
-                    g_50d230 = 1000;
+                    g_50d1c4.unk_5c = 1;
+                    g_50d1c4.unk_6c = 1000;
                     sub_4118e0(&car->world, &car->ground);
-                    g_50d21c = 0;
-                    sub_457be0(g_50d1c4, car->x / 256, car->y / 256, car->z / 256);
+                    g_50d1c4.started = 0;
+                    sub_457be0(&g_50d1c4, car->x / 256, car->y / 256, car->z / 256);
                 }
                 else if (car->index < g_50d31c)
                 {

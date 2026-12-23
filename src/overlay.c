@@ -277,7 +277,7 @@ void sub_4545e0(overlay_t *overlay)
 {
     sheet_t *sheet;
     int above;
-    int size;
+    s16 size;
 
     sheet = overlay->ground.sheet;
     above = overlay->state.position.z - (s16)(overlay->state.height / 256) - overlay->ground.z;

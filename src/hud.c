@@ -1,5 +1,6 @@
 /* Track pickups, chase camera and car handling values (0x40cff0-0x40e85e). */
 #include "hud.h"
+#include "netgame.h"
 
 /* reset the pickup lists and spawn the pickups of the track */
 // FUNCTION: 0x0040cff0
@@ -185,7 +186,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     sub_41d070(30, car->index, 0, 0x80, &car->world);
     if (g_game->mode == 4 && g_netActive != 0)
     {
-        g_58fcd4->unk_04 = pickup->obj->unk_6a | (car->index << 8);
+        g_58fcd4->car = pickup->obj->unk_6a | (car->index << 8);
         sub_43a3f0(12);
     }
 }
@@ -235,7 +236,7 @@ void sub_40d430(car_t *car)
     }
     if (g_game->mode == 4 && g_netActive != 0)
     {
-        g_58fcd4->unk_04 = car->index;
+        g_58fcd4->car = car->index;
         sub_43a3f0(13);
     }
 }

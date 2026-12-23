@@ -12,7 +12,7 @@
 // FUNCTION: 0x0043c1b0
 void sub_43c1b0(image_t *spr, s32 depth, s32 x, s32 y)
 {
-    if (spr->flags & IMAGE_DOUBLE)
+    if (spr->flags.all & IMAGE_DOUBLE)
     {
         x += g_51b86c * 2;
         y += g_51b870 * 2;
@@ -95,15 +95,15 @@ void sub_43c3b0(spriteDef_t *def, s32 depth, s32 x, s32 y)
     g_51fc78->spr = g_52007c;
     g_51fc78->x = x;
     g_51fc78->y = y;
-    g_52007c->w = def->w;
-    g_52007c->h = def->h;
+    g_52007c->size.w = def->w;
+    g_52007c->size.h = def->h;
     if (def->unk_b)
     {
-        g_52007c->flags = 0x2400;
+        g_52007c->flags.all = 0x2400;
     }
     else
     {
-        g_52007c->flags = def->flags;
+        g_52007c->flags.all = def->flags;
     }
     if (depth > DEPTH_MAX)
     {
@@ -128,9 +128,9 @@ void sub_43c470(u32 flags, s32 depth, s32 x, s32 y, s32 w, s32 h)
     g_51fc78->spr = g_52007c;
     g_51fc78->x = x;
     g_51fc78->y = y;
-    g_52007c->w = w;
-    g_52007c->h = h;
-    g_52007c->flags = flags;
+    g_52007c->size.w = w;
+    g_52007c->size.h = h;
+    g_52007c->flags.all = flags;
     if (depth > DEPTH_MAX)
     {
         depth = DEPTH_MAX;
@@ -172,7 +172,7 @@ void sub_43c520(s32 firstPass)
                 {
                     sub_40c110(g_51fc78->spr, g_51fc78->x, g_51fc78->y, z);
                 }
-                else if (g_51fc78->spr->flags & IMAGE_FLAG_1000)
+                else if (g_51fc78->spr->flags.all & IMAGE_FLAG_1000)
                 {
                     sub_40c110(g_51fc78->spr, g_51fc78->x, g_51fc78->y, z);
                 }
@@ -204,7 +204,7 @@ void sub_43c520(s32 firstPass)
                 {
                     sub_40c110(g_51fc78->spr, g_51fc78->x, g_51fc78->y, z);
                 }
-                else if (g_51fc78->spr->flags & IMAGE_FLAG_1000)
+                else if (g_51fc78->spr->flags.all & IMAGE_FLAG_1000)
                 {
                     sub_40c110(g_51fc78->spr, g_51fc78->x, g_51fc78->y, z);
                 }
@@ -262,7 +262,7 @@ void sub_43c780(prim_t *out)
     {
         for (p = g_543570[i]; p; p = p->next)
         {
-            if (p->spr->flags & IMAGE_FLAG_8000)
+            if (p->spr->flags.all & IMAGE_FLAG_8000)
             {
                 *out = *p;
                 out->next = (prim_t *)1;        /* not a link: marks a used entry */
@@ -281,7 +281,7 @@ void sub_43c7e0(prim_t *p)
 
     for (z = 60000; p->next; z--, p++)
     {
-        if (p->spr->flags & IMAGE_FLAG_1000)
+        if (p->spr->flags.all & IMAGE_FLAG_1000)
         {
             sub_443cf0(p->spr, p->x, p->y, 1, z, g_470a20);
         }

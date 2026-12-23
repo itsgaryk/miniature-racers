@@ -10,26 +10,16 @@
 
 #include "car.h"
 #include "game.h"
+#include "globals.h"
 #include "object.h"
+#include "sound.h"
+#include "sndevent.h"
 
 /* three whole or 24.8 coordinates, without libgte's padding word */
 typedef struct vec3_t
 {
     s32 vx, vy, vz;
 } vec3_t;
-
-/* a race camera */
-typedef struct camera_t
-{
-    SVECTOR angle;          /* 0x00 */
-    s32 x, y, z;            /* 0x08 */
-    s32 targetX;            /* 0x14 */
-    s32 targetY;            /* 0x18 */
-    s32 targetZ;            /* 0x1c */
-    u8 pad_20[0x54 - 0x20];
-    s32 unk_54;             /* 0x54 */
-    s32 started;            /* 0x58 */
-} camera_t;
 
 /* where sub_4576c0 says a camera is */
 typedef struct viewpoint_t
@@ -109,12 +99,6 @@ typedef struct upgrade_t
     u8 unk_05;
 } upgrade_t;
 
-typedef struct message_t
-{
-    u8 pad_00[4];
-    u16 unk_04;
-} message_t;
-
 /* 0x74-byte record updated from a car */
 typedef struct trail_t
 {
@@ -149,38 +133,9 @@ extern MATRIX g_47b778;          /* the camera's view */
 extern pickupSpawn_t g_4cd990[];
 extern trail_t g_4cdcb0[];
 extern char g_4d3700[];
-extern s32 g_50d2a4;
-extern s32 g_50d2a8;
-extern s32 g_50d2ac;
-extern s32 g_50d2cc;
-extern s32 g_50d2f4;
-extern s32 g_50d2f8;
-extern s32 g_50d31c;
-extern s32 g_50d328;
-extern s32 g_50d370;
-extern s16 g_50d3a0;          /* screen width */
-extern s16 g_50d3a2;          /* screen height */
-extern s16 g_50d3a8;          /* camera offset, x */
-extern s16 g_50d3aa;          /* camera offset, y */
-extern s32 g_50d3dc;
-extern s16 g_50d410;
-extern s32 g_50d414;
-extern s32 g_50d51c;
-extern s32 g_50d52c;            /* speed scale, 4.12 */
-extern s32 g_50d53c;            /* number of active cars */
-extern s32 g_50d540;
-extern s32 g_50d544;
-extern s32 g_50d548;
-extern s32 g_50d54c;
-extern s32 g_50d550;
-extern s32 g_50d578;
-extern s32 g_50d57c;
-extern s32 g_50db44;
 extern pickup_t *g_50db50;        /* free pickups */
 extern pickup_t *g_50db54;        /* live pickups */
-extern s32 g_50db58;            /* number of placement records */
 extern pickup_t g_543180[50];
-extern message_t *g_58fcd4;
 
 
 /* other units */
@@ -190,7 +145,6 @@ s32 sub_409b00(void);
 void sub_41b800(s32 handle);
 void sub_41c670(s32 slot, s32 on);
 void sub_41c850(s32 slot, void *depth, void *pos);
-void sub_41d070(s32 sound, s32 car, s16 a, s32 volume, VECTOR *pos);
 void sub_420e30(void *sprite, screenXY_t *at);
 void sub_425690(void);
 void sub_4270c0(void);
@@ -211,11 +165,8 @@ void sub_42ef00(car_t *car);
 void sub_42f060(car_t *car);
 void sub_42f380(car_t *car);
 void sub_42f6b0(void);
-void sub_43a3f0(s32 message);
 void sub_4456c0(car_t *car, SVECTOR *at, s32 a, s32 b);
 s32 sub_448f40(s32 value);
-void sub_448f80(s32 x, s32 y);
-void sub_448f90(s32 a);
 void sub_4494f0(MATRIX *m, vec3_t *v);                  /* set the translation */
 void sub_4495b0(SVECTOR *angle, MATRIX *m);             /* rotation matrix */
 void sub_4576c0(camera_t *camera, viewpoint_t *out);
