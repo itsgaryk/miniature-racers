@@ -5,6 +5,8 @@
 
 #include "car.h"
 #include "challenge.h"
+#include "course.h"
+#include "ctrlsel.h"
 #include "draw2d.h"
 #include "frontend.h"
 #include "game.h"
@@ -12,6 +14,7 @@
 #include "hud.h"
 #include "loader.h"
 #include "menumodel.h"
+#include "music.h"
 #include "option.h"
 #include "panel.h"
 #include "race.h"
@@ -21,6 +24,7 @@
 #include "sound.h"
 #include "table.h"
 #include "text.h"
+#include "trackcol.h"
 #include "trackobj.h"
 #include "ttresult.h"
 #include "tween.h"
@@ -395,6 +399,261 @@ void sub_4372f0(textBox_t *box)
     shade = g_470638 <= 40 ? g_470638 + 80 : 160 - g_470638;
     /* The last member of TextBox is 16 bits wide here; frontend.h has it as int. */
     sub_40cbe0(box, shade, shade, shade, box->unk_18, *(s16 *)&box->scale);
+}
+
+/* One frame of the screen before a race. Returns 1 when the race should start. */
+// FUNCTION: 0x00437340
+s32 sub_437340(void)
+{
+    s32 i;
+    s32 ready = sub_435950();
+
+    switch (g_frontend_51a854)
+    {
+    case 0:
+        if (g_race.unk_130)
+        {
+            if (sub_437f60())
+                g_frontend_51a854 = 11;
+            break;
+        }
+        if (sub_433ca0(0) && !sub_437f60())
+            break;
+        sub_4357e0();
+        memcpy(g_levelData.palette, g_levelData.epal[9], 0x3d4);
+        g_58f868 = 1;
+        for (i = 6; i < 21; i++)
+            g_4cd880[i] = 1;
+        switch (g_game->gameType)
+        {
+        case 2:
+        case 3:
+        case 4:
+        case 11:
+            sub_435030();
+            break;
+        case 8:
+            sub_4352e0();
+            g_frontend_51a854 = 4;
+            break;
+        case 9:
+            sub_437d60();
+            break;
+        case 10:
+            g_frontend_51a854 = 11;
+            break;
+        default:
+            g_frontend_51a854 = 1;
+            for (i = 0; g_race.carCount > i; i++)
+            {
+                if (g_game->mode == 2)
+                    sub_458210(&g_frontend_519f24[i].slide, TWEEN_SLOW_IN, 12,
+                               (g_race.carCount - (i & 0xfe) - 1) * 3, -320, 0, 1);
+                else
+                    sub_458210(&g_frontend_519f24[i].slide, TWEEN_SLOW_IN, 12,
+                               (g_race.carCount - i - 1) * 3, -320, 0, 1);
+            }
+            break;
+        }
+        if (g_game->gameType != 10)
+        {
+            sub_458210(&g_frontend_51a848, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+            if (!g_race.unk_e8)
+                sub_415440();
+            g_519b98 = 0;
+        }
+        break;
+    case 1:
+        if (!sub_458010(g_frontend_519f24[0].slide))
+        {
+            g_frontend_51a364 = 0;
+            if ((g_game->gameType == 11 || g_game->gameType == 3 || g_game->gameType == 4) &&
+                g_game->unk_29a3)
+                g_frontend_51a854 = 6;
+            else
+                g_frontend_51a854 = 8;
+        }
+        break;
+    case 2:
+        if (!sub_458010(g_frontend_519f14))
+        {
+            g_frontend_51a854 = 3;
+            sub_458210(&g_frontend_519f14, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+            sub_458210(&g_frontend_519f15, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+            sub_458210(&g_frontend_519f16, TWEEN_SLOW_IN, 8, 0, 0, -0x400, 1);
+            sub_458210(&g_frontend_519f17, TWEEN_SLOW_IN, 8, 0, 0, -48, 1);
+            sub_458210(&g_frontend_519f18, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+            sub_458210(&g_frontend_519f1a, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+            sub_458210(&g_frontend_519f1b, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+            sub_458210(&g_frontend_519f1c, TWEEN_SLOW_IN, 8, 0, 0, 0x400, 1);
+            sub_458210(&g_frontend_519f1d, TWEEN_SLOW_IN, 8, 0, 0, 48, 1);
+            sub_458210(&g_frontend_519f1e, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+        }
+        break;
+    case 3:
+        if (!sub_458010(g_frontend_519f14))
+        {
+            g_frontend_51a854 = 1;
+            sub_458210(&g_frontend_519f20, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+            for (i = 0; g_race.carCount > i; i++)
+                sub_458210(&g_frontend_519f24[i].slide, TWEEN_SLOW_IN, 12,
+                           (g_race.carCount - i - 1) * 3, -320, 0, 1);
+        }
+        break;
+    case 4:
+        if ((sub_450eb0() & 0x140) && !sub_458010(g_frontend_51a848))
+        {
+            g_frontend_51a854 = 5;
+            sub_458210(&g_frontend_51a848, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            sub_415460();
+        }
+        break;
+    case 5:
+        if (!sub_458010(g_frontend_51a848) && g_519b60)
+        {
+            if (g_game->unk_29a1 == 3)
+            {
+                memcpy(g_levelData.palette, g_levelData.epal[9], 0x3d4);
+                g_58f868 = 1;
+                for (i = 6; i < 21; i++)
+                    g_4cd880[i] = 1;
+                return 1;
+            }
+            switch (g_game->unk_29a1)
+            {
+            case 0:
+                g_game->players[0].character = g_game->unk_2990[g_game->unk_29a2 * 2];
+                g_game->players[1].character = g_game->unk_2990[g_game->unk_29a2 * 2 + 1];
+                break;
+            case 1:
+                g_game->players[0].character = g_game->unk_2998[g_game->unk_29a2 * 2];
+                g_game->players[1].character = g_game->unk_2998[g_game->unk_29a2 * 2 + 1];
+                break;
+            case 2:
+                g_game->players[0].character = g_game->unk_299c[0];
+                g_game->players[1].character = g_game->unk_299c[1];
+                break;
+            }
+            sub_450f60(g_game->controllers);
+            g_game->controllers[g_game->unk_299f] = 0;
+            g_game->controllers[g_game->unk_29a0] = 1;
+            g_frontend_51a854 = 1;
+            sub_458210(&g_frontend_51a848, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+            sub_415440();
+            for (i = 0; g_race.carCount > i; i++)
+                sub_458210(&g_frontend_519f24[i].slide, TWEEN_SLOW_IN, 12,
+                           (g_race.carCount - i - 1) * 3, -320, 0, 1);
+            sub_4343a0();
+            memcpy(g_levelData.palette, g_levelData.epal[9], 0x3d4);
+            g_58f868 = 1;
+            for (i = 6; i < 21; i++)
+                g_4cd880[i] = 1;
+        }
+        break;
+    case 6:
+        if (sub_450eb0())
+        {
+            if (g_game->playerCount - g_game->unk_29a2 == 1)
+            {
+                g_frontend_51a854 = 10;
+                g_frontend_51a851 = 0;
+                sub_458210(&g_frontend_519e81, TWEEN_LINEAR, 12, 0, 0, 0x1800, 1);
+                sub_458210(&g_frontend_519e80, TWEEN_SLOW_OUT, 12, 0, 0, 150, 1);
+            }
+            else
+                g_frontend_51a854 = 7;
+            sub_458210(&g_frontend_51a848, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            sub_458210(&g_frontend_519f24[0].slide, TWEEN_SLOW_OUT, 12, 0, 0, -320, 1);
+            sub_415420();
+            sub_415460();
+        }
+        break;
+    case 7:
+        if (!sub_458010(g_frontend_519f24[0].slide))
+        {
+            sub_458210(&g_frontend_519f24[0].slide, TWEEN_SLOW_IN, 12, 0, -320, 0, 1);
+            g_frontend_51a854 = 8;
+            g_frontend_519f24[0].state = 0;
+            g_game->unk_29a3 = 0;
+            g_game->unk_29a2++;
+            g_game->players[g_game->playerCount - g_game->unk_29a2] = g_game->players[0];
+            sub_41b800(g_frontend_519f24[0].model);
+            sub_41b8b0();
+            sub_434810();
+            sub_4043a0();
+            sub_414c20();
+            sub_434770(&g_frontend_519f24[0], g_game->players[0].team,
+                       g_game->players[0].controller);
+            sub_415440();
+            g_frontend_519f24[0].name = sub_4097e0(0);
+            g_frontend_519f24[0].sprite = &g_frontend_519d28[sub_409870(0)];
+            g_frontend_519f24[0].scale = 0x400;
+        }
+        break;
+    case 8:
+        if (ready)
+        {
+            if (!g_race.unk_134 && g_game->mode != 4)
+            {
+                s32 character;
+
+                g_frontend_51a854 = 9;
+                g_frontend_51a852 = 125;
+                do
+                {
+                    g_frontend_51a84e = sub_409b00() % g_race.carCount;
+                    character = sub_409870(g_frontend_51a84e);
+                } while (!g_race.unk_e8 && (g_race.track == 16 || g_race.track == 17) &&
+                         character == 1);
+                sub_437f50(character);
+            }
+            else
+            {
+                g_frontend_51a854 = 9;
+                g_frontend_51a852 = 50;
+            }
+        }
+        break;
+    case 9:
+        if (sub_45ccc0() && sub_45ccd0())
+            g_frontend_519f24[g_frontend_51a84e].sprite =
+                &g_levelData.images[g_levelData.groups->first[23]];
+        if (g_frontend_51a852 > 0)
+        {
+            if (g_frontend_51a852 == 50)
+                sub_45eed0(g_46da48 + 2, 0);
+            g_frontend_51a852--;
+        }
+        else if (!sub_45ccc0())
+            sub_436100();
+        break;
+    case 10:
+        if (!sub_458010(g_frontend_519f24[g_race.carCount - 1].slide))
+            g_frontend_51a854 = 11;
+        break;
+    }
+
+    sub_451190();
+    if (!g_race.unk_130 && g_frontend_51a854 == 11 && g_game->gameType == 9)
+    {
+        if (g_frontend_51a84d / 2 > g_frontend_519f22 + 1)
+        {
+            g_frontend_519f22++;
+            sub_437d60();
+            g_frontend_519f24[0].ref->model->model = g_frontend_519f22 * 4 + 0x80;
+            g_frontend_519f24[1].ref->model->model = g_frontend_519f22 * 4 + 0x82;
+        }
+        else
+        {
+            g_game->playerCount = g_frontend_51a84d;
+            sub_450f60(g_game->controllers);
+            for (i = 0; i < (s8)(g_game->playerCount / 2); i++)
+                g_game->controllers[g_game->unk_2988[i]] = i;
+        }
+    }
+    if (g_frontend_51a854 == 11 && g_519b60)
+        return 1;
+    return 0;
 }
 
 /* Start the next knockout match. */

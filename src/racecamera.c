@@ -173,14 +173,14 @@ void sub_4579f0(s32 angle, ease_t *ease, s16 frames)
     sub_457a20(angle + current, ease, frames);
 }
 
-// STUB: 0x00457a20
+// FUNCTION: 0x00457a20
 void sub_457a20(s32 target, ease_t *ease, s16 frames)
 {
-    s32 gap = (target - ease->value / 256) * 2;
+    s32 gap = target - ease->value / 256;
     s32 speed = ease->speed / 256;
     s32 drift = speed * frames;
-    s32 root = SquareRoot(sub_429750(drift - gap) + sub_429750(drift));
-    s32 remaining = gap - drift;
+    s32 root = SquareRoot(sub_429750(drift - gap * 2) + sub_429750(drift));
+    s32 remaining = gap * 2 - drift;
     s32 a = ((remaining - root) << 8) / (frames * frames);
     s32 b = ((remaining + root) << 8) / (frames * frames);
 
