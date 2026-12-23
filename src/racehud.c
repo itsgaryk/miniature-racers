@@ -288,20 +288,20 @@ void sub_420410(s32 pip, s32 side, s32 state)
 }
 
 /* Lay out the pip-score HUD: pips, energy bars and player icons. */
-/* NOT MATCHING: the original has an 8-byte frame with pos in the lower half, sets its first
-   zero before the test of unk_444, does not merge the two stores of 8, and assigns the
-   loop registers differently. */
+/* NOT MATCHING: the original keeps 0 and 1 in registers in the second loop, does not merge the
+   two stores of 8, and gives the last loop other registers. */
 // STUB: 0x00420430
 void sub_420430(void)
 {
     s32 i;
     s32 j;
     s32 frame;
-    screenPoint_t pos;
+    SVECTOR pos;
 
+    i = 0;
     if (g_race.unk_444 < 4)
     {
-        for (i = 0; i < g_race.unk_444; i++)
+        for (; i < g_race.unk_444; i++)
             g_race.unk_92c[i] = 0;
     }
     else
@@ -327,48 +327,50 @@ void sub_420430(void)
             g_race.unk_614 = 4;
         }
     }
-    for (i = 0; i < g_race.unk_444; i++)
-        for (j = 0; j < g_race.unk_60c; j++)
-       
+    for (j = 0; j < g_race.unk_444; j++)
+        for (i = 0; i < g_race.unk_60c; i++)
         {
-            if (j < g_race.unk_60c / 2)
+            if (i < g_race.unk_60c / 2)
             {
-                sub_420410(j, i, 0);
+                sub_420410(i, j, 0);
             }
             else
             {
-                sub_420410(j, i, 1);
+                sub_420410(i, j, 1);
             }
         }
     for (i = 0; i < g_race.unk_444; i++)
         sub_420a40(i, 0, 0, 0);
-    pos.y = g_4734dc - 32;
+    pos.vy = g_4734dc - 32;
     for (i = 0; i < g_race.unk_444; i++)
     {
         if (g_race.unk_92c[i])
         {
-            pos.x = g_4734d8 - 25;
+            pos.vx = g_4734d8 - 25;
         }
         else
         {
-            pos.x = 10;
+            pos.vx = 10;
         }
-        frame = g_levelData.marks->unk_24;
         if (g_race.unk_134)
         {
-            frame += 11;
+            frame = g_levelData.marks->unk_24 + 11;
+        }
+        else
+        {
+            frame = g_levelData.marks->unk_24;
         }
         if (g_game->mode == 4 && !g_netActive)
         {
-            g_543ae0[i].icon = sub_420cd0(frame, &pos, ICON_VISIBLE);
+            g_543ae0[i].icon = sub_420cd0(frame, (screenPoint_t *)&pos, ICON_VISIBLE);
         }
         else
         {
-            g_cars[i].unk_27c = sub_420cd0(frame, &pos, ICON_VISIBLE);
+            g_cars[i].unk_27c = sub_420cd0(frame, (screenPoint_t *)&pos, ICON_VISIBLE);
         }
         if (g_race.unk_444 < 4 || (i & 1))
         {
-            pos.y -= 13;
+            pos.vy -= 13;
         }
     }
 }
@@ -422,21 +424,21 @@ void sub_420600(void)
 }
 
 /* The single-player panel. */
-/* NOT MATCHING: the original has an 8-byte frame with pos in the lower half, and keeps k in
-   ebx where this uses edi. */
+/* NOT MATCHING: the original keeps k in ebx where this uses edi, and first loads
+   g_levelData.marks into edx, not eax (71 bytes, because the code moves by one). */
 // STUB: 0x00420710
 void sub_420710(void)
 {
     s32 k;
     s32 i;
     s32 frame;
-    screenPoint_t pos;
+    SVECTOR pos;
 
     k = 0;
-    pos.x = 14;
-    pos.y = 20;
+    pos.vx = 14;
+    pos.vy = 20;
     frame = g_levelData.marks->unk_20 + 23;
-    sub_420cd0(frame, &pos, ICON_VISIBLE);
+    sub_420cd0(frame, (screenPoint_t *)&pos, ICON_VISIBLE);
     if (g_game->mode == 4)
     {
         i = g_592df8;
@@ -448,16 +450,16 @@ void sub_420710(void)
         i = 0;
         sub_420a40(i, 0, 0, 0);
     }
-    pos.y = 20;
-    pos.x = 18;
+    pos.vy = 20;
+    pos.vx = 18;
     frame = g_levelData.marks->unk_24;
     if (g_game->mode == 4 && !g_netActive)
     {
-        g_543ae0[i].icon = sub_420cd0(frame, &pos, ICON_VISIBLE);
+        g_543ae0[i].icon = sub_420cd0(frame, (screenPoint_t *)&pos, ICON_VISIBLE);
     }
     else
     {
-        g_cars[i].unk_27c = sub_420cd0(frame, &pos, ICON_VISIBLE);
+        g_cars[i].unk_27c = sub_420cd0(frame, (screenPoint_t *)&pos, ICON_VISIBLE);
     }
 }
 
@@ -562,7 +564,8 @@ void sub_420a80(car_t *car, s32 value)
 
 /* Put a string on screen as one icon per glyph. */
 /* NOT MATCHING: 6 bytes, all from the frame, which is 8 bytes with pos in the upper half.
-   An array of two positions with only the second used is exact, but nothing explains it. */
+   The 8-byte SVECTOR of the functions above puts pos in the lower half, and an inline helper
+   gets a 4-byte frame. */
 // STUB: 0x00420ad0
 void sub_420ad0(char *text, s32 x, s32 y, s32 unk)
 {

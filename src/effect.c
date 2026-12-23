@@ -811,8 +811,8 @@ void sub_44d580(effect_t *e)
 }
 
 /* NOT MATCHING: one register, for g_levelData.marks (131 bytes differ because the code moves by one).
- * The bytes come out right when a test that the compiler can decide itself stands between
- * the two stores to g_4721c0, so the original has a constant condition there. */
+ * The bytes come out right when an if that the compiler can decide itself stands between the two
+ * stores to g_4721c0. Several are exact, like a clamp of the 3, and nothing shows which it was. */
 // STUB: 0x0044d680
 void sub_44d680(VECTOR *pos, int speed)
 {
