@@ -904,12 +904,13 @@ void sub_40b2f0(void)
 
 /* Make the spans of the masked faces, line by line. These are drawn over the
  * opaque ones, so every face gets its whole span. */
+/* NOT MATCHING: from the store of u1 on, the original uses ebx and ebp where ours has ebp and
+   eax, in 16 instructions; nothing else differs. */
 // STUB: 0x0040b7c0
 void sub_40b7c0(void)
 {
-    s32 x;
-    face_t *top;
     s32 line;
+    u32 depth;
     face_t *out;
     edge_t *e;
     face_t *f;
@@ -919,18 +920,18 @@ void sub_40b7c0(void)
 
     g_59d230.next = &g_8b6be0;
     g_59d230.prev = 0;
-    g_8b6be0.next = 0;
     g_59d230.x = -0xffff;
+    g_8b6be0.next = 0;
     g_59d230.enter.face = &g_8b6bb0;
     g_8b6be0.prev = &g_59d230;
     g_8b6be0.x = g_46cdbc << 16;
-    g_8b6bb0.flags = 0;
     g_8b6be0.leave.face = &g_8b6bb0;
-    g_8b6bb0.left = &g_59d230;
-    g_8b6bb0.right = &g_8b6be0;
     g_8b6bb0.prev = &g_8b6bb0;
+    g_8b6bb0.flags = 0;
     g_8b6bb0.next = &g_8b6bb0;
     g_8b6bb0.depth = 0xffffffff;
+    g_8b6bb0.left = &g_59d230;
+    g_8b6bb0.right = &g_8b6be0;
     for (line = 0; line < g_46cdc0; line++)
     {
         e = g_8b6c30[line].next;
@@ -970,11 +971,11 @@ void sub_40b7c0(void)
             in = e->enter.face;
             if (in && ++in->open == 1)
             {
+                depth = in->depth;
                 f = g_8b6bb0.next;
-                if (f->depth >= in->depth)
+                if (f->depth >= depth)
                 {
-                    x = (e->x + 0xffff) >> 16;
-                    g_8b6ba4->length = x - f->spanX;
+                    g_8b6ba4->length = ((e->x + 0xffff) >> 16) - f->spanX;
                     in->spanX = (e->x + 0xffff) >> 16;
                     in->next = f;
                     f->prev = in;
@@ -987,7 +988,7 @@ void sub_40b7c0(void)
                     do
                     {
                         f = f->next;
-                    } while (f->depth < in->depth);
+                    } while (f->depth < depth);
                     in->next = f;
                     in->prev = f->prev;
                     f->prev->next = in;
