@@ -15,9 +15,11 @@
 #include "ctrlsel.h"
 #include "music.h"
 #include "netgame.h"
+#include "results.h"
 #include "racecamera.h"
 #include "racesetup.h"
 #include "tween.h"
+#include "carstate.h"
 
 /* The message goes nowhere: the call that showed it is not in the release version. */
 // FUNCTION: 0x004241b0
@@ -832,7 +834,7 @@ s32 sub_425420(s16 *leader, s16 *loser, s32 a3)
             {
                 progress = car->lap - 1000;
             }
-            else if (g_race.unk_440 == 1 && g_4f7210[car->index].active)
+            else if (g_race.unk_440 == 1 && g_4f7210[car->index].busy)
             {
                 progress = car->lap + 1000;
             }

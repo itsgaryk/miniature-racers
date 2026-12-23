@@ -34,7 +34,7 @@ void sub_45eda0(void)
     {
         car_t *car = &g_cars[i];
 
-        if (!g_4f7210[i].active && !car->unk_150 && !car->unk_154)
+        if (!g_4f7210[i].busy && !car->unk_150 && !car->unk_154)
         {
             sub_425a40(i);
         }

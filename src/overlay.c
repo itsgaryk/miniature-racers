@@ -12,6 +12,8 @@
 #include "sound.h"
 #include "video.h"
 #include "draw2d.h"
+#include "racecars.h"
+#include "racesetup.h"
 
 static __inline int ClampDigit(int value)
 {
@@ -27,7 +29,7 @@ static __inline int ClampDigit(int value)
 }
 
 /* start, run and stop the effects of the weapon that each car's state says it has */
-// FUNCTION: 0x00453460
+// STUB: 0x00453460
 void sub_453460(void)
 {
     VECTOR pos;
@@ -43,7 +45,7 @@ void sub_453460(void)
     if (g_race.unk_454 != NULL)
     {
         g_race.unk_454->u.gfx = &g_levelData.images[g_levelData.marks->unk_c
-                + ClampDigit(g_543ae0[g_592df8].state.unk_42) + 46];
+                + ClampDigit(g_543ae0[g_592df8].state.lapsLeft) + 46];
     }
     for (i = 0; i < g_race.carCount; i++)
     {
@@ -694,7 +696,7 @@ void sub_4545e0(overlay_t *overlay)
         }
         if (overlay->lastSize != overlay->state.size)
         {
-            if (overlay->unk_11a == 26 || overlay->unk_11a == 12)
+            if (overlay->model == 26 || overlay->model == 12)
             {
                 size = overlay->state.size * 110 / 4096;
             }

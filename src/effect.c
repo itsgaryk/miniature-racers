@@ -40,7 +40,7 @@ effect_t *sub_44c090(VECTOR *pos, SVECTOR *velocity)
             e->velocity.vy = velocity->vy;
             e->velocity.vz = velocity->vz;
             e->unk_30 = 0;
-            e->unk_3c = 1;
+            e->bounces = 1;
             id = g_levelData.marks->unk_c + 0x17;
             e->shadow = sub_408630(id, pos, g_4720d8, 20, 20, g_4720e4, 0, 0, 1);
             e->u.s.life = 0;
@@ -695,7 +695,7 @@ void sub_44d110(effect_t *e)
         sub_44b8d0(e);
         if (g_game->mode == 4 && g_netActive == 0)
         {
-            g_543ae0[e->u.skid.car].unk_78 = 0;
+            g_543ae0[e->u.skid.car].skid = 0;
         }
         else
         {
