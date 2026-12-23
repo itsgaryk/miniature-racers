@@ -45,9 +45,9 @@ typedef struct
     s32         active;             /* 0x04 */
     u8          unk_8[4];           /* 0x08 */
     s16         type;               /* 0x0c */
-    u8          unk_e[0xa];         /* 0x0e */
+    SVECTOR     velocity;           /* 0x0e the car's when it is dropped */
     effect_t    *effect;            /* 0x18 from sub_44e540 */
-    u8          unk_1c[4];          /* 0x1c */
+    placement_t *placement;         /* 0x1c the start position, probably */
 } unk4f7210_t;                      /* 0x20 */
 
 extern unk4f7210_t g_4f7210[8];
