@@ -52,12 +52,18 @@ These headers belong to no unit, because several lanes use what they declare:
 | `object.h` | `object_t` | 3D objects on a track |
 | `sprite.h` | `sprite_t` | flat rectangles in the 3D scene |
 | `car.h` | `car_t` | one car in a race |
+| `race.h` | `race_t`, `camera_t` | the state of the race: `g_race`, counts, lists, screen, HUD |
 | `game.h` | `gameState_t`, `character_t` | options, characters, starters and results |
 | `task.h` | `task_t` | small jobs run once a frame |
 
 Prototypes still go in the unit headers. Offsets and sizes are checked, but the split of an `unk_`
 range into members is only what the code has shown so far. Rename or retype an `unk_` member when a
 function proves it, keep the offsets of the rest, and run the whole gate, since other lanes use it.
+
+Everything from 0x0050d1c4 to 0x0050db77 is a member of `g_race`, never a variable of its own. A
+struct changes the code: after a store to one member through an index, the compiler reads the other
+members again, which it does not do for separate variables. If the original reads a global again
+for no visible reason, look for a struct that holds both. `disasm` shows members as `g_race+0xf0`.
 
 ## Names
 
@@ -91,7 +97,8 @@ style from, so this is our choice.
   bytes off, depending only on how many prototypes or externs come first, and the pattern repeats
   about every 17. The tool therefore compiles each unit with 0 to 39 extra declarations in front
   and accepts a function that one of these contexts makes exact (`context 4` in the output). A
-  `FUNCTION` that is still inexact but has the right size is also tried with up to 543. So
+  `FUNCTION` that is still inexact is also tried with up to 144 declarations between the last
+  `#include` and the code, shown as `context 1000` and up. So
   adding to a header does not break finished functions, and you should never add or reorder
   declarations to fix a mismatch.
 - `D:\prog\micro_sdk\directx.cpp` and `comm.c` pass `__FILE__` and `__LINE__` to error handlers.

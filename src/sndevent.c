@@ -54,7 +54,7 @@ void sub_43a4c0(s16 arg1)
     pickup_t *pickup;
     VECTOR pos;
 
-    for (pickup = g_50db54; pickup != NULL; pickup = pickup->next)
+    for (pickup = g_race.unk_990; pickup != NULL; pickup = pickup->next)
     {
         if (pickup->obj != NULL && pickup->obj->u.pickup.unk_6a == id)
         {
@@ -93,7 +93,7 @@ void sub_43a580(overlay_t *car)
     pos.vy = car->state.position.y;
     pos.vz = car->state.position.z;
     i = 0;
-    for (pickup = g_50db54; pickup != NULL; pickup = pickup->next)
+    for (pickup = g_race.unk_990; pickup != NULL; pickup = pickup->next)
     {
         if (car->car == pickup->car)
         {

@@ -7,20 +7,20 @@
 // FUNCTION: 0x0045e3b0
 void sub_45e3b0(int script)
 {
-    g_50d5e0 = 0;
-    g_50d5dc = g_474d00[script];
+    g_race.unk_41c = 0;
+    g_race.unk_418 = g_474d00[script];
 }
 
 // FUNCTION: 0x0045e3d0
 void sub_45e3d0(void)
 {
-    g_50d600 = 1;
+    g_race.unk_43c = 1;
 }
 
 // FUNCTION: 0x0045e3e0
 void sub_45e3e0(void)
 {
-    g_50d600 = 0;
+    g_race.unk_43c = 0;
 }
 
 // FUNCTION: 0x0045eda0
@@ -28,7 +28,7 @@ void sub_45eda0(void)
 {
     int i;
 
-    for (i = 0; i < g_carCount; i++)
+    for (i = 0; i < g_race.carCount; i++)
     {
         car_t *car = &g_cars[i];
 
@@ -42,15 +42,15 @@ void sub_45eda0(void)
 // FUNCTION: 0x0045ee00
 void sub_45ee00(void)
 {
-    switch (g_track)
+    switch (g_race.track)
     {
     case 32:
-        g_5216a4[0] = 0x5b;
-        g_5216a4[1] = 0xa1;
+        g_sheetPool[13].road->directionMap = 0x5b;
+        g_sheetPool[13].road->surfaceMap = 0xa1;
         break;
     case 35:
-        g_5211cc[0] = 0x5b;
-        g_5211cc[1] = 0xa1;
+        g_sheetPool[8].road->directionMap = 0x5b;
+        g_sheetPool[8].road->surfaceMap = 0xa1;
         break;
     }
 }
@@ -58,15 +58,15 @@ void sub_45ee00(void)
 // FUNCTION: 0x0045ee40
 void sub_45ee40(void)
 {
-    switch (g_track)
+    switch (g_race.track)
     {
     case 32:
-        g_5216a4[0] = 0x5a;
-        g_5216a4[1] = 0xa0;
+        g_sheetPool[13].road->directionMap = 0x5a;
+        g_sheetPool[13].road->surfaceMap = 0xa0;
         break;
     case 35:
-        g_5211cc[0] = 0x5a;
-        g_5211cc[1] = 0xa0;
+        g_sheetPool[8].road->directionMap = 0x5a;
+        g_sheetPool[8].road->surfaceMap = 0xa0;
         break;
     }
 }
@@ -212,7 +212,7 @@ void sub_45f170(void)
     }
 }
 
-// FUNCTION: 0x0045f190
+// STUB: 0x0045f190
 void sub_45f190(HWND window)
 {
     AUXCAPSA caps;
@@ -359,51 +359,51 @@ void sub_45f340(int track)
 // FUNCTION: 0x0045f4d0
 void sub_45f4d0(void)
 {
-    scriptCommand_t *command = &g_4746e8[g_50d5dc++];
+    scriptCommand_t *command = &g_4746e8[g_race.unk_418++];
 
     switch (command->op)
     {
     case 0:
         if (command->d == 1)
         {
-            g_50d1d8 = command->a;
-            g_50d1dc = command->b;
-            g_50d1e0 = command->c;
-            g_50d230 = 10000;
-            g_50d220 = 1;
+            g_race.unk_0.targetX = command->a;
+            g_race.unk_0.targetY = command->b;
+            g_race.unk_0.targetZ = command->c;
+            g_race.unk_0.unk_6c = 10000;
+            g_race.unk_0.unk_5c = 1;
         }
         else
         {
             sub_457e20(command->a, command->b, command->c, 0, command->d);
-            g_50d378 = 0;
+            g_race.unk_1b4 = 0;
         }
         break;
     case 1:
         /* BUG: the second coordinate is offset by the third origin, not the second */
-        sub_457e20(command->a + g_50d1d8, command->b + g_50d1e0, command->c + g_50d1e0, 0,
+        sub_457e20(command->a + g_race.unk_0.targetX, command->b + g_race.unk_0.targetZ, command->c + g_race.unk_0.targetZ, 0,
                    command->d);
         break;
     case 3:
-        g_50d5dc = -1;
+        g_race.unk_418 = -1;
         break;
     case 4:
-        g_50d5e0 = command->d;
+        g_race.unk_41c = command->d;
         break;
     case 5:
-        g_50d378 = 0;
+        g_race.unk_1b4 = 0;
         break;
     case 6:
-        g_50d5dc = -1;
+        g_race.unk_418 = -1;
         break;
     case 7:
-        g_50d378 = 0;
+        g_race.unk_1b4 = 0;
         sub_457e20(command->a, command->b, command->c, 1, command->d);
         break;
     case 8:
-        sub_4578d0(&g_50d1c4, command->a, command->b, command->c, command->d);
+        sub_4578d0(&g_race.unk_0, command->a, command->b, command->c, command->d);
         break;
     case 11:
-        sub_4579a0(&g_50d1c4, command->a, command->b, command->c);
+        sub_4579a0(&g_race.unk_0, command->a, command->b, command->c);
         break;
     case 14:
         sub_41d070(command->d, 0, 0, 0x80, 0);
@@ -411,17 +411,17 @@ void sub_45f4d0(void)
     case 16:
         if (command->d)
         {
-            if (g_50d600)
+            if (g_race.unk_43c)
             {
-                g_50d600 = 0;
+                g_race.unk_43c = 0;
                 sub_427a80();
             }
         }
         else
         {
-            if (!g_50d600)
+            if (!g_race.unk_43c)
             {
-                g_50d600 = 1;
+                g_race.unk_43c = 1;
                 sub_427a30();
             }
         }

@@ -211,6 +211,7 @@ class Source:
         self.root = root
         self.problems = []
         self.addresses = {}
+        self.objects = []
         self.marked = []
         with (root / "progress" / "functions.csv").open(encoding="utf-8", newline="") as handle:
             self.functions = {int(r["address"], 16): r for r in csv.DictReader(handle)}
@@ -226,6 +227,7 @@ class Source:
         self.headers = sorted((root / "include").rglob("*.h"))
         for path in self.headers:
             self._read_declarations(path)
+        self._read_struct_variables()
         self.files = {}
         for unit in self.units:
             for suffix in (".c", ".cpp"):
@@ -271,6 +273,30 @@ class Source:
                     self._add(name, int(address[1], 16), f"{self.rel(path)}:{number}")
             statement = ""
 
+    def _read_struct_variables(self):
+        """Note the extent of each variable whose type ends with its size: `} race_t;  /* 0x9b4 */`."""
+        text = "\n".join(path.read_text(encoding="utf-8") for path in self.headers)
+        sizes = {name: int(size, 16) for name, size in
+                 re.findall(r"^\} *(\w+); */\* *(0x[0-9a-f]+)\b", text, re.MULTILINE)}
+        limits = {name: int(value, 0) for name, value in
+                  re.findall(r"^#define +(\w+) +(0x[0-9a-fA-F]+|[0-9]+)\b", text, re.MULTILINE)}
+        for kind, name, count in re.findall(
+                r"^extern +(\w+) +(\w+)(?: *\[ *(\w+) *\])? *;", text, re.MULTILINE):
+            if count:
+                count = int(count, 0) if count[0].isdigit() else limits.get(count)
+            else:
+                count = 1
+            address = self.address_of(name)
+            if kind in sizes and count and address is not None:
+                self.objects.append((address, address + sizes[kind] * count, name))
+
+    def inside(self, address):
+        """Return (variable, offset) if the address is past the start of a struct variable."""
+        for start, end, name in self.objects:
+            if start < address < end:
+                return name, address - start
+        return None
+
     def _read_unit(self, unit, path):
         lines = path.read_text(encoding="utf-8").split("\n")
         previous = 0
@@ -312,7 +338,10 @@ class Source:
         if address in self._names:
             return self._names[address]
         row = self.functions.get(address)
-        return row["name"] if row else None
+        if row:
+            return row["name"]
+        inside = self.inside(address)
+        return f"{inside[0]}+0x{inside[1]:x}" if inside else None
 
 
 # ---------------------------------------------------------------------------------------------
@@ -323,11 +352,13 @@ class Source:
 # operands and picks registers. The original's headers are unknown, so the tool compiles each
 # unit with 0, 1, 2... unused declarations in front, and a function is exact if one of these
 # contexts reproduces it. Operand order was measured to repeat about every 17 declarations and
-# register choice about every 32, but some functions need a larger count. So a function that is
-# marked as finished and not exact in the first contexts is tried in the wide range as well.
+# register choice about every 32.
 CONTEXTS = 40
-WIDE_CONTEXTS = 544
-WIDE_STEP = 72
+# The distance between a global and a function's locals matters too, which declarations in front of
+# everything leave unchanged. So a finished function that is still inexact is also compiled with
+# 1, 2, 3... declarations between the last #include and the code. Those contexts count from LATE.
+LATE = 1000
+LATE_CONTEXTS = 144
 
 
 def compile_unit(source, unit, contexts):
@@ -343,8 +374,15 @@ def compile_unit(source, unit, contexts):
     for n in contexts:
         wrappers[n] = f"c{n}{path.suffix}"
         (build / f"c{n}.obj").unlink(missing_ok=True)
-        declarations = "".join(f"extern int context_{i};\n" for i in range(n))
-        (build / wrappers[n]).write_text(f'{declarations}#include "../../{source.rel(path)}"\n')
+        declarations = "".join(f"extern int context_{i};\n" for i in range(n % LATE))
+        if n < LATE:
+            text = f'{declarations}#include "../../{source.rel(path)}"\n'
+        else:
+            code = path.read_text(encoding="utf-8")
+            split = max((m.end() for m in re.finditer(r"^#include[^\n]*\n", code, re.M)), default=0)
+            line = code.count("\n", 0, split) + 1
+            text = f'{code[:split]}{declarations}#line {line} "../../{source.rel(path)}"\n{code[split:]}'
+        (build / wrappers[n]).write_text(text, encoding="utf-8")
     extra = next(u["flags"] for u in source.units if u["unit"] == unit).split()
     # Wine 9 crashes when the environment is large, so pass only what is needed.
     environment = {
@@ -446,6 +484,10 @@ class Linker:
             hint = f" ({known})" if known else ""
             problems.append(f"{where}: {name} has no address; the original uses 0x{actual:08x}{hint} here")
             return 0
+        inside = self.source.inside(address)
+        if inside and not name.startswith("__imp_"):
+            problems.append(f"{where}: {name} is not a variable of its own but part of {inside[0]}, "
+                            f"at offset 0x{inside[1]:x}; use that member")
         if address != actual:
             known = self.source.name_at(actual) or "unnamed"
             problems.append(f"{where}: refers to {name} (0x{address:08x}), "
@@ -537,18 +579,16 @@ def compare_unit(image, source, unit):
         return None, messages
     if not all(result.exact for result in best.values()):
         attempt(range(1, CONTEXTS))
-    start = CONTEXTS
-    while start < WIDE_CONTEXTS and any(
-            marked.kind == "FUNCTION" and not result.exact and len(result.code) == len(result.original)
-            for marked, result in best.items()):
-        # The compiler is single-threaded, so share the contexts of one step between processes.
-        wide = range(start, min(start + WIDE_STEP, WIDE_CONTEXTS))
+    for start in range(LATE + 1, LATE + LATE_CONTEXTS, LATE_CONTEXTS // 4):
+        if not any(marked.kind == "FUNCTION" and not result.exact for marked, result in best.items()):
+            break
+        # The compiler is single-threaded, so share these contexts between processes.
+        late = range(start, start + LATE_CONTEXTS // 4)
         workers = os.cpu_count() or 1
         with ThreadPoolExecutor(workers) as pool:
-            compiled = list(pool.map(lambda n: compile_unit(source, unit, wide[n::workers]), range(workers)))
+            compiled = list(pool.map(lambda n: compile_unit(source, unit, late[n::workers]), range(workers)))
         for objects, _ in compiled:
             consider(objects)
-        start += WIDE_STEP
     return list(best.values()), messages
 
 

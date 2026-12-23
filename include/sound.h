@@ -5,7 +5,7 @@
 
 #include "gamemath.h"
 #include "geometry.h"
-#include "globals.h"
+#include "race.h"
 #include "object.h"
 #include "sheet.h"
 
@@ -77,26 +77,6 @@ typedef struct
     u8          *counts;            /* 0x14 the number of lines in each square; NULL if no map */
 } collisionMap_t;                   /* 0x18 */
 
-/* How much of the shared collision tables is in use */
-typedef struct
-{
-    s32         lines;              /* 0x0 */
-    s32         cells;              /* 0x4 */
-    s32         maps;               /* 0x8 */
-} collisionTotals_t;
-
-/* The jolt that shakes the view. sub_41ccc0 bounces it once a frame until it has died down. */
-typedef struct
-{
-    SVECTOR     offset;             /* 0x00 */
-    VECTOR      pos;                /* 0x08 vz only */
-    s32         speed;              /* 0x14 */
-    s32         time;               /* 0x18 frames */
-    s32         dirX;               /* 0x1c */
-    s32         dirY;               /* 0x20 */
-    s32         active;             /* 0x24 */
-} shake_t;
-
 /* Only the first member is known. The code shows that it is part of a larger struct. */
 typedef struct
 {
@@ -131,23 +111,6 @@ extern SVECTOR g_47b890;
 extern worldObject_t g_4cdcb0[];
 extern collisionLine_t *g_4d1e00[];
 extern collisionMap_t g_50ca30[MAX_COLLISION_MAPS];
-extern VECTOR g_50d27c;
-extern s32 g_50d2dc;
-extern s32 g_50d320;
-extern shake_t g_50d430;
-extern s32 g_50d460;
-extern object_t *g_50d470;
-extern MATRIX g_50d47c;
-extern MATRIX g_50d49c;
-extern MATRIX g_50d4bc;
-extern s32 g_50d594;
-extern s32 g_50d598;
-extern s32 g_50d59c;
-extern s32 g_50d5a0;
-extern s32 g_50d5a4;
-extern s32 g_50d5a8;
-extern s16 g_50d5ac[];
-extern collisionTotals_t g_50db5c;
 extern collisionLine_t g_53b610[];
 extern u8 g_542b40[];
 extern raceSetup_t g_5930e0;

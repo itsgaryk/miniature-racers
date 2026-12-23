@@ -13,11 +13,11 @@ void sub_40cff0(void)
         g_543180[i].next = &g_543180[i + 1];
     }
     g_543180[49].next = 0;
-    g_50db54 = 0;
-    g_50db50 = g_543180;
-    if (g_50d2ac == 0 && g_game->unk_75 != 0)
+    g_race.unk_990 = 0;
+    g_race.unk_98c = g_543180;
+    if (g_race.unk_e8 == 0 && g_game->unk_75 != 0)
     {
-        for (i = 0; i < g_50db58; i++)
+        for (i = 0; i < g_race.unk_994; i++)
         {
             VECTOR pos;
             int type;
@@ -27,7 +27,7 @@ void sub_40cff0(void)
             pos.vz = g_4cd990[i].position.vz;
             type = g_4cd990[i].type;
             sprintf(g_4d3700, "    %d pt\n", type);
-            if (g_50d2a8 != 1 && type >= 12)
+            if (g_race.unk_e4 != 1 && type >= 12)
             {
                 switch (type)
                 {
@@ -47,7 +47,7 @@ void sub_40cff0(void)
             }
         }
     }
-    g_50db44 = 0;
+    g_race.unk_980 = 0;
 }
 
 /* move a pickup from the free list to the live list */
@@ -56,12 +56,12 @@ pickup_t *sub_40d110(void)
 {
     pickup_t *p;
 
-    p = g_50db50;
+    p = g_race.unk_98c;
     if (p)
     {
-        g_50db50 = p->next;
-        p->next = g_50db54;
-        g_50db54 = p;
+        g_race.unk_98c = p->next;
+        p->next = g_race.unk_990;
+        g_race.unk_990 = p;
         p->obj = 0;
     }
     return p;
@@ -94,7 +94,7 @@ void sub_40d190(car_t *car)
     {
         return;
     }
-    p = g_50db54;
+    p = g_race.unk_990;
     if (car->groundGap > 15000)
     {
         reach = 64000;
@@ -125,7 +125,7 @@ void sub_40d260(void)
 {
     pickup_t *p;
 
-    for (p = g_50db54; p; p = p->next)
+    for (p = g_race.unk_990; p; p = p->next)
     {
         sub_44dce0(p->obj);
     }
@@ -140,7 +140,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     pickup_t *p;
 
     holding = 0;
-    for (p = g_50db54; p != NULL; p = p->next)
+    for (p = g_race.unk_990; p != NULL; p = p->next)
     {
         if (car->index == p->car)
         {
@@ -204,7 +204,7 @@ void sub_40d430(car_t *car)
         return;
     }
     n = 0;
-    for (p = g_50db54; p; p = p->next)
+    for (p = g_race.unk_990; p; p = p->next)
     {
         if (car->index == p->car)
         {
@@ -247,7 +247,7 @@ void sub_40d5b0(car_t *car)
 {
     pickup_t *p;
 
-    for (p = g_50db54; p; p = p->next)
+    for (p = g_race.unk_990; p; p = p->next)
     {
         if (car->index == p->car)
         {
@@ -263,7 +263,7 @@ void sub_40d5e0(car_t *car)
     s16 held;
 
     held = car->index + 100;
-    for (p = g_50db54; p; p = p->next)
+    for (p = g_race.unk_990; p; p = p->next)
     {
         if (p->car == held)
         {
@@ -279,16 +279,16 @@ void sub_40d610(MATRIX *camera)
     int i;
     car_t *car;
 
-    g_50d53c = 0;
-    for (i = 0; i < g_carCount; i++)
+    g_race.unk_378 = 0;
+    for (i = 0; i < g_race.carCount; i++)
     {
         car = &g_cars[i];
         if (car->unk_94 != 0)
         {
-            g_50d53c++;
+            g_race.unk_378++;
         }
     }
-    for (i = 0; i < g_carCount; i++)
+    for (i = 0; i < g_race.carCount; i++)
     {
         sub_40d670(i, camera);
     }
@@ -296,7 +296,11 @@ void sub_40d610(MATRIX *camera)
 
 static __inline int InRange(int v, int lo, int hi)
 {
-    return v >= lo && v <= hi;
+    if (v < lo || v > hi)
+    {
+        return 0;
+    }
+    return 1;
 }
 
 /* project one car; update its sprite when on screen */
@@ -333,7 +337,7 @@ void sub_40d670(int index, MATRIX *camera)
         depth = 1;
     }
     margin = g_4734e8 / 4 * 50 / depth;
-    if (depth >= 0 && depth <= g_50d3dc / 4
+    if (depth >= 0 && depth <= g_race.unk_218 / 4
             && InRange(u.screen.x, -margin, margin + g_4734d8)
             && InRange(u.screen.y, -margin, margin + g_4734d8)
             && car->unk_94 != 0)
@@ -390,7 +394,7 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
     }
     else if (car->sheet->unk_c0 != 0 || car->unk_ac != 0)
     {
-        height -= g_50d578;
+        height -= g_race.unk_3b4;
     }
     if (car->unk_190 == 3 || car->unk_190 == 9)
     {
@@ -403,7 +407,7 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
     }
     if (car->unk_284 == 0)
     {
-        if (g_4734c8 == 0 && g_50d52c * 130 / 4096 < depth && g_50d53c > 1)
+        if (g_4734c8 == 0 && g_race.unk_368 * 130 / 4096 < depth && g_race.unk_378 > 1)
         {
             sub_41c670(car->unk_90, 1);
             sub_41c670(car->unk_8e, 0);
@@ -496,7 +500,7 @@ void sub_40da40(camera_t *camera)
     sub_4495b0(&v, &g_47b6f0);
     sub_4495b0(&view.angle, &g_47b778);
     sub_4494f0(&g_47b778, &view.pos);
-    if (g_50d2a4 == -1 && camera->unk_54 == 0)
+    if (g_race.unk_e0 == -1 && camera->unk_54 == 0)
     {
         sub_448f80(g_4734e0 * 2, g_4734e4 * 2);
         sub_448f90(g_4734e8 * 2);
@@ -518,7 +522,7 @@ void sub_40da40(camera_t *camera)
             high = -1000000;
             sum = 0;
             count = 0;
-            for (i = 0; i < g_50d31c; i++)
+            for (i = 0; i < g_race.unk_158; i++)
             {
                 car = &g_cars[i];
                 if (car->unk_150 == 0 && car->world.vz < nearest)
@@ -526,7 +530,7 @@ void sub_40da40(camera_t *camera)
                     nearest = car->world.vz;
                 }
             }
-            for (i = 0; i < g_50d31c; i++)
+            for (i = 0; i < g_race.unk_158; i++)
             {
                 car = &g_cars[i];
                 if (car->unk_150 == 0)
@@ -583,7 +587,7 @@ void sub_40da40(camera_t *camera)
         }
         else
         {
-            sub_448f80((s16)(g_50d3a0 / 2), (s16)(g_50d3a2 / 2));
+            sub_448f80((s16)(g_race.unk_1dc / 2), (s16)(g_race.unk_1de / 2));
         }
         sub_448f90(g_4734e8);
         if (tries < 8)
@@ -595,9 +599,9 @@ void sub_40da40(camera_t *camera)
             g_46ce68++;
         }
         if (!(minY >= 60 && maxY <= g_4734d8 * 2 - 60 && minX >= 60 && maxX <= g_4734d8 * 2 - 60
-                && high - low <= g_50d57c))
+                && high - low <= g_race.unk_3b8))
         {
-            if ((tries < 8 || g_46ce68 > 2) && g_50d2a8 == 1)
+            if ((tries < 8 || g_46ce68 > 2) && g_race.unk_e4 == 1)
             {
                 sub_425690();
             }
@@ -608,32 +612,32 @@ void sub_40da40(camera_t *camera)
         offset.vx = 0;
         offset.vy = 0;
     }
-    dx = g_50d3a8 - offset.vx;
-    dy = g_50d3aa - offset.vy;
-    step = g_50d2a4 == -1 ? 5 : 15;
+    dx = g_race.unk_1e4 - offset.vx;
+    dy = g_race.unk_1e6 - offset.vy;
+    step = g_race.unk_e0 == -1 ? 5 : 15;
     if (abs(dx) < step)
     {
-        g_50d3a8 = offset.vx;
+        g_race.unk_1e4 = offset.vx;
     }
     else if (dx < 0)
     {
-        g_50d3a8 += step;
+        g_race.unk_1e4 += step;
     }
     else
     {
-        g_50d3a8 -= step;
+        g_race.unk_1e4 -= step;
     }
     if (abs(dy) < step)
     {
-        g_50d3aa = offset.vy;
+        g_race.unk_1e6 = offset.vy;
     }
     else if (dy < 0)
     {
-        g_50d3aa += step;
+        g_race.unk_1e6 += step;
     }
     else
     {
-        g_50d3aa -= step;
+        g_race.unk_1e6 -= step;
     }
 }
 
@@ -647,7 +651,7 @@ int sub_40ded0(car_t *car)
     if (car->unk_30 == 0)
     {
         car->unk_30 = 3;
-        if ((car->unk_1f8 == 4 || car->unk_1f8 == 8) && g_50d51c != 0)
+        if ((car->unk_1f8 == 4 || car->unk_1f8 == 8) && g_race.unk_358 != 0)
         {
             speed = abs(car->unk_84);
             if (speed > 6000)
@@ -691,7 +695,7 @@ int sub_40e000(car_t *car)
 
     position = 0;
     score = g_46ce70[sub_409870(car->index)];
-    for (i = g_humanCount; i < g_carCount; i++)
+    for (i = g_race.humanCount; i < g_race.carCount; i++)
     {
         if (g_46ce70[sub_409870(i)] <= score)
         {
@@ -699,15 +703,15 @@ int sub_40e000(car_t *car)
         }
     }
     position--;
-    if (g_50d410 != 0)
+    if (g_race.unk_24c != 0)
     {
-        position = g_50d410 - 1;
+        position = g_race.unk_24c - 1;
     }
-    if (g_50d2f4 == 0)
+    if (g_race.unk_130 == 0)
     {
         row = g_game->unk_2974;
         col = g_game->unk_2975;
-        if (g_50d2a8 == 1)
+        if (g_race.unk_e4 == 1)
         {
             return g_46cf70[row][col];
         }
@@ -736,7 +740,7 @@ void sub_40e0d0(car_t *car)
         car->unk_22c = car->unk_1fe;
         return;
     }
-    if (g_50d2ac != 0 && car->index == 1)
+    if (g_race.unk_e8 != 0 && car->index == 1)
     {
         kind = g_cars[0].model;
         t = &g_game->characters[g_cars[0].character].carStats[kind];
@@ -754,7 +758,7 @@ void sub_40e0d0(car_t *car)
     car->unk_200 = t->unk_6 << 2;
     car->unk_210 = t->unk_7;
     car->unk_218 = t->unk_8 * 30;
-    car->unk_208 = g_474270[kind].unk_08 * g_50d52c / 4096;
+    car->unk_208 = g_474270[kind].unk_08 * g_race.unk_368 / 4096;
     car->unk_230 = car->unk_210;
     car->unk_234 = car->unk_204;
     car->unk_238 = car->unk_214;
@@ -778,7 +782,7 @@ void sub_40e270(void)
     if (g_cars[0].isComputer == 0)
     {
         g_46cfac++;
-        if (g_46cfac >= g_carCount * 10)
+        if (g_46cfac >= g_race.carCount * 10)
         {
             g_46cfac = 0;
         }
@@ -786,43 +790,43 @@ void sub_40e270(void)
         car = &g_cars[n];
         if (g_46cfac % 10 == 0 && car->isComputer != 0)
         {
-            lead = g_cars[0].unk_16e * (g_50d370 - 1) + g_cars[0].unk_172;
-            own = car->unk_16e * (g_50d370 - 1) + car->unk_172;
+            lead = g_cars[0].unk_16e * (g_race.unk_1ac - 1) + g_cars[0].unk_172;
+            own = car->unk_16e * (g_race.unk_1ac - 1) + car->unk_172;
             sub_40e470(car);
             base = car->unk_140;
-            slow = g_50d54c * base / 4096;
-            fast = g_50d548 * base / 4096;
+            slow = g_race.unk_388 * base / 4096;
+            fast = g_race.unk_384 * base / 4096;
             if (own < lead)
             {
                 gap = lead - own;
-                if (gap > g_50d544)
+                if (gap > g_race.unk_380)
                 {
                     factor = slow;
                 }
                 else
                 {
-                    factor = base + (slow - base) * gap / g_50d544;
+                    factor = base + (slow - base) * gap / g_race.unk_380;
                 }
                 if (factor > 0x1000)
                 {
-                    car->unk_140 -= g_50d550;
+                    car->unk_140 -= g_race.unk_38c;
                 }
                 sub_40e610(car, car->unk_13e * factor / 4096);
             }
             else
             {
                 gap = own - lead;
-                if (gap > g_50d540)
+                if (gap > g_race.unk_37c)
                 {
                     factor = fast;
                 }
                 else
                 {
-                    factor = base + (fast - base) * gap / g_50d540;
+                    factor = base + (fast - base) * gap / g_race.unk_37c;
                 }
                 if (factor < 0x1000)
                 {
-                    car->unk_140 += g_50d550;
+                    car->unk_140 += g_race.unk_38c;
                 }
                 sub_40e610(car, car->unk_13e * factor / 4096);
             }
@@ -836,7 +840,7 @@ void sub_40e430(void)
     car_t *car;
     int i;
 
-    for (i = 0; i < g_carCount; i++)
+    for (i = 0; i < g_race.carCount; i++)
     {
         car = &g_cars[i];
         if (car->isComputer != 0)
@@ -853,20 +857,20 @@ void sub_40e470(car_t *car)
     handling_t *s;
     int speed;
 
-    if (g_50d2f8 != 0 && car->weapon != 12)
+    if (g_race.unk_134 != 0 && car->weapon != 12)
     {
         s = &g_474270[g_cars[0].model];
     }
-    else if (g_50d2cc != 0)
+    else if (g_race.unk_108 != 0)
     {
-        s = &g_4741a8[g_track];
+        s = &g_4741a8[g_race.track];
     }
     else
     {
         s = &g_474270[car->model];
     }
-    speed = g_50d52c * 60 / 50;
-    if (car->weapon == 12 || (car->team != 0 && g_50d2f8 == 0)
+    speed = g_race.unk_368 * 60 / 50;
+    if (car->weapon == 12 || (car->team != 0 && g_race.unk_134 == 0)
             || !sub_40e760(car, speed))
     {
         car->unk_1fc = s->unk_00 * speed / 4096;
@@ -889,7 +893,7 @@ void sub_40e470(car_t *car)
 // FUNCTION: 0x0040e610
 void sub_40e610(car_t *car, int scale)
 {
-    if (g_50d328 != 0)
+    if (g_race.unk_164 != 0)
     {
         scale = scale * 3 / 4;
     }
@@ -926,10 +930,10 @@ int sub_40e760(car_t *car, int scale)
     int i;
     upgrade_t *u;
 
-    i = g_track;
+    i = g_race.track;
     if (i <= 0)
     {
-        i = g_50d414;
+        i = g_race.unk_250;
     }
     u = &g_4745d8[g_474580[i]];
     if (u->unk_00 == 0)

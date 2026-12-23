@@ -98,10 +98,6 @@ typedef struct
     s16         surface;            /* 0x26 1 road, 7 water, 8 hole */
 } groundHit_t;                      /* 0x28 */
 
-extern s32 g_sheetTilesUsed;                    // 0x0050d3e0
-extern s32 g_roadTilesUsed;                     // 0x0050d368
-extern sheet_t *g_freeSheets;                   // 0x0050d3e4
-extern sheet_t *g_sheets;                       // 0x0050d3e8
 extern tile_t g_sheetTiles[SHEET_TILES];        // 0x004d5d50
 extern u8 g_directionMaps[200][64];             // 0x00509830
 extern sheet_t g_sheetPool[MAX_SHEETS];         // 0x00520970

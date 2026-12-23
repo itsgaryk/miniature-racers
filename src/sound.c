@@ -19,45 +19,45 @@ void sub_41c470(void)
     forward.vz = 0;
     forward.pad = 0;
 
-    rot.vx = -g_50d598;
+    rot.vx = -g_race.unk_3d4;
     rot.vy = 0;
     rot.vz = 0;
     sub_4495b0(&rot, &m);
-    sub_449760(g_50d594, &m);
+    sub_449760(g_race.unk_3d0, &m);
     SetTransMatrix(&g_4734f8);
     SetRotMatrix(&m);
     sub_4491c0(&forward, &g_5445a0, &dir);
-    sub_41c630(&g_50d4bc, g_46de40);
-    g_50d4bc.m[0][0] = dir.vx;
-    g_50d4bc.m[0][1] = dir.vy;
-    g_50d4bc.m[0][2] = dir.vz;
+    sub_41c630(&g_race.unk_2f8, g_46de40);
+    g_race.unk_2f8.m[0][0] = dir.vx;
+    g_race.unk_2f8.m[0][1] = dir.vy;
+    g_race.unk_2f8.m[0][2] = dir.vz;
 
-    rot.vx = -g_50d5a0;
+    rot.vx = -g_race.unk_3dc;
     rot.vy = 0;
     rot.vz = 0;
     sub_4495b0(&rot, &m);
-    sub_449760(g_50d59c, &m);
+    sub_449760(g_race.unk_3d8, &m);
     SetTransMatrix(&g_4734f8);
     SetRotMatrix(&m);
     sub_4491c0(&forward, &g_5445a0, &dir);
-    g_50d4bc.m[1][0] = dir.vx;
-    g_50d4bc.m[1][1] = dir.vy;
-    g_50d4bc.m[1][2] = dir.vz;
+    g_race.unk_2f8.m[1][0] = dir.vx;
+    g_race.unk_2f8.m[1][1] = dir.vy;
+    g_race.unk_2f8.m[1][2] = dir.vz;
 
-    rot.vx = -g_50d5a8;
+    rot.vx = -g_race.unk_3e4;
     rot.vy = 0;
     rot.vz = 0;
     sub_4495b0(&rot, &m);
-    sub_449760(g_50d5a4, &m);
+    sub_449760(g_race.unk_3e0, &m);
     SetTransMatrix(&g_4734f8);
     SetRotMatrix(&m);
     sub_4491c0(&forward, &g_5445a0, &dir);
-    g_50d4bc.m[2][0] = dir.vx;
-    g_50d4bc.m[2][1] = dir.vy;
-    g_50d4bc.m[2][2] = dir.vz;
+    g_race.unk_2f8.m[2][0] = dir.vx;
+    g_race.unk_2f8.m[2][1] = dir.vy;
+    g_race.unk_2f8.m[2][2] = dir.vz;
 
-    sub_41c630(&g_50d47c, g_50d5ac);
-    sub_41c630(&g_50d49c, g_46de40);
+    sub_41c630(&g_race.unk_2b8, g_race.unk_3e8);
+    sub_41c630(&g_race.unk_2d8, g_46de40);
 }
 
 // FUNCTION: 0x0041c630
@@ -87,11 +87,11 @@ void sub_41c690(MATRIX *view)
 {
     s32 i;
 
-    for (i = g_50d460; i >= 0; i = g_4cdcb0[i].next)
+    for (i = g_race.unk_29c; i >= 0; i = g_4cdcb0[i].next)
     {
         if (g_4cdcb0[i].owner != NULL)
         {
-            if (g_4cdcb0[i].unk_58 != 0 && (g_4cdcb0[i].owner->unk_b0 != 0 || g_50d2dc == 0))
+            if (g_4cdcb0[i].unk_58 != 0 && (g_4cdcb0[i].owner->unk_b0 != 0 || g_race.unk_118 == 0))
             {
                 sub_41c710(&g_4cdcb0[i], view);
             }
@@ -118,9 +118,9 @@ void sub_41c710(worldObject_t *object, MATRIX *view)
     }
     else
     {
-        object->pos.vz += g_50d430.offset.vz;
+        object->pos.vz += g_race.shake.offset.vz;
         sub_4491c0(&object->pos, &g_5445a0, (VECTOR *)object->world.t);
-        object->pos.vz -= g_50d430.offset.vz;
+        object->pos.vz -= g_race.shake.offset.vz;
     }
     SetTransMatrix(&g_4734f8);
     SetRotMatrix(view);
@@ -144,7 +144,7 @@ void sub_41c800(void)
 {
     s32 i;
 
-    for (i = g_50d460; i >= 0; i = g_4cdcb0[i].next)
+    for (i = g_race.unk_29c; i >= 0; i = g_4cdcb0[i].next)
     {
         if (g_4cdcb0[i].colours != NULL)
         {
@@ -203,22 +203,22 @@ void sub_41c930(void)
         g_objectPool[i].castsShadow = 0;
         g_objectPool[i].radius = 300;
     }
-    g_50d470 = g_objects = g_objectPool[MAX_OBJECTS - 1].next = NULL;
-    g_freeObjects = g_objectPool;
+    g_race.unk_2ac = g_race.objects = g_objectPool[MAX_OBJECTS - 1].next = NULL;
+    g_race.freeObjects = g_objectPool;
 }
 
 // FUNCTION: 0x0041c980
 object_t *sub_41c980(void)
 {
-    object_t *object = g_freeObjects;
+    object_t *object = g_race.freeObjects;
 
     if (object == NULL)
     {
         exit(1);
     }
-    g_freeObjects = object->next;
-    object->next = g_objects;
-    g_objects = object;
+    g_race.freeObjects = object->next;
+    object->next = g_race.objects;
+    g_race.objects = object;
     return object;
 }
 
@@ -227,10 +227,10 @@ void sub_41c9b0(object_t *object)
 {
     object_t *prev;
 
-    prev = g_objects;
+    prev = g_race.objects;
     if (object == prev)
     {
-        g_objects = object->next;
+        g_race.objects = object->next;
     }
     else
     {
@@ -245,8 +245,8 @@ void sub_41c9b0(object_t *object)
         free(object->unk_78);
         object->unk_78 = NULL;
     }
-    object->next = g_freeObjects;
-    g_freeObjects = object;
+    object->next = g_race.freeObjects;
+    g_race.freeObjects = object;
 }
 
 // FUNCTION: 0x0041ca10
@@ -255,9 +255,9 @@ void sub_41ca10(void)
     object_t *object;
     sheet_t *sheet;
 
-    for (object = g_objects; object->model != 30; object = object->next)
+    for (object = g_race.objects; object->model != 30; object = object->next)
         ;
-    for (sheet = g_sheets; sheet->id != 220; sheet = sheet->next)
+    for (sheet = g_race.sheets; sheet->id != 220; sheet = sheet->next)
         ;
     object->sheet = sheet;
 }
@@ -375,46 +375,46 @@ void sub_41cc40(object_t *object, SVECTOR *pos, SVECTOR *rot)
 // FUNCTION: 0x0041ccc0
 void sub_41ccc0(void)
 {
-    if (g_50d320 != 0)
+    if (g_race.unk_15c != 0)
     {
-        g_50d430.pos.vz = sub_429550(g_50d430.time << 5) - 32000;
+        g_race.shake.pos.vz = sub_429550(g_race.shake.time << 5) - 32000;
     }
     else
     {
-        g_50d430.pos.vz += g_50d430.speed;
-        if (g_50d430.pos.vz > 0)
+        g_race.shake.pos.vz += g_race.shake.speed;
+        if (g_race.shake.pos.vz > 0)
         {
-            g_50d430.pos.vz = -g_50d430.pos.vz;
-            g_50d430.speed = -(g_50d430.speed / 2);
-            if (g_50d430.speed > -256)
+            g_race.shake.pos.vz = -g_race.shake.pos.vz;
+            g_race.shake.speed = -(g_race.shake.speed / 2);
+            if (g_race.shake.speed > -256)
             {
-                g_50d430.active = 0;
-                g_50d430.offset.vx = 0;
-                g_50d430.offset.vy = 0;
-                g_50d430.offset.vz = 0;
+                g_race.shake.active = 0;
+                g_race.shake.offset.vx = 0;
+                g_race.shake.offset.vy = 0;
+                g_race.shake.offset.vz = 0;
                 return;
             }
         }
     }
-    g_50d430.offset.vx = g_50d430.dirX * g_50d430.pos.vz / 0x100000;
-    g_50d430.offset.vy = g_50d430.dirY * g_50d430.pos.vz / 0x100000;
-    g_50d430.offset.vz = g_50d430.pos.vz / 256;
-    g_50d430.speed += 220;
-    g_50d430.time++;
+    g_race.shake.offset.vx = g_race.shake.dirX * g_race.shake.pos.vz / 0x100000;
+    g_race.shake.offset.vy = g_race.shake.dirY * g_race.shake.pos.vz / 0x100000;
+    g_race.shake.offset.vz = g_race.shake.pos.vz / 256;
+    g_race.shake.speed += 220;
+    g_race.shake.time++;
 }
 
 // FUNCTION: 0x0041cdc0
 void sub_41cdc0(s32 strength)
 {
-    g_50d430.active = 1;
-    g_50d430.pos.vz = 0;
-    g_50d430.pos.vx = 0;
-    g_50d430.pos.vy = 0;
-    g_50d430.offset.vx = 0;
-    g_50d430.offset.vy = 0;
-    g_50d430.offset.vz = 0;
-    g_50d430.speed = -strength;
-    g_50d430.time = 0;
+    g_race.shake.active = 1;
+    g_race.shake.pos.vz = 0;
+    g_race.shake.pos.vx = 0;
+    g_race.shake.pos.vy = 0;
+    g_race.shake.offset.vx = 0;
+    g_race.shake.offset.vy = 0;
+    g_race.shake.offset.vz = 0;
+    g_race.shake.speed = -strength;
+    g_race.shake.time = 0;
 }
 
 // FUNCTION: 0x0041ce00
@@ -424,12 +424,12 @@ void sub_41ce00(void)
     s32 x;
     s32 slope;
 
-    slope = sub_429610(0x400 - g_50d598);
-    x = sub_429550(g_50d594) * slope;
-    y = sub_4295b0(g_50d594);
-    g_50d430.dirX = -(x / 4096);
-    g_50d430.dirY = slope * y / 4096;
-    g_50d430.active = 0;
+    slope = sub_429610(0x400 - g_race.unk_3d4);
+    x = sub_429550(g_race.unk_3d0) * slope;
+    y = sub_4295b0(g_race.unk_3d0);
+    g_race.shake.dirX = -(x / 4096);
+    g_race.shake.dirY = slope * y / 4096;
+    g_race.shake.active = 0;
 }
 
 // FUNCTION: 0x0041ce70
@@ -445,12 +445,12 @@ void sub_41ce70(MATRIX *view)
     SetRotMatrix(view);
     sub_4491c0(&g_47b890, &g_5445a0, (VECTOR *)g_47b850.t);
     SetTransMatrix(&g_47b850);
-    for (object = g_objects; object != NULL; object = object->next)
+    for (object = g_race.objects; object != NULL; object = object->next)
     {
         if (object->unk_6c != 0)
         {
             depth = sub_449410(&object->position, &g_5445a0, object->radius);
-            if (depth >= 0x40 && depth <= g_50d3dc / 4)
+            if (depth >= 0x40 && depth <= g_race.unk_218 / 4)
             {
                 PushMatrix();
                 sub_41cf20(object, view);
@@ -471,9 +471,9 @@ void sub_41cf20(object_t *object, MATRIX *view)
         sub_449cd0(view, &g_47b830, &g_47b810);
         SetTransMatrix(view);
         SetRotMatrix(&g_4734f8);
-        object->position.vz += g_50d430.offset.vz;
+        object->position.vz += g_race.shake.offset.vz;
         sub_4491c0(&object->position, &g_5445a0, (VECTOR *)g_47b810.t);
-        object->position.vz -= g_50d430.offset.vz;
+        object->position.vz -= g_race.shake.offset.vz;
         SetTransMatrix(&g_4734f8);
         SetRotMatrix(view);
         pos.vx = g_47b810.t[0];
@@ -493,7 +493,7 @@ void sub_41d010(void)
 {
     object_t *object;
 
-    for (object = g_objects; object != NULL; object = object->next)
+    for (object = g_race.objects; object != NULL; object = object->next)
     {
         if (object->unk_78 != NULL)
         {
@@ -536,8 +536,8 @@ void sub_41d070(s16 sample, s32 handle, s16 pitch, s16 volume, VECTOR *pos)
         }
         else
         {
-            distance = sub_41d050((pos->vx + g_50d27c.vx) >> 6, (pos->vy + g_50d27c.vy) >> 6,
-                                  (pos->vz + g_50d27c.vz) >> 6);
+            distance = sub_41d050((pos->vx + g_race.unk_b8.vx) >> 6, (pos->vy + g_race.unk_b8.vy) >> 6,
+                                  (pos->vz + g_race.unk_b8.vz) >> 6);
             level = base * 350 / (distance + 1);
             if (level > base)
             {
@@ -569,8 +569,8 @@ s16 sub_41d140(s16 looped, s16 sample, s32 handle, s16 pitch, s16 volume, VECTOR
         }
         else
         {
-            distance = sub_41d050((pos->vx + g_50d27c.vx) >> 6, (pos->vy + g_50d27c.vy) >> 6,
-                                  (pos->vz + g_50d27c.vz) >> 6);
+            distance = sub_41d050((pos->vx + g_race.unk_b8.vx) >> 6, (pos->vy + g_race.unk_b8.vy) >> 6,
+                                  (pos->vz + g_race.unk_b8.vz) >> 6);
             level = volume * 350 / (distance + 1);
             if (level > volume)
             {
@@ -611,8 +611,8 @@ void sub_41d250(s16 sample, s32 handle, VECTOR *pos, s16 volume)
         }
         else
         {
-            distance = sub_41d050((pos->vx + g_50d27c.vx) >> 6, (pos->vy + g_50d27c.vy) >> 6,
-                                  (pos->vz + g_50d27c.vz) >> 6);
+            distance = sub_41d050((pos->vx + g_race.unk_b8.vx) >> 6, (pos->vy + g_race.unk_b8.vy) >> 6,
+                                  (pos->vz + g_race.unk_b8.vz) >> 6);
             level = volume * 350 / (distance + 1);
             if (level > volume)
             {
@@ -635,8 +635,8 @@ void sub_41d2d0(VECTOR *pos, s16 volume, s16 minimum)
     }
     else
     {
-        distance = sub_41d050((pos->vx + g_50d27c.vx) >> 6, (pos->vy + g_50d27c.vy) >> 6,
-                              (pos->vz + g_50d27c.vz) >> 6);
+        distance = sub_41d050((pos->vx + g_race.unk_b8.vx) >> 6, (pos->vy + g_race.unk_b8.vy) >> 6,
+                              (pos->vz + g_race.unk_b8.vz) >> 6);
     }
     level = volume * 1750 / (distance + 1);
     if (level > volume)
@@ -697,11 +697,11 @@ void sub_41d3f0(void)
     {
         g_50ca30[i].counts = NULL;
     }
-    g_50db5c.cells = g_50db5c.lines = g_50db5c.maps = 0;
-    while (g_593ce8[g_50db5c.maps] != NULL)
+    g_race.collision.cells = g_race.collision.lines = g_race.collision.maps = 0;
+    while (g_593ce8[g_race.collision.maps] != NULL)
     {
-        sub_41d4b0(g_593ce8[g_50db5c.maps], &g_50ca30[g_50db5c.maps]);
-        g_50db5c.maps++;
+        sub_41d4b0(g_593ce8[g_race.collision.maps], &g_50ca30[g_race.collision.maps]);
+        g_race.collision.maps++;
     }
     if (g_5930e0.unk_0 == 15)
     {
@@ -741,11 +741,11 @@ void sub_41d4b0(u8 *data, collisionMap_t *map)
     height = sub_41d480(data++, 1);
     map->width = width;
     map->height = height;
-    map->counts = &g_542b40[g_50db5c.cells];
-    map->cells = &g_4d1e00[g_50db5c.cells];
+    map->counts = &g_542b40[g_race.collision.cells];
+    map->cells = &g_4d1e00[g_race.collision.cells];
     cells = width * height;
-    g_50db5c.cells += cells;
-    if (g_50db5c.cells > MAX_COLLISION_CELLS)
+    g_race.collision.cells += cells;
+    if (g_race.collision.cells > MAX_COLLISION_CELLS)
     {
         exit(1);
     }
@@ -759,21 +759,21 @@ void sub_41d4b0(u8 *data, collisionMap_t *map)
         {
             map->counts[y * width + x] = sub_41d480(data++, 1);
             n = map->counts[y * width + x];
-            map->cells[y * width + x] = &g_53b610[g_50db5c.lines];
+            map->cells[y * width + x] = &g_53b610[g_race.collision.lines];
             for (; n > 0; n--)
             {
-                if (g_50db5c.lines >= MAX_COLLISION_LINES)
+                if (g_race.collision.lines >= MAX_COLLISION_LINES)
                 {
                     exit(1);
                 }
-                line = &g_53b610[g_50db5c.lines];
+                line = &g_53b610[g_race.collision.lines];
                 line->bounds = *(bounds_t *)data;
                 line->unk_4 = data[4];
                 data += 5;
                 line->unk_6 = sub_41d480(data, 2);
                 line->unk_8 = sub_41d480(data + 2, 2);
                 data += 4;
-                g_50db5c.lines++;
+                g_race.collision.lines++;
             }
         }
     }

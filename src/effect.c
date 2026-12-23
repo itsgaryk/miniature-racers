@@ -21,7 +21,7 @@ effect_t *sub_44c090(VECTOR *pos, SVECTOR *velocity)
     effect_t *e;
     s16 id;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -105,7 +105,7 @@ void sub_44c250(VECTOR *pos)
 
     for (i = 0; i < 10; i++)
     {
-        if (g_freeSpriteCount > 0)
+        if (g_race.freeSpriteCount > 0)
         {
             e = sub_44b880();
             if (e != NULL)
@@ -143,7 +143,7 @@ void sub_44c3a0(effect_t *e)
     color_t rgb;
     int c;
 
-    if (g_50d2d8 >= g_50d2c8)
+    if (g_race.unk_114 >= g_race.unk_104)
     {
         e->u.s.life -= 10;
     }
@@ -218,7 +218,7 @@ void sub_44c560(VECTOR *pos, int speed)
     for (i = 0; i < n; i++)
     {
         vz = sub_409b00() * speed / -0x6000;
-        if (g_freeSpriteCount > 0 && vz < -500)
+        if (g_race.freeSpriteCount > 0 && vz < -500)
         {
             e = sub_44b880();
             if (e != NULL)
@@ -268,7 +268,7 @@ void sub_44c6f0(VECTOR *pos, int height, int angle, int unk)
 {
     effect_t *e;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -331,7 +331,7 @@ void sub_44c870(VECTOR *pos, int height, int angle, int unk)
 {
     effect_t *e;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -399,7 +399,7 @@ void sub_44c9f0(VECTOR *pos, void *tex)
 {
     effect_t *e;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -488,15 +488,15 @@ void sub_44cb50(int i)
     }
 }
 
-/* NOT MATCHING: the original reloads g_carCount for the multiply arm (6 bytes). */
+/* NOT MATCHING: the original reloads g_race.carCount for the multiply arm (6 bytes). */
 // STUB: 0x0044cc30
 void sub_44cc30(VECTOR *pos, int angle, int speed, int side)
 {
     effect_t *e;
     int a;
 
-    speed /= g_carCount <= 2 ? 60 : g_carCount * 40;
-    if (speed >= 10 && g_freeSpriteCount > 0)
+    speed /= g_race.carCount <= 2 ? 60 : g_race.carCount * 40;
+    if (speed >= 10 && g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -523,7 +523,8 @@ void sub_44cc30(VECTOR *pos, int angle, int speed, int side)
             {
                 g_472180 = -g_472180;
             }
-            e->u.trail.sprite = sub_408630(g_472180, pos, &g_472170, speed, speed, g_472178, 0, 1, 4);
+            e->u.trail.sprite = sub_408630(g_472180, pos, &g_472170, speed, speed,
+                g_472178, 0, 1, 4);
             if (e->u.trail.sprite != NULL)
             {
                 e->u.trail.sprite->corners[0].texture |= 0x400;
@@ -557,7 +558,7 @@ void sub_44cde0(effect_t *e)
         sub_408e80(e->u.trail.sprite, size, size);
         e->u.trail.life = 4;
         e->u.trail.size -= 4;
-        if (e->u.trail.size < 50 && g_track > 10)
+        if (e->u.trail.size < 50 && g_race.track > 10)
         {
             c = e->u.trail.size * 2 + 50;
             if (c < 0)
@@ -598,7 +599,7 @@ effect_t *sub_44cf10(int i)
     s16 angle, speed;
     int w;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -744,7 +745,7 @@ void sub_44d3e0(VECTOR *pos, int heading, int side, int speed)
     effect_t *e;
     int r2, r1;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -820,7 +821,7 @@ void sub_44d680(VECTOR *pos, int speed)
 {
     effect_t *e;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -839,7 +840,7 @@ void sub_44d680(VECTOR *pos, int speed)
             if (e->u.s.sprite != NULL)
             {
                 e->u.s.sprite->corners[0].texture |= 0x400;
-                if (g_track == 11)
+                if (g_race.track == 11)
                 {
                     e->u.s.sprite->unk_96 = 200;
                 }
@@ -916,7 +917,7 @@ void sub_44d890(VECTOR *pos, int angle, int speed)
 {
     effect_t *e;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -977,7 +978,7 @@ effect_t *sub_44da00(VECTOR *pos, int kind, sheet_t *sheet, int index)
         v.vz = pos->vz;
         if (kind >= 12)
         {
-            e->u.pickup.shadow = sub_41cb00(g_4721f0[g_track / 10], &g_4721e0, &v, sheet);
+            e->u.pickup.shadow = sub_41cb00(g_4721f0[g_race.track / 10], &g_4721e0, &v, sheet);
         }
         else
         {
@@ -1109,7 +1110,7 @@ effect_t *sub_44dd10(VECTOR *pos, int unk, int height)
     effect_t *e;
     s16 id;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -1172,7 +1173,7 @@ void sub_44dee0(VECTOR *pos, int owner, int height, s16 angle, int life)
     effect_t *e;
     s16 id;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -1230,7 +1231,7 @@ void sub_44dfd0(effect_t *e)
     }
     if (g_game->mode != 4 || g_netActive != 0)
     {
-        for (i = 0; i < g_carCount; i++)
+        for (i = 0; i < g_race.carCount; i++)
         {
             if (e->u.s.unk_52 != i && g_cars[i].unk_190 == 0 && g_cars[i].unk_150 == 0
                 && abs(g_cars[i].x - e->x) < 0x3200
@@ -1252,7 +1253,7 @@ void sub_44e0f0(VECTOR *pos, car_t *car)
 {
     effect_t *e;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -1314,7 +1315,7 @@ void sub_44e320(VECTOR *pos, car_t *car)
 {
     effect_t *e;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -1381,7 +1382,7 @@ effect_t *sub_44e540(VECTOR *pos)
 {
     effect_t *e;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         if ((e = sub_44b880()) != NULL)
         {
@@ -1448,7 +1449,7 @@ void sub_44e710(VECTOR *pos)
 {
     effect_t *e;
 
-    if (g_freeSpriteCount > 0)
+    if (g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
         if (e != NULL)
@@ -1646,7 +1647,8 @@ void sub_44ebd0(effect_t *e)
     dy = g_515c68[e->u.swimmer.current].vy - e->u.swimmer.model->position.vy;
     dx = g_515c68[e->u.swimmer.current].vx - e->u.swimmer.model->position.vx;
     dz = g_515c68[e->u.swimmer.current].vz - e->u.swimmer.model->position.vz;
-    e->u.swimmer.rotation.vz = ((sub_429670(-dy, dx) + 0xfff) % 0xfff - e->u.swimmer.model->rotation.vz - 0x800) / 32;
+    e->u.swimmer.rotation.vz = ((sub_429670(-dy, dx) + 0xfff) % 0xfff
+            - e->u.swimmer.model->rotation.vz - 0x800) / 32;
     e->u.swimmer.rotation.vy = 0;
     e->u.swimmer.rotation.vx = 150;
     rot.vx = 0;

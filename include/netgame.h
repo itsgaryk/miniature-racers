@@ -12,7 +12,7 @@
 #include "task.h"
 #include "sndevent.h"
 #include "sound.h"
-#include "globals.h"
+#include "race.h"
 #include "lapmenu.h"
 #include "racehud.h"
 #include "carfx.h"
@@ -44,19 +44,6 @@ typedef struct
 extern s32 g_471de0;
 extern char *g_473588[];
 extern gridEntry_t g_4f7214[];
-extern s32 g_50d224;
-extern s32 g_50d228;
-extern s32 g_50d23c;
-extern s32 g_50d250;
-extern s32 g_50d264;
-extern s32 g_50d2d0;
-extern s32 g_50d2ec;
-extern s32 g_50d2f0;
-extern s32 g_50d314;  /* players still in the race */
-extern s32 g_50d318;
-extern s32 g_50d334;
-extern s32 g_50d520;
-extern s32 g_50d604;
 extern s32 g_516838;
 extern s32 g_51683c;
 extern s32 g_516844;  /* frames the task list has run */

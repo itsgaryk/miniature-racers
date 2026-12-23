@@ -186,7 +186,6 @@ extern faceAnim_t **g_51923c;
 extern entrant_t g_519258[];
 extern u16 g_519234;                /* current entrant */
 extern u16 g_519b08;                /* number of entrants */
-extern u16 g_521132;
 extern u8 *g_5930e4[];
 extern u32 *g_5940e8;
 extern faceAnim_t *g_594100[];

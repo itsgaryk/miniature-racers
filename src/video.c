@@ -13,12 +13,12 @@ void sub_45bee0(u32 *out)
 
     if (phase >= 3 && phase <= 4)
     {
-        value = g_50d2a4 & 0xff;
+        value = g_race.unk_e0 & 0xff;
     }
     out[0] = value;
     if (g_516840 != -1)
     {
-        out[1] = (g_4cdcb0[g_516840].pos.vy << 16) | g_521132;
+        out[1] = (g_4cdcb0[g_516840].pos.vy << 16) | (u16)g_sheetPool[8].position.vy;
     }
 }
 

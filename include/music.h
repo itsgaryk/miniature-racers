@@ -8,7 +8,7 @@
 
 #include "car.h"
 #include "game.h"
-#include "globals.h"
+#include "race.h"
 #include "lapmenu.h"
 #include "raceflow.h"
 #include "sndevent.h"
@@ -84,16 +84,5 @@ extern char *g_47a588[];            /* tune file names */
 extern DWORD g_47a5e4[];            /* per CD track, where to stop */
 extern s32 g_47a604[];              /* per CD track, its length */
 extern unk4f7210_t g_4f7210[8];
-extern s32 g_50d218;
-extern s32 g_50d5dc;                /* next command of the script, -1 when done */
-extern s32 g_50d5e0;                /* frames to wait */
-extern s32 g_50d5f8;
-extern s32 g_50d600;
-extern s32 g_50d1d8;
-extern s32 g_50d1dc;
-extern s32 g_50d1e0;
-extern s32 g_50d220;
-extern u16 *g_5211cc;
-extern u16 *g_5216a4;
 
 #endif

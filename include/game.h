@@ -144,10 +144,8 @@ typedef struct
 } gameState_t;                      /* 0x2a68 */
 
 extern gameState_t *g_game;                     // 0x00473580 always &g_gameState, as far as seen
-extern s32 g_track;                             // 0x0050d2b8 theme * 10 + number
 extern s32 g_netActive;                         // 0x0046e658
 extern s32 g_4734c8;
-extern s16 g_50d230;
 extern s32 g_516840;
 extern s32 g_58f864;                /* time of the last network update */
 extern s16 g_592e00;

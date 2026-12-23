@@ -201,8 +201,6 @@ typedef struct car_s
     s16         unk_2a6;            /* 0x2a6 */
 } car_t;                            /* 0x2a8 */
 
-extern s32 g_carCount;                          // 0x0050d2b4
-extern s32 g_humanCount;                        // 0x0050d2b0
 extern car_t g_cars[MAX_CARS];                  // 0x00522b60
 
 #endif

@@ -153,15 +153,15 @@ void sub_424830(task_t *task)
         }
         if (g_4734c8)
         {
-            if (g_track > 0 && g_track < 10)
+            if (g_race.track > 0 && g_race.track < 10)
             {
                 sub_442340(168, 56, 0);
             }
-            else if (g_track > 50 && g_track < 60)
+            else if (g_race.track > 50 && g_race.track < 60)
             {
                 sub_442340(217, 202, 170);
             }
-            else if (g_track > 70 && g_track < 80)
+            else if (g_race.track > 70 && g_race.track < 80)
             {
                 sub_442340(180, 180, 180);
             }
@@ -172,15 +172,15 @@ void sub_424830(task_t *task)
         }
         else
         {
-            if (g_track > 0 && g_track < 10)
+            if (g_race.track > 0 && g_race.track < 10)
             {
                 g_590e24 = sub_40c8d0(168, 56, 0);
             }
-            else if (g_track > 50 && g_track < 60)
+            else if (g_race.track > 50 && g_race.track < 60)
             {
                 g_590e24 = sub_40c8d0(217, 202, 170);
             }
-            else if (g_track > 70 && g_track < 80)
+            else if (g_race.track > 70 && g_race.track < 80)
             {
                 g_590e24 = sub_40c8d0(180, 180, 180);
             }
@@ -192,50 +192,50 @@ void sub_424830(task_t *task)
     }
     if (timer == 184)
     {
-        if (!g_50d2cc)
+        if (!g_race.unk_108)
         {
-            g_50d620 = g_50d61c = 1;
+            g_race.unk_45c = g_race.unk_458 = 1;
         }
-        g_50d51c = 1;
+        g_race.unk_358 = 1;
         sub_4117b0();
-        g_50d520 = 0;
-        g_50d230 = 1000;
+        g_race.unk_35c = 0;
+        g_race.unk_0.unk_6c = 1000;
         sub_424790(task);
         sub_423000(2);
     }
     if (timer < 3)
     {
-        sub_457bc0(&g_50d23c, 500);
-        if (g_track == 2)
+        sub_457bc0(g_race.unk_78, 500);
+        if (g_race.track == 2)
         {
-            sub_457bc0(&g_50d250, 500);
+            sub_457bc0(g_race.unk_8c, 500);
         }
         else
         {
-            sub_457bc0(&g_50d250, 300);
+            sub_457bc0(g_race.unk_8c, 300);
         }
-        sub_457bc0(&g_50d264, 2048);
-        sub_457b00(&g_50d1c4);
+        sub_457bc0(g_race.unk_a0, 2048);
+        sub_457b00(&g_race.unk_0);
     }
     if (timer == 3)
     {
-        if (g_track / 10 == 2)
+        if (g_race.track / 10 == 2)
         {
-            sub_4578d0(&g_50d1c4, 300, 300, 1400, 70);
+            sub_4578d0(&g_race.unk_0, 300, 300, 1400, 70);
         }
         else
         {
-            sub_4578d0(&g_50d1c4, 300, 250, 1400, 70);
+            sub_4578d0(&g_race.unk_0, 300, 250, 1400, 70);
         }
         g_471de0 = 1;
     }
     if (timer == 80)
     {
-        sub_4578d0(&g_50d1c4, 0, 800, 0, 70);
+        sub_4578d0(&g_race.unk_0, 0, 800, 0, 70);
     }
     if (timer > 128)
     {
-        for (i = 0; i < g_humanCount; i++)
+        for (i = 0; i < g_race.humanCount; i++)
         {
             car = &g_cars[i];
             if (timer & 8)
@@ -248,7 +248,7 @@ void sub_424830(task_t *task)
             }
         }
     }
-    if (timer >= 103 && !g_50d2cc && (timer - 104) % 40 == 0)
+    if (timer >= 103 && !g_race.unk_108 && (timer - 104) % 40 == 0)
     {
         last = (timer - 104) / 40 >= 2;
         if (g_game->mode == 4 && g_netActive)
@@ -273,15 +273,15 @@ void sub_424b70(task_t *task)
     {
         if (g_4734c8)
         {
-            if (g_track > 0 && g_track < 10)
+            if (g_race.track > 0 && g_race.track < 10)
             {
                 sub_442340(168, 56, 0);
             }
-            else if (g_track > 50 && g_track < 60)
+            else if (g_race.track > 50 && g_race.track < 60)
             {
                 sub_442340(217, 202, 170);
             }
-            else if (g_track > 70 && g_track < 80)
+            else if (g_race.track > 70 && g_race.track < 80)
             {
                 sub_442340(180, 180, 180);
             }
@@ -292,15 +292,15 @@ void sub_424b70(task_t *task)
         }
         else
         {
-            if (g_track > 0 && g_track < 10)
+            if (g_race.track > 0 && g_race.track < 10)
             {
                 g_590e24 = sub_40c8d0(168, 56, 0);
             }
-            else if (g_track > 50 && g_track < 60)
+            else if (g_race.track > 50 && g_race.track < 60)
             {
                 g_590e24 = sub_40c8d0(217, 202, 170);
             }
-            else if (g_track > 70 && g_track < 80)
+            else if (g_race.track > 70 && g_race.track < 80)
             {
                 g_590e24 = sub_40c8d0(180, 180, 180);
             }
@@ -312,44 +312,44 @@ void sub_424b70(task_t *task)
     }
     if (timer == 184)
     {
-        if (!g_50d2cc)
+        if (!g_race.unk_108)
         {
-            g_50d620 = g_50d61c = 1;
+            g_race.unk_45c = g_race.unk_458 = 1;
         }
-        g_50d51c = 1;
-        g_50d520 = 0;
-        g_50d230 = 1000;
+        g_race.unk_358 = 1;
+        g_race.unk_35c = 0;
+        g_race.unk_0.unk_6c = 1000;
         sub_424790(task);
         sub_423000(2);
     }
     if (timer < 3)
     {
-        sub_457bc0(&g_50d23c, 500);
-        if (g_track == 2)
+        sub_457bc0(g_race.unk_78, 500);
+        if (g_race.track == 2)
         {
-            sub_457bc0(&g_50d250, 500);
+            sub_457bc0(g_race.unk_8c, 500);
         }
         else
         {
-            sub_457bc0(&g_50d250, 300);
+            sub_457bc0(g_race.unk_8c, 300);
         }
-        sub_457bc0(&g_50d264, 2048);
-        sub_457b00(&g_50d1c4);
+        sub_457bc0(g_race.unk_a0, 2048);
+        sub_457b00(&g_race.unk_0);
     }
     if (timer == 3)
     {
-        if (g_track / 10 == 2)
+        if (g_race.track / 10 == 2)
         {
-            sub_4578d0(&g_50d1c4, 300, 300, 1400, 70);
+            sub_4578d0(&g_race.unk_0, 300, 300, 1400, 70);
         }
         else
         {
-            sub_4578d0(&g_50d1c4, 300, 250, 1400, 70);
+            sub_4578d0(&g_race.unk_0, 300, 250, 1400, 70);
         }
     }
     if (timer == 80)
     {
-        sub_4578d0(&g_50d1c4, 0, 800, 0, 70);
+        sub_4578d0(&g_race.unk_0, 0, 800, 0, 70);
     }
 }
 
@@ -368,7 +368,7 @@ void sub_424d80(void)
     {
         task->run = sub_424830;
     }
-    g_50d51c = 0;
+    g_race.unk_358 = 0;
     task->u.count.timer = 0;
 }
 
@@ -382,7 +382,7 @@ void sub_424dc0(tileRef_t *ref, s16 id)
     s32 row;
     sheet_t *sheet;
 
-    for (sheet = g_sheets; sheet; sheet = sheet->next)
+    for (sheet = g_race.sheets; sheet; sheet = sheet->next)
     {
         if (sheet->hasRoad)
         {
@@ -398,7 +398,7 @@ void sub_424dc0(tileRef_t *ref, s16 id)
                         ref->column = column;
                         ref->row = row;
                         ref->road = &sheet->road[column * sheet->rows + row];
-                        for (i = 0; i < g_carCount; i++)
+                        for (i = 0; i < g_race.carCount; i++)
                         {
                             g_cars[i].ground.road = ref->road;
                         }
@@ -424,11 +424,11 @@ void sub_425690(void)
 
     do
     {
-        if (!g_50d51c || !sub_425420(&leader, &loser, 1))
+        if (!g_race.unk_358 || !sub_425420(&leader, &loser, 1))
         {
             return;
         }
-        if (g_50d314 > 2)
+        if (g_race.unk_150 > 2)
         {
             sub_425a40(loser);
         }
@@ -439,21 +439,21 @@ void sub_425690(void)
             if (loser != leader)
             {
                 sub_425a80(loser);
-                if (g_50d608 > 2)
+                if (g_race.unk_444 > 2)
                 {
                     sub_4259b0(loser);
                 }
             }
-            g_50d51c = 0;
-            g_50d2a4 = leader;
-            if (sub_4259b0(leader) < g_50d7d0 && !g_50d520)
+            g_race.unk_358 = 0;
+            g_race.unk_e0 = leader;
+            if (sub_4259b0(leader) < g_race.unk_60c && !g_race.unk_35c)
             {
                 task = sub_424740();
                 task->id = TASK_2;
                 task->run = sub_424ea0;
                 task->u.point.car = &g_cars[leader];
                 task->u.point.timer = 250;
-                if (g_50d334)
+                if (g_race.unk_170)
                 {
                     task->u.point.timer = 101;
                 }
@@ -464,9 +464,9 @@ void sub_425690(void)
             {
                 sub_426080(leader);
                 sub_426350(1);
-                g_50d520 = 0;
+                g_race.unk_35c = 0;
             }
-            for (i = 0; i < g_50d31c; i++)
+            for (i = 0; i < g_race.unk_158; i++)
             {
                 car = &g_cars[i];
                 if (!car->unk_150 && !car->unk_154)
@@ -500,13 +500,13 @@ void sub_425690(void)
                 sub_43a3f0(9);
             }
         }
-        if (g_50d314 != 2 || !g_50d2f8)
+        if (g_race.unk_150 != 2 || !g_race.unk_134)
         {
             return;
         }
         team = -1;
         sameTeam = 0;
-        for (i = 0; i < g_50d31c; i++)
+        for (i = 0; i < g_race.unk_158; i++)
         {
             car = &g_cars[i];
             if (!car->unk_150 && !car->unk_154)
@@ -538,7 +538,7 @@ s32 sub_425960(s32 player)
     car_t *car;
 
     found = 0;
-    for (i = 0; i < g_50d31c; i++)
+    for (i = 0; i < g_race.unk_158; i++)
     {
         if ((i ^ player) & 0xfe)
         {
@@ -559,13 +559,13 @@ s32 sub_4259b0(s32 player)
     s32 *place;
 
     result = 0;
-    if (g_50d2f8)
+    if (g_race.unk_134)
     {
-        if (sub_425940(player) || (sub_425960(player) && g_50d608 == 2))
+        if (sub_425940(player) || (sub_425960(player) && g_race.unk_444 == 2))
         {
-            place = &g_50d7d4;
+            place = &g_race.unk_610;
             result = sub_420010(player, *place);
-            if (++*place == 0 && !(g_50d608 & 1))
+            if (++*place == 0 && !(g_race.unk_444 & 1))
             {
                 (*place)++;
             }
@@ -573,9 +573,9 @@ s32 sub_4259b0(s32 player)
     }
     else
     {
-        place = &g_50d7d4;
+        place = &g_race.unk_610;
         result = sub_420010(player, *place);
-        if (++*place == 0 && !(g_50d318 & 1))
+        if (++*place == 0 && !(g_race.unk_154 & 1))
         {
             (*place)++;
         }
@@ -587,13 +587,13 @@ s32 sub_4259b0(s32 player)
 s32 sub_425a40(s32 player)
 {
     sub_425a80(player);
-    if (g_50d608 != 2)
+    if (g_race.unk_444 != 2)
     {
         sub_4259b0(player);
     }
     sub_45e370(player);
-    g_50d378 = 1;
-    return --g_50d314;
+    g_race.unk_1b4 = 1;
+    return --g_race.unk_150;
 }
 
 // FUNCTION: 0x00425a80
@@ -649,7 +649,7 @@ void sub_425ae0(task_t *task)
         }
         if (timer == 50)
         {
-            if (g_50d2f8)
+            if (g_race.unk_134)
             {
                 sub_420bd0(g_473588[task->u.banner.player >> 1], y, task->u.banner.player);
             }
@@ -673,7 +673,7 @@ void sub_425ae0(task_t *task)
     {
         sub_420eb0(task->u.banner.sprite);
         sub_424790(task);
-        g_50d2f0 = 0;
+        g_race.unk_12c = 0;
         sub_423000(2);
         g_51684c = 0;
     }
@@ -703,7 +703,7 @@ void sub_425c70(s32 player)
     task->u.banner.timer = 0;
     task->u.banner.player = player;
     g_51684c = 1;
-    g_50d2f0 = 1;
+    g_race.unk_12c = 1;
     sub_423000(3);
 }
 
@@ -736,7 +736,7 @@ void sub_425d30(task_t *task)
         {
             y = 368;
         }
-        if (g_50d2f8)
+        if (g_race.unk_134)
         {
             sub_420bd0(g_473588[task->u.banner.player >> 1], y, task->u.banner.player);
         }
@@ -786,7 +786,7 @@ void sub_425d30(task_t *task)
     {
         sub_420eb0(task->u.banner.sprite);
         sub_424790(task);
-        g_50d2d0 = 1;
+        g_race.unk_10c = 1;
         sub_425f00();
         g_51684c = 0;
     }
@@ -805,15 +805,15 @@ void sub_425f00(void)
     s16 swap;
     s32 swapped;
 
-    for (i = 0; i < g_50d608; i++)
+    for (i = 0; i < g_race.unk_444; i++)
     {
-        score[i] = g_50d7c0[i];
+        score[i] = g_race.unk_5fc[i];
         order[i] = i;
     }
     do
     {
         swapped = 0;
-        for (i = 0; i < g_50d608 - 1; i++)
+        for (i = 0; i < g_race.unk_444 - 1; i++)
         {
             if (score[i + 1] > score[i])
             {
@@ -828,11 +828,11 @@ void sub_425f00(void)
         }
     } while (swapped == 1);
 
-    if (g_50d2f8)
+    if (g_race.unk_134)
     {
         place = 0;
         last = -1;
-        for (i = 0; i < g_50d608; i++)
+        for (i = 0; i < g_race.unk_444; i++)
         {
             current = score[i];
             if (current != last)
@@ -851,7 +851,7 @@ void sub_425f00(void)
     {
         place = 0;
         last = -1;
-        for (i = 0; i < g_50d31c; i++)
+        for (i = 0; i < g_race.unk_158; i++)
         {
             current = score[i];
             if (current != last)
@@ -910,25 +910,25 @@ void sub_426150(task_t *task)
     }
     else
     {
-        car = &g_cars[g_50d2a4];
+        car = &g_cars[g_race.unk_e0];
         if (!car->unk_190 && !task->u.finish.followed && task->u.finish.follow == 1)
         {
             sub_457e00(0, 60);
-            sub_457be0(&g_50d1c4, car->x / 256, car->y / 256, car->z / 256);
+            sub_457be0(&g_race.unk_0, car->x / 256, car->y / 256, car->z / 256);
             sub_42d000(car);
-            car->unk_21c = g_50d52c;
+            car->unk_21c = g_race.unk_368;
             task->u.finish.followed = 1;
             sub_40da10(car);
         }
         if (--task->u.finish.timer == 190)
         {
-            if (g_cars[g_50d2a4].unk_190)
+            if (g_cars[g_race.unk_e0].unk_190)
             {
                 task->u.finish.timer = 191;
             }
             else if (g_game->mode == 4 && g_game->unk_6e == 1)
             {
-                for (i = 0; i < g_carCount; i++)
+                for (i = 0; i < g_race.carCount; i++)
                 {
                     if (g_cars[i].unk_278 == 1)
                     {
@@ -937,10 +937,10 @@ void sub_426150(task_t *task)
                     }
                 }
             }
-            else if (((g_cars[g_50d2a4].unk_278 == 1 || g_50d2a8 == 1) && !g_50d2ac) ||
-                       (g_50d2ac && sub_43cc70() > g_cars[0].unk_274))
+            else if (((g_cars[g_race.unk_e0].unk_278 == 1 || g_race.unk_e4 == 1) && !g_race.unk_e8) ||
+                       (g_race.unk_e8 && sub_43cc70() > g_cars[0].unk_274))
             {
-                sub_43e270(&g_cars[g_50d2a4]);
+                sub_43e270(&g_cars[g_race.unk_e0]);
                 sub_427930();
                 sub_45f300(0);
                 sub_45f020();
@@ -952,7 +952,7 @@ void sub_426150(task_t *task)
             }
         }
     }
-    g_50d228 -= 20;
+    g_race.unk_0.unk_64 -= 20;
     if (task->u.finish.timer == -1000)
     {
         sub_424790(task);
@@ -971,16 +971,16 @@ void sub_426350(s32 follow)
     task->u.finish.timer = 250;
     task->u.finish.followed = 0;
     task->u.finish.follow = follow;
-    sub_4578d0(&g_50d1c4, 400, 400, 512, 70);
-    g_50d224 = 1;
+    sub_4578d0(&g_race.unk_0, 400, 400, 512, 70);
+    g_race.unk_0.unk_60 = 1;
     if (g_game->mode != 4 || g_netActive)
     {
-        car = &g_cars[g_50d2a4];
+        car = &g_cars[g_race.unk_e0];
         car->unk_28 = 0;
         sub_42d000(car);
         sub_40da10(car);
     }
-    g_50d2ec = 1;
+    g_race.unk_128 = 1;
 }
 
 // FUNCTION: 0x004263f0
@@ -1007,7 +1007,7 @@ void sub_4263f0(task_t *task)
             timer = task->u.banner.timer = 160;
         }
     }
-    else if ((!g_50d520 || g_51684c != 3) && timer < 160)
+    else if ((!g_race.unk_35c || g_51684c != 3) && timer < 160)
     {
         timer = task->u.banner.timer = 160;
     }
@@ -1105,7 +1105,7 @@ void sub_426650(task_t *task)
             timer = task->u.banner.timer = 120;
         }
     }
-    else if ((g_50d604 > 1 || g_51684c != 4) && timer < 120)
+    else if ((g_race.unk_440 > 1 || g_51684c != 4) && timer < 120)
     {
         timer = task->u.banner.timer = 120;
     }
@@ -1196,7 +1196,7 @@ void sub_4268e0(void)
 {
     task_t *task;
 
-    if (g_50d2a8 != 1 && g_game->mode != 4)
+    if (g_race.unk_e4 != 1 && g_game->mode != 4)
     {
         task = sub_424810(TASK_4);
         if (!task)
@@ -1328,7 +1328,7 @@ void sub_426b10(task_t *task)
     inRange = 0;
     onSheet = 0;
     offSheet = 0;
-    for (i = 0; i < g_50d31c; i++)
+    for (i = 0; i < g_race.unk_158; i++)
     {
         if (g_cars[i].unk_150 == 0)
         {
@@ -1359,7 +1359,7 @@ void sub_426b10(task_t *task)
         task->u.mover.moving = 1;
         task->u.mover.unk_34 = 0;
     }
-    if (task->u.mover.moving && g_50d51c)
+    if (task->u.mover.moving && g_race.unk_358)
     {
         g_4cdcb0[task->u.mover.object].pos.vy += 3;
         sheet->movement.vx = 0;

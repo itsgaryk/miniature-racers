@@ -4,7 +4,7 @@
 #define LAPMENU_H
 
 #include "car.h"
-#include "globals.h"
+#include "race.h"
 
 void sub_4578d0(camera_t *camera, s16 a2, s16 a3, s16 a4, s16 a5);
 void sub_457b00(camera_t *camera);

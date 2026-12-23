@@ -19,13 +19,6 @@ extern s16 g_46e598[];              /* icon by player_t.controller */
 extern image_t g_46e5a8;
 extern s32 g_46e5b0[TIME_DIGITS];
 extern s32 g_46e5d0[TIME_DIGITS];
-extern s32 g_50d2c4;
-extern icon_t *g_50d618;
-extern s32 g_50d624;
-extern u8 g_50d634[TIME_DIGITS];    /* its digits; 0 hides one */
-extern icon_t *g_50d654[TIME_DIGITS + 1];
-extern icon_t *g_50d678[TIME_DIGITS];
-extern icon_t *g_50d698[TIME_DIGITS + 1];
 
 /* Functions of other units */
 void sub_41ff50(void);

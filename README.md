@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 284 of 1,418 (20.0%), or 11.4% of the code by size.**
+**Functions rebuilt: 289 of 1,418 (20.3%), or 11.5% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 190 from libraries and 0 left out on purpose.
 
@@ -36,7 +36,7 @@ The original has 1,608 functions. Not counted above: 190 from libraries and 0 le
 
 | Area | Rebuilt | In progress | Needed | Rebuilt, by count | Rebuilt, by size |
 |---|---:|---:|---:|---:|---:|
-| animation | 14 | 10 | 26 | 53.8% | 28.4% |
+| animation | 18 | 6 | 26 | 69.2% | 37.7% |
 | camera | 0 | 0 | 16 | 0.0% | 0.0% |
 | car-control | 0 | 0 | 16 | 0.0% | 0.0% |
 | car-ground-collision | 0 | 0 | 34 | 0.0% | 0.0% |
@@ -46,7 +46,7 @@ The original has 1,608 functions. Not counted above: 190 from libraries and 0 le
 | commentary | 0 | 0 | 24 | 0.0% | 0.0% |
 | controllers | 0 | 0 | 13 | 0.0% | 0.0% |
 | draw-2d | 41 | 0 | 41 | 100.0% | 100.0% |
-| effects | 43 | 6 | 49 | 87.7% | 85.8% |
+| effects | 44 | 5 | 49 | 89.7% | 87.4% |
 | file-loading | 0 | 0 | 62 | 0.0% | 0.0% |
 | game-options | 0 | 0 | 32 | 0.0% | 0.0% |
 | game-setup | 0 | 0 | 46 | 0.0% | 0.0% |
