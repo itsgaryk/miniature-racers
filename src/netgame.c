@@ -755,22 +755,11 @@ void sub_424ea0(task_t *task)
 /* Finds the first and the last of the cars at the edges of the view. */
 /* Complete. Seven bytes of operand order in four comparisons differ since the shared headers
    grew; it was exact with the smaller ones. */
-// STUB: 0x00425420
+// FUNCTION: 0x00425420
 s32 sub_425420(s16 *leader, s16 *loser, s32 a3)
 {
-    s32 i;
-    s32 top;
-    s32 x;
-    s32 bottom;
-    s32 lowestTie;
     car_t *car;
-    s32 highestTie;
-    s32 left;
-    s32 progress;
-    s32 right;
-    s32 lowest;
-    s32 highest;
-    s32 y;
+    s32 y, i, x, highest, left, highestTie, bottom, right, top, lowest, progress, lowestTie;
 
     lowest = 10000;
     lowestTie = 10000;

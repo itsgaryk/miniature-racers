@@ -761,15 +761,13 @@ void sub_450230(void)
     sub_43c1b0(&g_5171a0[96], 2, 0x1a4, 0x20);
 }
 
-/* The second pass sets sy and i through eax, not straight into their registers. */
-// STUB: 0x004505a0
+// FUNCTION: 0x004505a0
 void sub_4505a0(s32 cameraX, s32 cameraY)
 {
     s32 i, j;
     s32 sx, sy;
     s32 startCol, startRow, startY;
-    s32 col;
-    s32 screenX, screenY;
+    s32 col, screenX, screenY;
     s32 x, y;
     image_t *tile;
     s16 volume;
@@ -804,13 +802,17 @@ void sub_4505a0(s32 cameraX, s32 cameraY)
         sy = startY -= 40;
         sx -= 80;
     }
+    sy = screenY + 40;
+    startY = screenY;
+    startY += 40;
+    i = col;
+    i++;
+    startCol = i;
     sx = screenX + 80;
-    sy = startY = screenY + 40;
-    i = startCol = col + 1;
     startRow = j;
     while (sx < 640)
     {
-        for (; sy > -80; sy -= 80, i--, j--)
+        for (; sy > -80; sy -= 80, j--, i--)
         {
             tile = sub_450810(i, j);
             tile->flags.all |= 0x8000;
@@ -938,17 +940,12 @@ void sub_450a30(image_t *sprite, s32 u, s32 v, s32 dx, s32 dy, u16 z, u16 unk)
     }
 }
 
-/* found and the row's offset are in each other's registers. */
-// STUB: 0x00450af0
+// FUNCTION: 0x00450af0
 void sub_450af0(void)
 {
-    s32 found;
-    s32 row;
-    s32 col;
-    s32 y;
+    s32 rowY, found, col, y;
     s32 startX, startY, endY;
-    s32 rowY;
-    s32 tile;
+    s32 row, tile;
 
     found = 0;
     row = 0;
@@ -966,9 +963,7 @@ void sub_450af0(void)
             }
         }
     }
-    col--;
-    tile = row - 1;
-    sub_433a70(col, tile);
+    sub_433a70(--col, tile = row - 1);
     sub_433a90(startX, y, startY, endY);
     sub_4223f0(col, g_game->unk_74 != 0 ? tile : row + 2);
     sub_424660(g_5171a0, 0xcb, 0);

@@ -16,7 +16,7 @@
 #include "view.h"
 #include "winmain.h"
 
-// STUB: 0x00448990
+// FUNCTION: 0x00448990
 void sub_448990(u32 buttons)
 {
     u32 pressed;
@@ -65,6 +65,9 @@ void sub_448990(u32 buttons)
             break;
         }
         g_game->unk_65[0] = 1;
+        g_471e58 = 0;
+        g_471e5c = -1;
+        return;
     }
     g_471e58 = 0;
     g_471e5c = -1;
