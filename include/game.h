@@ -38,8 +38,8 @@ typedef struct
     s16         unk_368;            /* 0x368 */
     s16         unk_36a;            /* 0x36a */
     s16         unk_36c;            /* 0x36c */
-    s16         wins;               /* 0x36e shown as "WINS %d" */
-    s16         points;             /* 0x370 shown as "PTS %d" */
+    u16         wins;               /* 0x36e shown as "WINS %d" */
+    u16         points;             /* 0x370 shown as "PTS %d" */
     u8          unk_372[3];         /* 0x372 */
     u8          unk_375[29];        /* 0x375 */
     u8          unk_392[8];         /* 0x392 */
@@ -88,7 +88,7 @@ typedef struct
     s8          unk_72;             /* 0x072 */
     u8          unk_73;             /* 0x073 */
     u8          unk_74;             /* 0x074 */
-    u8          unk_75;             /* 0x075 */
+    s8          unk_75;             /* 0x075 */
     u8          unk_76;             /* 0x076 */
     u8          unk_77[0x3];        /* 0x077 */
     char        unk_7a[13];         /* 0x07a */
@@ -125,8 +125,7 @@ typedef struct
     u8          unk_2978;           /* 0x2978 */
     u8          unk_2979[0x3];      /* 0x2979 */
     s16         unk_297c;           /* 0x297c */
-    s16         unk_297e;           /* 0x297e */
-    u8          unk_2980[0x6];      /* 0x2980 */
+    u16         unk_297e[4];        /* 0x297e a count for each pair of characters */
     u8          unk_2986;           /* 0x2986 */
     u8          unk_2987;           /* 0x2987 */
     u8          unk_2988[8];        /* 0x2988 player character by slot */
@@ -139,9 +138,9 @@ typedef struct
     u8          unk_29a1;           /* 0x29a1 */
     u8          unk_29a2;           /* 0x29a2 */
     u8          unk_29a3;           /* 0x29a3 */
-    u8          unk_29a4[4];        /* 0x29a4 */
+    s32         unk_29a4;           /* 0x29a4 a time */
     player_t    players[8];         /* 0x29a8 */
-    record_t    records[4];         /* 0x2a28 four are used; the end of the struct is not proven */
+    record_t    records[1][4];      /* 0x2a28 indexed by unk_72; the first length is not proven */
 } gameState_t;                      /* 0x2a68 */
 
 extern gameState_t *g_game;                     // 0x00473580 always &g_gameState, as far as seen
@@ -149,10 +148,7 @@ extern s32 g_track;                             // 0x0050d2b8 theme * 10 + numbe
 extern s32 g_netActive;                         // 0x0046e658
 extern s32 g_4734c8;
 extern s16 g_50d230;
-extern s32 g_50d2a4;
-extern s32 g_50d378;
 extern s32 g_516840;
-extern u8 g_517650[];
 extern s32 g_58f864;                /* time of the last network update */
 extern s16 g_592e00;
 extern gameState_t g_gameState;                 // 0x005367a0

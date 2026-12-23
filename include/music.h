@@ -8,10 +8,12 @@
 
 #include "car.h"
 #include "game.h"
-#include "camera.h"
+#include "globals.h"
+#include "lapmenu.h"
 #include "raceflow.h"
 #include "sndevent.h"
 #include "video.h"
+#include "overlay.h"
 
 /* One command of the script that sub_45f4d0 runs */
 typedef struct
@@ -61,7 +63,6 @@ void sub_45f4d0(void);
 void sub_427a30(void);
 void sub_427a80(void);
 void sub_457e20(int a, int b, int c, int d, int e);
-void sub_457f40(camera_t *camera);
 void sub_4579a0(camera_t *camera, s16 b, s16 c, s16 d);
 
 extern s16 g_474d00[];              /* first command of each script */

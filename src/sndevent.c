@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include "netgame.h"
+#include "overlay.h"
 #include "sndevent.h"
 
 // FUNCTION: 0x0043a3f0
@@ -13,14 +14,14 @@ void sub_43a3f0(s32 type)
         g_58fcd4->sequence = g_58f8c2;
         g_58f8c2++;
         g_58f8c4++;
-        g_58fcd4 = (netEvent_t *)((u8 *)g_58fcd4 + g_470928[type]);
+        g_58fcd4 = (netMsg_t *)((u8 *)g_58fcd4 + g_470928[type]);
     }
 }
 
 // FUNCTION: 0x0043a450
-s32 sub_43a450(netEvent_t *event)
+s32 sub_43a450(netMsg_t *event)
 {
-    netEvent_t *received;
+    netMsg_t *received;
     s32 i;
     s32 previous;
     s32 type;
@@ -40,7 +41,7 @@ s32 sub_43a450(netEvent_t *event)
         {
             return 1;
         }
-        received = (netEvent_t *)((u8 *)received + g_470928[type]);
+        received = (netMsg_t *)((u8 *)received + g_470928[type]);
     }
     return 0;
 }
@@ -55,71 +56,71 @@ void sub_43a4c0(s16 arg1)
 
     for (pickup = g_50db54; pickup != NULL; pickup = pickup->next)
     {
-        if (pickup->object != NULL && pickup->object->id == id)
+        if (pickup->obj != NULL && pickup->obj->u.pickup.unk_6a == id)
         {
             break;
         }
     }
     if (pickup != NULL)
     {
-        pickup->carrier = car;
-        pickup->object->model->unk_6c = 0;
-        pickup->object->unk_40 = -1;
-        if (pickup->kind >= 12)
+        pickup->car = car;
+        pickup->obj->u.pickup.shadow->unk_6c = 0;
+        pickup->obj->type = -1;
+        if (pickup->type >= 12)
         {
-            pickup->object->timer = 600;
+            pickup->obj->u.pickup.unk_5e = 600;
         }
         else
         {
-            pickup->object->timer = 300;
+            pickup->obj->u.pickup.unk_5e = 300;
         }
-        pos.vx = g_543ae0[car].pos.vx;
-        pos.vy = g_543ae0[car].pos.vy;
-        pos.vz = g_543ae0[car].pos.vz;
-        sub_41d070(30, g_543ae0[car].number, 0, 128, &pos);
+        pos.vx = g_543ae0[car].state.position.x;
+        pos.vy = g_543ae0[car].state.position.y;
+        pos.vz = g_543ae0[car].state.position.z;
+        sub_41d070(30, g_543ae0[car].car, 0, 128, &pos);
     }
 }
 
 // FUNCTION: 0x0043a580
-void sub_43a580(netCar_t *car)
+void sub_43a580(overlay_t *car)
 {
     pickup_t *pickup;
-    loose_t *object;
+    effect_t *object;
     VECTOR pos;
     s32 i;
 
-    pos.vx = car->pos.vx;
-    pos.vy = car->pos.vy;
-    pos.vz = car->pos.vz;
+    pos.vx = car->state.position.x;
+    pos.vy = car->state.position.y;
+    pos.vz = car->state.position.z;
     i = 0;
     for (pickup = g_50db54; pickup != NULL; pickup = pickup->next)
     {
-        if (car->number == pickup->carrier)
+        if (car->car == pickup->car)
         {
-            object = pickup->object;
-            object->unk_40 = 9;
-            pickup->object->model->unk_6c = 1;
-            object->model->depthBias = car->sprite->unk_96;
-            object->model->sheet = car->sheet;
-            if (object->model->unk_14 >= 0)
+            object = pickup->obj;
+            object->type = 9;
+            pickup->obj->u.pickup.shadow->unk_6c = 1;
+            object->u.pickup.shadow->depthBias = car->sprite->unk_96;
+            object->u.pickup.shadow->sheet = car->ground.sheet;
+            if (object->u.pickup.shadow->unk_14 >= 0)
             {
-                sub_41b800(object->model->unk_14);
-                object->model->unk_14 = -1;
+                sub_41b800(object->u.pickup.shadow->unk_14);
+                object->u.pickup.shadow->unk_14 = -1;
             }
-            pickup->lastCarrier = pickup->carrier;
-            pickup->carrier = -1;
-            object->finePos.vx = pos.vx << 8;
-            object->finePos.vy = pos.vy << 8;
-            object->finePos.vz = (pos.vz - 10) << 8;
-            object->pos.vx = object->finePos.vx / 256;
-            object->pos.vy = object->finePos.vy / 256;
-            object->pos.vz = object->finePos.vz / 256;
-            object->speedX = g_470970[i] * 2;
-            object->speedY = g_470998[i] * 2;
-            object->speedZ = -4000;
+            pickup->lastCar = pickup->car;
+            pickup->car = -1;
+            object->x = pos.vx << 8;
+            object->y = pos.vy << 8;
+            object->z = (pos.vz - 10) << 8;
+            object->world.vx = object->x / 256;
+            object->world.vy = object->y / 256;
+            object->world.vz = object->z / 256;
+            object->velocity.vx = g_470970[i] * 2;
+            object->velocity.vy = g_470998[i] * 2;
+            object->velocity.vz = -4000;
             object->unk_38 = 1;
             i++;
-            sub_41d070(31, car->number, 0, 128, &pos);
+            sub_41d070(31, car->car, 0, 128, &pos);
         }
     }
 }

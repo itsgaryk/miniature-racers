@@ -3,7 +3,9 @@
 #ifndef SOUND_H
 #define SOUND_H
 
+#include "gamemath.h"
 #include "geometry.h"
+#include "globals.h"
 #include "object.h"
 #include "sheet.h"
 
@@ -122,7 +124,6 @@ typedef struct
 extern s16 g_46de40[];
 extern sampleInfo_t g_46ded8[];
 extern uiSampleInfo_t g_46e170[];
-extern MATRIX g_4734f8;
 extern MATRIX g_47b810;
 extern MATRIX g_47b830;
 extern MATRIX g_47b850;
@@ -133,7 +134,6 @@ extern collisionMap_t g_50ca30[MAX_COLLISION_MAPS];
 extern VECTOR g_50d27c;
 extern s32 g_50d2dc;
 extern s32 g_50d320;
-extern s32 g_50d3dc;
 extern shake_t g_50d430;
 extern s32 g_50d460;
 extern object_t *g_50d470;
@@ -157,8 +157,6 @@ extern u8 *g_593ce8[];
 void sub_40adb0(model_t *model, s32 arg2, u32 *colours);
 void sub_41b8b0(void);
 void sub_41bce0(s32 model, u32 *colours, MATRIX *m, s32 arg4);
-s32 sub_429550(s32 angle);
-s32 sub_4295b0(s32 angle);
 s32 sub_429610(s32 angle);
 void sub_444320(s32 sample, s32 handle, s32 pitch, s32 volume, s32 flags);
 void sub_444450(s32 sample, s32 handle);
@@ -167,7 +165,6 @@ void sub_4444f0(s32 sample, s32 handle, s32 pitch);
 s32 sub_449410(SVECTOR *v, MATRIX *m, s32 radius);
 MATRIX *sub_449760(s32 angle, MATRIX *m);
 MATRIX *sub_449940(MATRIX *m0, MATRIX *m1);
-MATRIX *sub_449cd0(MATRIX *m0, MATRIX *m1, MATRIX *out);
 
 void sub_41c470(void);
 void sub_41c630(MATRIX *m, s16 *src);

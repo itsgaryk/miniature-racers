@@ -5,6 +5,7 @@
 
 #include "car.h"
 #include "sheet.h"
+#include "racehud.h"
 #include "sprite.h"
 
 #define MAX_TASKS       30
@@ -38,10 +39,10 @@ typedef struct task_s
         } count;
         struct                      /* TASK_OUT, TASK_WIN, TASK_BANNER_7, TASK_BANNER_24 */
         {
-            screenPos_t pos;        /* 0x0c */
+            iconPos_t pos;        /* 0x0c */
             s16     velX;           /* 0x10 256 = one pixel a frame, until the banner leaves */
             s16     velY;           /* 0x12 */
-            quad_t  *sprite;        /* 0x14 */
+            icon_t  *sprite;        /* 0x14 */
             s16     timer;          /* 0x18 counts up */
             s16     player;         /* 0x1a */
         } banner;
@@ -49,7 +50,7 @@ typedef struct task_s
         {
             s32     frame;          /* 0x0c */
             s32     altFrame;       /* 0x10 */
-            quad_t  *sprite;        /* 0x14 */
+            icon_t  *sprite;        /* 0x14 */
             s16     unk_18;         /* 0x18 */
             s16     timer;          /* 0x1a */
         } blink;

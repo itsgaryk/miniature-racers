@@ -653,7 +653,7 @@ int sub_45cd10(void)
 void sub_45ce60(int stream)
 {
     char path[0x800];
-    texRect_t *rect;
+    image_t *rect;
 
     if (stream >= 0 && stream < sizeof(g_475478) / sizeof(g_475478[0]) && g_475478[stream])
     {
@@ -700,11 +700,11 @@ void sub_45ce60(int stream)
                     rect = &g_5934e4[g_5940fc->unk_5c];
                 }
                 g_4cd878 = 0;
-                rect->w = g_475468->Width;
-                rect->h = g_475468->Height;
-                SmackToBuffer(g_475468, rect->x, rect->y, 0x100, 0x100,
-                              g_5930e4[rect->page & 0xff], 0);
-                g_475474 = rect->page & 0xff;
+                rect->size.w = g_475468->Width;
+                rect->size.h = g_475468->Height;
+                SmackToBuffer(g_475468, rect->u, rect->v, 0x100, 0x100,
+                              g_5930e4[rect->flags.all & 0xff], 0);
+                g_475474 = rect->flags.all & 0xff;
             }
             g_47546c = 1;
             g_4cd87c = 0;
@@ -754,14 +754,14 @@ void sub_45d090(void)
     sub_43c700(0xa0, 0x78);
     g_4cd870 = 0;
     sub_4557c0(5, 3);
-    sub_4323f0(g_5176dc, g_51763c, -32, 48, 56, 24);
-    sub_4323f0(g_51771c, g_51763c, 32, 48, 56, 24);
-    sub_4323f0(g_51775c, g_51763c, 0, -8, 100, 16);
-    sub_4323f0(g_51779c, g_51763c, 0, 12, 100, 16);
-    sub_432320(g_51775c, (g_591e3c & 1) ? 0x80 : 0x40);
-    sub_432320(g_51779c, (g_591e3c & 2) ? 0x80 : 0x40);
-    sub_40cd30(g_517694, g_517650, 1, 1, -160, -44, 320, 32);
-    sub_40cd30(g_5176b8, g_517650, 1, 1, -160, -20, 320, 40);
+    sub_4323f0(&g_5176dc, &g_51763c, -32, 48, 56, 24);
+    sub_4323f0(&g_51771c, &g_51763c, 32, 48, 56, 24);
+    sub_4323f0(&g_51775c, &g_51763c, 0, -8, 100, 16);
+    sub_4323f0(&g_51779c, &g_51763c, 0, 12, 100, 16);
+    sub_432320(&g_51775c, (g_591e3c & 1) ? 0x80 : 0x40);
+    sub_432320(&g_51779c, (g_591e3c & 2) ? 0x80 : 0x40);
+    sub_40cd30(&g_517694, &g_517650, 1, 1, -160, -44, 320, 32);
+    sub_40cd30((rasterWidget_t *)&g_5176b8, &g_517650, 1, 1, -160, -20, 320, 40);
     g_5177dc = 0;
     sub_458210(g_5177e0, 2, 12, 0, 320, 0, 1);
     sub_41d3b0(9, 0);

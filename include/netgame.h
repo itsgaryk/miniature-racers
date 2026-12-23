@@ -12,7 +12,14 @@
 #include "task.h"
 #include "sndevent.h"
 #include "sound.h"
-#include "camera.h"
+#include "globals.h"
+#include "lapmenu.h"
+#include "racehud.h"
+#include "carfx.h"
+#include "effect.h"
+#include "hud.h"
+#include "table.h"
+#include "option.h"
 
 
 
@@ -20,7 +27,8 @@
 /* A network event that plays a sound on the other machines */
 typedef struct
 {
-    netEvent_t  header;             /* 0x0 */
+    s16         type;               /* 0x0 */
+    u16         sequence;           /* 0x2 */
     u8          unk_4;              /* 0x4 */
     u8          unk_5;              /* 0x5 the sound */
     u8          unk_6;              /* 0x6 */
@@ -34,7 +42,6 @@ typedef struct
 } gridEntry_t;                      /* 0x20 */
 
 extern s32 g_471de0;
-extern s32 g_4734cc;  /* high resolution screen */
 extern char *g_473588[];
 extern gridEntry_t g_4f7214[];
 extern s32 g_50d224;
@@ -42,27 +49,14 @@ extern s32 g_50d228;
 extern s32 g_50d23c;
 extern s32 g_50d250;
 extern s32 g_50d264;
-extern s32 g_50d2a8;
-extern s32 g_50d2ac;
-extern s32 g_50d2cc;
 extern s32 g_50d2d0;
 extern s32 g_50d2ec;
 extern s32 g_50d2f0;
-extern s32 g_50d2f8;  /* team game */
 extern s32 g_50d314;  /* players still in the race */
 extern s32 g_50d318;
-extern s32 g_50d31c;  /* number of players in the race */
 extern s32 g_50d334;
-extern s32 g_50d51c;
 extern s32 g_50d520;
-extern s32 g_50d52c;
 extern s32 g_50d604;
-extern s32 g_50d608;  /* sides still to place */
-extern s32 g_50d61c;
-extern s32 g_50d620;
-extern s16 g_50d7c0[8];  /* score of each side */
-extern s32 g_50d7d0;                /* points needed to win, probably */
-extern s32 g_50d7d4;
 extern s32 g_516838;
 extern s32 g_51683c;
 extern s32 g_516844;  /* frames the task list has run */
@@ -73,10 +67,7 @@ extern s32 g_590e24;
 
 /* Functions of other units */
 char *sub_4097e0(s32 player);
-void sub_408cd0(sprite_t *sprite, s16 frame);
-void sub_408f00(sprite_t *sprite);
 s32 sub_40c8d0(s32 x, s32 y, s32 angle);
-void sub_40da10(car_t *car);
 void sub_410870(car_t *car);
 void sub_4117b0(void);
 s32 sub_412830(car_t *car, car_t *other);
@@ -85,12 +76,8 @@ s32 sub_41c380(s32 model, SVECTOR *pos, SVECTOR *rotation, s32 a4, s32 a5, s32 a
 void sub_41fd20(void);
 void sub_41fdf0(void);
 s32 sub_420010(s32 player, s32 place);
-void sub_420410(s32 x, s32 y, s32 state);
 void sub_420bd0(char *text, s32 y, s32 player);
 void sub_420c50(void);
-quad_t *sub_420cd0(s16 frame, screenPos_t *pos, s16 a3);
-void sub_420e30(quad_t *sprite, screenPos_t *pos);
-void sub_420eb0(quad_t *sprite);
 void sub_423000(s32 event);
 void sub_423040(void);
 void sub_423270(void);
@@ -99,16 +86,10 @@ s32 sub_423cb0(s32 timeout);
 void sub_427930(void);
 void sub_42d000(car_t *car);
 void sub_42f720(car_t *car);
-s32 sub_43cc70(void);
-void sub_43d250(car_t *car, s32 a2, s32 a3);
 void sub_43e270(car_t *car);
 void sub_442340(s32 x, s32 y, s32 angle);
-void sub_44e0f0(VECTOR *world, car_t *car);
-void sub_457bc0(camera_t *camera, s32 a2);
-void sub_457be0(camera_t *camera, s32 x, s32 y, s32 z);
+void sub_457bc0(s32 *a1, s32 a2);
 void sub_457e00(s32 a1, s32 a2);
-s32 sub_458010(u8 a1);
-s32 sub_458060(u8 a1);
 void sub_45e370(s32 player);
 
 void sub_424660(s32 a1, s32 a2, u8 a3);
@@ -146,7 +127,7 @@ void sub_426810(void);
 void sub_4268c0(task_t *task);
 void sub_4268e0(void);
 void sub_426930(task_t *task);
-void sub_4269c0(s32 frame, s32 altFrame, quad_t *sprite, s32 a4);
+void sub_4269c0(s32 frame, s32 altFrame, icon_t *sprite, s32 a4);
 void sub_426a00(task_t *task);
 void sub_426a60(s32 x, s32 y, s32 state);
 void sub_426aa0(task_t *task);

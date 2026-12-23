@@ -5,9 +5,16 @@
 
 #include <windows.h>
 
+#include "draw2d.h"
 #include "game.h"
 #include "sound.h"
 #include "sprite.h"
+#include "gametype.h"
+#include "lapmenu.h"
+#include "option.h"
+#include "players.h"
+#include "powerups.h"
+#include "raster.h"
 
 /* smackw32.dll, which the game imports by ordinal */
 typedef struct SmackTag
@@ -92,14 +99,6 @@ typedef struct
     u8          unk_4[0x10];        /* 0x4 */
 } trackInfo_t;                      /* 0x14 */
 
-typedef struct
-{
-    u8          unk_0[0x2c];        /* 0x00 */
-    s32         unk_2c;             /* 0x2c rectangle of a stream's screen */
-    u8          unk_30[0x2c];       /* 0x30 */
-    s32         unk_5c;             /* 0x5c */
-} unk5940fc_t;
-
 void sub_45bee0(u32 *out);
 void sub_45bf30(faceAnim_t *anim, int frame);
 void sub_45bfd0(faceAnim_t *anim);
@@ -143,18 +142,11 @@ void sub_45d090(void);
 /* Functions of other units, to move to their owners' headers */
 int sub_404d20(int id);
 void sub_4133f0(char *tunePath, char *streamPath);
-void sub_40cd30(u8 *a, u8 *b, int c, int d, int x, int y, int w, int h);
 void sub_431c70(void);
-void sub_432320(u8 *item, u8 shade);
-void sub_4323f0(u8 *item, u8 *style, int x, int y, int w, int h);
+void sub_432320(gameWidget_t *item, u8 shade);
 void sub_443170(s32 page);
-void sub_43c700(int x, int y);
 int sub_444710(void);
 u16 sub_445cc0(u8 character);
-void sub_455190(const char *title, int a, int b);
-void sub_4557c0(int a, int b);
-void sub_458210(u8 *a, int b, int c, int d, int e, int f, int g);
-int sub_409b00(void);
 
 extern trackInfo_t g_46c5f0[];
 extern s32 g_4739e0[];
@@ -182,13 +174,10 @@ extern s32 g_4cd87c;                /* frame to stop at */
 extern u8 g_4cd880[256];            /* texture pages to upload again */
 extern face_t g_4d5340[];
 extern faceImage_t *g_5171a0;
-extern u8 g_51763c[];
-extern u8 g_517694[];
-extern u8 g_5176b8[];
-extern u8 g_5176dc[];
-extern u8 g_51771c[];
-extern u8 g_51775c[];
-extern u8 g_51779c[];
+extern gameWidget_t g_5176dc;
+extern gameWidget_t g_51771c;
+extern gameWidget_t g_51775c;
+extern gameWidget_t g_51779c;
 extern u16 g_5177dc;
 extern u16 g_5177de;                /* choice on the network screen */
 extern u8 g_5177e0[];
@@ -200,7 +189,6 @@ extern u16 g_519b08;                /* number of entrants */
 extern u16 g_521132;
 extern u8 *g_5930e4[];
 extern u32 *g_5940e8;
-extern unk5940fc_t *g_5940fc;
 extern faceAnim_t *g_594100[];
 extern faceAnim_t *g_594154[];
 extern s32 g_592658;

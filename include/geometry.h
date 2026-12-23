@@ -18,7 +18,6 @@ typedef struct
     s16 pad;                /* pad: libgte's name */
 } SVECTOR;
 
-/* libgte's has a fourth member, pad. Local variables and copies here prove it is only 12 bytes. */
 typedef struct
 {
     s32 vx, vy, vz;
@@ -31,6 +30,8 @@ typedef struct
 } MATRIX;
 
 void sub_448da0(SVECTOR *v, u8 r, u8 g, u8 b);
+void sub_448f80(s32 x, s32 y);                              /* projection centre */
+void sub_448f90(s32 distance);                              /* projection distance */
 void SetRotMatrix(MATRIX *m);                               // 0x00448fa0
 void SetTransMatrix(MATRIX *m);                             // 0x00448fe0
 void PopMatrix(void);                                       // 0x00449020
@@ -38,10 +39,11 @@ void PushMatrix(void);                                      // 0x00449060
 void ApplyMatrix(SVECTOR *v, MATRIX *m, VECTOR *out);       // 0x004490a0
 void ApplyMatrixSV(SVECTOR *v, MATRIX *m, SVECTOR *out);    // 0x00449130
 void sub_4491c0(SVECTOR *v, MATRIX *m, VECTOR *out);        /* rotate and translate */
+void sub_4495b0(SVECTOR *rotation, MATRIX *m);              // 0x004495b0
+void sub_449870(MATRIX *m, VECTOR *scale);                   // 0x00449870
+void sub_449cd0(MATRIX *a, MATRIX *b, MATRIX *out);         // 0x00449cd0
 
-MATRIX *sub_4495b0(SVECTOR *rotation, MATRIX *m);
-MATRIX *sub_449870(MATRIX *m, VECTOR *scale);
-
+extern MATRIX g_4734f8;             /* view matrix */
 extern MATRIX g_5445a0;             /* current matrix */
 extern MATRIX g_5445d0[20];         /* saved by PushMatrix */
 extern s32 g_471fd8;                /* number of saved matrices */

@@ -614,7 +614,7 @@ void sub_425a80(s32 player)
 // FUNCTION: 0x00425ae0
 void sub_425ae0(task_t *task)
 {
-    screenPos_t pos;
+    iconPos_t pos;
     s32 timer;
     s32 y;
 
@@ -682,7 +682,7 @@ void sub_425ae0(task_t *task)
 // FUNCTION: 0x00425c70
 void sub_425c70(s32 player)
 {
-    screenPos_t pos = { 320, 152 };
+    iconPos_t pos = { 320, 152 };
     task_t *task;
     s16 frame;
 
@@ -692,7 +692,7 @@ void sub_425c70(s32 player)
     frame = g_5940f8->unk_1c + 1;
     task->u.banner.pos.x = pos.x;
     task->u.banner.pos.y = pos.y;
-    task->u.banner.sprite = sub_420cd0(frame, &pos, -0x8000);
+    task->u.banner.sprite = sub_420cd0(frame, &pos, ICON_VISIBLE);
     if (g_4734cc)
     {
         pos.x = task->u.banner.pos.x * 2;
@@ -710,7 +710,7 @@ void sub_425c70(s32 player)
 // FUNCTION: 0x00425d30
 void sub_425d30(task_t *task)
 {
-    screenPos_t pos;
+    iconPos_t pos;
     s32 timer;
     s32 y;
 
@@ -756,16 +756,16 @@ void sub_425d30(task_t *task)
         task->u.banner.pos.y += (task->u.banner.velY + 128) / 256;
         if (timer & 8)
         {
-            task->u.banner.sprite->unk_8 = -0x8000;
+            task->u.banner.sprite->flags = ICON_VISIBLE;
         }
         else
         {
-            task->u.banner.sprite->unk_8 = 0;
+            task->u.banner.sprite->flags = 0;
         }
     }
     else if (timer == 160)
     {
-        task->u.banner.sprite->unk_8 = -0x8000;
+        task->u.banner.sprite->flags = ICON_VISIBLE;
         task->u.banner.velY = -2;
         sub_420c50();
     }
@@ -869,7 +869,7 @@ void sub_425f00(void)
 // FUNCTION: 0x00426080
 void sub_426080(s32 player)
 {
-    screenPos_t pos = { 104, -70 };
+    iconPos_t pos = { 104, -70 };
     task_t *task;
     s16 frame;
 
@@ -884,7 +884,7 @@ void sub_426080(s32 player)
     frame = g_5940f8->unk_1c + 2;
     task->u.banner.pos.x = pos.x;
     task->u.banner.pos.y = pos.y;
-    task->u.banner.sprite = sub_420cd0(frame, &pos, -0x8000);
+    task->u.banner.sprite = sub_420cd0(frame, &pos, ICON_VISIBLE);
     if (g_4734cc)
     {
         pos.x = task->u.banner.pos.x * 2;
@@ -986,7 +986,7 @@ void sub_426350(s32 follow)
 // FUNCTION: 0x004263f0
 void sub_4263f0(task_t *task)
 {
-    screenPos_t pos;
+    iconPos_t pos;
     s32 timer;
 
     if (g_4734cc)
@@ -1022,16 +1022,16 @@ void sub_4263f0(task_t *task)
         task->u.banner.pos.y += (task->u.banner.velY + 128) / 256;
         if (timer & 8)
         {
-            task->u.banner.sprite->unk_8 = -0x8000;
+            task->u.banner.sprite->flags = ICON_VISIBLE;
         }
         else
         {
-            task->u.banner.sprite->unk_8 = 0;
+            task->u.banner.sprite->flags = 0;
         }
     }
     else if (timer == 160)
     {
-        task->u.banner.sprite->unk_8 = -0x8000;
+        task->u.banner.sprite->flags = ICON_VISIBLE;
         task->u.banner.velY = -2;
         if (g_592e00 == 6)
         {
@@ -1058,7 +1058,7 @@ void sub_4263f0(task_t *task)
 // FUNCTION: 0x004265a0
 void sub_4265a0(void)
 {
-    screenPos_t pos = { 104, -70 };
+    iconPos_t pos = { 104, -70 };
     task_t *task;
     s16 frame;
 
@@ -1068,7 +1068,7 @@ void sub_4265a0(void)
     frame = g_5940f8->unk_1c;
     task->u.banner.pos.x = pos.x;
     task->u.banner.pos.y = pos.y;
-    task->u.banner.sprite = sub_420cd0(frame, &pos, -0x8000);
+    task->u.banner.sprite = sub_420cd0(frame, &pos, ICON_VISIBLE);
     if (g_4734cc)
     {
         pos.x = task->u.banner.pos.x * 2;
@@ -1084,7 +1084,7 @@ void sub_4265a0(void)
 // FUNCTION: 0x00426650
 void sub_426650(task_t *task)
 {
-    screenPos_t pos;
+    iconPos_t pos;
     s32 timer;
 
     if (g_4734cc)
@@ -1124,11 +1124,11 @@ void sub_426650(task_t *task)
             {
                 sub_41d070(48, 0, 0, 128, 0);
             }
-            task->u.banner.sprite->unk_8 = -0x8000;
+            task->u.banner.sprite->flags = ICON_VISIBLE;
         }
         else
         {
-            task->u.banner.sprite->unk_8 = 0;
+            task->u.banner.sprite->flags = 0;
         }
     }
     else if (timer == 120)
@@ -1137,7 +1137,7 @@ void sub_426650(task_t *task)
         {
             sub_423000(2);
         }
-        task->u.banner.sprite->unk_8 = -0x8000;
+        task->u.banner.sprite->flags = ICON_VISIBLE;
         task->u.banner.velY = -2;
     }
     else if (timer > 120)
@@ -1160,13 +1160,13 @@ void sub_426650(task_t *task)
 // FUNCTION: 0x00426810
 void sub_426810(void)
 {
-    screenPos_t pos = { 104, -70 };
+    iconPos_t pos = { 104, -70 };
     task_t *task;
 
     task = sub_424740();
     task->id = TASK_BANNER_24;
     task->run = sub_426650;
-    task->u.banner.sprite = sub_420cd0(g_5940f8->unk_1c + 3, &pos, -0x8000);
+    task->u.banner.sprite = sub_420cd0(g_5940f8->unk_1c + 3, &pos, ICON_VISIBLE);
     task->u.banner.pos.x = pos.x;
     task->u.banner.pos.y = pos.y;
     if (g_4734cc)
@@ -1218,24 +1218,24 @@ void sub_426930(task_t *task)
     timer = --task->u.blink.timer;
     if (timer == 0)
     {
-        task->u.blink.sprite->texture =
+        task->u.blink.sprite->u.gfx =
             &g_5934e4[(u16)(g_5940f8->unk_54 + task->u.blink.frame + 8)];
         sub_424790(task);
     }
     else if (timer & 8)
     {
-        task->u.blink.sprite->texture =
+        task->u.blink.sprite->u.gfx =
             &g_5934e4[(u16)(g_5940f8->unk_54 + task->u.blink.frame + 8)];
     }
     else
     {
-        task->u.blink.sprite->texture =
+        task->u.blink.sprite->u.gfx =
             &g_5934e4[(u16)(g_5940f8->unk_54 + task->u.blink.altFrame + 8)];
     }
 }
 
 // FUNCTION: 0x004269c0
-void sub_4269c0(s32 frame, s32 altFrame, quad_t *sprite, s32 a4)
+void sub_4269c0(s32 frame, s32 altFrame, icon_t *sprite, s32 a4)
 {
     task_t *task;
 
@@ -1456,7 +1456,7 @@ void sub_426e60(task_t *task)
     car_t *car;
     sprite_t *sprite;
     s32 timer;
-    textureBases_t *bases;
+    imageBases_t *bases;
 
     timer = task->u.spin.timer++;
     car = task->u.spin.car;

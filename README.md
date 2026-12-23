@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 4 of 1,418 (0.2%), or 0.1% of the code by size.**
+**Functions rebuilt: 284 of 1,418 (20.0%), or 11.4% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 190 from libraries and 0 left out on purpose.
 
@@ -36,7 +36,7 @@ The original has 1,608 functions. Not counted above: 190 from libraries and 0 le
 
 | Area | Rebuilt | In progress | Needed | Rebuilt, by count | Rebuilt, by size |
 |---|---:|---:|---:|---:|---:|
-| animation | 0 | 0 | 26 | 0.0% | 0.0% |
+| animation | 14 | 10 | 26 | 53.8% | 28.4% |
 | camera | 0 | 0 | 16 | 0.0% | 0.0% |
 | car-control | 0 | 0 | 16 | 0.0% | 0.0% |
 | car-ground-collision | 0 | 0 | 34 | 0.0% | 0.0% |
@@ -45,35 +45,35 @@ The original has 1,608 functions. Not counted above: 190 from libraries and 0 le
 | cheats | 0 | 0 | 7 | 0.0% | 0.0% |
 | commentary | 0 | 0 | 24 | 0.0% | 0.0% |
 | controllers | 0 | 0 | 13 | 0.0% | 0.0% |
-| draw-2d | 0 | 0 | 41 | 0.0% | 0.0% |
-| effects | 0 | 0 | 49 | 0.0% | 0.0% |
+| draw-2d | 41 | 0 | 41 | 100.0% | 100.0% |
+| effects | 43 | 6 | 49 | 87.7% | 85.8% |
 | file-loading | 0 | 0 | 62 | 0.0% | 0.0% |
 | game-options | 0 | 0 | 32 | 0.0% | 0.0% |
 | game-setup | 0 | 0 | 46 | 0.0% | 0.0% |
-| hud | 0 | 0 | 33 | 0.0% | 0.0% |
+| hud | 25 | 6 | 33 | 75.7% | 37.8% |
 | maths-and-geometry | 4 | 0 | 43 | 9.3% | 5.2% |
 | maths-and-race-state | 0 | 0 | 47 | 0.0% | 0.0% |
 | menus | 0 | 0 | 172 | 0.0% | 0.0% |
-| music | 0 | 0 | 26 | 0.0% | 0.0% |
+| music | 21 | 1 | 26 | 80.7% | 38.6% |
 | net-comms | 0 | 0 | 37 | 0.0% | 0.0% |
-| net-game | 0 | 0 | 45 | 0.0% | 0.0% |
+| net-game | 42 | 0 | 45 | 93.3% | 71.5% |
 | net-menus | 0 | 0 | 60 | 0.0% | 0.0% |
 | platform-directx | 0 | 0 | 45 | 0.0% | 0.0% |
 | platform-saves | 0 | 0 | 22 | 0.0% | 0.0% |
 | platform-window | 0 | 0 | 29 | 0.0% | 0.0% |
-| race-flow | 0 | 0 | 9 | 0.0% | 0.0% |
+| race-flow | 6 | 0 | 9 | 66.6% | 29.7% |
 | render-scene | 0 | 0 | 6 | 0.0% | 0.0% |
 | render-software | 0 | 0 | 41 | 0.0% | 0.0% |
-| results-flow | 0 | 0 | 6 | 0.0% | 0.0% |
+| results-flow | 5 | 0 | 6 | 83.3% | 23.3% |
 | results-screens | 0 | 0 | 36 | 0.0% | 0.0% |
 | save-games | 0 | 0 | 32 | 0.0% | 0.0% |
-| sound | 0 | 0 | 50 | 0.0% | 0.0% |
+| sound | 48 | 0 | 50 | 96.0% | 49.9% |
 | stats-screens | 0 | 0 | 29 | 0.0% | 0.0% |
 | track-collision | 0 | 0 | 16 | 0.0% | 0.0% |
 | track-map | 0 | 0 | 12 | 0.0% | 0.0% |
 | track-objects | 0 | 0 | 47 | 0.0% | 0.0% |
 | vehicle-screens | 0 | 0 | 13 | 0.0% | 0.0% |
-| video | 0 | 0 | 40 | 0.0% | 0.0% |
+| video | 35 | 0 | 40 | 87.5% | 74.8% |
 | weapons | 0 | 0 | 50 | 0.0% | 0.0% |
 
 </details>

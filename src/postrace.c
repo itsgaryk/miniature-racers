@@ -76,7 +76,7 @@ void sub_417190(void)
 }
 
 // FUNCTION: 0x00417220
-texRect_t *sub_417220(void)
+image_t *sub_417220(void)
 {
     g_51a1ce = 0;
     return g_51a1c8 = g_51b5dc;
@@ -100,5 +100,5 @@ void sub_417240(void)
         g_51a29c[i] = sub_41c380(g_game->players[i].team * 2 + 128, &position, &rotation, 0, 0, 1);
         g_4cdcb0[g_51a29c[i]].unk_54 = 100;
     }
-    sub_40cd30(g_51a234, g_517650, 1, 1, -160, 96, 160, 16);
+    sub_40cd30(&g_51a234, &g_517650, 1, 1, -160, 96, 160, 16);
 }

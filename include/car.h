@@ -8,6 +8,26 @@
 #include "sprite.h"
 
 #define MAX_CARS        8
+#define EFFECT_PARTS    20
+
+struct effect_s;
+
+/* The sinking effect's use of carEffect_t */
+typedef struct
+{
+    sprite_t    *sprite;            /* 0x0 */
+    u8          unk_4[2];           /* 0x4 */
+    s16         timer;              /* 0x6 car_t 0x19e */
+    s16         size;               /* 0x8 */
+} sinkEffect_t;                     /* 0xc */
+
+typedef union
+{
+    sinkEffect_t sink;
+    struct effect_s *parts[EFFECT_PARTS];
+} carEffect_t;                      /* 0x50 */
+
+struct icon_s;
 
 typedef struct car_s
 {
@@ -67,12 +87,12 @@ typedef struct car_s
     s16         unk_de;             /* 0x0de */
     SVECTOR     unk_e0;             /* 0x0e0 */
     SVECTOR     rotation;           /* 0x0e8 vz is the heading, 4096 = full turn */
-    VECTOR      world;              /* 0x0f0 x, y, z in whole world units */
+    VECTOR      world;              /* 0x0f0 in whole world units */
     s16         screenX;            /* 0x0fc */
     s16         screenY;            /* 0x0fe */
     s32         unk_100;            /* 0x100 */
     sprite_t    *sprite;            /* 0x104 */
-    u16         *unk_108;           /* 0x108 from sub_420cd0 */
+    struct icon_s *unk_108;         /* 0x108 from sub_420cd0 */
     s32         unk_10c;            /* 0x10c */
     groundHit_t ground;             /* 0x110 what is under the car */
     s16         model;              /* 0x138 index into character_t.carStats */
@@ -104,26 +124,17 @@ typedef struct car_s
     s32         lastGroundX;        /* 0x184 where it last touched the ground, on lastGroundSheet */
     s32         lastGroundY;        /* 0x188 */
     sheet_t     *lastGroundSheet;   /* 0x18c */
-    s16         unk_190;            /* 0x190 */
+    u16         unk_190;            /* 0x190 the effect running on the car */
     s16         unk_192;            /* 0x192 */
     s16         unk_194;            /* 0x194 */
     s16         unk_196;            /* 0x196 */
-    s16         unk_198;            /* 0x198 */
-    s16         unk_19a;            /* 0x19a */
-    s16         unk_19c;            /* 0x19c */
-    s16         unk_19e;            /* 0x19e */
-    s16         unk_1a0;            /* 0x1a0 */
-    s16         unk_1a2;            /* 0x1a2 */
-    s16         unk_1a4;            /* 0x1a4 */
-    s16         unk_1a6;            /* 0x1a6 */
-    s16         unk_1a8;            /* 0x1a8 */
-    s16         unk_1aa;            /* 0x1aa */
-    s32         unk_1ac;            /* 0x1ac */
-    u8          unk_1b0[0x38];      /* 0x1b0 */
+    carEffect_t effect;             /* 0x198 live member depends on unk_190 */
     s16         unk_1e8;            /* 0x1e8 */
     s16         unk_1ea;            /* 0x1ea */
     s16         unk_1ec;            /* 0x1ec */
-    u8          unk_1ee[0x6];       /* 0x1ee */
+    u8          unk_1ee[0x2];       /* 0x1ee */
+    s16         unk_1f0;            /* 0x1f0 */
+    s16         unk_1f2;            /* 0x1f2 */
     s16         unk_1f4;            /* 0x1f4 */
     s16         unk_1f6;            /* 0x1f6 */
     s32         unk_1f8;            /* 0x1f8 */
@@ -172,7 +183,7 @@ typedef struct car_s
     s32         unk_274;            /* 0x274 */
     s16         unk_278;            /* 0x278 */
     s16         unk_27a;            /* 0x27a */
-    s32         unk_27c;            /* 0x27c */
+    struct icon_s *unk_27c;         /* 0x27c the player's HUD icon */
     s16         weapon;             /* 0x280 0 for none; the members below depend on it */
     s16         unk_282;            /* 0x282 */
     s32         unk_284;            /* 0x284 */
@@ -182,8 +193,7 @@ typedef struct car_s
     s16         unk_292;            /* 0x292 */
     s16         unk_294;            /* 0x294 */
     s16         unk_296;            /* 0x296 */
-    s16         unk_298;            /* 0x298 */
-    s16         unk_29a;            /* 0x29a */
+    s32         unk_298;            /* 0x298 sub_40d280 stores a dword */
     s16         unk_29c;            /* 0x29c */
     s16         unk_29e;            /* 0x29e */
     s32         unk_2a0;            /* 0x2a0 */
