@@ -493,26 +493,19 @@ void sub_40da20(car_t *car)
 /* aim the chase camera so that all the cars still racing stay on screen */
 /* NOT MATCHING: one compare with its operands swapped (2 bytes). This source was exact with the
    headers of commit 72ad6e9, so only the declarations before it decide this. */
-// STUB: 0x0040da40
+// FUNCTION: 0x0040da40
 void sub_40da40(camera_t *camera)
 {
-    SVECTOR shift;
-    int tries;
+    SVECTOR p, shift;
     VECTOR offset;
-    viewPoint_t view;
+    int minX;
     SVECTOR v;
-    SVECTOR p;
     car_t *car;
-    int i;
-    int minX, minY, maxX, maxY;
-    int nearest, low, high;
+    int i, tries, minY, maxX, maxY, nearest, high, low;
+    viewPoint_t view;
     int sum;
     s16 count;
-    int depth;
-    int average;
-    int y, x;
-    int dx, dy;
-    int step;
+    int depth, average, y, x, dx, dy, step;
     s32 z;
 
     shift.vx = 0;
