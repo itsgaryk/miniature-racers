@@ -43,7 +43,7 @@ typedef struct
 } mapCar_t;                         /* 0x4c */
 
 /* A race of the tournament and the way to it from the one before */
-typedef struct
+typedef struct mapRace_s
 {
     s32 unk_0[4];                   /* 0x00 */
     u8 track;                       /* 0x10 see sub_445cc0 */

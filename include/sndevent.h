@@ -14,6 +14,7 @@
 #include "sound.h"
 #include "video.h"
 
+struct mapRace_s;
 struct overlay_s;
 
 /* A network event. The members that are used and the length depend on the type. */
@@ -27,13 +28,25 @@ typedef struct
     s16         sound;              /* 0xa */
 } netMsg_t;
 
-/* One line of a menu script */
-typedef struct
+/* g_5171b0: what the tournament map is doing. The names are guesses from the code. */
+enum
 {
-    u8          unk_0[0x10];        /* 0x00 */
-    s8          command;            /* 0x10 a letter */
-    u8          unk_11[0xcf];       /* 0x11 */
-} menuLine_t;                       /* 0xe0 */
+    MAP_ENTER,                      /* start to fade the map and the first car in */
+    MAP_FADE_IN,
+    MAP_CHECK,                      /* decide whether the characters need another screen first */
+    MAP_LEAVE,                      /* fade out, then answer 'V' */
+    MAP_START,                      /* fade in, then drive to the first stop */
+    MAP_TO_FORK,                    /* drive forwards to a choice */
+    MAP_BACK_TO_FORK,
+    MAP_CHOOSE,                     /* the player picks a way */
+    MAP_TO_RACE,                    /* drive forwards to a stop that is not a choice */
+    MAP_BACK_TO_RACE,
+    MAP_FADE_OUT,
+    MAP_DONE,                       /* answer with the letter of the stop */
+    MAP_RETURN,                     /* fade in again after another screen */
+    MAP_NEXT,                       /* go on to the next stop */
+    MAP_QUIT = 15
+};
 
 #define NET_EVENT_TYPES     17
 #define MODE_NETWORK        4       /* gameState_t.mode */
@@ -41,10 +54,18 @@ typedef struct
 extern s32 g_470928[NET_EVENT_TYPES];
 extern s32 g_470970[];
 extern s32 g_470998[];
+extern u16 g_4709ec;                /* the choice the map is at; 999 to start again */
+extern s16 g_47bda8;                /* sounds left in this burst */
+extern s16 g_47bdac;                /* frames until the next sound */
+extern u8 g_47bdb0;                 /* tweens that bring the first car in */
+extern s32 g_47bdb4;                /* which of two sounds the burst plays */
+extern u8 g_47bdb8;
+extern u16 g_47bdbc;                /* frames to wait before the map fades out */
 extern s32 g_5171b0;
-extern u16 g_5171b4;
+extern u16 g_5171b4;                /* index in g_539d90 of the stop the cars drive to */
+extern s32 g_5171b8;                /* the map has faded out for good */
 extern s16 g_5200c8;
-extern menuLine_t g_539d90[];
+extern struct mapRace_s g_539d90[];         /* the way through the tournament */
 extern s16 g_58f888;
 extern char g_58f890[];
 extern s16 g_58f8c4;

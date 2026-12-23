@@ -3,7 +3,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "caranim.h"
 #include "carupdate.h"
+#include "cheat.h"
+#include "menumodel.h"
+#include "gamemode.h"
+#include "ctrlsel.h"
 #include "music.h"
 #include "netgame.h"
 #include "netmsg.h"
@@ -11,6 +16,7 @@
 #include "racesetup.h"
 #include "shot.h"
 #include "sndevent.h"
+#include "tween.h"
 #include "winner.h"
 
 // FUNCTION: 0x0043a3f0
@@ -371,6 +377,396 @@ void sub_43ada0(void)
     }
 }
 
+/* Run the tournament map for a frame. Return the letter of the screen to go to, or -1. */
+// STUB: 0x0043ae00
+s32 sub_43ae00(void)
+{
+    u16 pressed;
+    s16 changed = 0;
+    u16 i;
+
+    pressed = sub_409bb0(sub_450eb0(), 3);
+    if (g_4709ec == 999)
+    {
+        g_4709ec = 0;
+        sub_43ada0();
+    }
+    if ((pressed & 0x7fff) == 0 && g_5171b0 == MAP_CHOOSE && g_4709ec == 1)
+    {
+        if (g_58f884 < g_58f864)
+        {
+            g_race.unk_190 = sub_448c40();
+            if (g_race.unk_190 != 0)
+            {
+                g_game->gameType = 0;
+                g_game->mode = 0;
+                g_game->playerCount = 1;
+                g_game->unk_64 = 1;
+                sub_43ada0();
+            }
+            else
+            {
+                g_58f884 = g_58f864 + 30000;
+            }
+        }
+    }
+    else
+    {
+        g_58f884 = g_58f864 + 30000;
+    }
+    switch (g_5171b0)
+    {
+    case MAP_ENTER:
+        sub_458210(&g_47bdb0, 1, 12, 0, 360, 0, 1);
+        sub_458210(&g_47bdb8, 0, 12, 0, 6, 64, 1);
+        sub_424660((s32)g_5171a0, 203, 0);
+        sub_424690(128, 0, 12);
+        g_5171b0 = MAP_FADE_IN;
+        g_4d12a0[0].state = 9;
+        /* fall through */
+    case MAP_FADE_IN:
+        g_4d12a0[0].unk_44 = sub_458060(g_47bdb8) & 15;
+        g_4d12a0[0].sprite = &g_5171a0[g_4d12a0[0].character * 20
+                                       + g_levelData.groups->first[14] + g_4d12a0[0].unk_44];
+        g_4d12a0[0].unk_18 = sub_458060(g_47bdb0);
+        if (sub_4246c0((s32)g_5171a0, 203) && !sub_458010(g_47bdb0) && !sub_458010(g_47bdb8))
+        {
+            g_5171b0 = MAP_START;
+            g_4d12a0[0].state = 0;
+        }
+        break;
+    case MAP_CHECK:
+        for (i = 0; i < g_game->unk_9c; i++)
+        {
+            if (g_game->characters[i].unk_b != g_game->unk_9c)
+            {
+                changed++;
+            }
+        }
+        if (changed > 0)
+        {
+            sub_424660((s32)g_5171a0, 203, 0);
+            sub_424690(48, 0, 6);
+            g_5171b0 = MAP_LEAVE;
+        }
+        else
+        {
+            sub_424660((s32)g_5171a0, 203, 0);
+            sub_424690(128, 0, 12);
+            g_5171b0 = MAP_START;
+        }
+        break;
+    case MAP_LEAVE:
+        if (sub_4246c0((s32)g_5171a0, 203))
+        {
+            return 'V';
+        }
+        break;
+    case MAP_START:
+        if (sub_4246c0((s32)g_5171a0, 203))
+        {
+            g_5171b4 = g_game->unk_b7 ? 2 : 0;
+            sub_445db0(g_4d12a0[0].column, g_4d12a0[0].row, &g_539d90[g_5171b4]);
+            if (sub_446620(&g_539d90[g_5171b4]) == 1)
+            {
+                g_5171b0 = MAP_TO_FORK;
+            }
+            else
+            {
+                sub_45c1b0(g_539d90[g_5171b4].track);
+                g_5171b0 = MAP_TO_RACE;
+            }
+            sub_4220c0(&g_539d90[g_5171b4], 0, 1);
+        }
+        break;
+    case MAP_TO_FORK:
+        if (sub_421c10())
+        {
+            s16 kind = sub_446620(&g_539d90[g_5171b4]);
+
+            if (kind != 8 && kind != 2)
+            {
+                g_5171b0 = MAP_CHOOSE;
+                g_4709ec = sub_445cc0(g_539d90[g_5171b4].track) - 28;
+                g_47bdac = sub_409b00() % 125 + 125;
+                g_47bda8 = sub_409b00() % 2 + g_game->playerCount;
+                g_47bdb4 = sub_409b00() & 1;
+                sub_4460d0(g_539d90[g_5171b4].unk_0[2], g_539d90[g_5171b4].unk_0[3]);
+                sub_45c720(g_game->unk_b9[g_4709ec]);
+            }
+            else
+            {
+                sub_424660((s32)g_5171a0, 203, 0);
+                sub_424690(48, 0, 6);
+                sub_41d380(37);
+                g_5171b0 = MAP_FADE_OUT;
+            }
+            if (g_539d90[g_5171b4].track == '1')
+            {
+                g_5171b4 = 3;
+                g_game->unk_b7 = 0;
+            }
+            else
+            {
+                g_5171b4++;
+            }
+        }
+        break;
+    case MAP_BACK_TO_FORK:
+        if (sub_421c10())
+        {
+            sub_45c200(g_539d90[g_5171b4].track);
+            if (g_539d90[g_5171b4].track == 'T')
+            {
+                g_game->unk_89 = 0;
+                g_game->mode = 0;
+                for (i = 0; i < g_game->unk_9c; i++)
+                {
+                    sub_409340(&g_game->characters[i]);
+                }
+                g_game->unk_9c = 0;
+            }
+            else if (g_539d90[g_5171b4].track == 'U')
+            {
+                g_game->unk_89 = 0;
+            }
+            g_5171b0 = MAP_CHOOSE;
+            g_4709ec = sub_445cc0(g_539d90[g_5171b4 - 1].track) - 28;
+            g_47bdac = sub_409b00() % 125 + 125;
+            g_47bda8 = sub_409b00() % 2 + g_game->playerCount;
+            g_47bdb4 = sub_409b00() & 1;
+            sub_4460d0(g_539d90[g_5171b4].unk_0[0], g_539d90[g_5171b4].unk_0[1]);
+            sub_45c720(g_game->unk_b9[g_4709ec]);
+        }
+        break;
+    case MAP_CHOOSE:
+        if (g_47bdac > 0)
+        {
+            g_47bdac--;
+        }
+        else
+        {
+            sub_41d3b0(g_47bdb4 ? 1 : 5, 0);
+            if (g_47bda8 > 0)
+            {
+                g_47bdac = sub_409b00() % 6 + 3;
+                g_47bda8--;
+            }
+            else
+            {
+                g_47bdac = sub_409b00() % 125 + 125;
+                g_47bda8 = sub_409b00() % 2 + g_game->playerCount;
+                g_47bdb4 = sub_409b00() & 1;
+            }
+        }
+        sub_420f00();
+        if ((pressed & 5) && g_game->unk_b9[g_4709ec] > 0)
+        {
+            sub_41d3b0(0, 0);
+            g_game->unk_b9[g_4709ec]--;
+            sub_45c250(g_game->unk_b9[g_4709ec]);
+        }
+        if ((pressed & 10) && g_game->unk_b9[g_4709ec] < g_519b08 - 1)
+        {
+            sub_41d3b0(0, 0);
+            g_game->unk_b9[g_4709ec]++;
+            sub_45c250(g_game->unk_b9[g_4709ec]);
+        }
+        if (pressed & 0x140)
+        {
+            sub_41d3b0(6, 0);
+            g_539d90[g_5171b4] = g_519248[g_game->unk_b9[g_4709ec]];
+            sub_4220c0(&g_539d90[g_5171b4], g_5171b4, 1);
+            g_5171b0 = MAP_TO_RACE;
+            for (i = 0; i < g_519b08; i++)
+            {
+                if (g_game->unk_b9[g_4709ec] != i)
+                {
+                    sub_45c7d0(i);
+                }
+            }
+        }
+        if ((pressed & 0x80) && g_5171b4 > 3)
+        {
+            sub_41d3b0(7, 0);
+            for (i = 0; i < g_519b08; i++)
+            {
+                sub_45c7d0(i);
+            }
+            g_5171b4--;
+            if (sub_446620(&g_539d90[g_5171b4 - 1]) == 1)
+            {
+                g_5171b0 = MAP_BACK_TO_FORK;
+            }
+            else
+            {
+                sub_45c200(g_519248[g_game->unk_b9[g_4709ec]].track);
+                sub_45c1b0(g_539d90[g_5171b4 - 1].track);
+                g_5171b0 = MAP_BACK_TO_RACE;
+            }
+            sub_4220c0(&g_539d90[g_5171b4], g_5171b4, 0);
+        }
+        break;
+    case MAP_TO_RACE:
+        if (sub_421c10())
+        {
+            if (sub_446620(&g_539d90[g_5171b4]) == 4)
+            {
+                g_5171b0 = MAP_NEXT;
+            }
+            else
+            {
+                sub_45c200(g_539d90[g_5171b4].track);
+                sub_424660((s32)g_5171a0, 203, 128);
+                sub_424690(48, 0, 6);
+                sub_41d380(37);
+                g_47bdbc = 10;
+                g_5171b0 = MAP_FADE_OUT;
+            }
+            g_5171b4++;
+        }
+        break;
+    case MAP_BACK_TO_RACE:
+        if (sub_421c10())
+        {
+            if (sub_446620(&g_539d90[g_5171b4]) != 1)
+            {
+                sub_45c200(g_539d90[g_5171b4].track);
+            }
+            g_5171b4--;
+            if (sub_446620(&g_539d90[g_5171b4 - 1]) == 1)
+            {
+                g_5171b0 = MAP_BACK_TO_FORK;
+            }
+            else
+            {
+                sub_45c1b0(g_539d90[g_5171b4 - 1].track);
+            }
+            sub_4220c0(&g_539d90[g_5171b4], g_5171b4, 0);
+        }
+        break;
+    case MAP_FADE_OUT:
+        if (g_539d90[g_5171b4 - 1].track == '+')
+        {
+            if (g_4709ec == 0)
+            {
+                sub_420f00();
+                if (g_47bdbc > 0)
+                {
+                    g_47bdbc--;
+                }
+                else if (sub_4246c0((s32)g_5171a0, 203))
+                {
+                    g_5171b0 = MAP_DONE;
+                    g_47bdbc = 10;
+                    if (g_game->mode == MODE_NETWORK)
+                    {
+                        if (g_game->gameType == 6 && g_game->unk_89 != 0)
+                        {
+                            g_4709ec = 999;
+                            return 'X';
+                        }
+                        g_4709ec = 0;
+                        sub_43ada0();
+                    }
+                    else
+                    {
+                        switch (g_game->gameType)
+                        {
+                        case 0:
+                        case 1:
+                        case 2:
+                            g_4709ec = 999;
+                            return 'W';
+                        case 4:
+                            g_4709ec = 999;
+                            return 'X';
+                        case 6:
+                            g_4709ec = 999;
+                            return 'X';
+                        default:
+                            g_4709ec = 0;
+                            sub_43ada0();
+                            break;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                g_4709ec = 0;
+                sub_43ada0();
+            }
+        }
+        else
+        {
+            sub_420f00();
+            if (g_47bdbc > 0)
+            {
+                g_47bdbc--;
+            }
+            else if (sub_4246c0((s32)g_5171a0, 203))
+            {
+                g_5171b0 = MAP_DONE;
+                g_47bdbc = 10;
+            }
+        }
+        break;
+    case MAP_DONE:
+        return g_539d90[g_5171b4 - 1].track;
+    case MAP_RETURN:
+        if (sub_4246c0((s32)g_5171a0, 203))
+        {
+            if (g_5191cc)
+            {
+                sub_45c1b0(g_539d90[g_5171b4 - 1].track);
+                g_5171b4--;
+                g_5171b0 = MAP_BACK_TO_FORK;
+                sub_4220c0(&g_539d90[g_5171b4], g_5171b4, 0);
+            }
+            else
+            {
+                g_5171b0 = MAP_NEXT;
+            }
+        }
+        break;
+    case MAP_NEXT:
+        sub_45c780(sub_445cc0(g_539d90[g_5171b4 - 1].track));
+        sub_445db0(g_4d12a0[0].column, g_4d12a0[0].row, &g_539d90[g_5171b4]);
+        if (sub_446620(&g_539d90[g_5171b4]) == 1)
+        {
+            g_5171b0 = MAP_TO_FORK;
+        }
+        else
+        {
+            if (g_539d90[g_5171b4].track != 'd')
+            {
+                sub_45c660(sub_445cc0(g_539d90[g_5171b4].track), 0, 1);
+            }
+            sub_45c1b0(g_539d90[g_5171b4].track);
+            g_5171b0 = MAP_TO_RACE;
+        }
+        sub_4220c0(&g_539d90[g_5171b4], g_5171b4, 1);
+        break;
+    case MAP_QUIT:
+        if (sub_4246c0((s32)g_5171a0, 203))
+        {
+            g_5171b8 = 1;
+        }
+        break;
+    }
+    sub_433bb0();
+    if (g_5171b0 != MAP_DONE)
+    {
+        sub_45c610();
+        if (g_5171b0 != MAP_FADE_OUT && g_5171b0 != MAP_DONE && g_5171b0 != MAP_RETURN)
+        {
+            sub_422590();
+        }
+    }
+    return -1;
+}
+
 // FUNCTION: 0x0043bcc0
 void sub_43bcc0(s32 command)
 {
@@ -387,7 +783,7 @@ void sub_43bcc0(s32 command)
     else
     {
         sub_424660((s32)g_5171a0, 203, 48);
-        if (g_539d90[g_5171b4 - 1].command == 'A' && g_5191cc == 0)
+        if (g_539d90[g_5171b4 - 1].track == 'A' && g_5191cc == 0)
         {
             sub_43ada0();
         }
