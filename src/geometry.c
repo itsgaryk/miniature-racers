@@ -666,7 +666,7 @@ MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1)
         + (m0->m[r][2] * m1->m[2][c] >> 12))
 
 // STUB: 0x00449cd0
-void MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2)
+MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2)
 {
     m2->m[0][0] = MUL(0, 0);
     m2->m[0][1] = MUL(0, 1);
@@ -677,6 +677,7 @@ void MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2)
     m2->m[2][0] = MUL(2, 0);
     m2->m[2][1] = MUL(2, 1);
     m2->m[2][2] = MUL(2, 2);
+    return m2;
 }
 
 // STUB: 0x00449eb0
