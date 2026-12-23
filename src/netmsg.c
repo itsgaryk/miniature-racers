@@ -303,7 +303,7 @@ void sub_408020(s32 message)
     }
 }
 
-// STUB: 0x004080e0
+// FUNCTION: 0x004080e0
 void sub_4080e0(void)
 {
     if (g_51a6e8 == 4)
@@ -313,8 +313,9 @@ void sub_4080e0(void)
     sub_458210(&g_netlobby_51a27c, 3, 12, 0, 0, 0x140, 1);
     sub_4557c0(6, 3);
     g_race.unk_e8 = 0;
-    g_race.unk_e4 = 1;
-    if (g_game->unk_6e)
+    if (!g_game->unk_6e)
+        g_race.unk_e4 = 1;
+    else
         g_race.unk_e4 = 0;
     g_game->unk_2975 = 0;
     sub_450cc0();
