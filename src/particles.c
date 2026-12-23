@@ -81,12 +81,11 @@ void sub_45b890(pool_t *pool)
     sub_4085c0(pool, pool + 1, MAX_PARTICLES, sizeof(confetti_t));
 }
 
-/* The defaults of a race and of the screen. It belongs to another unit, probably. The code after
-   the loop differs only in the registers that hold constants. */
-// STUB: 0x0045b8b0
+/* The defaults of a race and of the screen. It belongs to another unit, probably. */
+// FUNCTION: 0x0045b8b0
 void sub_45b8b0(void)
 {
-    s32 i;
+    tween_t *tween;
 
     g_race.unk_e4 = 0;
     g_race.unk_e8 = 1;
@@ -131,9 +130,9 @@ void sub_45b8b0(void)
     g_5171a4 = 100000;
     g_5171b0 = 2;
     g_5171b4 = 2;
-    for (i = 0; i < MAX_TWEENS; i++)
+    for (tween = g_5171bc; tween < &g_5171bc[MAX_TWEENS]; tween++)
     {
-        g_5171bc[i].curve = TWEEN_FREE;
+        tween->curve = TWEEN_FREE;
     }
     g_51919c = 2;
     g_5191a4.x = 0;
