@@ -183,8 +183,7 @@ typedef struct car_s
     s16         unk_292;            /* 0x292 */
     s16         unk_294;            /* 0x294 */
     s16         unk_296;            /* 0x296 */
-    s16         unk_298;            /* 0x298 */
-    s16         unk_29a;            /* 0x29a */
+    s32         unk_298;            /* 0x298 sub_40d280 stores a dword */
     s16         unk_29c;            /* 0x29c */
     s16         unk_29e;            /* 0x29e */
     s32         unk_2a0;            /* 0x2a0 */
