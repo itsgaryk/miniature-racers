@@ -93,8 +93,7 @@ void sub_44c190(effect_t *e)
 }
 
 /* burst of ten sparks whose velocities are steered to cancel out */
-/* NOT MATCHING: two stores (unk_30, type) are scheduled one pair earlier. */
-// STUB: 0x0044c250
+// FUNCTION: 0x0044c250
 void sub_44c250(VECTOR *pos)
 {
     effect_t *e;
@@ -119,12 +118,12 @@ void sub_44c250(VECTOR *pos)
                 e->velocity.vx = sub_409b00() / 4 + avgX - 0x1000;
                 e->velocity.vy = sub_409b00() / 4 + avgY - 0x1000;
                 e->velocity.vz = -(sub_409b00() / 8);
-                e->unk_30 = 0;
-                e->type = 4;
                 sumX += e->velocity.vx;
                 sumY += e->velocity.vy;
                 avgX = sumX / (i - 10);
                 avgY = sumY / (i - 10);
+                e->unk_30 = 0;
+                e->type = 4;
                 e->unk_38 = 1;
                 id = g_5940f8->unk_4;
                 e->u.s.sprite = sub_408630(id, pos, g_4720f0, 15, 15, g_4720f8, 1, 1, 4);
@@ -862,28 +861,25 @@ void sub_44d680(VECTOR *pos, int speed)
     }
 }
 
-/* NOT MATCHING: register choice around the sprite id (same size). */
-// STUB: 0x0044d770
+// FUNCTION: 0x0044d770
 void sub_44d770(effect_t *e)
 {
-    s16 id;
+    s16 step;
     color_t rgb;
     s16 c;
 
     sub_408e80(e->u.s.sprite, e->u.s.unk_50, e->u.s.unk_50);
     if (e->u.s.unk_52 - e->u.s.unk_50 > 250)
     {
-        id = (e->u.s.frame & 0xc) >> 2;
-        e->u.s.frame++;
-        id += g_5940f8->unk_4;
-        id += 7;
+        step = (e->u.s.frame++ & 0xc) >> 2;
+        sub_408cd0(e->u.s.sprite, g_5940f8->unk_4 + step + 7);
+        e->u.s.sprite->corners[0].texture |= 0x400;
     }
     else
     {
-        id = g_5940f8->unk_4 + 10;
+        sub_408cd0(e->u.s.sprite, g_5940f8->unk_4 + 10);
+        e->u.s.sprite->corners[0].texture |= 0x400;
     }
-    sub_408cd0(e->u.s.sprite, id);
-    e->u.s.sprite->corners[0].texture |= 0x400;
     e->u.s.unk_50 += 6;
     if (e->u.s.unk_52 - e->u.s.unk_50 < 150)
     {
