@@ -8,6 +8,29 @@
 #include "sprite.h"
 
 #define MAX_CARS        8
+#define EFFECT_PARTS    20
+
+/* One particle of the burst effect; layout partial */
+typedef struct
+{
+    u8          unk_0[0x54];
+    s16         unk_54;
+} effectPart_t;
+
+/* The sinking effect's use of carEffect_t */
+typedef struct
+{
+    sprite_t    *sprite;            /* 0x0 */
+    u8          unk_4[2];           /* 0x4 */
+    s16         timer;              /* 0x6 car_t 0x19e */
+    s16         size;               /* 0x8 */
+} sinkEffect_t;                     /* 0xc */
+
+typedef union
+{
+    sinkEffect_t sink;
+    effectPart_t *parts[EFFECT_PARTS];
+} carEffect_t;                      /* 0x50 */
 
 typedef struct car_s
 {
@@ -105,26 +128,17 @@ typedef struct car_s
     s32         lastGroundX;        /* 0x184 where it last touched the ground, on lastGroundSheet */
     s32         lastGroundY;        /* 0x188 */
     sheet_t     *lastGroundSheet;   /* 0x18c */
-    s16         unk_190;            /* 0x190 */
+    u16         unk_190;            /* 0x190 the effect running on the car */
     s16         unk_192;            /* 0x192 */
     s16         unk_194;            /* 0x194 */
     s16         unk_196;            /* 0x196 */
-    s16         unk_198;            /* 0x198 */
-    s16         unk_19a;            /* 0x19a */
-    s16         unk_19c;            /* 0x19c */
-    s16         unk_19e;            /* 0x19e */
-    s16         unk_1a0;            /* 0x1a0 */
-    s16         unk_1a2;            /* 0x1a2 */
-    s16         unk_1a4;            /* 0x1a4 */
-    s16         unk_1a6;            /* 0x1a6 */
-    s16         unk_1a8;            /* 0x1a8 */
-    s16         unk_1aa;            /* 0x1aa */
-    s32         unk_1ac;            /* 0x1ac */
-    u8          unk_1b0[0x38];      /* 0x1b0 */
+    carEffect_t effect;             /* 0x198 live member depends on unk_190 */
     s16         unk_1e8;            /* 0x1e8 */
     s16         unk_1ea;            /* 0x1ea */
     s16         unk_1ec;            /* 0x1ec */
-    u8          unk_1ee[0x6];       /* 0x1ee */
+    u8          unk_1ee[0x2];       /* 0x1ee */
+    s16         unk_1f0;            /* 0x1f0 */
+    s16         unk_1f2;            /* 0x1f2 */
     s16         unk_1f4;            /* 0x1f4 */
     s16         unk_1f6;            /* 0x1f6 */
     s32         unk_1f8;            /* 0x1f8 */

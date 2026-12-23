@@ -1,22 +1,31 @@
-/* Results table helpers (0x43c830 - 0x43cd1d). Unit boundaries are not established. */
+/* table.c -- result rows: sorting, time formatting and best times */
+
+#include <stdio.h>
 #include <string.h>
+
 #include "table.h"
+#include "video.h"
 
 /* Distance between two rows. The original computes it at run time. */
-#define ROW_SIZE ((int)&g_473580->unk_29a8[1] - (int)&g_473580->unk_29a8[0])
+#define ROW_SIZE ((s32)&g_game->players[1] - (s32)&g_game->players[0])
 
 /* Bubble sort of fixed-size records: swaps while compare(a[i], a[j]) > 0.
  * The array is passed as an integer address; a char * base does not match. */
-void sub_43c830(int base, int count, unsigned int size, CompareFn compare)
+// FUNCTION: 0x0043c830
+void sub_43c830(s32 base, s32 count, u32 size, compareFn_t compare)
 {
-    int i, j;
-    unsigned int k;
+    s32 i, j;
+    u32 k;
     char tmp;
 
-    for (i = 0; i < count; i++) {
-        for (j = count - 1; j > i; j--) {
-            if (compare((void *)(base + i * size), (void *)(base + j * size)) > 0) {
-                for (k = 0; k < size; k++) {
+    for (i = 0; i < count; i++)
+    {
+        for (j = count - 1; j > i; j--)
+        {
+            if (compare((void *)(base + i * size), (void *)(base + j * size)) > 0)
+            {
+                for (k = 0; k < size; k++)
+                {
                     tmp = *(char *)(base + j * size + k);
                     *(char *)(base + j * size + k) = *(char *)(base + i * size + k);
                     *(char *)(base + i * size + k) = tmp;
@@ -26,114 +35,129 @@ void sub_43c830(int base, int count, unsigned int size, CompareFn compare)
     }
 }
 
-int sub_43c8f0(Entry *a, Entry *b)
+// FUNCTION: 0x0043c8f0
+s32 sub_43c8f0(player_t *a, player_t *b)
 {
     return a->unk_0 - b->unk_0;
 }
 
-int sub_43c900(Entry *a, Entry *b)
+// FUNCTION: 0x0043c900
+s32 sub_43c900(player_t *a, player_t *b)
 {
     return a->unk_4 - b->unk_4;
 }
 
-int sub_43c910(Entry *a, Entry *b)
+// FUNCTION: 0x0043c910
+s32 sub_43c910(player_t *a, player_t *b)
 {
-    return g_473580->unk_43a[b->unk_a].unk_0 - g_473580->unk_43a[a->unk_a].unk_0;
+    return g_game->characters[b->character].wins - g_game->characters[a->character].wins;
 }
 
-int sub_43c960(Entry *a, Entry *b)
+// FUNCTION: 0x0043c960
+s32 sub_43c960(player_t *a, player_t *b)
 {
-    return g_473580->unk_43a[b->unk_a].unk_2 - g_473580->unk_43a[a->unk_a].unk_2;
+    return g_game->characters[b->character].points - g_game->characters[a->character].points;
 }
 
-int sub_43c9b0(Entry *a, Entry *b)
+// FUNCTION: 0x0043c9b0
+s32 sub_43c9b0(player_t *a, player_t *b)
 {
     return a->unk_8 - b->unk_8;
 }
 
-int sub_43c9c0(Entry *a, Entry *b)
+// FUNCTION: 0x0043c9c0
+s32 sub_43c9c0(player_t *a, player_t *b)
 {
     return b->unk_8 - a->unk_8;
 }
 
-int sub_43c9d0(Entry *a, Entry *b)
+// FUNCTION: 0x0043c9d0
+s32 sub_43c9d0(player_t *a, player_t *b)
 {
     return a->unk_9 - b->unk_9;
 }
 
 /* Sort by unk_0 or unk_4 depending on unk_6b. */
+// FUNCTION: 0x0043c9e0
 void sub_43c9e0(void)
 {
-    if (g_473580->unk_6b == 1)
-        sub_43c830((int)g_473580->unk_29a8, g_50d2b4,
-                   ROW_SIZE,
-                   (CompareFn)sub_43c8f0);
+    if (g_game->unk_6b == 1)
+    {
+        sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+                   (compareFn_t)sub_43c8f0);
+    }
     else
-        sub_43c830((int)g_473580->unk_29a8, g_50d2b4,
-                   ROW_SIZE,
-                   (CompareFn)sub_43c900);
+    {
+        sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+                   (compareFn_t)sub_43c900);
+    }
 }
 
+// FUNCTION: 0x0043ca40
 void sub_43ca40(void)
 {
-    sub_43c830((int)g_473580->unk_29a8, g_50d2b4,
-               (ROW_SIZE),
-               (CompareFn)sub_43c910);
+    sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+               (compareFn_t)sub_43c910);
 }
 
+// FUNCTION: 0x0043ca70
 void sub_43ca70(void)
 {
-    sub_43c830((int)g_473580->unk_29a8, g_50d2b4,
-               (ROW_SIZE),
-               (CompareFn)sub_43c960);
+    sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+               (compareFn_t)sub_43c960);
 }
 
+// FUNCTION: 0x0043caa0
 void sub_43caa0(void)
 {
-    sub_43c830((int)g_473580->unk_29a8, g_50d2b4,
-               (ROW_SIZE),
-               (CompareFn)sub_43c9b0);
+    sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+               (compareFn_t)sub_43c9b0);
 }
 
+// FUNCTION: 0x0043cad0
 void sub_43cad0(void)
 {
-    sub_43c830((int)g_473580->unk_29a8, g_50d2b4,
-               (ROW_SIZE),
-               (CompareFn)sub_43c9c0);
+    sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+               (compareFn_t)sub_43c9c0);
 }
 
+// FUNCTION: 0x0043cb00
 void sub_43cb00(void)
 {
-    sub_43c830((int)g_473580->unk_29a8, g_50d2b4,
-               (ROW_SIZE),
-               (CompareFn)sub_43c9d0);
+    sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+               (compareFn_t)sub_43c9d0);
 }
 
 /* Sort rows two at a time. */
+// FUNCTION: 0x0043cb30
 void sub_43cb30(void)
 {
-    sub_43c830((int)g_473580->unk_29a8, g_50d2b4 / 2,
+    sub_43c830((s32)g_game->players, g_carCount / 2,
                (ROW_SIZE) * 2,
-               (CompareFn)sub_43cb60);
+               (compareFn_t)sub_43cb60);
 }
 
-int sub_43cb60(Entry *a, Entry *b)
+// FUNCTION: 0x0043cb60
+s32 sub_43cb60(player_t *a, player_t *b)
 {
-    return g_473580->unk_297e[(unsigned char)(b->unk_a >> 1)] -
-           g_473580->unk_297e[(unsigned char)(a->unk_a >> 1)];
+    return g_game->unk_297e[(u8)(b->character >> 1)] -
+           g_game->unk_297e[(u8)(a->character >> 1)];
 }
 
+// FUNCTION: 0x0043cba0
 void sub_43cba0(void)
 {
-    sub_43c830((int)g_473580->unk_29a8, g_50d2b4 / 2,
+    sub_43c830((s32)g_game->players, g_carCount / 2,
                (ROW_SIZE) * 2,
-               (CompareFn)sub_43c9b0);
+               (compareFn_t)sub_43c9b0);
 }
 
 /* Copy a string, turning spaces and control characters into spaces. */
+// FUNCTION: 0x0043cbd0
 void sub_43cbd0(char *src, char *dst)
 {
-    while (*src) {
+    while (*src)
+    {
         *dst = *src <= ' ' ? ' ' : *src;
         dst++;
         src++;
@@ -142,11 +166,13 @@ void sub_43cbd0(char *src, char *dst)
 }
 
 /* Format a time in hundredths of a second as mm.ss.cc. */
-void sub_43cbf0(int time, char *buf)
+// FUNCTION: 0x0043cbf0
+void sub_43cbf0(s32 time, char *buf)
 {
-    unsigned char hundredths, seconds, minutes;
+    u8 hundredths, seconds, minutes;
 
-    if (time == TIME_NONE) {
+    if (time == NO_TIME)
+    {
         strcpy(buf, "--.--.--");
         return;
     }
@@ -157,21 +183,28 @@ void sub_43cbf0(int time, char *buf)
 }
 
 /* The time to beat for the current mode and course. */
-int sub_43cc70(void)
+// FUNCTION: 0x0043cc70
+s32 sub_43cc70(void)
 {
-    if (!g_473580->unk_6d) {
-        switch (g_473580->unk_6c) {
+    if (!g_game->mode)
+    {
+        switch (g_game->gameType)
+        {
         case 2:
-            return sub_45cc20(g_473580->unk_2974, g_473580->unk_2975);
+            return sub_45cc20(g_game->unk_2974, g_game->unk_2975);
         case 11:
-            if (g_473580->unk_6b == 1)
-                return g_473580->unk_2a28[g_473580->unk_72].unk_20;
-            return g_473580->unk_2a28[g_473580->unk_72].unk_30;
+            if (g_game->unk_6b == 1)
+            {
+                return g_game->records[g_game->unk_72][2].unk_0;
+            }
+            return g_game->records[g_game->unk_72][3].unk_0;
         default:
-            if (g_473580->unk_6b == 1)
-                return g_473580->unk_2a28[g_473580->unk_72].unk_0;
-            return g_473580->unk_2a28[g_473580->unk_72].unk_10;
+            if (g_game->unk_6b == 1)
+            {
+                return g_game->records[g_game->unk_72][0].unk_0;
+            }
+            return g_game->records[g_game->unk_72][1].unk_0;
         }
     }
-    return g_473580->unk_29a4;
+    return g_game->unk_29a4;
 }
