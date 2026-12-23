@@ -37,16 +37,9 @@ typedef struct
     u8          unk_6;              /* 0x6 */
 } soundEvent_t;
 
-/* What sub_425420 needs of the entries at 0x004f7200 or nearby; another unit owns them. */
-typedef struct
-{
-    s32         unk_0;              /* 0x0 */
-    u8          unk_4[0x1c];        /* 0x4 */
-} gridEntry_t;                      /* 0x20 */
-
 extern s32 g_58f864;                    /* time of the last network update */
 extern char *g_473588[];
-extern gridEntry_t g_4f7214[];
+extern SVECTOR g_4d10b2;       /* angle of the start camera, probably */
 extern s32 g_516838;
 extern s32 g_51683c;
 extern s32 g_516844;  /* frames the task list has run */
@@ -73,12 +66,16 @@ s32 sub_423cb0(s32 timeout);
 void sub_427930(void);
 void sub_42d000(car_t *car);
 void sub_42f720(car_t *car);
+void sub_43d740(car_t *car);
+void sub_43dd80(car_t *car);
 void sub_43e270(car_t *car);
 void sub_442340(s32 x, s32 y, s32 angle);
+void sub_44a7c0(MATRIX *in, MATRIX *out);
 void sub_457bc0(s32 *a1, s32 a2);
 void sub_457e00(s32 a1, s32 a2);
 void sub_45e370(s32 player);
 
+void sub_4241b0(s32 result, char *file, s32 line);
 void sub_424660(s32 a1, s32 a2, u8 a3);
 void sub_424680(void);
 void sub_424690(u8 a1, s32 a2, s32 a3);
