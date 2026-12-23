@@ -20,6 +20,28 @@
 #include "sound.h"
 #include "trackobj.h"
 
+// GLOBAL: 0x004720a8
+SVECTOR g_4720a8 = { 0, 0, 0, 0 };
+// GLOBAL: 0x004720b0
+color_t g_4720b0 = { 100, 100, 100, 0 };
+// GLOBAL: 0x004720b4
+color_t g_4720b4 = { 1, 1, 1, 0 };
+// GLOBAL: 0x004720b8
+SVECTOR g_4720b8 = { 0, 0, 0, 0 };
+// GLOBAL: 0x004720c0
+color_t g_4720c0 = { 100, 100, 100, 0 };
+// GLOBAL: 0x004720c8
+SVECTOR g_4720c8 = { 0, 0, 0, 0 };
+// GLOBAL: 0x004720d0
+color_t g_4720d0 = { 100, 100, 100, 0 };
+// GLOBAL: 0x004720d4
+color_t g_4720d4 = { 1, 1, 1, 0 };
+
+// GLOBAL: 0x00515c60
+effect_t *g_515c60;
+// GLOBAL: 0x00515c64
+effect_t *g_515c64;
+
 // FUNCTION: 0x0044b060
 void sub_44b060(void)
 {

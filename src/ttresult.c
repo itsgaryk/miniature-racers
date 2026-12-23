@@ -31,6 +31,19 @@
 #include "video.h"
 #include "standings.h"
 
+// GLOBAL: 0x00470620
+SVECTOR g_470620 = { 0, 0, 683, 0 };
+// GLOBAL: 0x00470628
+spriteDef_t g_470628 = { 63, 12, { 0, 0, 0 }, 1, 0 };
+// GLOBAL: 0x00470638
+u16 g_470638 = 0;
+// GLOBAL: 0x00473a18
+char *g_473a18[4] =
+{ "KNOCKOUT QUARTER-FINALS", "KNOCKOUT SEMI-FINALS", "KNOCKOUT FINAL", "KNOCKOUT WINNER" };
+
+// GLOBAL: 0x0058fce0
+image_t g_58fce0[8];
+
 /* Not matched yet: the original adds the tween value to angle.y instead of storing it (1 byte). */
 // STUB: 0x004363a0
 void sub_4363a0(s32 unused, s32 time, s32 *record)

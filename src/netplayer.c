@@ -18,6 +18,9 @@
 #include "weapon.h"
 #include "spritesize.h"
 
+// GLOBAL: 0x004f7210
+playerEvent_t g_4f7210[MAX_CARS];
+
 // FUNCTION: 0x0045d970
 void sub_45d970(void)
 {

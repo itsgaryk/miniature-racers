@@ -20,6 +20,11 @@
 #include "tween.h"
 #include "video.h"
 
+// GLOBAL: 0x00470480
+u8 g_470480 = 0;
+// GLOBAL: 0x00470488
+spriteDef_t g_470488 = { 144, 16, { 1, 1, 1 }, 1, 0 };
+
 /* Not matched yet: the original keeps the row counter on the stack and y in ebp (ours the other
    way round); calls and structure agree. */
 // STUB: 0x00432950

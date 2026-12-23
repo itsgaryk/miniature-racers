@@ -3,6 +3,14 @@
 #include "menu.h"
 #include "tween.h"
 
+// GLOBAL: 0x004732b0
+u8 g_4732b0 = 0;
+// GLOBAL: 0x004739c8
+s8 g_4739c8[BOUNCE_FRAMES] = { 3, 6, 6, 3, 0, 2, 4, 4, 2, 0, 1, 2, 2, 1, 0, 1, 0 };
+
+// GLOBAL: 0x005171bc
+tween_t g_5171bc[MAX_TWEENS];
+
 // FUNCTION: 0x00458010
 s32 sub_458010(u8 id)
 {
@@ -37,7 +45,7 @@ s16 sub_458060(u8 id)
     case TWEEN_BOUNCE:
         if ((u8)f > t->frames - BOUNCE_FRAMES)
         {
-            v = g_4739c7[(u8)f - t->frames + BOUNCE_FRAMES] * t->sign;
+            v = g_4739c8[(u8)f - t->frames + BOUNCE_FRAMES - 1] * t->sign;
             t->step = 0x1000;
         }
         else
@@ -54,7 +62,7 @@ s16 sub_458060(u8 id)
     case TWEEN_SLOW_BOUNCE:
         if ((u8)f > t->frames - BOUNCE_FRAMES)
         {
-            v = g_4739c7[(u8)f - t->frames + BOUNCE_FRAMES] * t->sign;
+            v = g_4739c8[(u8)f - t->frames + BOUNCE_FRAMES - 1] * t->sign;
             t->step = 0x1000;
         }
         else

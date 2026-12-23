@@ -9,6 +9,20 @@
 #include "scene.h"
 #include "squarefx.h"
 
+// GLOBAL: 0x00470af8
+SVECTOR g_470af8 = { 0, 0, 0, 0 };
+
+// GLOBAL: 0x004d3720
+placedQuad_t g_4d3720[MAX_SQUARES];
+// GLOBAL: 0x00516870
+placedQuad_t *g_516870;
+// GLOBAL: 0x00516874
+placedQuad_t *g_516874;
+// GLOBAL: 0x0058f86c
+s32 g_58f86c;
+// GLOBAL: 0x0058f870
+shadow_t g_58f870;
+
 // FUNCTION: 0x0043f780
 void sub_43f780(void)
 {

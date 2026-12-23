@@ -17,6 +17,9 @@
 #include "video.h"
 #include "standings.h"
 
+// GLOBAL: 0x00473a28
+char *g_473a28[8] = { "1ST", "2ND", "3RD", "4TH", "5TH", "6TH", "7TH", "8TH" };
+
 /* A life lost. */
 // FUNCTION: 0x0041a220
 void sub_41a220(s32 screen, s16 x, s16 y)
