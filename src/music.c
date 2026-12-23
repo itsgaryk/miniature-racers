@@ -73,18 +73,21 @@ void sub_45e3f0(void)
         placed = 0;
         for (i = 0; i < MAX_CARS; i++)
         {
-            car_t *car = &g_cars[i];
-
             if (g_4f7210[i].active && g_race.unk_e4 == 1)
             {
+                car_t *car = &g_cars[i];
+
                 car->rotation.vz = command->d;
                 car->x = command->a << 8;
                 car->y = command->b << 8;
                 car->z = command->c << 8;
                 if (g_race.unk_42c > 4)
                 {
-                    heading = 3072;
-                    if (g_race.track != 34)
+                    if (g_race.track == 34)
+                    {
+                        heading = 3072;
+                    }
+                    else
                     {
                         heading = car->rotation.vz;
                     }
@@ -99,23 +102,23 @@ void sub_45e3f0(void)
                         car->y -= Sin(heading);
                     }
                 }
-                placed++;
                 car->lastX = car->x;
                 car->lastY = car->y;
                 car->lastZ = car->z;
                 car->world.vx = car->x >> 8;
                 car->world.vy = car->y >> 8;
                 car->world.vz = car->z >> 8;
+                placed++;
             }
         }
         break;
     case 3:
         for (i = 0; i < MAX_CARS; i++)
         {
-            car_t *car = &g_cars[i];
-
             if (g_4f7210[i].active && g_race.unk_e4 == 1)
             {
+                car_t *car = &g_cars[i];
+
                 car->velocity.vx = command->a;
                 car->velocity.vy = command->b;
                 car->velocity.vz = command->c;
@@ -158,13 +161,13 @@ void sub_45e3f0(void)
                             car->y -= Sin(3072);
                         }
                     }
-                    placed++;
                     car->lastX = car->x;
                     car->lastY = car->y;
                     car->lastZ = car->z;
                     car->world.vx = car->x >> 8;
                     car->world.vy = car->y >> 8;
                     car->world.vz = car->z >> 8;
+                    placed++;
                 }
             }
         }
@@ -174,10 +177,10 @@ void sub_45e3f0(void)
     case 6:
         for (i = 0; i < MAX_CARS; i++)
         {
-            car_t *car = &g_cars[i];
-
             if (g_4f7210[i].active && g_race.unk_e4 == 1)
             {
+                car_t *car = &g_cars[i];
+
                 car->velocity.vx = ((command->a - car->world.vx) << 8) / command->d;
                 car->velocity.vy = ((command->b - car->world.vy) << 8) / command->d;
                 car->velocity.vz = ((command->c - car->world.vz) << 8) / command->d
@@ -267,6 +270,12 @@ void sub_45e9e0(s16 slot, s16 type)
         command = next++;
         switch (command->op)
         {
+        case 0:
+            time += command->d;
+            break;
+        case 1:
+            time += command->d;
+            break;
         case 2:
             car = &g_cars[slot];
             car->x = command->a << 8;
@@ -284,6 +293,9 @@ void sub_45e9e0(s16 slot, s16 type)
             g_4f7210[slot].velocity.vx = command->a;
             g_4f7210[slot].velocity.vy = command->b;
             g_4f7210[slot].velocity.vz = command->c;
+            break;
+        case 4:
+            time += command->d;
             break;
         case 5:
             car = &g_cars[slot];
@@ -310,9 +322,6 @@ void sub_45e9e0(s16 slot, s16 type)
             g_4f7210[slot].velocity.vz = ((command->c - car->world.vz) << 8) / command->d
                                          - command->d * GRAVITY / 2;
             break;
-        case 0:
-        case 1:
-        case 4:
         case 7:
             time += command->d;
             break;
