@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 1,276 of 1,417 (90.0%), or 76.5% of the code by size.**
+**Functions rebuilt: 1,304 of 1,417 (92.0%), or 78.8% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
@@ -40,14 +40,14 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | camera | 29 | 3 | 32 | 90.6% | 67.9% |
 | car-control | 16 | 0 | 16 | 100.0% | 100.0% |
 | car-ground-collision | 34 | 0 | 34 | 100.0% | 100.0% |
-| car-physics | 82 | 4 | 86 | 95.3% | 91.3% |
+| car-physics | 84 | 2 | 86 | 97.6% | 94.7% |
 | challenge-screens | 27 | 6 | 33 | 81.8% | 74.6% |
 | cheats | 7 | 0 | 7 | 100.0% | 100.0% |
 | commentary | 19 | 2 | 21 | 90.4% | 80.4% |
 | controllers | 11 | 2 | 13 | 84.6% | 70.8% |
 | draw-2d | 41 | 0 | 41 | 100.0% | 100.0% |
 | effects | 50 | 5 | 55 | 90.9% | 90.6% |
-| file-loading | 16 | 5 | 21 | 76.1% | 50.7% |
+| file-loading | 20 | 1 | 21 | 95.2% | 75.5% |
 | game-options | 32 | 0 | 32 | 100.0% | 100.0% |
 | game-setup | 43 | 3 | 46 | 93.4% | 34.3% |
 | hud | 32 | 2 | 34 | 94.1% | 70.2% |
@@ -55,18 +55,18 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | maths-and-race-state | 47 | 1 | 48 | 97.9% | 97.0% |
 | menus | 126 | 18 | 145 | 86.8% | 74.4% |
 | music | 21 | 1 | 26 | 80.7% | 38.6% |
-| net-comms | 34 | 3 | 37 | 91.8% | 75.7% |
+| net-comms | 37 | 0 | 37 | 100.0% | 100.0% |
 | net-game | 44 | 1 | 45 | 97.7% | 94.5% |
 | net-menus | 47 | 11 | 58 | 81.0% | 62.1% |
-| platform-directx | 43 | 2 | 52 | 82.6% | 89.5% |
+| platform-directx | 51 | 1 | 52 | 98.0% | 97.3% |
 | platform-saves | 8 | 0 | 8 | 100.0% | 100.0% |
 | platform-window | 9 | 0 | 9 | 100.0% | 100.0% |
 | race-flow | 20 | 3 | 23 | 86.9% | 71.4% |
 | render-scene | 4 | 2 | 6 | 66.6% | 30.9% |
 | render-software | 38 | 3 | 41 | 92.6% | 83.9% |
 | results-flow | 6 | 0 | 6 | 100.0% | 100.0% |
-| results-screens | 53 | 13 | 67 | 79.1% | 61.0% |
-| save-games | 28 | 4 | 32 | 87.5% | 76.0% |
+| results-screens | 60 | 6 | 67 | 89.5% | 66.1% |
+| save-games | 32 | 0 | 32 | 100.0% | 100.0% |
 | sound | 48 | 0 | 50 | 96.0% | 49.9% |
 | stats-screens | 3 | 2 | 5 | 60.0% | 30.6% |
 | track-collision | 15 | 1 | 16 | 93.7% | 54.9% |

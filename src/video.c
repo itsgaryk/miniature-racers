@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "video.h"
+#include "directx.h"
 #include "carupdate.h"
 
 // FUNCTION: 0x0045bee0

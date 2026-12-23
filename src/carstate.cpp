@@ -256,24 +256,23 @@ void sub_43dd50(car_t *car)
     sub_45dfa0(car);
 }
 
-/* NON-MATCHING: same size and operations, the compiler orders the initial stores differently */
 /* starts state 3: the car bounces and sinks */
-// STUB: 0x0043dd80
+// FUNCTION: 0x0043dd80
 void sub_43dd80(car_t *car)
 {
     car->effect.bounce.time = 0;
-    car->effect.bounce.step = 0;
-    car->effect.bounce.z = car->z;
-    car->effect.bounce.sinkSpeed = 156;
     car->state = 3;
+    car->effect.bounce.step = 0;
     car->effect.bounce.count = 0;
-    car->unk_94 = 1;
+    car->effect.bounce.z = car->z;
     car->effect.bounce.height = 0;
-    car->unk_284 = 0;
+    car->effect.bounce.sinkSpeed = 156;
     car->effect.bounce.velocity = 0;
-    g_race.unk_3c4 = car->rotation.vz;
     car->rotation.vx = 0;
     car->rotation.vy = 0;
+    car->unk_94 = 1;
+    car->unk_284 = 0;
+    g_race.unk_3c4 = car->rotation.vz;
     g_race.unk_3c6 = 0;
     sub_41d070(6, car->index, 0, 0x80, &car->world);
     SendCarSound(car, 6);
@@ -426,30 +425,30 @@ void sub_43e270(car_t *car)
     sub_40da10(car);
 }
 
-/* NON-MATCHING: 9 bytes short: the original reloads z, unk_10 and impact where ours keeps them in
-   registers */
 /* state 9: the car falls and bounces until it comes to rest */
-// STUB: 0x0043e3b0
+// FUNCTION: 0x0043e3b0
 void sub_43e3b0(car_t *car)
 {
+    dropEffect_t *drop = &car->effect.drop;
+
     g_race.camera.moving = 0;
-    car->effect.drop.height += car->effect.drop.speed * 60 / 50;
-    if (car->effect.drop.height <= 0)
+    drop->height += drop->speed * 60 / 50;
+    if (drop->height <= 0)
     {
         car->onGround = 0;
     }
     else
     {
-        car->effect.drop.height = 0;
-        car->effect.drop.speed = car->effect.drop.impact;
-        sub_41d070(8, car->index, (car->effect.drop.impact + 5000) / 800, 0x80, &car->world);
+        drop->height = 0;
+        drop->speed = drop->impact;
+        sub_41d070(8, car->index, (drop->impact + 5000) / 800, 0x80, &car->world);
         SendCarSound(car, 8);
-        if (car->effect.drop.impact < -6000)
+        if (drop->impact < -6000)
         {
             sub_427060(car);
             sub_41d070(4, car->index, 0, 0x80, &car->world);
         }
-        car->onGround = car->effect.drop.unk_10;
+        car->onGround = drop->unk_10;
         sub_444d40(car);
         if (car->surface == 6 && car->onGround && (!g_race.unk_e8 || car->index <= 0) &&
             (g_race.track == 13 || g_race.track == 16 || g_race.track == 17) &&
@@ -459,8 +458,8 @@ void sub_43e3b0(car_t *car)
             sub_44d680(&car->world, 500);
         }
     }
-    car->z = car->effect.drop.height + car->effect.drop.z;
-    car->effect.drop.speed += 360;
+    car->z = drop->height + drop->z;
+    drop->speed += 360;
     if (car->unk_28)
     {
         if (abs(car->unk_28) < 512)
@@ -472,8 +471,8 @@ void sub_43e3b0(car_t *car)
     }
     car->world.vz = car->z / 256;
     if (g_game->mode != 4 || g_game->unk_6e != 1 || car->index == g_592df8)
-        g_race.camera.targetZ = car->effect.drop.z / 256;
-    car->rotation.vz += (-2500 - car->effect.drop.impact) / 25;
+        g_race.camera.targetZ = drop->z / 256;
+    car->rotation.vz += (-2500 - drop->impact) / 25;
     car->sprite->rotation.vz = car->rotation.vz;
     sub_410040(car, &car->ground);
     if (++car->effect.drop.time == 9000)

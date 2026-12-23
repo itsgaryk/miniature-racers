@@ -1628,6 +1628,7 @@ void sub_40c110(image_t *image, s16 x, s16 y, s32 depth)
 // FUNCTION: 0x0040c4e0
 void sub_40c4e0(image_t *image, s16 x, s16 y, s32 depth)
 {
+    u8 *dst;
     s32 v;
     s32 i;
     u8 *src;
@@ -1635,7 +1636,6 @@ void sub_40c4e0(image_t *image, s16 x, s16 y, s32 depth)
     u16 flags;
     s32 h;
     s32 j;
-    u8 *dst;
     s32 u;
 
     dst = g_59d274;
