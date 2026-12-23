@@ -3,8 +3,11 @@
 #ifndef VIDEO_H
 #define VIDEO_H
 
+#include "game.h"
 #include "types.h"
 
+s32 sub_45c840(s32 value);
+void sub_45ca40(character_t *character, s32 a, s32 b, s32 place);
 s32 sub_45cc20(s32 a, s32 b);
 
 s32 sub_45ccc0(void);

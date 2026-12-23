@@ -22,7 +22,7 @@ s16 sub_40cb40(font_t *font, char *text)
 
 /* Fill in a font; its line height is that of the first glyph that has one. */
 // FUNCTION: 0x0040cb80
-s16 sub_40cb80(image_t *glyphs, font_t *font, u8 *widths, void *unk_c)
+s16 sub_40cb80(image_t *glyphs, font_t *font, u8 *widths, s32 unk_c)
 {
     s32 i = 0;
 
