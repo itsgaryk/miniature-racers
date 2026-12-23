@@ -110,6 +110,7 @@ Wine 9 only, not on Windows itself. Under Wine it needs a virtual desktop:
 | [`importer/`](docs/ASSET_FORMATS.md) | Takes the data files from your own copy of the game |
 | [`AGENTS.md`](AGENTS.md) | How functions are rebuilt and checked |
 | `src/`, `include/` | Rebuilt source and its headers |
+| `platform/` | New code that replaces what today's Windows no longer has; so far DirectPlay, so there is no network play yet |
 | `config/units.csv` | Which addresses each source file covers |
 | `tools/decomp.py` | Compiles the source and compares it with the original |
 | `tests/` | Tests |
