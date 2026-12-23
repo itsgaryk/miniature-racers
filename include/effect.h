@@ -8,7 +8,7 @@
 
 #include "car.h"
 #include "geometry.h"
-#include "globals.h"
+#include "race.h"
 #include "object.h"
 #include "option.h"
 #include "sheet.h"

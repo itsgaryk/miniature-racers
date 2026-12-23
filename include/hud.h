@@ -11,7 +11,7 @@
 #include "car.h"
 #include "game.h"
 #include "effect.h"
-#include "globals.h"
+#include "race.h"
 #include "object.h"
 #include "sound.h"
 #include "sndevent.h"
@@ -96,8 +96,6 @@ extern MATRIX g_47b6f0;
 extern MATRIX g_47b778;          /* the camera's view */
 extern trail_t g_4cdcb0[];
 extern char g_4d3700[];
-extern pickup_t *g_50db50;        /* free pickups */
-extern pickup_t *g_50db54;        /* live pickups */
 extern pickup_t g_543180[50];
 
 

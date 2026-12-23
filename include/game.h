@@ -144,7 +144,6 @@ typedef struct
 } gameState_t;                      /* 0x2a68 */
 
 extern gameState_t *g_game;                     // 0x00473580 always &g_gameState, as far as seen
-extern s32 g_track;                             // 0x0050d2b8 theme * 10 + number
 extern s32 g_netActive;                         // 0x0046e658
 extern gameState_t g_gameState;                 // 0x005367a0
 

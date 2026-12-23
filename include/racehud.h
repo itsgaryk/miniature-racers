@@ -6,7 +6,7 @@
 #include "car.h"
 #include "draw2d.h"
 #include "game.h"
-#include "globals.h"
+#include "race.h"
 #include "overlay.h"
 #include "raster.h"
 #include "sound.h"
@@ -46,10 +46,6 @@ extern int g_473560[8];             /* base of each clock digit, most significan
 extern int g_4734dc;                /* screen height */
 
 extern icon_t g_4d0a00[ICON_COUNT];
-extern icon_t *g_50d60c;  /* free icons */
-extern icon_t *g_50d610;  /* icons in use */
-extern icon_t *g_50d6bc[8];  /* score pips / ranking icons */
-extern icon_t *g_50d7bc;  /* "this is you" ranking marker */
 extern icon_t *g_543970[60];          /* glyph icons */
 extern int g_592df8;                /* the local player's car */
 

@@ -203,6 +203,7 @@ class Source:
         self.root = root
         self.problems = []
         self.addresses = {}
+        self.objects = []
         self.marked = []
         with (root / "progress" / "functions.csv").open(encoding="utf-8", newline="") as handle:
             self.functions = {int(r["address"], 16): r for r in csv.DictReader(handle)}
@@ -218,6 +219,7 @@ class Source:
         self.headers = sorted((root / "include").rglob("*.h"))
         for path in self.headers:
             self._read_declarations(path)
+        self._read_struct_variables()
         self.files = {}
         for unit in self.units:
             for suffix in (".c", ".cpp"):
@@ -263,6 +265,30 @@ class Source:
                     self._add(name, int(address[1], 16), f"{self.rel(path)}:{number}")
             statement = ""
 
+    def _read_struct_variables(self):
+        """Note the extent of each variable whose type ends with its size: `} race_t;  /* 0x9b4 */`."""
+        text = "\n".join(path.read_text(encoding="utf-8") for path in self.headers)
+        sizes = {name: int(size, 16) for name, size in
+                 re.findall(r"^\} *(\w+); */\* *(0x[0-9a-f]+)\b", text, re.MULTILINE)}
+        limits = {name: int(value, 0) for name, value in
+                  re.findall(r"^#define +(\w+) +(0x[0-9a-fA-F]+|[0-9]+)\b", text, re.MULTILINE)}
+        for kind, name, count in re.findall(
+                r"^extern +(\w+) +(\w+)(?: *\[ *(\w+) *\])? *;", text, re.MULTILINE):
+            if count:
+                count = int(count, 0) if count[0].isdigit() else limits.get(count)
+            else:
+                count = 1
+            address = self.address_of(name)
+            if kind in sizes and count and address is not None:
+                self.objects.append((address, address + sizes[kind] * count, name))
+
+    def inside(self, address):
+        """Return (variable, offset) if the address is past the start of a struct variable."""
+        for start, end, name in self.objects:
+            if start < address < end:
+                return name, address - start
+        return None
+
     def _read_unit(self, unit, path):
         lines = path.read_text(encoding="utf-8").split("\n")
         previous = 0
@@ -304,7 +330,10 @@ class Source:
         if address in self._names:
             return self._names[address]
         row = self.functions.get(address)
-        return row["name"] if row else None
+        if row:
+            return row["name"]
+        inside = self.inside(address)
+        return f"{inside[0]}+0x{inside[1]:x}" if inside else None
 
 
 # ---------------------------------------------------------------------------------------------
@@ -434,6 +463,10 @@ class Linker:
             hint = f" ({known})" if known else ""
             problems.append(f"{where}: {name} has no address; the original uses 0x{actual:08x}{hint} here")
             return 0
+        inside = self.source.inside(address)
+        if inside and not name.startswith("__imp_"):
+            problems.append(f"{where}: {name} is not a variable of its own but part of {inside[0]}, "
+                            f"at offset 0x{inside[1]:x}; use that member")
         if address != actual:
             known = self.source.name_at(actual) or "unnamed"
             problems.append(f"{where}: refers to {name} (0x{address:08x}), "

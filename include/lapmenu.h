@@ -4,7 +4,7 @@
 #define LAPMENU_H
 
 #include "car.h"
-#include "globals.h"
+#include "race.h"
 
 void sub_457be0(camera_t *camera, s32 x, s32 y, s32 z);
 s32 sub_458010(u8 slide);
