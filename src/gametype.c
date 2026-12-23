@@ -403,8 +403,7 @@ s32 sub_4333f0(void)
     return 0;
 }
 
-/* Not matched yet: the two-player loop uses eax for the counter where the original uses ecx. */
-// STUB: 0x004336e0
+// FUNCTION: 0x004336e0
 s32 sub_4336e0(void)
 {
     s32 device, i;

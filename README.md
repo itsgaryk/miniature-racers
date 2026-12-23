@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 1,328 of 1,417 (93.7%), or 84.9% of the code by size.**
+**Functions rebuilt: 1,344 of 1,417 (94.8%), or 87.1% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
@@ -37,27 +37,27 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | Area | Rebuilt | In progress | Needed | Rebuilt, by count | Rebuilt, by size |
 |---|---:|---:|---:|---:|---:|
 | animation | 22 | 4 | 26 | 84.6% | 67.5% |
-| camera | 29 | 3 | 32 | 90.6% | 67.9% |
+| camera | 30 | 2 | 32 | 93.7% | 70.5% |
 | car-control | 16 | 0 | 16 | 100.0% | 100.0% |
 | car-ground-collision | 34 | 0 | 34 | 100.0% | 100.0% |
 | car-physics | 84 | 2 | 86 | 97.6% | 94.7% |
-| challenge-screens | 27 | 6 | 33 | 81.8% | 74.6% |
+| challenge-screens | 28 | 5 | 33 | 84.8% | 75.9% |
 | cheats | 7 | 0 | 7 | 100.0% | 100.0% |
 | commentary | 21 | 0 | 21 | 100.0% | 100.0% |
-| controllers | 11 | 2 | 13 | 84.6% | 70.8% |
+| controllers | 12 | 1 | 13 | 92.3% | 72.6% |
 | draw-2d | 41 | 0 | 41 | 100.0% | 100.0% |
-| effects | 50 | 5 | 55 | 90.9% | 90.6% |
+| effects | 51 | 4 | 55 | 92.7% | 92.4% |
 | file-loading | 20 | 1 | 21 | 95.2% | 75.5% |
 | game-options | 32 | 0 | 32 | 100.0% | 100.0% |
 | game-setup | 46 | 0 | 46 | 100.0% | 100.0% |
 | hud | 33 | 1 | 34 | 97.0% | 91.0% |
 | maths-and-geometry | 36 | 7 | 43 | 83.7% | 49.9% |
 | maths-and-race-state | 47 | 1 | 48 | 97.9% | 97.0% |
-| menus | 127 | 17 | 145 | 87.5% | 76.3% |
+| menus | 133 | 12 | 145 | 91.7% | 84.9% |
 | music | 26 | 0 | 26 | 100.0% | 100.0% |
 | net-comms | 37 | 0 | 37 | 100.0% | 100.0% |
 | net-game | 44 | 1 | 45 | 97.7% | 94.5% |
-| net-menus | 47 | 11 | 58 | 81.0% | 62.1% |
+| net-menus | 49 | 9 | 58 | 84.4% | 63.6% |
 | platform-directx | 51 | 1 | 52 | 98.0% | 97.3% |
 | platform-saves | 8 | 0 | 8 | 100.0% | 100.0% |
 | platform-window | 9 | 0 | 9 | 100.0% | 100.0% |
@@ -65,16 +65,16 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | render-scene | 5 | 1 | 6 | 83.3% | 87.3% |
 | render-software | 38 | 3 | 41 | 92.6% | 83.9% |
 | results-flow | 6 | 0 | 6 | 100.0% | 100.0% |
-| results-screens | 60 | 6 | 67 | 89.5% | 66.1% |
+| results-screens | 61 | 6 | 67 | 91.0% | 78.6% |
 | save-games | 32 | 0 | 32 | 100.0% | 100.0% |
 | sound | 50 | 0 | 50 | 100.0% | 100.0% |
-| stats-screens | 3 | 2 | 5 | 60.0% | 30.6% |
+| stats-screens | 4 | 1 | 5 | 80.0% | 65.6% |
 | track-collision | 15 | 1 | 16 | 93.7% | 54.9% |
 | track-map | 12 | 0 | 12 | 100.0% | 100.0% |
 | track-objects | 44 | 3 | 47 | 93.6% | 86.3% |
 | vehicle-screens | 11 | 2 | 13 | 84.6% | 78.8% |
 | video | 40 | 0 | 40 | 100.0% | 100.0% |
-| weapons | 87 | 4 | 91 | 95.6% | 93.2% |
+| weapons | 89 | 2 | 91 | 97.8% | 94.5% |
 
 </details>
 <!-- progress:end -->

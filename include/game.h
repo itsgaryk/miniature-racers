@@ -124,8 +124,8 @@ typedef struct
     u8          unk_2998[4];        /* 0x2998 */
     u8          unk_299c[2];        /* 0x299c */
     u8          unk_299e;           /* 0x299e */
-    u8          unk_299f;           /* 0x299f */
-    u8          unk_29a0;           /* 0x29a0 */
+    s8          unk_299f;           /* 0x299f */
+    s8          unk_29a0;           /* 0x29a0 */
     s8          unk_29a1;           /* 0x29a1 */
     s8          unk_29a2;           /* 0x29a2 */
     u8          unk_29a3;           /* 0x29a3 */

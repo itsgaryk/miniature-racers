@@ -335,12 +335,14 @@ s32 sub_408220(void)
     return 0;
 }
 
-// STUB: 0x00408280
+// FUNCTION: 0x00408280
 s32 sub_408280(void)
 {
-    if (g_592a40[g_590e30.keys.player].state < 2)
-        memcpy(&g_592a40[g_590e30.keys.player].input, &g_590e30.keys.keys, sizeof(playerInput_t));
-    g_592a40[g_590e30.keys.player].time = g_592e04;
+    KeysMsg *message = &g_590e30.keys;
+
+    if (g_592a40[message->player].state < 2)
+        memcpy(&g_592a40[message->player].input, &message->keys, sizeof(playerInput_t));
+    g_592a40[message->player].time = g_592e04;
     return 0;
 }
 
