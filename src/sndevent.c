@@ -16,6 +16,7 @@
 #include "racesetup.h"
 #include "shot.h"
 #include "sndevent.h"
+#include "trackobj.h"
 #include "tween.h"
 #include "winner.h"
 
@@ -438,7 +439,7 @@ s32 sub_43ae00(void)
     case MAP_CHECK:
         for (i = 0; i < g_game->unk_9c; i++)
         {
-            if (g_game->characters[i].unk_b != g_game->unk_9c)
+            if (g_game->characters[i].unk_b != 0)
             {
                 changed++;
             }
@@ -679,8 +680,6 @@ s32 sub_43ae00(void)
                             g_4709ec = 999;
                             return 'W';
                         case 4:
-                            g_4709ec = 999;
-                            return 'X';
                         case 6:
                             g_4709ec = 999;
                             return 'X';
