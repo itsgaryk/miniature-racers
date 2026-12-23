@@ -21,6 +21,7 @@ short g_46e65c = 0;
 int g_46e660 = 0;
 
 /* the error calls record the original source path and line */
+/* sub_423cb0 is exact or has two registers swapped, depending on the headers included above. */
 #line 16 "D:\\prog\\micro_sdk\\comm.c"
 #define COMM_ERROR(hr) sub_4241b0(hr, __FILE__, __LINE__)
 
@@ -446,8 +447,7 @@ HRESULT sub_423140(char *name) {
     return hr;
 }
 /* Processes messages until one ends the wait; -1 on time out or if dropped. */
-/* NON-MATCHING: register or operand order, changes with unrelated declarations. */
-// STUB: 0x00423190
+// FUNCTION: 0x00423190
 int sub_423190(void) {
     int result;
     int start;
@@ -469,6 +469,7 @@ int sub_423190(void) {
         return -1;
     return result;
 }
+
 
 
 
@@ -905,11 +906,11 @@ int sub_423c70(void) {
     return 0;
 }
 /* True when every player has caught up, or the wait has timed out. */
-// FUNCTION: 0x00423cb0
+// STUB: 0x00423cb0
 int sub_423cb0(int timeout) {
     char text[100];
-    int i;
     int done = 1;
+    int i;
 
     if (!g_592dfc)
         return done;

@@ -9,7 +9,7 @@
 
 #include "geometry.h"
 #include "hud.h"
-#include "lapmenu.h"
+#include "racecamera.h"
 #include "sheet.h"
 #include "sprite.h"
 #include "option.h"

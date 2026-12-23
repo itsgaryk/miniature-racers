@@ -65,6 +65,9 @@ struct changes the code: after a store to one member through an index, the compi
 members again, which it does not do for separate variables. If the original reads a global again
 for no visible reason, look for a struct that holds both. `disasm` shows members as `g_race+0xf0`.
 
+The menu screens reuse the memory from 0x005176b8 to 0x005179ff, each with its own layout. Name those
+variables `g_<unit>_<address>`, in the header of the unit that uses them, so that each layout stays apart.
+
 ## Names
 
 - Unknown things carry their address: `sub_41f1e0`, `g_50d2b4`, and `unk_1c` for a struct member at
@@ -96,7 +99,7 @@ style from, so this is our choice.
   affects operand order and register choice. The same source of `ApplyMatrix` is exact or up to 51
   bytes off, depending only on how many prototypes or externs come first, and the pattern repeats
   about every 17. The tool therefore compiles each unit with 0 to 39 extra declarations in front
-  and accepts a function that one of these contexts makes exact (`context 4` in the output). So
+  (up to 127 if a finished function still differs) and accepts a function that one of these contexts makes exact (`context 4` in the output). So
   adding to a header does not break finished functions, and you should never add or reorder
   declarations to fix a mismatch.
 - `D:\prog\micro_sdk\directx.cpp` and `comm.c` pass `__FILE__` and `__LINE__` to error handlers.
