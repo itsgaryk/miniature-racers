@@ -131,6 +131,7 @@ void sub_40d260(void)
 }
 
 /* apply a collected pickup to a car that holds none */
+/* NOT MATCHING: the original builds the message word in cl and ch; ours masks and shifts */
 // STUB: 0x0040d280
 void sub_40d280(car_t *car, pickup_t *pickup)
 {
@@ -184,8 +185,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     sub_41d070(30, car->index, 0, 0x80, &car->pos);
     if (g_473580->unk_6d == 4 && g_46e658 != 0)
     {
-        g_58fcd4->unk_04 = (unsigned short)((unsigned char)pickup->obj->unk_6a
-                | ((unsigned short)(unsigned char)car->index << 8));
+        g_58fcd4->unk_04 = pickup->obj->unk_6a | (car->index << 8);
         sub_43a3f0(12);
     }
 }
@@ -537,6 +537,8 @@ int sub_40e000(car_t *car)
 }
 
 /* load a car's handling values */
+/* NOT MATCHING: the original keeps the two tuning-table lookups apart; ours shares their
+   tail (381 bytes against 405) */
 // STUB: 0x0040e0d0
 void sub_40e0d0(car_t *car)
 {
@@ -737,6 +739,7 @@ void sub_40e610(car_t *car, int scale)
 }
 
 /* use the bought upgrade's values instead of the class defaults */
+/* NOT MATCHING: esi and edi are swapped between scale and the upgrade pointer */
 // STUB: 0x0040e760
 int sub_40e760(car_t *car, int scale)
 {
