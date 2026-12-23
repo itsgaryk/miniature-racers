@@ -3,12 +3,11 @@
 #include "overlay.h"
 
 /* draw every car that has state this frame */
-/* NOT MATCHING: the stack slots of position and of the saved camera are swapped (6 bytes) */
-// STUB: 0x00453ef0
+// FUNCTION: 0x00453ef0
 void sub_453ef0(MATRIX *camera)
 {
     overlay_t *overlay;
-    shortVec_t position;
+    SVECTOR position;
     int i;
     int depth;
     int slot;
@@ -35,8 +34,9 @@ void sub_453ef0(MATRIX *camera)
                 sub_41c670(overlay->slot, 1);
                 slot = overlay->slot;
             }
-            position = overlay->state.position;
-            position.z -= overlay->state.height / 256;
+            /* the state has no room for the padding word, so only the first three are copied */
+            *(shortVec_t *)&position = overlay->state.position;
+            position.vz -= overlay->state.height / 256;
             if (overlay->state.sheet != -1)
             {
                 g_4cdcb0[slot].unk_64 = &g_sheetPool[overlay->state.sheet];

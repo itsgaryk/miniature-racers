@@ -743,13 +743,11 @@ int sub_40e000(car_t *car)
 }
 
 /* load a car's handling values */
-/* NOT MATCHING: the original keeps the two tuning-table lookups apart; ours shares their
-   tail (381 bytes against 405) */
-// STUB: 0x0040e0d0
+// FUNCTION: 0x0040e0d0
 void sub_40e0d0(car_t *car)
 {
     carStats_t *t;
-    int kind;
+    handling_t *h;
 
     if (g_game->gameType != 11 && g_game->gameType != 7)
     {
@@ -764,13 +762,13 @@ void sub_40e0d0(car_t *car)
     }
     if (g_race.unk_e8 != 0 && car->index == 1)
     {
-        kind = g_cars[0].model;
-        t = &g_game->characters[g_cars[0].character].carStats[kind];
+        t = &g_game->characters[g_cars[0].character].carStats[g_cars[0].model];
+        h = &g_474270[g_cars[0].model];
     }
     else
     {
-        kind = car->model;
-        t = &g_game->characters[car->character].carStats[kind];
+        t = &g_game->characters[car->character].carStats[car->model];
+        h = &g_474270[car->model];
     }
     car->unk_214 = t->unk_1;
     car->unk_204 = t->unk_2 * 100;
@@ -780,11 +778,11 @@ void sub_40e0d0(car_t *car)
     car->unk_200 = t->unk_6 << 2;
     car->unk_210 = t->unk_7;
     car->unk_218 = t->unk_8 * 30;
-    car->unk_208 = g_474270[kind].unk_08 * g_race.unk_368 / 4096;
+    car->unk_208 = h->unk_08 * g_race.unk_368 / 4096;
     car->unk_230 = car->unk_210;
+    car->unk_22c = car->unk_1fe;
     car->unk_234 = car->unk_204;
     car->unk_238 = car->unk_214;
-    car->unk_22c = car->unk_1fe;
 }
 
 /* rubber-banding: nudge one trailing or leading computer car per frame */
