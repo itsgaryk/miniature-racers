@@ -16,6 +16,7 @@
 #include "sndevent.h"
 #include "sound.h"
 #include "weapon.h"
+#include "spritesize.h"
 
 // FUNCTION: 0x0042cbf0
 void sub_42cbf0(car_t *car)

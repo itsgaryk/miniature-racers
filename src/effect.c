@@ -14,6 +14,7 @@
 #include "shot.h"
 #include "sound.h"
 #include "trackobj.h"
+#include "spritesize.h"
 
 /* a sprite with a ground shadow, thrown with the given velocity */
 // FUNCTION: 0x0044c090

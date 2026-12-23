@@ -15,6 +15,7 @@
 #include "racehud.h"
 #include "scene.h"
 #include "sound.h"
+#include "spritesize.h"
 
 // FUNCTION: 0x004529a0
 void sub_4529a0(void)
