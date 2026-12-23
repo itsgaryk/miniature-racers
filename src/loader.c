@@ -246,7 +246,7 @@ void sub_413840(void)
         case TAG_BPAL: g_levelData.bpal[bpalCount++] = ptr + 4; break;
         case TAG_EPAL: g_levelData.epal[epalCount++] = ptr + 4; break;
         case TAG_COLL: g_levelData.collision[collisionCount++] = ptr + 4; break;
-        case TAG_CAMP: g_levelData.camp = (u16 *)(ptr + 4); break;
+        case TAG_CAMP: g_levelData.camp = (struct gridPoint_t *)(ptr + 4); break;
         case TAG_SELS: g_levelData.sels = ptr + 4; break;
         case TAG_IPOS:
             g_levelData.images = (image_t *)(ptr + 4);

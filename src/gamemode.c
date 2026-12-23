@@ -320,7 +320,7 @@ void sub_447830(void)
     sub_403790(g_levelData.sheetData);
     sub_444bf0();
     sub_41b780();
-    sub_4574d0(&g_race.unk_0);
+    sub_4574d0(&g_race.camera);
     sub_4085f0();
     sub_420c90();
     sub_424700();
@@ -748,7 +748,7 @@ void sub_4480a0(void)
                 }
                 else
                 {
-                    memcpy(g_spritePool, &g_standings, sizeof(g_standings));
+                    memcpy(g_spritePool, &g_standings_519b78, sizeof(g_standings_519b78));
                     g_471ddc = 1;
                     sub_434ac0();
                 }
@@ -872,7 +872,7 @@ void sub_4484d0(void)
     MATRIX view;
     camera_t *camera;
 
-    camera = &g_race.unk_0;
+    camera = &g_race.camera;
     if (!g_471dd8)
     {
         g_471dd8 = g_58f864;
@@ -927,10 +927,10 @@ void sub_4484d0(void)
         }
         if (!g_game->unk_6e)
         {
-            g_race.unk_c4 = g_592638.view;
-            ((race_t *)camera)->unk_b8 = g_race.unk_c4.pos;    /* the camera starts the race struct */
-            g_race.unk_1e4 = g_592638.offsetX;
-            g_race.unk_1e6 = g_592638.offsetY;
+            g_race.unk_c4 = g_592630.view.view;
+            camera->view = g_race.unk_c4.pos;
+            g_race.unk_1e4 = g_592630.view.offsetX;
+            g_race.unk_1e6 = g_592630.view.offsetY;
         }
         else
         {

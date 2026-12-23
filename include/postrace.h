@@ -9,18 +9,16 @@
 #include "menu.h"
 #include "menumodel.h"
 #include "option.h"
+#include "chalresult.h"
 #include "loader.h"
+#include "quad.h"
 #include "standings.h"
 
 extern s16 g_46da50[8];
 extern s16 g_46da60[8];
 extern s16 g_46da70[8][3];
 extern s16 g_46daa0[8][3];
-extern s32 g_592e1c;
 
-/* Functions of other units */
-void sub_4085f0(void);
-void sub_41b780(void);
 
 s16 sub_4166d0(s16 *out);
 void sub_417100(s32 set);

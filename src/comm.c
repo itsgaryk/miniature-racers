@@ -385,7 +385,7 @@ void sub_423030(void (*builder)(void), int size) {
 /* Sends the sync message to all players. */
 // FUNCTION: 0x00423040
 HRESULT sub_423040(void) {
-    MsgHeader *msg;
+    msgHeader_t *msg;
 
     if (g_592af0.playerCount <= 1)
         return 0;
@@ -393,7 +393,7 @@ HRESULT sub_423040(void) {
         g_592a30();
         msg = &g_592630.header;
     } else {
-        msg = (MsgHeader *)&g_592af0;
+        msg = (msgHeader_t *)&g_592af0;
     }
     msg->frame = g_592e00;
     msg->seq = g_592620;

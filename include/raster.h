@@ -5,6 +5,7 @@
 
 #include "draw2d.h"
 #include "geometry.h"
+#include "sheet.h"
 #include "sprite.h"
 
 #define MAX_LINES               500
@@ -41,10 +42,15 @@ typedef struct
     corner_t    corners[7];         /* 0x04 the last one used repeats the first */
 } poly_t;                           /* 0x58 */
 
-/* sub_40b0a0 draws one. What the rest of it is belongs to another unit. */
-typedef struct
+/* A textured square placed in the scene; squarefx.c keeps a list of them */
+typedef struct placedQuad_s
 {
-    u8          unk_0[0x14];        /* 0x00 */
+    u8          unk_0;              /* 0x00 */
+    u8          unk_1;              /* 0x01 */
+    u16         texture;            /* 0x02 index into g_5934e4 */
+    SVECTOR     position;           /* 0x04 */
+    struct placedQuad_s *next;      /* 0x0c */
+    sheet_t     *sheet;             /* 0x10 the one it lies on */
     s16         depthBias;          /* 0x14 in units of 4 */
     SVECTOR     vertices[4];        /* 0x16 */
     u8          unk_36[2];          /* 0x36 */

@@ -6,6 +6,7 @@
 #include <dplay.h>
 #include <dplobby.h>
 #include "comm.h"
+#include "netmsg.h"
 
 #define MAX_SESSIONS     8
 #define SESSION_NAME_LEN 50
@@ -26,7 +27,7 @@
 #define MSG_COMMAND_6    6
 #define MSG_COMMAND_7    7
 
-/* values of MsgHeader.frame during the track download (guessed names) */
+/* values of msgHeader_t.frame during the track download (guessed names) */
 #define FRAME_DOWNLOAD_END   999
 #define FRAME_DOWNLOAD_BLOCK 1000
 #define FRAME_DOWNLOAD_START 1001
@@ -55,14 +56,6 @@ typedef struct Session
     DWORD user2;
     SessionPlayer players[MAX_NET_PLAYERS];
 } Session;
-
-typedef struct MsgHeader
-{
-    short type;
-    short unk_2; /* from the host: mask of dropped players */
-    short frame;
-    short seq;
-} MsgHeader;
 
 typedef struct KeysMsg
 {
@@ -99,7 +92,7 @@ typedef struct BlockMsg
 
 typedef union MessageBuffer
 {
-    MsgHeader header;
+    msgHeader_t header;
     KeysMsg keys;
     CommandMsg command;
     ChatMsg chat;
@@ -125,7 +118,6 @@ extern BlockMsg *g_591640;
 extern Session g_591650[MAX_SESSIONS];          /* filled by the enumeration in progress */
 extern MessageHandler *g_591e30;                /* handlers indexed by message type */
 extern Session g_591e40[MAX_SESSIONS];          /* last complete session list */
-extern MessageBuffer g_592630;
 extern void (*g_592a30)(void);                  /* builds g_592630 before it is sent */
 extern Session g_592af0;                        /* the current session */
 extern BYTE g_592bf0[0x200];                    /* service provider addresses; size unknown */

@@ -536,8 +536,8 @@ void sub_41d070(s16 sample, s32 handle, s16 pitch, s16 volume, VECTOR *pos)
         }
         else
         {
-            distance = sub_41d050((pos->vx + g_race.unk_b8.vx) >> 6, (pos->vy + g_race.unk_b8.vy) >> 6,
-                                  (pos->vz + g_race.unk_b8.vz) >> 6);
+            distance = sub_41d050((pos->vx + g_race.camera.view.vx) >> 6, (pos->vy + g_race.camera.view.vy) >> 6,
+                                  (pos->vz + g_race.camera.view.vz) >> 6);
             level = base * 350 / (distance + 1);
             if (level > base)
             {
@@ -569,8 +569,8 @@ s16 sub_41d140(s16 looped, s16 sample, s32 handle, s16 pitch, s16 volume, VECTOR
         }
         else
         {
-            distance = sub_41d050((pos->vx + g_race.unk_b8.vx) >> 6, (pos->vy + g_race.unk_b8.vy) >> 6,
-                                  (pos->vz + g_race.unk_b8.vz) >> 6);
+            distance = sub_41d050((pos->vx + g_race.camera.view.vx) >> 6, (pos->vy + g_race.camera.view.vy) >> 6,
+                                  (pos->vz + g_race.camera.view.vz) >> 6);
             level = volume * 350 / (distance + 1);
             if (level > volume)
             {
@@ -611,8 +611,8 @@ void sub_41d250(s16 sample, s32 handle, VECTOR *pos, s16 volume)
         }
         else
         {
-            distance = sub_41d050((pos->vx + g_race.unk_b8.vx) >> 6, (pos->vy + g_race.unk_b8.vy) >> 6,
-                                  (pos->vz + g_race.unk_b8.vz) >> 6);
+            distance = sub_41d050((pos->vx + g_race.camera.view.vx) >> 6, (pos->vy + g_race.camera.view.vy) >> 6,
+                                  (pos->vz + g_race.camera.view.vz) >> 6);
             level = volume * 350 / (distance + 1);
             if (level > volume)
             {
@@ -635,8 +635,8 @@ void sub_41d2d0(VECTOR *pos, s16 volume, s16 minimum)
     }
     else
     {
-        distance = sub_41d050((pos->vx + g_race.unk_b8.vx) >> 6, (pos->vy + g_race.unk_b8.vy) >> 6,
-                              (pos->vz + g_race.unk_b8.vz) >> 6);
+        distance = sub_41d050((pos->vx + g_race.camera.view.vx) >> 6, (pos->vy + g_race.camera.view.vy) >> 6,
+                              (pos->vz + g_race.camera.view.vz) >> 6);
     }
     level = volume * 1750 / (distance + 1);
     if (level > volume)

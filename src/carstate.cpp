@@ -279,10 +279,10 @@ void sub_43dd80(car_t *car)
     SendCarSound(car, 6);
     if (car->index < g_race.unk_158)
     {
-        if (g_race.unk_1c4 && -500 - g_race.minX < g_race.unk_b8.vx)
-            sub_4578d0(&g_race.unk_0, 450, 400, 400, 70);
+        if (g_race.unk_1c4 && -500 - g_race.minX < g_race.camera.view.vx)
+            sub_4578d0(&g_race.camera, 450, 400, 400, 70);
         else
-            sub_4578d0(&g_race.unk_0, 250, 200, 200, 70);
+            sub_4578d0(&g_race.camera, 250, 200, 200, 70);
     }
 }
 
@@ -299,7 +299,7 @@ void sub_43dec0(car_t *car)
     short step;
     short count;
 
-    g_race.unk_0.unk_54 = 0;
+    g_race.camera.moving = 0;
     bounce->z -= bounce->sinkSpeed * 4;
     if (bounce->time < 7)
     {
@@ -359,7 +359,7 @@ void sub_43dec0(car_t *car)
     bounce->velocity += bounce->accel;
     bounce->count--;
     car->world.vz = car->z / 256;
-    g_race.unk_0.targetZ = bounce->z / 256;
+    g_race.camera.targetZ = bounce->z / 256;
     car->rotation.vx = -(Sin(car->effect.bounce.time * 205 + 2048) / 16);
     car->rotation.vz = g_race.unk_3c4 + bounce->height * sign / 12;
     car->rotation.vz = g_race.unk_3c4 + Sin(car->effect.bounce.time * 103) / 8;
@@ -372,7 +372,7 @@ void sub_43dec0(car_t *car)
 // FUNCTION: 0x0043e1d0
 void sub_43e1d0(car_t *car)
 {
-    g_race.unk_0.unk_6c = 1000;
+    g_race.camera.preset = 1000;
     car->state = 0;
 }
 
@@ -410,7 +410,7 @@ void sub_43e270(car_t *car)
     car->effect.drop.impact = car->effect.drop.speed;
     if (car->effect.drop.impact < -6000)
     {
-        sub_4578d0(&g_race.unk_0, 800, 800, 512, 70);
+        sub_4578d0(&g_race.camera, 800, 800, 512, 70);
         sub_427060(car);
         sub_41d070(4, car->index, 0, 0x80, &car->world);
     }
@@ -432,7 +432,7 @@ void sub_43e270(car_t *car)
 // STUB: 0x0043e3b0
 void sub_43e3b0(car_t *car)
 {
-    g_race.unk_0.unk_54 = 0;
+    g_race.camera.moving = 0;
     car->effect.drop.height += car->effect.drop.speed * 60 / 50;
     if (car->effect.drop.height <= 0)
     {
@@ -472,7 +472,7 @@ void sub_43e3b0(car_t *car)
     }
     car->world.vz = car->z / 256;
     if (g_game->mode != 4 || g_game->unk_6e != 1 || car->index == g_592df8)
-        g_race.unk_0.targetZ = car->effect.drop.z / 256;
+        g_race.camera.targetZ = car->effect.drop.z / 256;
     car->rotation.vz += (-2500 - car->effect.drop.impact) / 25;
     car->sprite->rotation.vz = car->rotation.vz;
     sub_410040(car, &car->ground);
@@ -484,6 +484,6 @@ void sub_43e3b0(car_t *car)
 // FUNCTION: 0x0043e630
 void sub_43e630(car_t *car)
 {
-    g_race.unk_0.unk_6c = 1000;
+    g_race.camera.preset = 1000;
     car->state = 0;
 }

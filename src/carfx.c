@@ -87,11 +87,11 @@ void sub_43cd80(car_t *car)
                 sub_412340(car);
                 if (g_race.unk_e0 == car->index)
                 {
-                    g_race.unk_0.unk_5c = 1;
-                    g_race.unk_0.unk_6c = 1000;
+                    g_race.camera.unk_5c = 1;
+                    g_race.camera.preset = 1000;
                     sub_4118e0(&car->world, &car->ground);
-                    g_race.unk_0.started = 0;
-                    sub_457be0(&g_race.unk_0, car->x / 256, car->y / 256, car->z / 256);
+                    g_race.camera.started = 0;
+                    sub_457be0(&g_race.camera, car->x / 256, car->y / 256, car->z / 256);
                 }
                 else if (car->index < g_race.unk_158)
                 {

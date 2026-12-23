@@ -31,7 +31,11 @@ int sub_409b00(void);                                   // 0x00409b00 random, 0 
 void sub_408f90(void);
 u16 sub_409bb0(u16 buttons, s32 delay);
 
+char *sub_4097e0(s32 slot); /* player name */
+
 void sub_4098f0(void);
+
+char *sub_409af0(s32 car);
 s32 sub_409b40(void);
 
 #endif

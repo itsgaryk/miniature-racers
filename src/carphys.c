@@ -25,6 +25,8 @@
 #include "weapon.h"
 #include "winmain.h"
 #include "racehud.h"
+#include "inputrec.h"
+#include "powerup.h"
 
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 
@@ -675,7 +677,7 @@ s32 sub_40f980(car_t *car)
     {
         side = 3 - right * 2;
     }
-    direction = (((sheet->rotation.vz - g_race.unk_0.angle.vz) >> 10) + 2) & 3;
+    direction = (((sheet->rotation.vz - g_race.camera.angle.vz) >> 10) + 2) & 3;
     if (side == direction || ((direction + 1) & 3) == side)
     {
         return -150;
@@ -1035,7 +1037,7 @@ void sub_4102e0(camera_t *view)
 
     position.vz = 100000;
 
-    if (view->unk_54)
+    if (view->moving)
     {
         sub_457f40(view);
         sub_40da40(view);

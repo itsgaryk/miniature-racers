@@ -14,6 +14,7 @@
 #include "sndevent.h"
 #include "sound.h"
 #include "race.h"
+#include "racecamera.h"
 #include "raster.h"
 #include "scene.h"
 #include "lapmenu.h"
@@ -23,6 +24,8 @@
 #include "hud.h"
 #include "table.h"
 #include "option.h"
+#include "ctrlsel.h"
+#include "menumodel.h"
 
 /* A network event that plays a sound on the other machines */
 typedef struct
@@ -41,7 +44,6 @@ typedef struct
     u8          unk_4[0x1c];        /* 0x4 */
 } gridEntry_t;                      /* 0x20 */
 
-extern char *g_473588[];
 extern gridEntry_t g_4f7214[];
 extern s32 g_516838;
 extern s32 g_51683c;
@@ -51,26 +53,20 @@ extern u8 g_519b0a;
 extern u8 g_519b0b;
 
 /* Functions of other units */
-char *sub_4097e0(s32 player);
 void sub_410870(car_t *car);
 void sub_4117b0(void);
 s32 sub_412830(car_t *car, car_t *other);
 void sub_4132b0(car_t *car);
-s32 sub_41c380(s32 model, SVECTOR *pos, SVECTOR *rotation, s32 a4, s32 a5, s32 a6);
 void sub_41fd20(void);
 void sub_41fdf0(void);
 s32 sub_420010(s32 player, s32 place);
 void sub_420bd0(char *text, s32 y, s32 player);
 void sub_420c50(void);
 void sub_423270(void);
-void sub_423c20(void);
-s32 sub_423cb0(s32 timeout);
 void sub_427930(void);
 void sub_42d000(car_t *car);
 void sub_42f720(car_t *car);
 void sub_43e270(car_t *car);
-void sub_457bc0(s32 *a1, s32 a2);
-void sub_457e00(s32 a1, s32 a2);
 void sub_45e370(s32 player);
 
 void sub_424660(s32 a1, s32 a2, u8 a3);

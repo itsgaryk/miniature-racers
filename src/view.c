@@ -655,7 +655,7 @@ void DrawSheet(point_t *points, s32 count, sheet_t *sheet)
         if (g_levelData.marks->unk_14 != -1 && !g_race.unk_210)
         {
             g_race.unk_210 = 2;
-            sub_4564e0(&g_race.unk_0);
+            sub_4564e0(&g_race.camera);
         }
         if (row >= 0 && row < sheet->rows)
         {

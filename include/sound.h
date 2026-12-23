@@ -12,7 +12,7 @@
 #include "sheet.h"
 
 /* An object that moves, linked by index into the list of used or free ones */
-typedef struct
+typedef struct worldObject_s
 {
     MATRIX      local;              /* 0x00 */
     MATRIX      world;              /* 0x20 */
@@ -22,7 +22,8 @@ typedef struct
     s32         unk_54;             /* 0x54 */
     s16         unk_58;             /* 0x58 drawn only if not zero */
     s16         unk_5a;             /* 0x5a */
-    s32         unk_5c;             /* 0x5c */
+    s16         unk_5c;             /* 0x5c */
+    s16         unk_5e;             /* 0x5e */
     s32         unk_60;             /* 0x60 */
     sheet_t     *owner;             /* 0x64 */
     s32         next;               /* 0x68 */
@@ -91,8 +92,6 @@ extern collisionMap_t g_50ca30[MAX_COLLISION_MAPS];
 extern collisionLine_t g_53b610[];
 extern u8 g_542b40[];
 
-void sub_41b8b0(void);
-void sub_41bce0(s32 model, s32 *colours, MATRIX *m, s32 arg4);
 void sub_444320(s32 sample, s32 handle, s32 pitch, s32 volume, s32 flags);
 void sub_444450(s32 sample, s32 handle);
 void sub_444490(s32 sample, s32 handle, s32 volume);

@@ -32,7 +32,7 @@ extern u8 g_474100[];
 extern u8 g_474188[];
 extern titleBar_t g_51b7a8;
 
-void sub_455180(void);
+void sub_455180(s16 offset);
 void sub_455190(char *title, s32 icon, s32 buttons);
 s32 sub_4551e0(void);
 void sub_455310(char *text);

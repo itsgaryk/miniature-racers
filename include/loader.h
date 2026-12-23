@@ -4,10 +4,12 @@
 #define LOADER_H
 
 #include "geometry.h"
+#include "menumodel.h"
 #include "raster.h"
+#include "draw2d.h"
 
 #define MAX_PAGES           256
-#define MAX_MODELS          256
+#define LEVEL_MODELS        256
 #define MAX_SHADOWS         100
 
 /* one entry of level_t.shadows, filled from the SHAD chunks */
@@ -18,12 +20,6 @@ typedef struct
     s32         radius;             /* 0x0c of the model */
     s32         depthBias;          /* 0x10 */
 } shadow_t;                         /* 0x14 */
-
-/* The normal of a vertex */
-typedef struct
-{
-    float x, y, z;
-} normal_t;
 
 /* One blink or talk cycle of a character portrait */
 typedef struct
@@ -52,8 +48,8 @@ typedef struct
     s32         number;                     /* 0x0000 index into g_levelNames */
     u8          *pages[MAX_PAGES];          /* 0x0004 PAGE: texture pages, 256 x 256 */
     image_t     *images;                    /* 0x0404 IPOS: flags holds the texture page */
-    model_t     *models[MAX_MODELS];        /* 0x0408 OBJT, by object_t.model; 0 if empty */
-    normal_t    *normals[MAX_MODELS];       /* 0x0808 of the vertices of each model */
+    model_t     *models[LEVEL_MODELS];        /* 0x0408 OBJT, by object_t.model; 0 if empty */
+    floatVector_t *normals[LEVEL_MODELS];      /* 0x0808 of the vertices of each model */
     u8          *collision[256];            /* 0x0c08 COLL */
     struct tagRGBQUAD *palette;             /* 0x1008 PALE */
     u8          *sheetData;                 /* 0x100c SHET */
@@ -63,10 +59,10 @@ typedef struct
     imageGroups_t *groups;                  /* 0x101c FMAK */
     faceAnim_t  *anims[256];                /* 0x1020 ANIM */
     u8          *sels;                      /* 0x1420 SELS */
-    u16         *camp;                      /* 0x1424 CAMP */
+    struct gridPoint_t *camp;                     /* 0x1424 CAMP */
     u16         *bobj;                      /* 0x1428 BOBJ */
     u8          *bpal[14];                  /* 0x142c BPAL */
-    u8          *epal[11];                  /* 0x1464 EPAL */
+    u8          *epal[11];                  /* 0x1464 EPAL: palettes of the front end */
     s32         loadError;                  /* 0x1490 */
     shadow_t    shadows[MAX_SHADOWS];       /* 0x1494 SHAD, and where scene.c puts them */
     s32         shadowCount;                /* 0x1c64 */

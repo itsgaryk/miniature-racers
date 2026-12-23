@@ -93,15 +93,13 @@ typedef struct
     u8          step;               /* 0x1a95 */
     u8          nextStep;           /* 0x1a96 */
     u8          unk_1a97;           /* 0x1a97 */
-} standings_t;                      /* 0x1a98 */
+} standingsScreen_t;                      /* 0x1a98 */
 
-extern s32 g_46da48;                            // 0x0046da48 meaning unknown
 extern u8 g_474210[];                           // 0x00474210
 extern s32 g_519b6c;                            // 0x00519b6c music playing
 extern s32 g_519b70;                            // 0x00519b70 music wanted
 extern s32 g_519b74;                            // 0x00519b74 frames until the music restarts
-extern standings_t g_standings;                 // 0x00519b78
-extern s8 g_51b610;                             // 0x0051b610
+extern standingsScreen_t g_standings_519b78;                 // 0x00519b78
 extern s32 g_51b614;                            // 0x0051b614 the screen's graphics are set up
 extern s32 g_51b61c;                            // 0x0051b61c the announcer is speaking
 extern u8 g_592e24;                             // 0x00592e24
@@ -110,7 +108,7 @@ extern u8 g_592e25;                             // 0x00592e25
 void sub_414c80(void);
 s32 sub_414ca0(void);
 void sub_414cc0(void);
-void sub_414d90(s32 sound);
+s32 sub_414d90(s32 mesh);
 void sub_414de0(void);
 s32 sub_414e60(s32 *place);
 void sub_414f50(void);

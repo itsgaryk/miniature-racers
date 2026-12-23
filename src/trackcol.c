@@ -13,6 +13,8 @@
 #include "players.h"
 #include "sound.h"
 #include "tourney.h"
+#include "squarefx.h"
+#include "racecamera.h"
 
 #define CELL_SIZE       0x40                    /* a cell in the units of collisionLine_t */
 #define FAR_AWAY        0xff
@@ -745,13 +747,13 @@ sheet_t *sub_403790(u8 *data)
         {
             exit(1);
         }
-        READ_S16(g_4d1040[i].unk_0);
-        READ_S16(g_4d1040[i].unk_2);
-        READ_S16(g_4d1040[i].unk_4);
+        READ_S16(g_4d1040[i].heading);
+        READ_S16(g_4d1040[i].distance);
+        READ_S16(g_4d1040[i].height);
     }
-    g_race.unk_1d0 = g_4d1040[19].unk_0 = 0x200;
-    g_4d1040[19].unk_2 = 400;
-    g_4d1040[19].unk_4 = 700;
+    g_race.unk_1d0 = g_4d1040[19].heading = 0x200;
+    g_4d1040[19].distance = 400;
+    g_4d1040[19].height = 700;
 
     READ_S16(surfaceMapCount);
     for (i = 0; i < surfaceMapCount; i++)
@@ -843,7 +845,7 @@ void sub_4043a0(void)
 }
 
 // FUNCTION: 0x00404500
-void sub_404500(s16 car)
+void sub_404500(s32 car)
 {
     g_539d80[0] = car;
     sub_413eb0();
@@ -855,7 +857,7 @@ void sub_404500(s16 car)
 }
 
 // FUNCTION: 0x00404540
-void sub_404540(normal_t *vector, normal_t *out)
+void sub_404540(floatVector_t *vector, floatVector_t *out)
 {
     float scale;
 
@@ -909,9 +911,9 @@ void sub_4045c0(void)
 void sub_404610(s32 number)
 {
     model_t *model;
-    normal_t *normal;
+    floatVector_t *normal;
     poly_t *face;
-    normal_t edge0, edge1, cross;
+    floatVector_t edge0, edge1, cross;
     s32 vertex0, vertex1, vertex2;
     s32 vertex, i, corner;
 
@@ -923,8 +925,8 @@ void sub_404610(s32 number)
             free(g_levelData.normals[number]);
             g_levelData.normals[number] = 0;
         }
-        g_levelData.normals[number] = malloc(model->vertexCount * sizeof(normal_t));
-        memset(g_levelData.normals[number], 0, model->vertexCount * sizeof(normal_t));
+        g_levelData.normals[number] = malloc(model->vertexCount * sizeof(floatVector_t));
+        memset(g_levelData.normals[number], 0, model->vertexCount * sizeof(floatVector_t));
         normal = g_levelData.normals[number];
         for (vertex = 0; vertex < model->vertexCount; vertex++)
         {
