@@ -634,14 +634,15 @@ effect_t *sub_44bce0(VECTOR *pos, s32 owner, s32 unk_96)
     return 0;
 }
 
-// STUB: 0x0044bdc0
+// FUNCTION: 0x0044bdc0
 void sub_44bdc0(effect_t *shot)
 {
-    groundHit_t ground;
-    s16 id;
-    s32 hit;
-    s32 victim;
     s32 i;
+    s32 victim;
+    s32 hit;
+    s16 id;
+    groundHit_t ground;
+    car_t *cars = g_cars;
 
     sub_44b470(shot, &ground, 1, 1);
     shot->u.mine.frame++;
@@ -652,7 +653,7 @@ void sub_44bdc0(effect_t *shot)
         hit = 0;
         for (i = 0; i < g_race.carCount; i++)
         {
-            car_t *car = &g_cars[i];
+            car_t *car = &cars[i];
 
             if (hit)
                 break;
@@ -678,7 +679,7 @@ void sub_44bdc0(effect_t *shot)
                 sub_41d070(0x13, 0, 0, 0x80, &shot->world);
                 sub_44e710(&shot->world);
                 sub_44c250(&shot->world);
-                sub_43d250(&g_cars[victim], 1, 0x13);
+                sub_43d250(&cars[victim], 1, 0x13);
                 sub_4131b0(&shot->world);
                 if (g_game->mode == 4 && g_netActive)
                 {

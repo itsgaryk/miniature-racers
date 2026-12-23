@@ -192,10 +192,10 @@ s32 sub_43f320(void)
     return 0;
 }
 
-/* Not matched yet: the original reads g_tourney_5179f8 twice; register allocation differs after that */
-// STUB: 0x0043f600
+// FUNCTION: 0x0043f600
 s32 sub_43f600(void)
 {
+    menuModel_t *models = g_tourney_51791c;
     s16 x;
     s32 scale;
     s32 i;
@@ -208,11 +208,11 @@ s32 sub_43f600(void)
     case 1:
     case 2:
         i = g_tourney_5179f8 == 7 ? 2 : g_tourney_5179f8 == 5;
-        g_tourney_51791c[i].scale.vx = g_tourney_51791c[i].scale.vy = g_tourney_51791c[i].scale.vz =
+        models[i].scale.vx = models[i].scale.vy = models[i].scale.vz =
             scale;
-        g_tourney_51791c[i].angle.vx = sub_43f720();
-        g_tourney_51791c[i].angle.vy = sub_43f750();
-        sub_4512f0(&g_tourney_51791c[i]);
+        models[i].angle.vx = sub_43f720();
+        models[i].angle.vy = sub_43f750();
+        sub_4512f0(&models[i]);
         break;
     }
     sub_40cca0(&g_517694, x, 0);
