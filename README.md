@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 1,344 of 1,417 (94.8%), or 87.1% of the code by size.**
+**Functions rebuilt: 1,349 of 1,417 (95.2%), or 87.9% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
@@ -50,13 +50,13 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | file-loading | 20 | 1 | 21 | 95.2% | 75.5% |
 | game-options | 32 | 0 | 32 | 100.0% | 100.0% |
 | game-setup | 46 | 0 | 46 | 100.0% | 100.0% |
-| hud | 33 | 1 | 34 | 97.0% | 91.0% |
-| maths-and-geometry | 36 | 7 | 43 | 83.7% | 49.9% |
+| hud | 34 | 0 | 34 | 100.0% | 100.0% |
+| maths-and-geometry | 37 | 6 | 43 | 86.0% | 54.0% |
 | maths-and-race-state | 47 | 1 | 48 | 97.9% | 97.0% |
 | menus | 133 | 12 | 145 | 91.7% | 84.9% |
 | music | 26 | 0 | 26 | 100.0% | 100.0% |
 | net-comms | 37 | 0 | 37 | 100.0% | 100.0% |
-| net-game | 44 | 1 | 45 | 97.7% | 94.5% |
+| net-game | 45 | 0 | 45 | 100.0% | 100.0% |
 | net-menus | 49 | 9 | 58 | 84.4% | 63.6% |
 | platform-directx | 51 | 1 | 52 | 98.0% | 97.3% |
 | platform-saves | 8 | 0 | 8 | 100.0% | 100.0% |
@@ -71,7 +71,7 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | stats-screens | 4 | 1 | 5 | 80.0% | 65.6% |
 | track-collision | 15 | 1 | 16 | 93.7% | 54.9% |
 | track-map | 12 | 0 | 12 | 100.0% | 100.0% |
-| track-objects | 44 | 3 | 47 | 93.6% | 86.3% |
+| track-objects | 46 | 1 | 47 | 97.8% | 95.6% |
 | vehicle-screens | 11 | 2 | 13 | 84.6% | 78.8% |
 | video | 40 | 0 | 40 | 100.0% | 100.0% |
 | weapons | 89 | 2 | 91 | 97.8% | 94.5% |

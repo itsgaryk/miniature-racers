@@ -678,7 +678,7 @@ void sub_41d390(void)
 }
 
 // FUNCTION: 0x0041d3a0
-void sub_41d3a0(void)
+void sub_41d3a0(s32 channel, s16 volume)
 {
 }
 
