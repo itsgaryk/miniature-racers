@@ -154,9 +154,7 @@ void sub_404bb0(SVECTOR *v)
 }
 
 /* Draw the shadows that are in view. m is the camera: its rotation and minus its position. */
-/* NOT MATCHING: the original tests the model with a load where ours compares it in memory, and
-   sets the loop pointer one call later. Everything else is the same. */
-// STUB: 0x00404bf0
+// FUNCTION: 0x00404bf0
 void sub_404bf0(MATRIX *m)
 {
     shadow_t *shadow;
@@ -171,9 +169,9 @@ void sub_404bf0(MATRIX *m)
         SetTransMatrix(&g_4734f8);
         SetRotMatrix(m);
         sub_4491c0(&g_47b5f0, &g_5445a0, (VECTOR *)g_47b5f8.t);
+        SetTransMatrix(&g_47b5f8);
         for (i = 0; i < MAX_SHADOWS; i++)
         {
-            SetTransMatrix(&g_47b5f8);
             if (g_levelData.shadows[i].model)
             {
                 shadow = &g_levelData.shadows[i];
