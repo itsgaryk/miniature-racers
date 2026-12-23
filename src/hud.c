@@ -1,0 +1,948 @@
+/* Track pickups, chase camera and car handling values (0x40cff0-0x40e85e). */
+#include "hud.h"
+
+/* reset the pickup lists and spawn the pickups of the track */
+// FUNCTION: 0x0040cff0
+void sub_40cff0(void)
+{
+    int i;
+
+    for (i = 0; i < 49; i++)
+    {
+        g_543180[i].next = &g_543180[i + 1];
+    }
+    g_543180[49].next = 0;
+    g_50db54 = 0;
+    g_50db50 = g_543180;
+    if (g_50d2ac == 0 && g_game->unk_75 != 0)
+    {
+        for (i = 0; i < g_50db58; i++)
+        {
+            vec3_t pos;
+            int type;
+
+            pos.vx = g_4cd990[i].x;
+            pos.vy = g_4cd990[i].y;
+            pos.vz = g_4cd990[i].z;
+            type = g_4cd990[i].type;
+            sprintf(g_4d3700, "    %d pt\n", type);
+            if (g_50d2a8 != 1 && type >= 12)
+            {
+                switch (type)
+                {
+                case 12: type = 1; break;
+                case 13: type = 2; break;
+                case 14: type = 7; break;
+                case 15: type = -1; break;
+                }
+            }
+            if (type == 15)
+            {
+                type = -1;
+            }
+            if (type >= 0)
+            {
+                sub_40d140(type, &pos, g_4cd990[i].unk_0c, i);
+            }
+        }
+    }
+    g_50db44 = 0;
+}
+
+/* move a pickup from the free list to the live list */
+// FUNCTION: 0x0040d110
+pickup_t *sub_40d110(void)
+{
+    pickup_t *p;
+
+    p = g_50db50;
+    if (p)
+    {
+        g_50db50 = p->next;
+        p->next = g_50db54;
+        g_50db54 = p;
+        p->obj = 0;
+    }
+    return p;
+}
+
+// FUNCTION: 0x0040d140
+void sub_40d140(unsigned short type, vec3_t *pos, int a, int index)
+{
+    pickup_t *p;
+
+    p = sub_40d110();
+    if (p)
+    {
+        p->obj = sub_44da00(pos, type, a, index);
+        p->type = type;
+        p->car = -1;
+        p->lastCar = -1;
+        p->obj->unk_38 = 0;
+    }
+}
+
+/* let a car collect any pickup it touches */
+// FUNCTION: 0x0040d190
+void sub_40d190(car_t *car)
+{
+    pickup_t *p, *next;
+    int reach;
+
+    if (car->unk_158 != 0 || car->unk_190 != 0 || car->unk_150 != 0)
+    {
+        return;
+    }
+    p = g_50db54;
+    if (car->groundGap > 15000)
+    {
+        reach = 64000;
+    }
+    else
+    {
+        reach = 0x3200;
+    }
+    while (p)
+    {
+        next = p->next;
+        if (p->car < 0)
+        {
+            if (abs(car->x - p->obj->x) < 0x3200
+                    && abs(car->y - p->obj->y) < 0x3200
+                    && abs(car->z - p->obj->z) < reach
+                    && ((car->index != p->lastCar && p->type < 12) || p->obj->unk_5e == 0))
+            {
+                sub_40d280(car, p);
+            }
+        }
+        p = next;
+    }
+}
+
+// FUNCTION: 0x0040d260
+void sub_40d260(void)
+{
+    pickup_t *p;
+
+    for (p = g_50db54; p; p = p->next)
+    {
+        sub_44dce0(p->obj);
+    }
+}
+
+/* apply a collected pickup to a car that holds none */
+/* NOT MATCHING: the original builds the message word in cl and ch; ours masks and shifts */
+// STUB: 0x0040d280
+void sub_40d280(car_t *car, pickup_t *pickup)
+{
+    int holding;
+    pickup_t *p;
+
+    holding = 0;
+    for (p = g_50db54; p != NULL; p = p->next)
+    {
+        if (car->index == p->car)
+        {
+            holding = 1;
+        }
+    }
+    if (holding)
+    {
+        return;
+    }
+    switch (pickup->type)
+    {
+    case 1: sub_42d4e0(car); break;
+    case 2: sub_42dcd0(car); break;
+    case 3: sub_42ea00(car); break;
+    case 5: sub_42e1e0(car); car->unk_298 = 1; break;
+    case 6: sub_42e370(car); break;
+    case 7: sub_42e5b0(car); break;
+    case 8: sub_42ea00(car); break;
+    case 9: sub_42ef00(car); break;
+    case 10: sub_42f060(car); break;
+    case 11: sub_42f380(car); break;
+    case 12: sub_42d590(); sub_4270c0(); break;
+    case 13: sub_42ddf0(); sub_4270c0(); break;
+    case 14: sub_42e630(); sub_4270c0(); break;
+    case 15: sub_42f6b0(); sub_4270c0(); break;
+    default: sub_462a20(1); break;     /* CRT _exit */
+    }
+    if (pickup->obj)
+    {
+        pickup->car = car->index;
+        pickup->obj->object->unk_6c = 0;
+        pickup->obj->unk_40 = -1;
+        if (pickup->type >= 12)
+        {
+            pickup->obj->unk_5e = 600;
+        }
+        else
+        {
+            pickup->obj->unk_5e = 300;
+        }
+    }
+    sub_41d070(30, car->index, 0, 0x80, &car->world);
+    if (g_game->mode == 4 && g_netActive != 0)
+    {
+        g_58fcd4->unk_04 = pickup->obj->unk_6a | (car->index << 8);
+        sub_43a3f0(12);
+    }
+}
+
+/* throw the pickups a car holds back onto the track */
+// FUNCTION: 0x0040d430
+void sub_40d430(car_t *car)
+{
+    int n;
+    pickup_t *p;
+    pickupObj_t *obj;
+
+    if (car->unk_158 != 0)
+    {
+        return;
+    }
+    n = 0;
+    for (p = g_50db54; p; p = p->next)
+    {
+        if (car->index == p->car)
+        {
+            obj = p->obj;
+            obj->unk_40 = 9;
+            p->obj->object->unk_6c = 1;
+            obj->object->depthBias = car->sprite->unk_96;
+            obj->object->sheet = car->sheet;
+            if (obj->object->unk_14 >= 0)
+            {
+                sub_41b800(obj->object->unk_14);
+                obj->object->unk_14 = -1;
+            }
+            p->lastCar = p->car;
+            p->car = -1;
+            obj->x = car->world.vx << 8;
+            obj->y = car->world.vy << 8;
+            obj->z = (car->world.vz - 10) << 8;
+            obj->unk_0c = obj->x / 256;
+            obj->unk_10 = obj->y / 256;
+            obj->unk_14 = obj->z / 256;
+            obj->unk_24 = g_46ce08[n] * 2;
+            obj->unk_26 = g_46ce30[n] * 2;
+            obj->unk_28 = -4000;
+            obj->unk_38 = 1;
+            n++;
+            sub_41d070(31, car->index, 0, 0x80, &car->world);
+        }
+    }
+    if (g_game->mode == 4 && g_netActive != 0)
+    {
+        g_58fcd4->unk_04 = car->index;
+        sub_43a3f0(13);
+    }
+}
+
+/* mark the car's held pickup as in use (holder + 100) */
+// FUNCTION: 0x0040d5b0
+void sub_40d5b0(car_t *car)
+{
+    pickup_t *p;
+
+    for (p = g_50db54; p; p = p->next)
+    {
+        if (car->index == p->car)
+        {
+            p->car += 100;
+        }
+    }
+}
+
+// FUNCTION: 0x0040d5e0
+void sub_40d5e0(car_t *car)
+{
+    pickup_t *p;
+    s16 held;
+
+    held = car->index + 100;
+    for (p = g_50db54; p; p = p->next)
+    {
+        if (p->car == held)
+        {
+            p->car -= 100;
+        }
+    }
+}
+
+/* project every car for this camera */
+// FUNCTION: 0x0040d610
+void sub_40d610(MATRIX *camera)
+{
+    int i;
+    car_t *car;
+
+    g_50d53c = 0;
+    for (i = 0; i < g_carCount; i++)
+    {
+        car = &g_cars[i];
+        if (car->unk_94 != 0)
+        {
+            g_50d53c++;
+        }
+    }
+    for (i = 0; i < g_carCount; i++)
+    {
+        sub_40d670(i, camera);
+    }
+}
+
+static __inline int InRange(int v, int lo, int hi)
+{
+    return v >= lo && v <= hi;
+}
+
+/* project one car; update its sprite when on screen */
+/* NOT MATCHING: two compares have their operands swapped (4 bytes). The same source was exact
+   before the shared headers, so it depends on what is declared above it. */
+// STUB: 0x0040d670
+void sub_40d670(int index, MATRIX *camera)
+{
+    car_t *car;
+    screenXY_t mark;
+    union
+    {
+        SVECTOR eye;            /* camera position */
+        screenXY_t screen;      /* then the car's screen position */
+    } u;
+    SVECTOR rel;
+    MATRIX m;
+    int z;
+    int depth;
+    int margin;
+
+    car = &g_cars[index];
+    u.eye.vx = camera->t[0];
+    u.eye.vy = camera->t[1];
+    u.eye.vz = camera->t[2];
+    SetTransMatrix(&g_4734f8);
+    SetRotMatrix(camera);
+    sub_4491c0(&u.eye, &g_5445a0, (VECTOR *)m.t);
+    SetTransMatrix(&m);
+    rel.vx = car->world.vx;
+    rel.vy = car->world.vy;
+    rel.vz = car->world.vz - car->unk_28 / 256;
+    depth = sub_449250(&rel, &g_5445a0, &u.screen, &z);
+    if (depth == 0)
+    {
+        depth = 1;
+    }
+    margin = g_4734e8 / 4 * 50 / depth;
+    if (depth >= 0 && depth <= g_50d3dc / 4
+            && InRange(u.screen.x, -margin, margin + g_4734d8)
+            && InRange(u.screen.y, -margin, margin + g_4734d8)
+            && car->unk_94 != 0)
+    {
+        sub_40d800(car, depth, &rel);
+        car->unk_a0 = 1;
+        mark.x = u.screen.x - 5;
+        mark.y = u.screen.y - 45;
+        sub_420e30(car->unk_108, &mark);
+    }
+    else
+    {
+        sub_40d9e0(car);
+        car->unk_a0 = 0;
+        mark.x = 1000;
+        sub_420e30(car->unk_108, &mark);
+    }
+}
+
+/* choose the height and slot of an on-screen car's sprite */
+// FUNCTION: 0x0040d800
+void sub_40d800(car_t *car, int depth, SVECTOR *pos)
+{
+    int height;
+    int surface;
+    int slot;
+
+    height = car->sheet->depthBias;
+    if (car->groundGap > 100000)
+    {
+        if (car->unk_a4 != 0)
+        {
+            height += 100;
+            surface = car->ground.road->ground;
+            if (surface >= 15 && surface <= 16)
+            {
+                car->unk_92 = 0;
+            }
+        }
+        else
+        {
+            switch (car->ground.road->ground)
+            {
+            case 15:
+            case 16:
+                car->unk_92 = 0;
+                height = 200;
+                break;
+            default:
+                height = 0;
+                break;
+            }
+        }
+    }
+    else if (car->sheet->unk_c0 != 0 || car->unk_ac != 0)
+    {
+        height -= g_50d578;
+    }
+    if (car->unk_190 == 3 || car->unk_190 == 9)
+    {
+        height -= 100;
+    }
+    car->sprite->unk_96 = height + 15;
+    if (car->unk_92 != 0)
+    {
+        height = car->unk_92;
+    }
+    if (car->unk_284 == 0)
+    {
+        if (g_4734c8 == 0 && g_50d52c * 130 / 4096 < depth && g_50d53c > 1)
+        {
+            sub_41c670(car->unk_90, 1);
+            sub_41c670(car->unk_8e, 0);
+            slot = car->unk_90;
+        }
+        else
+        {
+            sub_41c670(car->unk_90, 0);
+            sub_41c670(car->unk_8e, 1);
+            slot = car->unk_8e;
+        }
+        g_4cdcb0[slot].unk_64 = car->sheet;
+        sub_41c850(slot, pos, &car->rotation);
+        sub_449cd0(&g_4cdcb0[slot], &car->matrix, &g_4cdcb0[slot]);
+        g_4cdcb0[slot].unk_54 = height;
+    }
+    else
+    {
+        sub_41c670(car->unk_90, 0);
+        sub_41c670(car->unk_8e, 0);
+    }
+    if (car->unk_28c != 0)
+    {
+        sub_42d0e0(car);
+    }
+    if (car->weapon != 0)
+    {
+        sub_42cbf0(car);
+    }
+}
+
+// FUNCTION: 0x0040d9e0
+void sub_40d9e0(car_t *car)
+{
+    sub_42d020(car);
+    sub_41c670(car->unk_90, 0);
+    sub_41c670(car->unk_8e, 0);
+}
+
+// FUNCTION: 0x0040da10
+void sub_40da10(car_t *car)
+{
+    car->unk_94 = 1;
+    sub_42d0e0(car);
+}
+
+// FUNCTION: 0x0040da20
+void sub_40da20(car_t *car)
+{
+    car->unk_94 = 0;
+    car->sprite->unk_6e = 0;
+    sub_42d020(car);
+}
+
+/* aim the chase camera so that all the cars still racing stay on screen */
+/* NOT MATCHING: registers of x and y and of the closing clamp, two compare operand orders */
+// STUB: 0x0040da40
+void sub_40da40(camera_t *camera)
+{
+    SVECTOR shift;
+    int tries;
+    vec3_t offset;
+    viewpoint_t view;
+    SVECTOR v;
+    SVECTOR p;
+    car_t *car;
+    int i;
+    int minX, minY, maxX, maxY;
+    int nearest, low, high;
+    int sum;
+    s16 count;
+    int depth;
+    int average;
+    int y, x;
+    int dx, dy;
+    int step;
+    s32 z;
+
+    shift.vx = 0;
+    shift.vy = 0;
+    shift.vz = 0;
+    tries = 0;
+    offset.vx = 0;
+    offset.vy = 0;
+    offset.vz = 0;
+    sub_4576c0(camera, &view);
+    v.vx = 0;
+    v.vy = 0;
+    v.vz = -view.angle.vz;
+    sub_4495b0(&v, &g_47b6f0);
+    sub_4495b0(&view.angle, &g_47b778);
+    sub_4494f0(&g_47b778, &view.pos);
+    if (g_50d2a4 == -1 && camera->unk_54 == 0)
+    {
+        sub_448f80(g_4734e0 * 2, g_4734e4 * 2);
+        sub_448f90(g_4734e8 * 2);
+        do
+        {
+            v.vx = offset.vx + g_47b778.t[0];
+            v.vy = offset.vy + g_47b778.t[1];
+            v.vz = g_47b778.t[2];
+            SetTransMatrix(&g_4734f8);
+            SetRotMatrix(&g_47b778);
+            sub_4491c0(&v, &g_5445a0, (VECTOR *)g_47b688.t);
+            SetTransMatrix(&g_47b688);
+            minX = 1000000;
+            minY = 1000000;
+            maxX = -1000000;
+            maxY = -1000000;
+            nearest = 1000000;
+            low = 1000000;
+            high = -1000000;
+            sum = 0;
+            count = 0;
+            for (i = 0; i < g_50d31c; i++)
+            {
+                car = &g_cars[i];
+                if (car->unk_150 == 0 && car->world.vz < nearest)
+                {
+                    nearest = car->world.vz;
+                }
+            }
+            for (i = 0; i < g_50d31c; i++)
+            {
+                car = &g_cars[i];
+                if (car->unk_150 == 0)
+                {
+                    p.vx = car->world.vx;
+                    p.vy = car->world.vy;
+                    p.vz = nearest;
+                    depth = sub_449250(&p, &g_5445a0, (screenXY_t *)&car->world.pad, &z);
+                    if (((screenXY_t *)&car->world.pad)->x < minX)
+                    {
+                        minX = ((screenXY_t *)&car->world.pad)->x;
+                    }
+                    if (((screenXY_t *)&car->world.pad)->y < minY)
+                    {
+                        minY = ((screenXY_t *)&car->world.pad)->y;
+                    }
+                    if (((screenXY_t *)&car->world.pad)->x > maxX)
+                    {
+                        maxX = ((screenXY_t *)&car->world.pad)->x;
+                    }
+                    if (((screenXY_t *)&car->world.pad)->y > maxY)
+                    {
+                        maxY = ((screenXY_t *)&car->world.pad)->y;
+                    }
+                    if (car->onGround && car->world.vz < low)
+                    {
+                        low = car->world.vz;
+                    }
+                    if (car->onGround && car->world.vz > high)
+                    {
+                        high = car->world.vz;
+                    }
+                    count++;
+                    sum += depth;
+                }
+            }
+            if (count == 0)
+            {
+                return;
+            }
+            average = sum * 2 / count;
+            x = (maxX + minX) / 2 - g_4734e0 * 2;
+            y = (maxY + minY) / 2 - g_4734e4 * 2;
+            shift.vy -= y * average / g_4734e8;
+            shift.vx -= x * average / g_4734e8;
+            SetTransMatrix(&g_4734f8);
+            SetRotMatrix(&g_47b6f0);
+            sub_4491c0(&shift, &g_5445a0, (VECTOR *)&offset);
+            tries++;
+        } while ((abs(x) > 2 || abs(y) > 2) && tries < 8);
+        if (g_4734cc != 0)
+        {
+            sub_448f80(320, 240);
+        }
+        else
+        {
+            sub_448f80((s16)(g_50d3a0 / 2), (s16)(g_50d3a2 / 2));
+        }
+        sub_448f90(g_4734e8);
+        if (tries < 8)
+        {
+            g_46ce68 = 0;
+        }
+        else
+        {
+            g_46ce68++;
+        }
+        if (!(minY >= 60 && maxY <= g_4734d8 * 2 - 60 && minX >= 60 && maxX <= g_4734d8 * 2 - 60
+                && high - low <= g_50d57c))
+        {
+            if ((tries < 8 || g_46ce68 > 2) && g_50d2a8 == 1)
+            {
+                sub_425690();
+            }
+        }
+    }
+    else
+    {
+        offset.vx = 0;
+        offset.vy = 0;
+    }
+    dx = g_50d3a8 - offset.vx;
+    dy = g_50d3aa - offset.vy;
+    step = g_50d2a4 == -1 ? 5 : 15;
+    if (abs(dx) < step)
+    {
+        g_50d3a8 = offset.vx;
+    }
+    else if (dx < 0)
+    {
+        g_50d3a8 += step;
+    }
+    else
+    {
+        g_50d3a8 -= step;
+    }
+    if (abs(dy) < step)
+    {
+        g_50d3aa = offset.vy;
+    }
+    else if (dy < 0)
+    {
+        g_50d3aa += step;
+    }
+    else
+    {
+        g_50d3aa -= step;
+    }
+}
+
+/* car height on screen, with a bounce while landing */
+// FUNCTION: 0x0040ded0
+int sub_40ded0(car_t *car)
+{
+    int speed;
+    int target;
+
+    if (car->unk_30 == 0)
+    {
+        car->unk_30 = 3;
+        if ((car->unk_1f8 == 4 || car->unk_1f8 == 8) && g_50d51c != 0)
+        {
+            speed = abs(car->unk_84);
+            if (speed > 6000)
+            {
+                speed = 6000;
+            }
+            target = sub_409b00() * speed / 30000;
+            car->unk_34 = (sub_409b00() - 0x4000) * speed / 30000;
+            car->unk_38 = (sub_409b00() - 0x4000) * speed / 30000;
+            sub_4456c0(car, &car->velocity, car->unk_204 * 3500 / 4096, 600);
+        }
+        else
+        {
+            target = 0;
+            car->unk_34 = 0;
+            car->unk_38 = 0;
+        }
+        car->unk_2c = (target - car->unk_28) / car->unk_30;
+    }
+    car->unk_28 += car->unk_2c;
+    car->unk_30--;
+    return car->world.vz - car->unk_28 / 256;
+}
+
+/* length of a vector */
+// FUNCTION: 0x0040dfe0
+int sub_40dfe0(int x, int y, int z)
+{
+    return sub_448f40(x * x + y * y + z * z);
+}
+
+/* base handling scale from the car's race position */
+// FUNCTION: 0x0040e000
+int sub_40e000(car_t *car)
+{
+    int position;
+    int score;
+    int i;
+    int row;
+    int col;
+
+    position = 0;
+    score = g_46ce70[sub_409870(car->index)];
+    for (i = g_humanCount; i < g_carCount; i++)
+    {
+        if (g_46ce70[sub_409870(i)] <= score)
+        {
+            position++;
+        }
+    }
+    position--;
+    if (g_50d410 != 0)
+    {
+        position = g_50d410 - 1;
+    }
+    if (g_50d2f4 == 0)
+    {
+        row = g_game->unk_2974;
+        col = g_game->unk_2975;
+        if (g_50d2a8 == 1)
+        {
+            return g_46cf70[row][col];
+        }
+        return g_46ce80[position][row][col];
+    }
+    return (position * 4 + 0x90) * 25;
+}
+
+/* load a car's handling values */
+/* NOT MATCHING: the original keeps the two tuning-table lookups apart; ours shares their
+   tail (381 bytes against 405) */
+// STUB: 0x0040e0d0
+void sub_40e0d0(car_t *car)
+{
+    carStats_t *t;
+    int kind;
+
+    if (g_game->gameType != 11 && g_game->gameType != 7)
+    {
+        car->unk_13e = sub_40e000(car);
+        sub_40e470(car);
+        if (car->isComputer != 0)
+        {
+            sub_40e610(car, car->unk_13e);
+        }
+        car->unk_22c = car->unk_1fe;
+        return;
+    }
+    if (g_50d2ac != 0 && car->index == 1)
+    {
+        kind = g_cars[0].model;
+        t = &g_game->characters[g_cars[0].character].carStats[kind];
+    }
+    else
+    {
+        kind = car->model;
+        t = &g_game->characters[car->character].carStats[kind];
+    }
+    car->unk_214 = t->unk_1;
+    car->unk_204 = t->unk_2 * 100;
+    car->unk_1fc = t->unk_3 * 10;
+    car->unk_1fe = t->unk_4 << 2;
+    car->unk_20c = t->unk_5;
+    car->unk_200 = t->unk_6 << 2;
+    car->unk_210 = t->unk_7;
+    car->unk_218 = t->unk_8 * 30;
+    car->unk_208 = g_474270[kind].unk_08 * g_50d52c / 4096;
+    car->unk_230 = car->unk_210;
+    car->unk_234 = car->unk_204;
+    car->unk_238 = car->unk_214;
+    car->unk_22c = car->unk_1fe;
+}
+
+/* rubber-banding: nudge one trailing or leading computer car per frame */
+// FUNCTION: 0x0040e270
+void sub_40e270(void)
+{
+    int lead;
+    int gap;
+    int slow;
+    int factor;
+    int fast;
+    int own;
+    int base;
+    int n;
+    car_t *car;
+
+    if (g_cars[0].isComputer == 0)
+    {
+        g_46cfac++;
+        if (g_46cfac >= g_carCount * 10)
+        {
+            g_46cfac = 0;
+        }
+        n = g_46cfac / 10;
+        car = &g_cars[n];
+        if (g_46cfac % 10 == 0 && car->isComputer != 0)
+        {
+            lead = g_cars[0].unk_16e * (g_50d370 - 1) + g_cars[0].unk_172;
+            own = car->unk_16e * (g_50d370 - 1) + car->unk_172;
+            sub_40e470(car);
+            base = car->unk_140;
+            slow = g_50d54c * base / 4096;
+            fast = g_50d548 * base / 4096;
+            if (own < lead)
+            {
+                gap = lead - own;
+                if (gap > g_50d544)
+                {
+                    factor = slow;
+                }
+                else
+                {
+                    factor = base + (slow - base) * gap / g_50d544;
+                }
+                if (factor > 0x1000)
+                {
+                    car->unk_140 -= g_50d550;
+                }
+                sub_40e610(car, car->unk_13e * factor / 4096);
+            }
+            else
+            {
+                gap = own - lead;
+                if (gap > g_50d540)
+                {
+                    factor = fast;
+                }
+                else
+                {
+                    factor = base + (fast - base) * gap / g_50d540;
+                }
+                if (factor < 0x1000)
+                {
+                    car->unk_140 += g_50d550;
+                }
+                sub_40e610(car, car->unk_13e * factor / 4096);
+            }
+        }
+    }
+}
+
+// FUNCTION: 0x0040e430
+void sub_40e430(void)
+{
+    car_t *car;
+    int i;
+
+    for (i = 0; i < g_carCount; i++)
+    {
+        car = &g_cars[i];
+        if (car->isComputer != 0)
+        {
+            sub_40e610(car, car->unk_13e);
+        }
+    }
+}
+
+/* derive a car's handling values from its class and the game speed */
+// FUNCTION: 0x0040e470
+void sub_40e470(car_t *car)
+{
+    handling_t *s;
+    int speed;
+
+    if (g_50d2f8 != 0 && car->weapon != 12)
+    {
+        s = &g_474270[g_cars[0].model];
+    }
+    else if (g_50d2cc != 0)
+    {
+        s = &g_4741a8[g_track];
+    }
+    else
+    {
+        s = &g_474270[car->model];
+    }
+    speed = g_50d52c * 60 / 50;
+    if (car->weapon == 12 || (car->team != 0 && g_50d2f8 == 0)
+            || !sub_40e760(car, speed))
+    {
+        car->unk_1fc = s->unk_00 * speed / 4096;
+        car->unk_1fe = s->unk_02 * speed / 4096;
+        car->unk_210 = s->unk_0c * speed / 4096;
+        car->unk_204 = s->unk_06 * speed / 4096;
+        car->unk_214 = s->unk_0e * speed / 4096;
+        car->unk_20c = s->unk_0a;
+        car->unk_230 = car->unk_210;
+    }
+    car->unk_20c = car->unk_20c * speed / 4096;
+    car->unk_200 = s->unk_04 * speed / 4096;
+    car->unk_208 = s->unk_08 * speed / 4096;
+    car->unk_218 = (s->unk_10 << 12) / speed;
+    car->unk_234 = car->unk_204;
+    car->unk_238 = car->unk_214;
+}
+
+/* scale a car's handling values (scale is 4.12) */
+// FUNCTION: 0x0040e610
+void sub_40e610(car_t *car, int scale)
+{
+    if (g_50d328 != 0)
+    {
+        scale = scale * 3 / 4;
+    }
+    car->unk_208 = car->unk_208 * scale / 4096;
+    car->unk_204 = car->unk_204 * scale / 4096;
+    car->unk_1fc = car->unk_1fc * scale / 4096;
+    car->unk_214 = car->unk_214 * scale / 4096;
+    if (scale > 0x1000)
+    {
+        car->unk_20c = car->unk_20c * scale / 4096;
+    }
+    if (scale < 2800)
+    {
+        car->unk_1fe = car->unk_1fe * 2800 / 4096;
+        car->unk_200 = car->unk_200 * 2800 / 4096;
+    }
+    else
+    {
+        car->unk_1fe = car->unk_1fe * scale / 4096;
+        car->unk_200 = car->unk_200 * scale / 4096;
+    }
+    if (g_game->gameType != 1)
+    {
+        car->unk_1fc += 25;
+        car->unk_1fe += 35;
+    }
+}
+
+/* use the bought upgrade's values instead of the class defaults */
+/* NOT MATCHING: esi and edi are swapped between scale and the upgrade pointer */
+// STUB: 0x0040e760
+int sub_40e760(car_t *car, int scale)
+{
+    int i;
+    upgrade_t *u;
+
+    i = g_track;
+    if (i <= 0)
+    {
+        i = g_50d414;
+    }
+    u = &g_4745d8[g_474580[i]];
+    if (u->unk_00 == 0)
+    {
+        return 0;
+    }
+    car->unk_214 = u->unk_00 * scale / 4096;
+    car->unk_204 = u->unk_01 * scale * 100 / 4096;
+    car->unk_1fc = u->unk_02 * scale * 10 / 4096;
+    car->unk_1fe = u->unk_03 * scale * 4 / 4096;
+    car->unk_20c = u->unk_04;
+    car->unk_230 = u->unk_05 * scale / 4096;
+    car->unk_210 = u->unk_05 * scale / 4096;
+    return 1;
+}

@@ -1,11 +1,254 @@
-/* hud.h -- head-up display unit */
-
+/* Types and globals of the unit at 0x40cff0-0x40e85e: track pickups, the chase
+ * camera and per-car handling values.  The file name follows the progress
+ * table; the unit draws no HUD of its own.
+ */
 #ifndef HUD_H
 #define HUD_H
 
-#include "car.h"
+#include <stdio.h>
+#include <stdlib.h>
 
+#include "car.h"
+#include "game.h"
+#include "object.h"
+
+/* three whole or 24.8 coordinates, without libgte's padding word */
+typedef struct vec3_t
+{
+    s32 vx, vy, vz;
+} vec3_t;
+
+/* a race camera */
+typedef struct camera_t
+{
+    SVECTOR angle;          /* 0x00 */
+    s32 x, y, z;            /* 0x08 */
+    s32 targetX;            /* 0x14 */
+    s32 targetY;            /* 0x18 */
+    s32 targetZ;            /* 0x1c */
+    u8 pad_20[0x54 - 0x20];
+    s32 unk_54;             /* 0x54 */
+    s32 started;            /* 0x58 */
+} camera_t;
+
+/* where sub_4576c0 says a camera is */
+typedef struct viewpoint_t
+{
+    SVECTOR angle;
+    vec3_t pos;
+} viewpoint_t;
+
+typedef struct screenXY_t
+{
+    s16 x, y;
+} screenXY_t;
+
+/* scene object of a pickup */
+typedef struct pickupObj_t
+{
+    s32 x, y, z;                /* 24.8 fixed point */
+    s32 unk_0c, unk_10, unk_14; /* whole units of x, y, z */
+    u8 pad_18[0x24 - 0x18];
+    s16 unk_24;
+    s16 unk_26;
+    s16 unk_28;
+    u8 pad_2a[0x38 - 0x2a];
+    s32 unk_38;
+    u8 pad_3c[0x40 - 0x3c];
+    s16 unk_40;
+    u8 pad_42[0x58 - 0x42];
+    object_t *object;
+    u8 pad_5c[0x5e - 0x5c];
+    s16 unk_5e;               /* countdown */
+    u8 pad_60[0x6a - 0x60];
+    u8 unk_6a;
+} pickupObj_t;
+
+typedef struct pickup_t
+{
+    u16 type;
+    u8 pad_02[8 - 2];
+    pickupObj_t *obj;                   /* 0x08 */
+    s16 car;                  /* 0x0c: holder, -1 when free */
+    s16 lastCar;              /* 0x0e */
+    struct pickup_t *next;        /* 0x10 */
+} pickup_t;
+
+/* 16-byte pickup placement record */
+typedef struct pickupSpawn_t
+{
+    u16 type;
+    s16 unk_02;
+    s16 x, y, z;
+    s16 unk_0a;
+    s32 unk_0c;
+} pickupSpawn_t;
+
+/* handling values, 4.12 scaled by the game speed */
+typedef struct handling_t
+{
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+    s16 unk_0a;
+    s16 unk_0c;
+    s16 unk_0e;
+    s16 unk_10;
+    s16 unk_12;
+} handling_t;
+
+typedef struct upgrade_t
+{
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02;
+    u8 unk_03;
+    u8 unk_04;
+    u8 unk_05;
+} upgrade_t;
+
+typedef struct message_t
+{
+    u8 pad_00[4];
+    u16 unk_04;
+} message_t;
+
+/* 0x74-byte record updated from a car */
+typedef struct trail_t
+{
+    u8 pad_00[0x54];
+    s32 unk_54;
+    u8 pad_58[0x64 - 0x58];
+    sheet_t *unk_64;
+    u8 pad_68[0x74 - 0x68];
+} trail_t;
+
+extern s32 g_46ce08[10];
+extern s32 g_46ce30[10];
+extern s32 g_46ce68;            /* frames the camera failed to settle */
+extern s16 g_46ce70[];
+extern s16 g_46ce80[4][6][5];
+extern s16 g_46cf70[6][5];
+extern s32 g_46cfac;
+extern s32 g_4734c8;
+extern MATRIX g_4734f8;
+extern s32 g_4734d8;
+extern s32 g_4734e0;
+extern s32 g_4734e4;
+extern s32 g_4734e8;
+extern s32 g_4734cc;
+extern handling_t g_4741a8[];
+extern handling_t g_474270[];
+extern u8 g_474580[];
+extern upgrade_t g_4745d8[];
+extern MATRIX g_47b688;
+extern MATRIX g_47b6f0;
+extern MATRIX g_47b778;          /* the camera's view */
+extern pickupSpawn_t g_4cd990[];
+extern trail_t g_4cdcb0[];
+extern char g_4d3700[];
+extern s32 g_50d2a4;
+extern s32 g_50d2a8;
+extern s32 g_50d2ac;
+extern s32 g_50d2cc;
+extern s32 g_50d2f4;
+extern s32 g_50d2f8;
+extern s32 g_50d31c;
+extern s32 g_50d328;
+extern s32 g_50d370;
+extern s16 g_50d3a0;          /* screen width */
+extern s16 g_50d3a2;          /* screen height */
+extern s16 g_50d3a8;          /* camera offset, x */
+extern s16 g_50d3aa;          /* camera offset, y */
+extern s32 g_50d3dc;
+extern s16 g_50d410;
+extern s32 g_50d414;
+extern s32 g_50d51c;
+extern s32 g_50d52c;            /* speed scale, 4.12 */
+extern s32 g_50d53c;            /* number of active cars */
+extern s32 g_50d540;
+extern s32 g_50d544;
+extern s32 g_50d548;
+extern s32 g_50d54c;
+extern s32 g_50d550;
+extern s32 g_50d578;
+extern s32 g_50d57c;
+extern s32 g_50db44;
+extern pickup_t *g_50db50;        /* free pickups */
+extern pickup_t *g_50db54;        /* live pickups */
+extern s32 g_50db58;            /* number of placement records */
+extern pickup_t g_543180[50];
+extern message_t *g_58fcd4;
+
+
+/* other units */
+void sub_409500(void);
+char sub_409870(s32 car);
+s32 sub_409b00(void);
+void sub_41b800(s32 handle);
+void sub_41c670(s32 slot, s32 on);
+void sub_41c850(s32 slot, void *depth, void *pos);
+void sub_41d070(s32 sound, s32 car, s16 a, s32 volume, VECTOR *pos);
+void sub_420e30(void *sprite, screenXY_t *at);
+void sub_425690(void);
+void sub_4270c0(void);
+void __cdecl sub_462a20(s32 status);      /* CRT _exit */
+void sub_42cbf0(car_t *car);
+void sub_42d020(car_t *car);
+void sub_42d0e0(car_t *car);
+void sub_42d4e0(car_t *car);
+void sub_42d590(void);
+void sub_42dcd0(car_t *car);
+void sub_42ddf0(void);
+void sub_42e1e0(car_t *car);
+void sub_42e370(car_t *car);
+void sub_42e5b0(car_t *car);
+void sub_42e630(void);
+void sub_42ea00(car_t *car);
+void sub_42ef00(car_t *car);
+void sub_42f060(car_t *car);
+void sub_42f380(car_t *car);
+void sub_42f6b0(void);
+void sub_43a3f0(s32 message);
+void sub_4456c0(car_t *car, SVECTOR *at, s32 a, s32 b);
+s32 sub_448f40(s32 value);
+void sub_448f80(s32 x, s32 y);
+void sub_448f90(s32 a);
+void sub_4494f0(MATRIX *m, vec3_t *v);                  /* set the translation */
+void sub_4495b0(SVECTOR *angle, MATRIX *m);             /* rotation matrix */
+void sub_4576c0(camera_t *camera, viewpoint_t *out);
+s32 sub_449250(SVECTOR *in, MATRIX *m, screenXY_t *out, s32 *z);
+void sub_449cd0(trail_t *a, MATRIX *b, trail_t *out);
+pickupObj_t *sub_44da00(vec3_t *pos, s32 type, s32 a, s32 index);
+void sub_44dce0(pickupObj_t *obj);
+
+/* this unit */
+void sub_40cff0(void);
+pickup_t *sub_40d110(void);
+void sub_40d140(u16 type, vec3_t *pos, s32 a, s32 index);
+void sub_40d190(car_t *car);
+void sub_40d260(void);
+void sub_40d280(car_t *car, pickup_t *pickup);
+void sub_40d430(car_t *car);
+void sub_40d5b0(car_t *car);
+void sub_40d5e0(car_t *car);
+void sub_40d610(MATRIX *camera);
+void sub_40d670(s32 index, MATRIX *camera);
+void sub_40d800(car_t *car, s32 depth, SVECTOR *pos);
+void sub_40d9e0(car_t *car);
 void sub_40da10(car_t *car);
 void sub_40da20(car_t *car);
+void sub_40da40(camera_t *camera);
+s32 sub_40ded0(car_t *car);
+s32 sub_40dfe0(s32 x, s32 y, s32 z);
+s32 sub_40e000(car_t *car);
+void sub_40e0d0(car_t *car);
+void sub_40e270(void);
+void sub_40e430(void);
+void sub_40e470(car_t *car);
+void sub_40e610(car_t *car, s32 scale);
+s32 sub_40e760(car_t *car, s32 scale);
 
 #endif
