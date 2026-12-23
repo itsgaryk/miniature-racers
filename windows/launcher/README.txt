@@ -14,11 +14,8 @@ Mode
    screen's own resolution. The picture is 4:3, so a wide screen has black
    bars beside it.
 
-Drawing
-   "Full resolution" draws the races with the 3D card at the resolution you
-   chose. The game's own pictures and textures stay as detailed as they were.
-   "Original" is the game's own drawing at 640 x 480, enlarged. Try it if the
-   other one looks wrong.
+The races are drawn with the 3D card at the resolution you chose. The game's
+own pictures and textures stay as detailed as they were.
 
 The game's files, your saved games and mm3.log are in
 %LOCALAPPDATA%\Miniature Racers (the "Game folder" button opens it). Your copy

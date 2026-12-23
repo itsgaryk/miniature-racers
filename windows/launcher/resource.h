@@ -9,7 +9,6 @@
 #define IDC_PROGRESS 1004
 #define IDC_MODE 1005
 #define IDC_RESOLUTION 1006
-#define IDC_DRAWING 1007
 #define IDC_NOTE 1008
 #define IDC_PLAY 1009
 #define IDC_FOLDER 1010
