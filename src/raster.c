@@ -1764,14 +1764,14 @@ void sub_40c4e0(image_t *image, s16 x, s16 y, s32 depth)
 
 /* Hide the masked spans behind the opaque ones: copy the visible parts of each to the end of the
    opaque list. */
-/* NOT MATCHING: the original keeps span in eax and span->x in ebp. */
-// STUB: 0x0040c750
+// FUNCTION: 0x0040c750
 void sub_40c750(void)
 {
     span_t *out;
     span_t *span;
     s32 start;
     s32 end;
+    s32 x;
 
     out = g_594d50;
     start = -1;
@@ -1786,17 +1786,18 @@ void sub_40c750(void)
             end = g_8b6ba4->x + g_8b6ba4->length;
             for (span = g_59da50[g_8b6ba4->line]; span->flags != SPAN_NEXT_LINE; span++)
             {
-                if (span->x > end)
+                x = span->x;
+                if (x > end)
                 {
                     break;
                 }
-                if (span->x + span->length > g_8b6ba4->x)
+                if (x + span->length > g_8b6ba4->x)
                 {
                     if (start == -1)
                     {
                         if (span->depth > g_8b6ba4->depth)
                         {
-                            start = g_8b6ba4->x > span->x ? g_8b6ba4->x : span->x;
+                            start = g_8b6ba4->x > x ? g_8b6ba4->x : x;
                         }
                     }
                     else if (span->depth <= g_8b6ba4->depth)
@@ -1804,8 +1805,8 @@ void sub_40c750(void)
                         *out++ = *g_8b6ba4;
                         out[-1].x = start;
                         out[-1].skipLeft += start - g_8b6ba4->x;
-                        out[-1].skipRight += g_8b6ba4->x + g_8b6ba4->length - span->x;
-                        out[-1].length = span->x - start;
+                        out[-1].skipRight += g_8b6ba4->x + g_8b6ba4->length - x;
+                        out[-1].length = x - start;
                         start = -1;
                     }
                 }
