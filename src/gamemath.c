@@ -1299,17 +1299,18 @@ void sub_42b300(void)
     g_race.unk_268 = 1;
 }
 
-// STUB: 0x0042b440
+// FUNCTION: 0x0042b440
 void sub_42b440(EVECTOR **corners, s16 count, window_t *window)
 {
     windowSide_t *sides = window->sides;
-    window_t *windows = 0;
+    window_t *windows;
     window_t *added;
     window_t *last;
     s16 i;
     s32 k;
 
     sub_42b5a0(corners, count, window);
+    windows = 0;
     for (i = 0; i < 4; i++)
     {
         if (sides[i].unk_4 && !sides[i].unk_0)
@@ -1328,8 +1329,8 @@ void sub_42b440(EVECTOR **corners, s16 count, window_t *window)
             sub_42b990(window, added, i);
             for (k = 0; k < 4; k++)
             {
-added->sides[k].unk_4 = 1;
-added->sides[k].unk_0 = 0;
+                added->sides[k].unk_4 = 1;
+                added->sides[k].unk_0 = 0;
                 added->sides[k].count = 0;
             }
             added->width = added->x1 - added->x0;

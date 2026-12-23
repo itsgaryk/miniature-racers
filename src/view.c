@@ -731,7 +731,7 @@ s32 sub_456fc0(SVECTOR *corners)
 }
 
 // STUB: 0x00457030
-void sub_457030(SVECTOR *corners, s32 sprite, s32 size, s32 (*shades)[2])
+void sub_457030(SVECTOR *corners, s32 sprite, s32 size, s32 *shades)
 {
     poly_t face;
     u8    *data;

@@ -5,6 +5,9 @@
 #include <string.h>
 
 #include "trackobj.h"
+#include "caranim.h"
+#include "shot.h"
+#include "tween.h"
 #include "carupdate.h"
 #include "cheat.h"
 #include "directx.h"
@@ -671,7 +674,7 @@ void sub_450020(void)
 }
 
 /* Only the address the cursor loop counts from differs. */
-// STUB: 0x00450230
+// FUNCTION: 0x00450230
 void sub_450230(void)
 {
     s32 i;
@@ -733,9 +736,9 @@ void sub_450230(void)
     }
     for (i = g_game->playerCount - 1; i >= 0; i--)
     {
-        sub_450990(g_4d12ec[i].unk_48, g_4d12ec[i].unk_1a - (g_4d12ec[i].x >> 8) + (g_5171a8 >> 8),
-                   g_4d12ec[i].unk_1c - (g_4d12ec[i].y >> 8)
-                       + (g_5171ac >> 8), 0, g_4d12ec[i].unk_18 - 16,
+        sub_450990(g_4d12a0[i].sprite, g_4d12a0[i].unk_1a - (g_4d12a0[i].x >> 8) + (g_5171a8 >> 8),
+                   g_4d12a0[i].unk_1c - (g_4d12a0[i].y >> 8)
+                       + (g_5171ac >> 8), 0, g_4d12a0[i].unk_18 - 16,
                    0x51);
     }
     for (i = 0; i < 64; i++)

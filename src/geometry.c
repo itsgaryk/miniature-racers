@@ -70,7 +70,7 @@ void sub_448990(u32 buttons)
     g_471e5c = -1;
 }
 
-// STUB: 0x00448ad0
+// FUNCTION: 0x00448ad0
 void sub_448ad0(void)
 {
     sub_450fd0(g_game->gameType == 9);
@@ -80,7 +80,7 @@ void sub_448ad0(void)
     }
     if (g_race.unk_130 && (sub_4512c0() || (sub_450eb0() & 0x7fff)))
     {
-        g_race.unk_10c = g_race.unk_dc = 1;
+        g_race.unk_dc = g_race.unk_10c = 1;
     }
 }
 

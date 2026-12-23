@@ -72,17 +72,6 @@ typedef struct
 
 typedef struct
 {
-    s32 x, y;
-    u8 unk_08[0x10];
-    s16 unk_18;
-    s16 unk_1a;
-    s16 unk_1c;
-    u8 unk_1e[0x2a];
-    image_t *unk_48;
-} nameCursor_t;
-
-typedef struct
-{
     s32 model;                  /* 0x00 */
     VECTOR scale;                /* 0x04 */
     SVECTOR rot;                /* 0x10 */
@@ -173,7 +162,6 @@ extern char g_4cd260[];
 extern textBox_t g_4cd288;           /* message item */
 extern u16 g_4cd2ac;
 extern u16 g_4cd2b0;
-extern nameCursor_t g_4d12ec[];
 extern letter_t g_4d5340[28];
 /* Data of other units, owner not yet known. */
 extern s32 g_5171a4;            /* distance to the nearest exit */
