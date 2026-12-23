@@ -64,6 +64,19 @@ SVECTOR g_47b5b0 = { 0, 0, 0, 0 };
 // GLOBAL: 0x0047b5b8
 SVECTOR g_47b5b8 = { 0, 0, 0, 0 };
 
+// GLOBAL: 0x0051687c
+collisionTest_t g_51687c;
+// GLOBAL: 0x005168ac
+collisionPath_t g_5168ac;
+// GLOBAL: 0x00516960
+object_t *g_516960;
+// GLOBAL: 0x00516964
+MATRIX g_516964;
+// GLOBAL: 0x00516984
+MATRIX g_516984;
+// GLOBAL: 0x005169a4
+s32 g_5169a4;
+
 #define CELL_SHIFT      13                      /* a cell is 0x2000 units of a line_t wide */
 #define OBSTACLE_REACH  0x9600
 #define MAX_REACH       250000

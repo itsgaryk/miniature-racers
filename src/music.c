@@ -43,6 +43,19 @@ DWORD g_47a5e4[9] = { 0, 258, 259, 260, 261, 262, 263, 264, 265 };
 // GLOBAL: 0x0047a608
 s32 g_47a608[7] = { 240000, 240000, 240000, 230000, 220000, 210000, 220000 };
 
+// GLOBAL: 0x004cd65c
+DWORD g_4cd65c;
+// GLOBAL: 0x004cd660
+char g_4cd660[512];
+// GLOBAL: 0x004cd860
+HWND g_4cd860;
+// GLOBAL: 0x004cd864
+DWORD g_4cd864;
+// GLOBAL: 0x004cd868
+s32 g_4cd868;
+// GLOBAL: 0x004cd86c
+s32 g_4cd86c;
+
 // FUNCTION: 0x0045e3b0
 void sub_45e3b0(int script)
 {

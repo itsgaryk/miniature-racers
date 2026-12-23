@@ -40,6 +40,29 @@ s32 g_46cfd0[32] =
     -12,  -6, -12, -12, -12,  -6, -14, -14, -14, -16,   0, -14, -14, -12, -12,   0
 };
 
+// GLOBAL: 0x0047b658
+VECTOR g_47b658;
+// GLOBAL: 0x0047b668
+MATRIX g_47b668;
+// GLOBAL: 0x0047b6a8
+SVECTOR g_47b6a8;
+// GLOBAL: 0x0047b6b0
+SVECTOR g_47b6b0;
+// GLOBAL: 0x0047b6c0
+SVECTOR g_47b6c0;
+// GLOBAL: 0x0047b720
+VECTOR g_47b720;
+// GLOBAL: 0x0047b750
+MATRIX g_47b750;
+// GLOBAL: 0x0047b7e0
+MATRIX g_47b7e0;
+// GLOBAL: 0x0047b800
+VECTOR g_47b800;
+// GLOBAL: 0x0050d0c0
+s32 g_50d0c0[8][8];
+// GLOBAL: 0x00522b60
+car_t g_cars[MAX_CARS];
+
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 
 /* Set up the cars for a race. */

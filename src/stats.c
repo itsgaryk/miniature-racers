@@ -65,6 +65,9 @@ trackInfo_t g_46c5e0[43] =
     { "CHEMICAL\nWARFARE", 4225, { 2344, 6913, 0 } }
 };
 
+// GLOBAL: 0x00520084
+u8 g_520084;
+
 // FUNCTION: 0x0042c070
 void sub_42c070(void)
 {

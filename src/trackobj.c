@@ -149,6 +149,47 @@ u8 g_474168[32] =
      0, 10, 10,  0, 15,  0,  0,  0, 10,  6, 10, 10, 10, 10,  0,  0
 };
 
+// GLOBAL: 0x004cd220
+s16 g_4cd220;
+// GLOBAL: 0x004cd224
+s16 g_4cd224;
+// GLOBAL: 0x004cd228
+s16 g_4cd228;
+// GLOBAL: 0x004cd258
+u16 g_4cd258;
+// GLOBAL: 0x004cd25c
+u16 g_4cd25c;
+// GLOBAL: 0x004cd260
+char g_4cd260[40];
+// GLOBAL: 0x004cd288
+textBox_t g_4cd288;
+// GLOBAL: 0x004cd2ac
+u16 g_4cd2ac;
+// GLOBAL: 0x004cd2b0
+u16 g_4cd2b0;
+// GLOBAL: 0x005171a4
+s32 g_5171a4;
+// GLOBAL: 0x005171a8
+s32 g_5171a8;
+// GLOBAL: 0x005171ac
+s32 g_5171ac;
+// GLOBAL: 0x005200b4
+u16 g_5200b4[8];
+// GLOBAL: 0x005200c4
+s32 g_5200c4;
+// GLOBAL: 0x005443f0
+u8 g_5443f0[256];
+// GLOBAL: 0x005444f0
+char g_5444f0[64];
+// GLOBAL: 0x00544530
+joystickState_t g_544530;
+// GLOBAL: 0x00544574
+char *g_544574;
+// GLOBAL: 0x00544578
+u8 g_544578;
+// GLOBAL: 0x00544580
+u8 g_544580[8];
+
 // FUNCTION: 0x0044f0a0
 void sub_44f0a0(effect_t *cup)
 {

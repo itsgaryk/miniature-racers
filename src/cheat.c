@@ -17,6 +17,9 @@ u16 g_46e618 = 0;
 // GLOBAL: 0x0046e61c
 u16 g_46e61c = 0;
 
+// GLOBAL: 0x004d1500
+particle_t g_4d1500[MAX_PARTICLES];
+
 // FUNCTION: 0x00422590
 void sub_422590(void)
 {

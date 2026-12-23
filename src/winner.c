@@ -45,6 +45,9 @@ s32 g_46e3f0[7][8] =
     { 8, 7, 6, 5, 4, 3, 2, 1 }
 };
 
+// GLOBAL: 0x00592b3e
+standings_t g_592b3e;
+
 // FUNCTION: 0x0041e490
 void sub_41e490(void)
 {

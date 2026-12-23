@@ -124,6 +124,19 @@ char *g_475478[0x71] =
 // GLOBAL: 0x0047563c
 s32 g_47563c = 0;
 
+// GLOBAL: 0x004cd870
+s32 g_4cd870;
+// GLOBAL: 0x004cd874
+s32 g_4cd874;
+// GLOBAL: 0x004cd878
+s32 g_4cd878;
+// GLOBAL: 0x004cd87c
+s32 g_4cd87c;
+// GLOBAL: 0x004d5340
+portrait_t g_4d5340[28];
+// GLOBAL: 0x005171a0
+image_t *g_5171a0;
+
 /* Follow the state that the host sent: its phase, engine sounds, places, energy bars and icons */
 // FUNCTION: 0x0045bba0
 void sub_45bba0(void)

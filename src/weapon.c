@@ -21,6 +21,9 @@ color_t g_470038 = { 200, 200, 200, 0 };
 // GLOBAL: 0x00470040
 SVECTOR g_470040 = { 0, 0, 0, 0 };
 
+// GLOBAL: 0x00539c90
+savedWeapon_t g_539c90[MAX_SAVED_WEAPONS];
+
 #define SET_TRANSLATION(matrix, v) \
     ((matrix).t[0] = (v).vx, (matrix).t[1] = (v).vy, (matrix).t[2] = (v).vz)
 

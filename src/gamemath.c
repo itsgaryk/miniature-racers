@@ -250,6 +250,27 @@ u16 g_46fbd0[512] =
     5701, 5707, 5713, 5719, 5724, 5730, 5736, 5741, 5747, 5753, 5759, 5764, 5770, 5776, 5781, 5787
 };
 
+// GLOBAL: 0x0047bc70
+MATRIX g_47bc70;
+// GLOBAL: 0x0047bc90
+MATRIX g_47bc90;
+// GLOBAL: 0x0047bcb0
+EVECTOR *g_47bcb0[30];
+// GLOBAL: 0x00516048
+effect_t *g_516048;
+// GLOBAL: 0x0051604c
+object_t *g_51604c;
+// GLOBAL: 0x00516050
+object_t *g_516050;
+// GLOBAL: 0x00516054
+model_t *g_516054[2];
+// GLOBAL: 0x0051605c
+movements_t g_51605c;
+// GLOBAL: 0x00536200
+window_t g_536200[10];
+// GLOBAL: 0x00590d30
+SVECTOR g_590d30[20];
+
 /* An angle is 4096 to the turn, and a result is 4096 = 1.0. */
 // FUNCTION: 0x00429550
 s32 Sin(s32 angle)

@@ -49,6 +49,11 @@ SVECTOR g_47b5d0 = { 0, 0, 0, 0 };
 // GLOBAL: 0x0047b5d8
 char g_47b5d8[24] = { 0 };
 
+// GLOBAL: 0x00504f60
+char g_504f60[32];
+// GLOBAL: 0x00516878
+s32 g_516878;
+
 #define CELL_SIZE       0x40                    /* a cell in the units of collisionLine_t */
 #define FAR_AWAY        0xff
 

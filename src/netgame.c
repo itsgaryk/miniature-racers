@@ -21,6 +21,23 @@
 #include "tween.h"
 #include "carstate.h"
 
+// GLOBAL: 0x00516830
+task_t *g_freeTasks;
+// GLOBAL: 0x00516834
+task_t *g_tasks;
+// GLOBAL: 0x00516838
+s32 g_516838;
+// GLOBAL: 0x0051683c
+s32 g_51683c;
+// GLOBAL: 0x00516844
+s32 g_516844;
+// GLOBAL: 0x00516848
+s32 g_freeTaskCount;
+// GLOBAL: 0x0051684c
+s32 g_51684c;
+// GLOBAL: 0x005200d0
+task_t g_taskPool[MAX_TASKS];
+
 /* The message goes nowhere: the call that showed it is not in the release version. */
 // FUNCTION: 0x004241b0
 void sub_4241b0(s32 result, char *file, s32 line)

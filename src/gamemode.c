@@ -84,6 +84,13 @@ s32 g_471dec = 0;               /* the mode before the current one */
 // GLOBAL: 0x00471df0
 s32 g_471df0 = 2;               /* game ticks to run this frame */
 
+// GLOBAL: 0x00544860
+u8 g_544860[480][640];
+// GLOBAL: 0x0058f860
+s32 g_58f860;
+// GLOBAL: 0x0058f884
+s32 g_58f884;
+
 /* Sets the starting mode and the 640x480 screen. */
 // FUNCTION: 0x004473c0
 void sub_4473c0(void)

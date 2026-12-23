@@ -176,6 +176,15 @@ upgrade_t g_4745d8[45] =
     { 60, 32, 25, 45, 40, 40 }
 };
 
+// GLOBAL: 0x0047b688
+MATRIX g_47b688;
+// GLOBAL: 0x0047b778
+MATRIX g_47b778;
+// GLOBAL: 0x004d3700
+char g_4d3700[32];
+// GLOBAL: 0x00543180
+pickup_t g_543180[50];
+
 /* forget where the pickups of the last track were */
 // FUNCTION: 0x0040cf90
 void sub_40cf90(void)

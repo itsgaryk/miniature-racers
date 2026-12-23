@@ -59,6 +59,25 @@ s16 g_473988[8] = { 0, 0, 0, 0, 4, 8, 12, 14 };
 // GLOBAL: 0x00473998
 s16 g_473998[16] = { 14, 14, 14, 14, 12, 8, 0, -2, 19, 44, 76, 0, 25, 1, 20, 19 };
 
+// GLOBAL: 0x0047b898
+mapRace_t *g_47b898;
+// GLOBAL: 0x0047b89c
+s16 g_47b89c;
+// GLOBAL: 0x0047b89e
+u16 g_47b89e;
+// GLOBAL: 0x0047b8a0
+u16 g_47b8a0;
+// GLOBAL: 0x0047b8a2
+u16 g_47b8a2;
+// GLOBAL: 0x0047b8a4
+s32 g_47b8a4;
+// GLOBAL: 0x0047b8a8
+s32 g_47b8a8;
+// GLOBAL: 0x005169b8
+u16 g_5169b8[1000];
+// GLOBAL: 0x0051719c
+s32 g_51719c;
+
 #define COLUMN_TO_X(column) (((column) * 5 - 75) << 12)
 #define ROW_TO_Y(row)       (((row) * 5 - 125) << 12)
 

@@ -37,6 +37,51 @@ s32 g_46cdf0 = 0;
 // GLOBAL: 0x0046cdf8
 s32 g_46cdf8[4] = { 0x80000000, 0x80000000, 0x80000000, 0x80000000 };
 
+// GLOBAL: 0x0047b620
+s32 g_47b620;
+// GLOBAL: 0x0047b624
+s32 g_47b624;
+// GLOBAL: 0x0047b628
+s32 g_47b628;
+// GLOBAL: 0x0047b62c
+s32 g_47b62c;
+// GLOBAL: 0x0047b630
+s32 g_47b630;
+// GLOBAL: 0x0047b634
+s32 g_47b634;
+// GLOBAL: 0x00590e24
+s32 g_590e24;
+// GLOBAL: 0x00594d60
+edge_t g_594d60[MAX_LINES];
+// GLOBAL: 0x0059d230
+edge_t g_59d230;
+// GLOBAL: 0x0059d280
+edge_t *g_59d280[MAX_LINES];
+// GLOBAL: 0x0059da50
+span_t *g_59da50[MAX_LINES];
+// GLOBAL: 0x0059e230
+u8 g_59e230[256];
+// GLOBAL: 0x0059e330
+span_t g_59e330[MAX_SPANS];
+// GLOBAL: 0x006fdc30
+span_t g_6fdc30[MAX_MASKED_SPANS];
+// GLOBAL: 0x007ad8c0
+screenVertex_t g_7ad8c0[MAX_MODEL_VERTICES + MAX_CLIP_VERTICES];
+// GLOBAL: 0x007ae900
+edge_t *g_7ae900[MAX_LINES];
+// GLOBAL: 0x007af0d0
+face_t g_7af0d0[MAX_FACES];
+// GLOBAL: 0x00810b60
+edge_t g_810b60[MAX_EDGES];
+// GLOBAL: 0x008b6ba0
+s32 g_8b6ba0;
+// GLOBAL: 0x008b6bd8
+edge_t *g_8b6bd8;
+// GLOBAL: 0x008b6bdc
+u32 g_8b6bdc;
+// GLOBAL: 0x008b6c30
+edge_t g_8b6c30[MAX_LINES];
+
 #define SWAP(a, b)      { (a) ^= (b); (b) ^= (a); (a) ^= (b); }
 
 /* Turn one side of a polygon into an edge. */

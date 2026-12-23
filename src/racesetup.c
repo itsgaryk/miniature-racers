@@ -23,6 +23,15 @@ color_t g_46eb88 = { 200, 200, 200, 0 };
 // GLOBAL: 0x0046eb8c
 s8 g_46eb8c = 0;
 
+// GLOBAL: 0x0050d1c4
+race_t g_race;
+// GLOBAL: 0x00516850
+task_t *g_516850[8];
+// GLOBAL: 0x00590e20
+s32 g_590e20;
+// GLOBAL: 0x00590e28
+s32 g_590e28;
+
 // FUNCTION: 0x00426f30
 void sub_426f30(car_t *car)
 {

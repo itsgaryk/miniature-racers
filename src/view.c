@@ -31,6 +31,9 @@ s32 g_47327c = 0;
 // GLOBAL: 0x00473280
 s32 g_473280 = 0;
 
+// GLOBAL: 0x00543ad8
+s32 g_543ad8;
+
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 #define MAX(a, b)   ((a) > (b) ? (a) : (b))
 

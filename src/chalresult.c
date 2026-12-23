@@ -28,6 +28,9 @@ lightSetup_t g_46dad0[3] =
 // GLOBAL: 0x0046db38
 u8 g_46db38[16] = { 95, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 1 };
 
+// GLOBAL: 0x00592e1c
+s32 g_592e1c;
+
 // FUNCTION: 0x00417fe0
 void sub_417fe0(s32 screen, s16 x, s16 y)
 {
