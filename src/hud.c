@@ -460,14 +460,13 @@ void sub_40da20(car_t *car)
 }
 
 /* aim the chase camera so that all the cars still racing stay on screen */
-/* NOT MATCHING: same frame and blocks; compare operand order, two register choices in the
- * second car loop and the closing clamp (1164 bytes against 1155) */
+/* NOT MATCHING: registers of x and y and of the closing clamp, two compare operand orders */
 // STUB: 0x0040da40
 void sub_40da40(camera_t *camera)
 {
-    SVECTOR shift = {0, 0, 0};
-    int tries = 0;
-    vec3_t offset = {0, 0, 0};
+    SVECTOR shift;
+    int tries;
+    vec3_t offset;
     viewpoint_t view;
     SVECTOR v;
     SVECTOR p;
@@ -479,11 +478,18 @@ void sub_40da40(camera_t *camera)
     s16 count;
     int depth;
     int average;
-    int x, y;
-    int step;
+    int y, x;
     int dx, dy;
+    int step;
     s32 z;
 
+    shift.vx = 0;
+    shift.vy = 0;
+    shift.vz = 0;
+    tries = 0;
+    offset.vx = 0;
+    offset.vy = 0;
+    offset.vz = 0;
     sub_4576c0(camera, &view);
     v.vx = 0;
     v.vy = 0;
