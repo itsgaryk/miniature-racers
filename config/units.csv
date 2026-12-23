@@ -72,6 +72,7 @@ start,unit,lane,flags
 0x00452800,codetext,B,
 0x004529a0,racecars,B,
 0x00453460,overlay,D,
+0x004547b0,playercount,D,
 0x00454f80,players,B,
 0x00455180,titlebar,B,
 0x004558d0,objectpool,B,
