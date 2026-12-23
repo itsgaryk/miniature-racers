@@ -1,5 +1,6 @@
 /* carphys.c -- car movement, collisions and lap counting */
 
+#include "winmain.h"
 #include "carphys.h"
 #include "carctrl.h"
 #include "carupdate.h"
@@ -23,7 +24,6 @@
 #include "trackobj.h"
 #include "view.h"
 #include "weapon.h"
-#include "winmain.h"
 #include "racehud.h"
 
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
@@ -1532,7 +1532,7 @@ void sub_410f50(car_t *car, s32 excess)
 }
 
 /* Move the cars, then the view. */
-// STUB: 0x00411140
+// FUNCTION: 0x00411140
 void sub_411140(void)
 {
     s32 i;
