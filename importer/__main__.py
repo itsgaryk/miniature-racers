@@ -1,18 +1,23 @@
-"""Command line for the readers.
+"""Command line for the importer.
 
+    python3 -m importer install SOURCE FOLDER   take the game's files from your own copy
     python3 -m importer list FILE...            show the chunks in each file
     python3 -m importer check FILE...           read every chunk and report errors
     python3 -m importer export FILE OUTPUT_DIR  write PNG, OBJ, WAV and JSON files
 """
 import argparse
 import collections
+import os
 import sys
 from pathlib import Path
 
 from . import export
 from .binary import FormatError
 from .container import is_car_file, read_cars, read_chunks
+from .disc import SourceError, open_source
 from .formats import READERS
+from .install import REGISTRY_FILE, install, read_file_list, registry_text
+from .video import read_video
 
 MODEL_TAGS = {"OBJT", "PSHD", "SHAD"}
 JSON_TAGS = {"ANIM", "BOBJ", "CAMP", "COLL", "CRED", "FMAK", "IPOS", "MARK", "SHET"}
@@ -39,9 +44,13 @@ def list_chunks(paths):
 
 def check(paths):
     good = collections.Counter()
-    errors = 0
+    errors = videos = 0
     for path in paths:
         try:
+            if path.suffix.lower() == ".smk":
+                read_video(path.read_bytes())
+                videos += 1
+                continue
             groups = read_groups(path)
         except FormatError as error:
             print(f"{path}: {error}", file=sys.stderr)
@@ -58,7 +67,7 @@ def check(paths):
                 errors += 1
     for tag, count in sorted(good.items()):
         print(f"{tag} {count}")
-    print(f"{sum(good.values())} chunks read, {errors} errors")
+    print(f"{sum(good.values())} chunks and {videos} videos read, {errors} errors")
     return 1 if errors else 0
 
 
@@ -107,9 +116,35 @@ def export_chunks(chunks, folder, palette, first_page):
         (folder / "materials.mtl").write_text(export.material_library(models, palette))
 
 
+def install_game(source_path, folder, with_music, windows_folder):
+    files = read_file_list()
+    with open_source(source_path) as source:
+        report = install(source, folder, files, with_music)
+    for name in report.missing:
+        print(f"missing: {name}", file=sys.stderr)
+    for name in report.different:
+        print(f"not the known version, left out: {name}", file=sys.stderr)
+    print(f"{report.written} of {len(files)} game files and {report.music} music tracks "
+          f"written to {folder}")
+    if with_music and not report.music:
+        print("No music: it is only on the disc's audio tracks, so use an image with a .cue file.")
+    if windows_folder:
+        (folder / REGISTRY_FILE).write_text(registry_text(windows_folder), encoding="utf-16",
+                                            newline="")
+        print(f"Open {REGISTRY_FILE} on Windows to tell the game where its files are.")
+    return 1 if report.missing or report.different else 0
+
+
 def main():
     parser = argparse.ArgumentParser(prog="python3 -m importer")
     commands = parser.add_subparsers(dest="command", required=True)
+    command = commands.add_parser("install", help="take the game's files from your own copy")
+    command.add_argument("source", type=Path,
+                         help="a .cue, .img, .bin or .iso, a .zip of one, or the disc's folder")
+    command.add_argument("folder", type=Path, help="where to put the files")
+    command.add_argument("--no-music", action="store_true", help="leave out the music")
+    command.add_argument("--windows-folder",
+                         help=f"the folder's full path on Windows, for {REGISTRY_FILE}")
     for name, text in (("list", "show the chunks in each file"),
                        ("check", "read every chunk and report errors")):
         command = commands.add_parser(name, help=text)
@@ -120,13 +155,18 @@ def main():
     command.add_argument("--palette", type=Path, help="take the palette from this file")
     args = parser.parse_args()
     try:
+        if args.command == "install":
+            windows_folder = args.windows_folder
+            if windows_folder is None and os.name == "nt":
+                windows_folder = str(args.folder.resolve())
+            return install_game(args.source, args.folder, not args.no_music, windows_folder)
         if args.command == "list":
             list_chunks(args.files)
         elif args.command == "check":
             return check(args.files)
         else:
             export_file(args.file, args.output, args.palette)
-    except FormatError as error:
+    except (FormatError, SourceError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     return 0

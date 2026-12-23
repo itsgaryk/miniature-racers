@@ -26,3 +26,14 @@ disc/
 
 # Output of the importer
 out/
+
+# Folder that the importer fills, music included
+music/
+*.wav
+*.smk
+*.SMK
+*.tbs
+*.TBS
+*.mid
+*.MID
+*.reg
