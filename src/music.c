@@ -33,7 +33,7 @@ void sub_45eda0(void)
     {
         car_t *car = &g_cars[i];
 
-        if (!g_4f7210[i].active && !car->unk_150 && !car->unk_154)
+        if (!g_4f7210[i].busy && !car->unk_150 && !car->unk_154)
         {
             sub_425a40(i);
         }
@@ -256,7 +256,7 @@ void sub_45f190(HWND window)
 }
 
 // FUNCTION: 0x0045f290
-void sub_45f290(HWND window, int device)
+void sub_45f290(WPARAM flags, int device)
 {
     if (device != g_47a56c)
     {

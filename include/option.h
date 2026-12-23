@@ -16,8 +16,10 @@ typedef struct
 #define SET_RGB(c, red, green, blue) \
     ((c).r = (red), (c).g = (green), (c).b = (blue))
 
-sprite_t *sub_408630(s16 id, VECTOR *pos, void *rotation, s16 width, s16 height, void *texture,
-                     int a, int b, int c);              // 0x00408630
+sprite_t *sub_408630(s16 id, VECTOR *pos, SVECTOR *rotation, s16 width, s16 height, color_t *color,
+                     s16 unk_6c, s16 visible, s32 unused);   // 0x00408630
+void sub_408ca0(sprite_t *sprite, VECTOR *pos);           // 0x00408ca0
+void sub_408a30(MATRIX *view);
 void sub_408cc0(sprite_t *sprite, int mode);            // 0x00408cc0
 void sub_408cd0(sprite_t *sprite, s16 id);              // 0x00408cd0
 void sub_408e40(sprite_t *sprite, color_t *color);      // 0x00408e40

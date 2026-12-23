@@ -50,7 +50,7 @@ extern u8 g_51b60e; /* next screen */
 
 void sub_417350(s32 screen, s32 hideLeft, s32 hideRight);
 void sub_417560(void);
-void sub_417590(void);
+u8 sub_417590(void);
 s32 sub_417830(void);
 s32 sub_417960(void);
 void sub_4179b0(void);

@@ -15,6 +15,7 @@
 #include "text.h"
 #include "tween.h"
 #include "video.h"
+#include "standings.h"
 
 /* A life lost. */
 // FUNCTION: 0x0041a220
@@ -52,11 +53,11 @@ void sub_41a220(s32 screen, s16 x, s16 y)
         sub_40cca0(&g_challenge_519d8c, y, 0);
     if (g_51b608 >= 38 && g_game->unk_2976 == 0)
     {
-        sub_43c1b0(&g_5934e4[13 + g_5940fc->first[6]], 0xf3, slide, 0);
+        sub_43c1b0(&g_levelData.images[13 + g_levelData.groups->first[6]], 0xf3, slide, 0);
     }
     else if (g_51b608 >= 50 && g_game->unk_2976 == 0)
     {
-        sub_43c1b0(&g_5934e4[13 + g_5940fc->first[6]], 0xf3, y, 0);
+        sub_43c1b0(&g_levelData.images[13 + g_levelData.groups->first[6]], 0xf3, y, 0);
     }
     else
     {

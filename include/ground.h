@@ -10,6 +10,7 @@
 #include "car.h"
 #include "object.h"
 #include "types.h"
+#include "effect.h"
 
 /* The ways that something can move along or bounce off a surface, by collisionLine_t.kind */
 #define KIND_SURFACE    0x1f        /* surface: index into g_46c188 */
@@ -98,27 +99,12 @@ typedef struct
     s16 pushX, pushY;               /* push away from the wall */
 } collisionPath_t;
 
-/* Provisional: a character on foot */
-typedef struct
-{
-    s32 x, y;
-    s32 unk_08;
-    VECTOR position;
-    s32 unk_POS;
-    s32 unk_1c[2];
-    s16 velocityX, velocityY;
-    s16 unk_28;
-    s16 unk_2a;
-    s32 unk_2c[2];
-    sheet_t *sheet;
-} walker_t;
-
 void sub_401000(void);
 void sub_401090(s32 collisionMap, MATRIX *toObject, MATRIX *toWorld);
 void sub_401280(car_t *car);
 void sub_401360(car_t *car);
 void sub_401600(VECTOR *position, s32 loudness, s32 player);
-void sub_401730(walker_t *walker);
+void sub_401730(effect_t *effect);
 s32 sub_401bd0(void);
 void sub_401c80(void);
 void sub_401d50(void);

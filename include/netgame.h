@@ -8,6 +8,7 @@
 #include "car.h"
 #include "comm.h"
 #include "game.h"
+#include "netplayer.h"
 #include "sheet.h"
 #include "sprite.h"
 #include "task.h"
@@ -37,23 +38,6 @@ typedef struct
     u8          volume;             /* 0x6 */
 } soundEvent_t;
 
-/* What sub_425420 needs of the entries at 0x004f7200 or nearby; another unit owns them. */
-typedef struct
-{
-    s32         unk_0;              /* 0x0 */
-    u8          unk_4[0x1c];        /* 0x4 */
-} gridEntry_t;                      /* 0x20 */
-
-typedef struct
-{
-    u16 buttons;
-    u8 unk_02[6];
-    s32 unk_08;
-    u8 unk_0c[8];
-} netCar_t;
-
-extern s32 g_58f864;                    /* time of the last network update */
-extern gridEntry_t g_4f7214[];
 extern s32 g_516838;
 extern s32 g_51683c;
 extern s32 g_516844;  /* frames the task list has run */
@@ -71,13 +55,7 @@ void sub_41fdf0(void);
 s32 sub_420010(s32 player, s32 place);
 void sub_420bd0(char *text, s32 y, s32 player);
 void sub_420c50(void);
-void sub_423270(void);
 void sub_427930(void);
-void sub_42d000(car_t *car);
-void sub_42f720(car_t *car);
-void sub_43e270(car_t *car);
-void sub_442340(s32 x, s32 y, s32 angle);
-void sub_45e370(s32 player);
 
 void sub_424660(s32 a1, s32 a2, u8 a3);
 void sub_424680(void);
@@ -125,6 +103,5 @@ void sub_426d40(sheet_t *sheet, s16 x, s16 y, s16 z, s16 steps,
                 s32 objectX, s32 objectY, s32 objectZ);
 void sub_426e60(task_t *task);
 
-extern netCar_t g_592a40[];
 
 #endif

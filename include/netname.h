@@ -1,11 +1,11 @@
-/* netname.h -- starting an effect of the surface under a car, among others */
+/* netname.h -- the connection menu of a network game */
 
 #ifndef NETNAME_H
 #define NETNAME_H
 
-#include "car.h"
 #include "types.h"
 
-void sub_45dca0(car_t *car, s32 effect);
+s32 sub_45d210(void);
+s32 sub_45d790(void);
 
 #endif

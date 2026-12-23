@@ -27,6 +27,7 @@
 #include "trackobj.h"
 #include "tween.h"
 #include "video.h"
+#include "standings.h"
 
 /* Not matched yet: the two 0x3D4-byte palette copies are rep movsb in the original (rep movsd here),
  * and base and index are swapped in five byte loads. */
@@ -45,7 +46,7 @@ void sub_418950(s32 screen, s16 x, s16 y)
         {
             sub_458210(&g_collection_51a2b4, TWEEN_SLOW_IN, 12, 12, 700, 0, 1);
             g_collection_51a2c2 = 1;
-            memcpy(g_5940e8, g_59456c, 0x3d4);
+            memcpy(g_levelData.palette, g_levelData.epal[10], 0x3d4);
             g_58f868 = 1;
             g_4cd881 = 1;
             g_4cd886 = 1;
@@ -142,7 +143,7 @@ void sub_418950(s32 screen, s16 x, s16 y)
             sub_415a60(3);
             sub_458210(&g_51b5e4, TWEEN_SLOW_IN, 12, 75, 320, 0, 1);
             sub_458210(&g_51b5e5, TWEEN_SLOW_IN, 12, 0, -220, 64, 1);
-            memcpy(g_5940e8, g_594568, 0x3d4);
+            memcpy(g_levelData.palette, g_levelData.epal[9], 0x3d4);
             g_58f868 = 1;
         }
         break;
@@ -395,7 +396,7 @@ void sub_419690(character_t *player, s32 level)
     sub_415a60(0);
     sub_4557b0(10, 11);
     sub_404500((s8)g_challenge_51a660);
-    mesh = g_5936e8;
+    mesh = g_levelData.models[128];
     for (i = 0; i < mesh->vertexCount; i++)
     {
         mesh->vertices[i].vx <<= 2;
@@ -534,7 +535,7 @@ void sub_419ad0(worldObject_t *model, MATRIX *camera)
     v.vz = 0;
     RotTransPers(&v, &g_5445a0, &screen.x, &flag);
     PopMatrix();
-    sub_43c1b0(&g_5934e4[1086], 1, screen.x - 390, screen.y - 279);
-    sub_43c1b0(&g_5934e4[1085], 0xfa, screen.x - 390, screen.y - 310);
+    sub_43c1b0(&g_levelData.images[1086], 1, screen.x - 390, screen.y - 279);
+    sub_43c1b0(&g_levelData.images[1085], 0xfa, screen.x - 390, screen.y - 310);
     SetGeomScreen(0x200);
 }

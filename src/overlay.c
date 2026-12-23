@@ -309,7 +309,7 @@ void sub_4545e0(overlay_t *overlay)
         }
         if (overlay->lastSize != overlay->state.size)
         {
-            if (overlay->unk_11a == 26 || overlay->unk_11a == 12)
+            if (overlay->model == 26 || overlay->model == 12)
             {
                 size = overlay->state.size * 110 / 4096;
             }

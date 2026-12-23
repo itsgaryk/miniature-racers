@@ -10,6 +10,7 @@
 #include "game.h"
 #include "race.h"
 #include "lapmenu.h"
+#include "netplayer.h"
 #include "raceflow.h"
 #include "sndevent.h"
 #include "video.h"
@@ -25,18 +26,11 @@ typedef struct
     s16         d;                  /* 0x8 */
 } scriptCommand_t;                  /* 0xa */
 
-typedef struct
-{
-    s32         time;               /* 0x00 */
-    s32         active;             /* 0x04 */
-    u8          unk_8[4];           /* 0x08 */
-    s16         type;               /* 0x0c */
-    u8          unk_e[0x12];        /* 0x0e */
-} unk4f7210_t;                      /* 0x20 */
-
 void sub_45e3b0(int script);
 void sub_45e3d0(void);
 void sub_45e3e0(void);
+void sub_45e3f0(void);
+void sub_45e9e0(s16 car, s16 event);
 void sub_45ece0(int type);
 void sub_45eda0(void);
 void sub_45ee00(void);
@@ -51,7 +45,7 @@ void sub_45f0d0(void);
 void sub_45f150(void);
 void sub_45f170(void);
 void sub_45f190(HWND window);
-void sub_45f290(HWND window, int device);
+void sub_45f290(WPARAM flags, int device);
 void sub_45f2c0(void);
 void sub_45f300(int volume);
 void sub_45f320(void);
@@ -81,6 +75,5 @@ extern s32 g_47a580;                /* the CD is playing */
 extern char *g_47a588[];            /* tune file names */
 extern DWORD g_47a5e4[];            /* per CD track, where to stop */
 extern s32 g_47a604[];              /* per CD track, its length */
-extern unk4f7210_t g_4f7210[8];
 
 #endif

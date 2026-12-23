@@ -1,6 +1,7 @@
 /* carphys.c -- car movement, collisions and lap counting */
 
 #include "carphys.h"
+#include "carstate.h"
 #include "carctrl.h"
 #include "carupdate.h"
 #include "draw2d.h"
@@ -126,7 +127,7 @@ void sub_40e860(void)
             car->sprite = sub_4088b0(team, 75, 75);
         }
         car->sprite->visible = 0;
-        car->unk_108 = sub_420cd0(g_5940f8->unk_4 + 11, (screenPoint_t *)&g_46cfb0, 0);
+        car->unk_108 = sub_420cd0(g_levelData.marks->unk_4 + 11, (screenPoint_t *)&g_46cfb0, 0);
         car->checkpoint = 0;
         car->lap = 0;
         car->progress = 0;
@@ -1141,7 +1142,7 @@ car_t *sub_4104e0(void)
         if (!car->unk_150 && !car->unk_154)
         {
             if (!car->falling && !car->unk_a8
-                && (g_race.unk_440 != 1 || !g_4f7210[car->index].active))
+                && (g_race.unk_440 != 1 || !g_4f7210[car->index].busy))
             {
                 lap = car->lap;
             }
@@ -1616,13 +1617,13 @@ void sub_4112f0(car_t *car)
         {
             buttons = sub_451180(0);
         }
-        else if (g_592a40[car->index].unk_08 >= 2)
+        else if (g_592a40[car->index].state >= 2)
         {
             buttons = 0;
         }
         else
         {
-            buttons = g_592a40[car->index].buttons;
+            buttons = g_592a40[car->index].input.buttons;
         }
     }
     else

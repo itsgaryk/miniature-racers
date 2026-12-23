@@ -5,26 +5,26 @@
     {
       "name": "M1 Foundation",
       "goal": "Disc extracted, compiler identified, approach chosen, functions mapped",
-      "status": "in-progress"
+      "status": "done"
     },
     {
-      "name": "M2 Asset importer",
+      "name": "M2 Asset formats and importer",
       "goal": "Take the data files that the rebuilt game needs from the player's own copy, and check them",
       "status": "done"
     },
     {
-      "name": "M3 Engine decomp",
-      "goal": "Engine and game logic rebuilt",
+      "name": "M3 Byte-matching",
+      "goal": "Every function rebuilt as readable source that compiles to the original bytes",
+      "status": "in-progress"
+    },
+    {
+      "name": "M4 Playable on Windows",
+      "goal": "A full race plays from start to finish, using the player's own copy",
       "status": "not-started"
     },
     {
-      "name": "M4 Playable on desktop",
-      "goal": "A full local race plays from start to finish on Windows",
-      "status": "not-started"
-    },
-    {
-      "name": "M5 Mobile and Web",
-      "goal": "Other platforms, to be looked at after the Windows build",
+      "name": "M5 Other platforms",
+      "goal": "Later stage, after the Windows build",
       "status": "not-started"
     }
   ]

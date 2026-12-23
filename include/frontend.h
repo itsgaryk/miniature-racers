@@ -135,7 +135,6 @@ extern u16 g_frontend_51a856;
 extern s32 g_51b794;
 extern s32 g_58fcd8;
 extern s32 g_58fcdc;
-extern u8 *g_594544[];
 
 void sub_434240(void);
 void sub_4343a0(void);

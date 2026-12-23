@@ -51,7 +51,7 @@ void sub_43f830(SVECTOR *pos, sheet_t *sheet, u16 unused)
     square->position.vx = pos->vx;
     square->position.vy = pos->vy;
     square->position.vz = pos->vz;
-    square->texture = g_5940f8->unk_28 + g_58f86c + 3;
+    square->texture = g_levelData.marks->unk_28 + g_58f86c + 3;
     square->unk_0 = 1;
     square->sheet = sheet;
     square->depthBias = -30;
@@ -72,7 +72,7 @@ void sub_43f8a0(void)
 // STUB: 0x0043f8c0
 void sub_43f8c0(placedQuad_t *square)
 {
-    image_t *image = &g_5934e4[square->texture];
+    image_t *image = &g_levelData.images[square->texture];
 
     square->poly.corners[0].u = image->u << 16;
     square->poly.corners[0].v = image->v << 16;

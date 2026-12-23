@@ -274,21 +274,21 @@ void sub_401600(VECTOR *position, s32 loudness, s32 player)
 }
 
 // FUNCTION: 0x00401730
-void sub_401730(walker_t *walker)
+void sub_401730(effect_t *effect)
 {
     object_t *object;
     placedQuad_t *obstacle;
     s32 x, y, reach;
 
-    g_5168ac.velocity.vx = walker->velocityX;
-    g_5168ac.velocity.vy = walker->velocityY;
-    g_5168ac.position.vx = walker->x;
-    g_5168ac.position.vy = walker->y;
+    g_5168ac.velocity.vx = effect->velocity.vx;
+    g_5168ac.velocity.vy = effect->velocity.vy;
+    g_5168ac.position.vx = effect->x;
+    g_5168ac.position.vy = effect->y;
     g_5168ac.spin = 0;
     g_5168ac.hasHitAny = 0;
     for (object = g_race.objects; object; object = object->next)
     {
-        if (object->sheet == walker->sheet && walker->position.vz - object->position.vz > -160
+        if (object->sheet == effect->sheet && effect->world.vz - object->position.vz > -160
             && object->collides)
         {
             g_5168ac.hasHitObject = 0;
@@ -354,7 +354,7 @@ void sub_401730(walker_t *walker)
     }
     for (obstacle = g_516870; obstacle; obstacle = obstacle->next)
     {
-        if (walker->position.vz - obstacle->position.vz > -100)
+        if (effect->world.vz - obstacle->position.vz > -100)
         {
             g_5168ac.hasHitObject = 0;
             x = obstacle->position.vx << 8;
@@ -376,21 +376,21 @@ void sub_401730(walker_t *walker)
     }
     if (g_5168ac.hasHitAny)
     {
-        walker->x = g_5168ac.position.vx;
-        walker->y = g_5168ac.position.vy;
+        effect->x = g_5168ac.position.vx;
+        effect->y = g_5168ac.position.vy;
     }
     else
     {
-        walker->x += g_5168ac.velocity.vx;
-        walker->y += g_5168ac.velocity.vy;
+        effect->x += g_5168ac.velocity.vx;
+        effect->y += g_5168ac.velocity.vy;
     }
     if (g_5168ac.hasHitAny)
     {
-        sub_401600(&walker->position, 3072, 0);
-        walker->unk_28 = -1200;
+        sub_401600(&effect->world, 3072, 0);
+        effect->velocity.vz = -1200;
     }
-    walker->velocityX = g_5168ac.velocity.vx;
-    walker->velocityY = g_5168ac.velocity.vy;
+    effect->velocity.vx = g_5168ac.velocity.vx;
+    effect->velocity.vy = g_5168ac.velocity.vy;
 }
 
 // FUNCTION: 0x00401bd0

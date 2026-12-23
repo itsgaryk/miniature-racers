@@ -26,7 +26,10 @@ typedef struct titleBar_t
     u16 depth;
 } titleBar_t; /* 0xC4 */
 
+extern u8 g_474000[];                   /* character widths of three fonts */
 extern s8 g_474088[]; /* character baselines, from ' ' */
+extern u8 g_474100[];
+extern u8 g_474188[];
 extern titleBar_t g_51b7a8;
 
 void sub_455180(s16 offset);

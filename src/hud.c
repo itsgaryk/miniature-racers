@@ -159,7 +159,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     case 1: sub_42d4e0(car); break;
     case 2: sub_42dcd0(car); break;
     case 3: sub_42ea00(car); break;
-    case 5: sub_42e1e0(car); car->unk_298.whole = 1; break;
+    case 5: sub_42e1e0(car); car->weaponState.timed.unk_8 = 1; break;
     case 6: sub_42e370(car); break;
     case 7: sub_42e5b0(car); break;
     case 8: sub_42ea00(car); break;
@@ -310,6 +310,7 @@ static __inline int InRange(int v, int lo, int hi)
 // FUNCTION: 0x0040d670
 void sub_40d670(int index, MATRIX *camera)
 {
+    int margin;
     car_t *car;
     screenPoint_t mark;
     union
@@ -321,7 +322,6 @@ void sub_40d670(int index, MATRIX *camera)
     MATRIX m;
     int z;
     int depth;
-    int margin;
 
     car = &g_cars[index];
     u.eye.vx = camera->t[0];

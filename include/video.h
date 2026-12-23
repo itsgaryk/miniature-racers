@@ -46,27 +46,6 @@ __declspec(dllimport) void __stdcall SmackToBuffer(Smack *smk, u32 left, u32 top
 __declspec(dllimport) void __stdcall SmackSoundCheck(void);
 __declspec(dllimport) u8 __stdcall SmackSoundUseDirectSound(void *directSound);
 
-/* One blink or talk cycle of a character portrait */
-typedef struct
-{
-    u16         frames;             /* 0x0 */
-    u16         delay;              /* 0x2 ticks per frame */
-    u16         minPause;           /* 0x4 */
-    u16         maxPause;           /* 0x6 */
-} faceCycle_t;                      /* 0x8 */
-
-/* Animation of one character's portrait texture */
-typedef struct
-{
-    faceCycle_t cycle[2];           /* 0x00 */
-    s16         state;              /* 0x10 */
-    u16         unk_12;             /* 0x12 */
-    u16         frame;              /* 0x14 */
-    u16         timer;              /* 0x16 */
-    s32         sprite;             /* 0x18 index into the rectangle table */
-    u32         offsets[1];         /* 0x1c per frame, byte offset of the pixels from here */
-} faceAnim_t;
-
 /* A character portrait on screen. Entry 0 is unused. */
 typedef struct
 {
@@ -136,7 +115,6 @@ void sub_45d090(void);
 
 /* Functions of other units, to move to their owners' headers */
 s32 sub_4133f0(char *tunePath, char *streamPath);
-void sub_443170(s32 page);
 int sub_444710(void);
 u16 sub_445cc0(u8 character);
 
@@ -177,9 +155,7 @@ extern faceAnim_t **g_519238;
 extern faceAnim_t **g_51923c;
 extern u16 g_519234;                /* current entrant */
 extern u16 g_519b08;                /* number of entrants */
-extern faceAnim_t *g_594100[];
-extern faceAnim_t *g_594154[];
 extern s32 g_592658;
-extern u32 g_591e3c;
+void sub_45bba0(void);
 
 #endif

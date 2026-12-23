@@ -465,8 +465,8 @@ void sub_444d40(car_t *car)
                 sub_42f7d0(car);
                 sub_42cf10(car);
                 sub_42e1e0(car);
-                car->unk_298.whole = 0;
-                car->unk_290 = 90;
+                car->weaponState.timed.unk_8 = 0;
+                car->weaponState.timed.timeLeft = 90;
             }
             car->surface = 1;
         }
@@ -479,7 +479,7 @@ void sub_444d40(car_t *car)
                 sub_42f7d0(car);
                 sub_42cf10(car);
                 sub_42e370(car);
-                car->unk_290 = 240;
+                car->weaponState.timed.timeLeft = 240;
             }
             car->surface = 1;
         }

@@ -25,6 +25,7 @@
 #include "ttresult.h"
 #include "tween.h"
 #include "video.h"
+#include "standings.h"
 
 /* Not matched yet: the original adds the tween value to angle.y instead of storing it (1 byte). */
 // STUB: 0x004363a0
@@ -184,8 +185,8 @@ s32 sub_436850(preview_t *preview)
                   g_game->gameType != 9) ||
                  !g_game->unk_29a3))
             {
-                g_5934e4[g_5940fc->first[6] + 1].flags.all |= 0x100;
-                sub_43c1b0(&g_5934e4[g_5940fc->first[6] + 1], 1, preview->drawX * 2 + 12,
+                g_levelData.images[g_levelData.groups->first[6] + 1].flags.all |= 0x100;
+                sub_43c1b0(&g_levelData.images[g_levelData.groups->first[6] + 1], 1, preview->drawX * 2 + 12,
                            preview->drawY * 2 + 160);
             }
             break;
@@ -239,9 +240,9 @@ void sub_436b30(preview_t *preview)
     RotMatrix(&light, &m);
     ApplyMatrix(&point, &m, &out);
     if (g_46c5b0[g_game->unk_72] == 16 || g_46c5b0[g_game->unk_72] == 17)
-        memcpy(sprite, &g_5934e4[1083], sizeof(image_t));
+        memcpy(sprite, &g_levelData.images[1083], sizeof(image_t));
     else
-        memcpy(sprite, &g_5934e4[1084], sizeof(image_t));
+        memcpy(sprite, &g_levelData.images[1084], sizeof(image_t));
     if (g_game->gameType == 9)
     {
         sprite->size.w = 65;

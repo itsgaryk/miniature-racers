@@ -13,6 +13,8 @@
 #include "game.h"
 #include "directx.h"
 #include "effect.h"
+#include "powerup.h"
+#include "weapon.h"
 #include "race.h"
 #include "object.h"
 #include "sound.h"
@@ -82,22 +84,6 @@ extern pickup_t g_543180[50];
 void sub_409500(void);
 void sub_4270c0(void);
 void __cdecl sub_462a20(s32 status);      /* CRT _exit */
-void sub_42cbf0(car_t *car);
-void sub_42d020(car_t *car);
-void sub_42d0e0(car_t *car);
-void sub_42d4e0(car_t *car);
-void sub_42d590(void);
-void sub_42dcd0(car_t *car);
-void sub_42ddf0(void);
-void sub_42e1e0(car_t *car);
-void sub_42e370(car_t *car);
-void sub_42e5b0(car_t *car);
-void sub_42e630(void);
-void sub_42ea00(car_t *car);
-void sub_42ef00(car_t *car);
-void sub_42f060(car_t *car);
-void sub_42f380(car_t *car);
-void sub_42f6b0(void);
 
 /* this unit */
 void sub_40cff0(void);

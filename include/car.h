@@ -21,13 +21,124 @@ typedef struct
     s16         size;               /* 0x8 */
 } sinkEffect_t;                     /* 0xc */
 
+/* State 6: the car shrinks away inside an animated sprite */
+typedef struct
+{
+    sprite_t    *sprite;            /* 0x0 */
+    s16         spin;               /* 0x4 */
+    s16         spriteSize;         /* 0x6 */
+    u8          unk_8[2];           /* 0x8 */
+    s16         timer;              /* 0xa */
+    s16         scale;              /* 0xc */
+    s16         sound;              /* 0xe */
+    s16         frameDelay;         /* 0x10 */
+    s16         frame;              /* 0x12 */
+} spinEffect_t;                     /* 0x14 */
+
+/* States 7 and 8: fly to a point */
+typedef struct
+{
+    s16         phase;              /* 0x0 */
+    s16         angle;              /* 0x2 */
+    s16         speed;              /* 0x4 */
+    s16         timer;              /* 0x6 */
+    s32         targetZ;            /* 0x8 */
+    s16         velocity[3];        /* 0xc */
+} flyEffect_t;                      /* 0x14 */
+
+/* State 3: the car bounces and sinks */
+typedef struct
+{
+    u8          unk_0[2];           /* 0x0 */
+    s16         time;               /* 0x2 */
+    s16         step;               /* 0x4 */
+    s16         count;              /* 0x6 */
+    s16         accel;              /* 0x8 */
+    s16         velocity;           /* 0xa */
+    s16         height;             /* 0xc */
+    u8          unk_e[2];           /* 0xe */
+    s32         z;                  /* 0x10 */
+    s32         sinkSpeed;          /* 0x14 */
+} bounceEffect_t;                   /* 0x18 */
+
+/* State 9: the car falls and bounces until it comes to rest */
+typedef struct
+{
+    s16         time;               /* 0x0 */
+    s16         impact;             /* 0x2 */
+    s16         speed;              /* 0x4 */
+    u8          unk_6[2];           /* 0x6 */
+    s32         height;             /* 0x8 */
+    s32         z;                  /* 0xc */
+    s32         unk_10;             /* 0x10 */
+} dropEffect_t;                     /* 0x14 */
+
 typedef union
 {
     sinkEffect_t sink;
+    spinEffect_t spin;
+    flyEffect_t fly;
+    bounceEffect_t bounce;
+    dropEffect_t drop;
     struct effect_s *parts[EFFECT_PARTS];
 } carEffect_t;                      /* 0x50 */
 
 struct icon_s;
+
+/* The members of carWeapon_t. The names come from what the code does with them. */
+typedef struct
+{
+    s16         swings;             /* 0x00 left */
+    s16         length;             /* 0x02 */
+    sprite_t    *head;              /* 0x04 */
+    sprite_t    *handle;            /* 0x08 */
+    s16         speed;              /* 0x0c */
+    s16         victim;             /* 0x0e index into g_cars, -1 for none */
+    s16         headX;              /* 0x10 */
+    s16         headY;              /* 0x12 */
+    s16         headZ;              /* 0x14 */
+} hammer_t;                         /* 0x18 weapon 1 */
+
+typedef struct
+{
+    s16         unk_0;              /* 0x00 */
+    s16         limit;              /* 0x02 size at rest */
+    sprite_t    *sprite;            /* 0x04 */
+    s16         size;               /* 0x08 */
+    s16         maxSize;            /* 0x0a */
+    s16         growth;             /* 0x0c */
+    s16         unk_e;              /* 0x0e */
+    s32         isNew;              /* 0x10 until it has reached its limit */
+    s16         frame;              /* 0x14 */
+    s16         shade;              /* 0x16 */
+} bubble_t;                         /* 0x18 weapon 2 */
+
+typedef struct
+{
+    s16         timeLeft;           /* 0x00 frames, or shots */
+    s16         voice;              /* 0x02 */
+    sprite_t    *sprite;            /* 0x04 */
+    s32         unk_8;              /* 0x08 */
+} timedWeapon_t;                    /* the others */
+
+typedef struct
+{
+    s16         shots;              /* 0x00 left */
+    s16         unk_2;              /* 0x02 */
+    s16         reach;              /* 0x04 0 to 600 */
+    s16         speed;              /* 0x06 */
+    s16         endX;               /* 0x08 */
+    s16         endY;               /* 0x0a */
+    s16         endZ;               /* 0x0c */
+} springWeapon_t;                   /* 0x10 weapon 7 */
+
+typedef union
+{
+    hammer_t    hammer;
+    bubble_t    bubble;
+    timedWeapon_t timed;
+    springWeapon_t spring;
+} carWeapon_t;                      /* 0x18 */
 
 typedef struct car_s
 {
@@ -184,25 +295,12 @@ typedef struct car_s
     s16         place;              /* 0x278 */
     s16         unk_27a;            /* 0x27a */
     struct icon_s *unk_27c;         /* 0x27c the player's HUD icon */
-    s16         weapon;             /* 0x280 0 for none; the members below depend on it */
+    u16         weapon;             /* 0x280 0 for none; the members below depend on it */
     s16         unk_282;            /* 0x282 */
     s32         unk_284;            /* 0x284 */
     s32         unk_288;            /* 0x288 */
     s32         unk_28c;            /* 0x28c */
-    s16         unk_290;            /* 0x290 */
-    s16         unk_292;            /* 0x292 */
-    s16         unk_294;            /* 0x294 */
-    s16         unk_296;            /* 0x296 */
-    union                           /* 0x298 */
-    {
-        s16     half[2];
-        s32     whole;
-    } unk_298;
-    s16         unk_29c;            /* 0x29c */
-    s16         unk_29e;            /* 0x29e */
-    s32         unk_2a0;            /* 0x2a0 */
-    s16         unk_2a4;            /* 0x2a4 */
-    s16         unk_2a6;            /* 0x2a6 */
+    carWeapon_t weaponState;             /* 0x290 live member depends on weapon */
 } car_t;                            /* 0x2a8 */
 
 extern car_t g_cars[MAX_CARS];                  // 0x00522b60

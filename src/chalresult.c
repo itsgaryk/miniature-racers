@@ -20,6 +20,7 @@
 #include "trackobj.h"
 #include "tween.h"
 #include "video.h"
+#include "standings.h"
 
 // FUNCTION: 0x00417fe0
 void sub_417fe0(s32 screen, s16 x, s16 y)
@@ -44,7 +45,7 @@ void sub_417fe0(s32 screen, s16 x, s16 y)
         }
         else if (!sub_45ccc0())
         {
-            g_51b5dc = g_5940f0;
+            g_51b5dc = g_levelData.credits;
             sub_458210(&g_chalresult_51a27c, TWEEN_LINEAR, 12, 0, 128, 64, 1);
             sub_458210(&g_51b5e6, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
             sub_415460();
@@ -62,7 +63,7 @@ void sub_417fe0(s32 screen, s16 x, s16 y)
     }
     sub_40cca0(&g_chalresult_51a234, 0, -y);
     sub_40cca0(&g_chalresult_51a258, 0, y);
-    sub_43c1b0(&g_5934e4[23 + g_5940fc->first[21]], 0xf1, x - 0x43, -0x23);
+    sub_43c1b0(&g_levelData.images[23 + g_levelData.groups->first[21]], 0xf1, x - 0x43, -0x23);
     sub_43c1b0(g_challenge_51a1c8, 0xf4, x - 0x40, -0x20);
     switch (g_chalresult_51a27d)
     {

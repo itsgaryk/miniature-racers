@@ -417,7 +417,7 @@ s32 sub_412d80(car_t *car)
     }
     if (!g_race.unk_e8)
     {
-        car->unk_108->u.gfx = &g_5934e4[g_5940f8->unk_34 + g_race.unk_360 - 1];
+        car->unk_108->u.gfx = &g_levelData.images[g_levelData.marks->unk_34 + g_race.unk_360 - 1];
         car->unk_108->flags = ICON_VISIBLE;
     }
     return g_race.unk_360;
@@ -439,7 +439,7 @@ void sub_412e70(void)
             {
                 if (g_race.unk_61c[j] == i)
                 {
-                    car->unk_108->u.gfx = g_5934e4 + g_5940f8->unk_34 - j + g_race.carCount - 1;
+                    car->unk_108->u.gfx = g_levelData.images + g_levelData.marks->unk_34 - j + g_race.carCount - 1;
                     car->unk_108->flags = ICON_VISIBLE;
                     g_race.unk_360++;
                     car->finished = 1;
@@ -616,7 +616,7 @@ void sub_4133c0(car_t *car)
 }
 
 // FUNCTION: 0x004133d0
-void *sub_4133d0(void)
+level_t *sub_4133d0(void)
 {
-    return &g_5930e0;
+    return &g_levelData;
 }

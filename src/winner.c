@@ -26,6 +26,7 @@
 #include "tween.h"
 #include "video.h"
 #include "winner.h"
+#include "standings.h"
 
 // FUNCTION: 0x0041e490
 void sub_41e490(void)
@@ -226,7 +227,7 @@ void sub_41eaa0(s32 page)
         sub_458210(&g_winner_51a234.winsTween, 3, 0xc, 0, 0, 0x140, 1);
         g_winner_51a234.nextPage = 7;
         if (g_netActive)
-            g_592a50[g_592630.results.finished[0]].wins++;
+            g_592a40[g_592630.results.finished[0]].wins++;
         break;
     case 7:
         sub_458210(&g_winner_51a234.headTween, 2, 0xc, 0, -0x140, 0, 1);
@@ -324,7 +325,7 @@ s32 sub_41ee90(void)
     case 8:
         if (g_netActive && (buttons & 0x140))
         {
-            if (sub_45ccb0(g_game->unk_2974) <= g_592a50[g_592630.results.order[0]].wins)
+            if (sub_45ccb0(g_game->unk_2974) <= g_592a40[g_592630.results.order[0]].wins)
                 sub_41eaa0(10);
             else
                 sub_41eaa0(9);

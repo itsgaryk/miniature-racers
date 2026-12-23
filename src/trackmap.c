@@ -241,7 +241,7 @@ void sub_4214f0(mapCar_t *car)
     s32 distance = car->speed * car->step;
     u16 here = car->path[0] & MAP_HEADING;
     u16 behind = car->path[-car->step] & MAP_HEADING;
-    s16 image = car->sprite - &g_5171a0[car->character * 20 + g_5940fc->first[14]];
+    s16 image = car->sprite - &g_5171a0[car->character * 20 + g_levelData.groups->first[14]];
 
     car->unk_18 = 0;
     switch (car->state)
@@ -384,7 +384,7 @@ void sub_4214f0(mapCar_t *car)
         image = sub_421aa0(car, g_4738a8, g_4738d8, 21 - car->frame, image, g_4737b0);
         break;
     }
-    car->sprite = &g_5171a0[car->character * 20 + g_5940fc->first[14] + image];
+    car->sprite = &g_5171a0[car->character * 20 + g_levelData.groups->first[14] + image];
 }
 
 // FUNCTION: 0x00421930
@@ -848,7 +848,7 @@ void sub_4223f0(s32 column, s32 row)
         car->state = 0;
         car->frame = 0;
         car->delay = 0;
-        car->sprite = &g_5171a0[car->character * 20 + g_5940fc->first[14]];
+        car->sprite = &g_5171a0[car->character * 20 + g_levelData.groups->first[14]];
         sub_422710(i, g_game->unk_c1[i]);
         g_5169b8[i] = car->heading;
     }
