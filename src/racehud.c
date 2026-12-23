@@ -582,7 +582,7 @@ void sub_420eb0(Icon *icon)
     Icon *p;
 
     p = g_50d2ac.unk_364;
-    if (p == icon) {
+    if (icon == p) {
         g_50d2ac.unk_364 = p->next;
     } else {
         while (p->next != icon && p)
