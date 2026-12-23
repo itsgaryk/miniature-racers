@@ -8,3 +8,4 @@ SmackOpen 0x8c24d8
 SmackWait 0x8c24dc
 SmackSoundCheck 0x8c24e0
 sprintf 0x462c40
+?_C 0x475674
