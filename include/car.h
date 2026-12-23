@@ -9,6 +9,8 @@
 
 #define MAX_CARS        8
 
+struct icon_s;
+
 typedef struct car_s
 {
     s32         x;                  /* 0x000 position, 256 = one world unit */
@@ -173,7 +175,7 @@ typedef struct car_s
     s32         unk_274;            /* 0x274 */
     s16         unk_278;            /* 0x278 */
     s16         unk_27a;            /* 0x27a */
-    s32         unk_27c;            /* 0x27c */
+    struct icon_s *unk_27c;         /* 0x27c the player's HUD icon */
     s16         weapon;             /* 0x280 0 for none; the members below depend on it */
     s16         unk_282;            /* 0x282 */
     s32         unk_284;            /* 0x284 */
