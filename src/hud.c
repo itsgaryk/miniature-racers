@@ -300,9 +300,7 @@ static __inline int InRange(int v, int lo, int hi)
 }
 
 /* project one car; update its sprite when on screen */
-/* NOT MATCHING: two compares have their operands swapped (4 bytes). The same source was exact
-   before the shared headers, so it depends on what is declared above it. */
-// STUB: 0x0040d670
+// FUNCTION: 0x0040d670
 void sub_40d670(int index, MATRIX *camera)
 {
     car_t *car;
