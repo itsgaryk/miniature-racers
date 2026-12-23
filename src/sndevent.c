@@ -15,6 +15,7 @@
 #include "overlay.h"
 #include "racesetup.h"
 #include "shot.h"
+#include "playercount.h"
 #include "sndevent.h"
 #include "trackobj.h"
 #include "tween.h"
@@ -154,11 +155,11 @@ void sub_43a6d0(netMsg_t *event)
     s32 sequence;
     s32 i;
 
-    if (g_592630.view.eventCount == 0)
+    if (g_592630.race.eventCount == 0)
     {
         return;
     }
-    for (i = 0; i < g_592630.view.eventCount; i++)
+    for (i = 0; i < g_592630.race.eventCount; i++)
     {
         sequence = event->sequence;
         type = event->type;
@@ -357,7 +358,7 @@ void sub_43a6d0(netMsg_t *event)
         }
         event = (netMsg_t *)((u8 *)event + g_470928[type]);
     }
-    g_58f888 = g_592630.view.eventCount;
+    g_58f888 = g_592630.race.eventCount;
     memcpy(g_58f8d0, first, (u8 *)event - (u8 *)first);
 }
 

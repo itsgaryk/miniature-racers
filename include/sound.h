@@ -92,10 +92,6 @@ extern collisionMap_t g_50ca30[MAX_COLLISION_MAPS];
 extern collisionLine_t g_53b610[];
 extern u8 g_542b40[];
 
-void sub_444320(s32 sample, s32 handle, s32 pitch, s32 volume, s32 flags);
-void sub_444450(s32 sample, s32 handle);
-void sub_444490(s32 sample, s32 handle, s32 volume);
-void sub_4444f0(s32 sample, s32 handle, s32 pitch);
 
 void sub_41c470(void);
 void sub_41c630(MATRIX *m, s16 *src);

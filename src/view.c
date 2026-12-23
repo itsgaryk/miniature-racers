@@ -730,12 +730,14 @@ s32 sub_456fc0(SVECTOR *corners)
         + (g_7ad8c0[0].pos.y - g_7ad8c0[1].pos.y) * (g_7ad8c0[0].pos.x - g_7ad8c0[2].pos.x) > 0;
 }
 
-// STUB: 0x00457030
+// FUNCTION: 0x00457030
 void sub_457030(SVECTOR *corners, s32 sprite, s32 size, s32 *shades)
 {
     poly_t face;
+    s32    right, bottom, left, top;
+    s32    flags;
     u8    *data;
-    s32    i, flags, left, top, right, bottom;
+    s32    i;
 
     flags = 0;
     for (i = 0; i < 4; i++)

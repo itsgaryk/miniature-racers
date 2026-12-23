@@ -9,6 +9,7 @@
 #include "carstate.h"
 #include "comm.h"
 #include "game.h"
+#include "netplayer.h"
 #include "sheet.h"
 #include "sprite.h"
 #include "task.h"
@@ -38,19 +39,6 @@ typedef struct
     u8          volume;             /* 0x6 */
 } soundEvent_t;
 
-/* One for each car; the netplayer unit owns them. */
-typedef struct
-{
-    s32         time;               /* 0x00 */
-    s32         active;             /* 0x04 */
-    u8          unk_8[4];           /* 0x08 */
-    s16         type;               /* 0x0c */
-    SVECTOR     velocity;           /* 0x0e the car's when it is dropped */
-    effect_t    *effect;            /* 0x18 from sub_44e540 */
-    placement_t *placement;         /* 0x1c the start position, probably */
-} unk4f7210_t;                      /* 0x20 */
-
-extern unk4f7210_t g_4f7210[8];
 extern SVECTOR g_4d10b2;       /* angle of the start camera, probably */
 extern s32 g_516838;
 extern s32 g_51683c;
@@ -69,8 +57,6 @@ void sub_41fdf0(void);
 s32 sub_420010(s32 player, s32 place);
 void sub_420bd0(char *text, s32 y, s32 player);
 void sub_420c50(void);
-void sub_42d000(car_t *car);
-void sub_45e370(s32 player);
 
 void sub_4241b0(s32 result, char *file, s32 line);
 void sub_424660(s32 a1, s32 a2, u8 a3);

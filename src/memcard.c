@@ -68,9 +68,9 @@ void sub_42fbb0(s32 party, s32 player)
         player = g_game->unk_9c - 1;
     sub_40cd30(&g_memcard_5178a4, &g_517650, 1, 1, -160, -112, 320, 32);
     sub_40cd30(&g_memcard_5178c8, &g_517650, 1, 1, -148, -52, 192, 136);
-    sub_40cd30(&g_517cd0, &g_51763c, 1, 1, 68, -65, 80, 12);
+    sub_40cd30(&g_memcard_517cd0, &g_51763c, 1, 1, 68, -65, 80, 12);
     sub_40cd30(&g_517ef4, &g_51763c, 1, 1, 68, 8, 80, 12);
-    sub_4323f0(&g_517f98, &g_51763c, -44, 100, 140, 16);
+    sub_4323f0(&g_memcard_517f98, &g_51763c, -44, 100, 140, 16);
     sub_4323f0(&g_517f18, &g_51763c, 108, 72, 80, 32);
     sub_4323f0(&g_518058, &g_51763c, 108, 100, 80, 16);
     for (i = 0; i < SAVE_MAX_FILES; i++)
@@ -84,7 +84,7 @@ void sub_42fbb0(s32 party, s32 player)
         g_memcard_517910[i - 1].text.alignX = 0;
     }
     for (i = 0; i < CHARACTER_COUNT; i++)
-        sub_4323f0(&g_517cf4[i], &g_51763c, 108, i * 17 - 44, 80, 16);
+        sub_4323f0(&g_memcard_517cf4[i], &g_51763c, 108, i * 17 - 44, 80, 16);
     for (i = 0; i < CARD_PORTS; i++)
     {
         g_5180a0[i].freeSlots = SAVE_MAX_FILES;
@@ -191,7 +191,7 @@ s32 sub_42fe30(void)
     case 18:
         if (sub_458010(g_518b14.playerAnim))
         {
-            sub_4323c0(&g_517cf4[g_518b14.player], sub_458060(g_518b14.playerAnim), 0);
+            sub_4323c0(&g_memcard_517cf4[g_518b14.player], sub_458060(g_518b14.playerAnim), 0);
         }
         else
         {
@@ -204,7 +204,7 @@ s32 sub_42fe30(void)
         {
             x = sub_458060(g_518b14.playerAnim);
             for (i = g_518b14.player + 1; i < g_game->unk_9c; i++)
-                sub_4323c0(&g_517cf4[i], 0, x);
+                sub_4323c0(&g_memcard_517cf4[i], 0, x);
         }
         else
         {
@@ -279,7 +279,7 @@ s32 sub_430310(void)
 {
     if (!sub_458010(g_518b14.playerAnim))
         return 1;
-    sub_4323c0(&g_517cf4[g_game->unk_9c - 1], sub_458060(g_518b14.playerAnim), 0);
+    sub_4323c0(&g_memcard_517cf4[g_game->unk_9c - 1], sub_458060(g_518b14.playerAnim), 0);
     return 0;
 }
 
@@ -291,8 +291,8 @@ void sub_430360(void)
 
     for (i = g_518b14.player + 1; i < g_game->unk_9c; i++)
     {
-        sub_4323c0(&g_517cf4[i - 1], 0, 0);
-        g_517cf4[i - 1].pulse = g_517cf4[i].pulse;
+        sub_4323c0(&g_memcard_517cf4[i - 1], 0, 0);
+        g_memcard_517cf4[i - 1].pulse = g_memcard_517cf4[i].pulse;
         g_game->characters[i - 1] = g_game->characters[i];
         g_game->saveIds[i - 1] = g_game->saveIds[i];
     }
@@ -338,17 +338,17 @@ void sub_4304d0(void)
 }
 
 /* Reads the headers of the save files on a card into its entry list. */
-/* NON-MATCHING: the loop-entry test is scheduled ahead of the three stores before it. */
-// STUB: 0x00430520
+// FUNCTION: 0x00430520
 void sub_430520(u16 port)
 {
+    saveList_t *files = &g_5189c8;
     s8 i;
 
-    g_5180a0[port].freeSlots = SAVE_MAX_FILES;
     g_5180a0[port].count = 0;
-    for (i = 0; i < g_5189c8.count; i++)
+    g_5180a0[port].freeSlots = SAVE_MAX_FILES;
+    for (i = 0; i < files->count; i++)
     {
-        while (!sub_447000(g_5189c8.names[i], port, port, 0, sizeof(saveHeader_t), &g_5187c8))
+        while (!sub_447000(files->names[i], port, port, 0, sizeof(saveHeader_t), &g_5187c8))
             ;
         strcpy(g_518b23, g_5187c8.title);
         if (strlen(g_518b23) > 24 && strlen(g_518b23) <= 32 && g_518b23[18] == '0' &&
@@ -362,12 +362,12 @@ void sub_430520(u16 port)
                 .entries[g_5180a0[port].count]
                 .name[strlen(g_5180a0[port].entries[g_5180a0[port].count].name) - 1] = 0;
             g_5180a0[port].entries[g_5180a0[port].count].key[0] =
-                sub_4307c0(&g_5189c8.names[i][12]);
+                sub_4307c0(&files->names[i][12]);
             g_5180a0[port].entries[g_5180a0[port].count].key[1] =
-                sub_4307c0(&g_5189c8.names[i][14]);
+                sub_4307c0(&files->names[i][14]);
             g_5180a0[port].entries[g_5180a0[port].count].key[2] =
-                sub_4307c0(&g_5189c8.names[i][16]);
-            g_5180a0[port].entries[g_5180a0[port].count].seed = sub_4307c0(&g_5189c8.names[i][18]);
+                sub_4307c0(&files->names[i][16]);
+            g_5180a0[port].entries[g_5180a0[port].count].seed = sub_4307c0(&files->names[i][18]);
             g_5180a0[port].count++;
         }
         g_5180a0[port].freeSlots--;
@@ -466,18 +466,19 @@ void sub_430ac0(u16 port, u16 entry)
 }
 
 /* Saves a character under a new file name. */
-/* NON-MATCHING: two registers swapped (the data pointer and its offset). */
-// STUB: 0x00430b70
+// FUNCTION: 0x00430b70
 void sub_430b70(s8 player)
 {
-    saveId_t *id;
     character_t *data;
+    saveId_t *id;
+    s32 seed;
 
     data = &g_game->characters[player];
     id = &g_game->saveIds[player];
     do
     {
-        id->seed = sub_409b00() % 256;
+        seed = sub_409b00() % 256;
+        id->seed = seed;
         id->port = 0;
         sub_42fb50(player, id->key, id->seed);
         sprintf(g_518b5f, "%s%02X%02X%02X%02X", "BESLES-00016", id->key[0], id->key[1], id->key[2],
@@ -845,9 +846,17 @@ s32 sub_4314d0(void)
     return 0;
 }
 
+/* Left edge of a text box, moved by its offset. The helper and its name are a guess: only its
+   order of evaluation gives the original code. */
+static __inline s32 GetTextLeft(textBox_t *box)
+{
+    s32 x = box->offsetX;
+
+    return x + box->x;
+}
+
 /* Draws the card screen, sliding its parts while it opens or closes. */
-/* NON-MATCHING: the loop index and button pointer use each other's registers; one pair of moves is reordered. */
-// STUB: 0x00431510
+// FUNCTION: 0x00431510
 void sub_431510(void)
 {
     s16 dx = 0;
@@ -856,6 +865,7 @@ void sub_431510(void)
     s32 state = g_518b9b.current;
     s32 selected;
     s8 i;
+    panel_t *button;
     character_t *player;
 
     if (g_518b9b.current == 3 || g_518b9b.current == 4)
@@ -890,11 +900,11 @@ void sub_431510(void)
         sub_40cca0(&g_memcard_5178a4, 0, down);
         down = -down;
         sub_40cca0(&g_517ef4, down, 0);
-        sub_40cca0(&g_517cd0, down, 0);
+        sub_40cca0(&g_memcard_517cd0, down, 0);
         sub_4323c0(&g_517f18, down, 0);
         sub_4323c0(&g_518058, down, 0);
         for (i = 0; i < CHARACTER_COUNT; i++)
-            sub_4323c0(&g_517cf4[i], down, 0);
+            sub_4323c0(&g_memcard_517cf4[i], down, 0);
         sub_40cca0(&g_memcard_5178c8, side, 0);
     }
     switch (g_518b9b.current)
@@ -908,16 +918,17 @@ void sub_431510(void)
     sub_4328f0(&g_518058, selected, 0x1000);
     if (g_518b14.party)
     {
-        sub_40cda0("PARTY", &g_517cd0, 99);
+        sub_40cda0("PARTY", &g_memcard_517cd0, 99);
         for (i = 0; i < CHARACTER_COUNT; i++)
         {
-            sub_43c3b0(&g_470278, 99, g_517cd0.x + g_517cd0.offsetX, g_517cf4[i].text.y + 1);
+            sub_43c3b0(&g_470278, 99, GetTextLeft(&g_memcard_517cd0), g_memcard_517cf4[i].text.y + 1);
             if (g_game->unk_9c > i)
             {
                 selected = g_518b9b.current == 10 && g_518b14.player == i;
-                sub_432320(&g_517cf4[i], sub_45f6b0(i) ? 64 : 128);
-                sub_4328f0(&g_517cf4[i], selected, 0x1000);
-                sub_432560(g_game->characters[i].name, &g_517cf4[i], 98);
+                button = &g_memcard_517cf4[i];
+                sub_432320(button, sub_45f6b0(i) ? 64 : 128);
+                sub_4328f0(button, selected, 0x1000);
+                sub_432560(g_game->characters[i].name, button, 98);
             }
         }
         sub_432560("DONE", &g_518058, 99);
@@ -925,10 +936,10 @@ void sub_431510(void)
     else
     {
         player = &g_game->characters[g_518b14.savingPlayer];
-        sub_43c3b0(&g_470288, 100, g_517cd0.x + g_517cd0.offsetX, g_517cf4[0].text.y + 1);
-        sub_40cda0(player->name, &g_517cd0, 99);
-        sub_43c1b0(&g_memcard_517748[18 + (s8)player->unk_a], 98, g_517cd0.x + g_517cd0.offsetX + 28,
-                   g_517cf4[0].text.y + 9);
+        sub_43c3b0(&g_470288, 100, GetTextLeft(&g_memcard_517cd0), g_memcard_517cf4[0].text.y + 1);
+        sub_40cda0(player->name, &g_memcard_517cd0, 99);
+        sub_43c1b0(&g_memcard_517748[18 + (s8)player->unk_a], 98, GetTextLeft(&g_memcard_517cd0) + 28,
+                   g_memcard_517cf4[0].text.y + 9);
         sprintf(g_518b23, "%s%d\n%s%d\n%s%d", "CARS ", player->unk_36c, "RACES ", player->unk_368,
                 "WINS ", player->unk_36a);
         sub_40cda0(g_518b23, &g_517ef4, 99);
@@ -1000,36 +1011,36 @@ void sub_431970(s16 dx)
         {
             sub_43c3b0(&g_470268, 200, g_memcard_517910[i].text.x + dx, g_memcard_517910[i].text.y + 1);
         }
-        sub_4323c0(&g_517f98, dx, 0);
+        sub_4323c0(&g_memcard_517f98, dx, 0);
         if (g_518b14.party)
         {
             if (!g_5180a0[0].count)
             {
                 if (g_470260 < 9)
-                    sub_40cda0("NO MMV3 SAVE GAMES FOUND!", &g_517f98.text, 199);
+                    sub_40cda0("NO MMV3 SAVE GAMES FOUND!", &g_memcard_517f98.text, 199);
             }
             else
             {
-                sub_4328f0(&g_517f98, g_518b9b.current == 14, 0x1000);
-                sub_432560("LOAD ALL", &g_517f98, 199);
+                sub_4328f0(&g_memcard_517f98, g_518b9b.current == 14, 0x1000);
+                sub_432560("LOAD ALL", &g_memcard_517f98, 199);
             }
         }
         else if (!g_47bda0 || g_470260 < 9)
         {
             sprintf(g_518b23, "%d SLOTS FREE", g_5180a0[0].freeSlots);
-            sub_40cda0(g_518b23, &g_517f98.text, 199);
+            sub_40cda0(g_518b23, &g_memcard_517f98.text, 199);
         }
     }
 }
 
 /* Opens the name entry keyboard. */
-/* NON-MATCHING: the zero register and the loop registers are swapped. */
-// STUB: 0x00431c70
+// FUNCTION: 0x00431c70
 void sub_431c70(void)
 {
+    char *name = g_519188.name;
     s32 i;
 
-    g_519188.name[0] = 0;
+    *name = 0;
     g_519188.length = 0;
     g_519188.state = 0;
     g_519188.row = 3;

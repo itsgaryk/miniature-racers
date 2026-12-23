@@ -35,8 +35,10 @@
 typedef struct SessionPlayer
 {
     DPID id;
-    BYTE unk_4[5];
-    BYTE unk_9; /* set to 0xff when the list is cleared */
+    short races;
+    short points;
+    signed char rank;
+    signed char character; /* -1 when the list is cleared */
     char name[PLAYER_NAME_LEN];
 } SessionPlayer;
 
@@ -61,7 +63,7 @@ typedef struct KeysMsg
 {
     short type;
     short unk_2;
-    DWORD keys;
+    DWORD keys; /* this and the next two are a playerInput_t */
     short frame;
     short seq;
     int player;
@@ -97,6 +99,9 @@ typedef union MessageBuffer
     CommandMsg command;
     ChatMsg chat;
     DPMSG_GENERIC system;
+    DPMSG_SETSESSIONDESC sessionDesc;
+    Session session;
+    hostMsg_t host;
     char data[MESSAGE_BUFFER_SIZE];
 } MessageBuffer;
 

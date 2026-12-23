@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "video.h"
+#include "directx.h"
 #include "carupdate.h"
 #include "comm.h"
 #include "gamemode.h"
@@ -17,7 +18,7 @@
 // FUNCTION: 0x0045bba0
 void sub_45bba0(void)
 {
-    s32 *packed = g_592630.view.unk_24;
+    s32 *packed = g_592630.race.unk_24;
     s32 phase = g_592630.header.frame;
     VECTOR pos;
     s32 i;
@@ -26,14 +27,14 @@ void sub_45bba0(void)
 
     for (car = 0; car < g_race.carCount; car++)
     {
-        if (g_543ae0[car].engineSample >= 0)
+        if (g_543ae0[car].engineVoice >= 0)
         {
             pos.vx = g_543ae0[car].state.position.x;
             pos.vy = g_543ae0[car].state.position.y;
             pos.vz = g_543ae0[car].state.position.z;
-            sub_41d230(g_543ae0[car].engineSample, g_cars[car].index,
+            sub_41d230(g_543ae0[car].engineVoice, g_cars[car].index,
                        g_543ae0[car].state.enginePitch);
-            sub_41d250(g_543ae0[car].engineSample, g_cars[car].index, &pos,
+            sub_41d250(g_543ae0[car].engineVoice, g_cars[car].index, &pos,
                        g_543ae0[car].state.engineVolume);
         }
     }

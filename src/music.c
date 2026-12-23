@@ -74,7 +74,7 @@ void sub_45e3f0(void)
 
         for (i = 0; i < MAX_CARS; i++)
         {
-            if (g_4f7210[i].active && g_race.unk_e4 == 1)
+            if (g_4f7210[i].busy && g_race.unk_e4 == 1)
             {
                 car_t *car = &g_cars[i];
 
@@ -117,7 +117,7 @@ void sub_45e3f0(void)
     case 3:
         for (i = 0; i < MAX_CARS; i++)
         {
-            if (g_4f7210[i].active && g_race.unk_e4 == 1)
+            if (g_4f7210[i].busy && g_race.unk_e4 == 1)
             {
                 car_t *car = &g_cars[i];
 
@@ -140,12 +140,12 @@ void sub_45e3f0(void)
         {
             car_t *car = &g_cars[i];
 
-            if (g_4f7210[i].active)
+            if (g_4f7210[i].busy)
             {
                 point.vx = command->a;
                 point.vy = command->b;
                 point.vz = command->c;
-                sub_43e1f0(car, g_4f7210[i].placement, &point, &out);
+                sub_43e1f0(car, g_4f7210[i].object, &point, &out);
                 if (g_race.unk_e4 == 1)
                 {
                     car->x = out.vx << 8;
@@ -182,7 +182,7 @@ void sub_45e3f0(void)
     case 6:
         for (i = 0; i < MAX_CARS; i++)
         {
-            if (g_4f7210[i].active && g_race.unk_e4 == 1)
+            if (g_4f7210[i].busy && g_race.unk_e4 == 1)
             {
                 car_t *car = &g_cars[i];
 
@@ -295,9 +295,9 @@ void sub_45e9e0(s16 slot, s16 type)
             car->rotation.vz = command->d;
             break;
         case 3:
-            g_4f7210[slot].velocity.vx = command->a;
-            g_4f7210[slot].velocity.vy = command->b;
-            g_4f7210[slot].velocity.vz = command->c;
+            g_4f7210[slot].velocity[0] = command->a;
+            g_4f7210[slot].velocity[1] = command->b;
+            g_4f7210[slot].velocity[2] = command->c;
             break;
         case 4:
             time += command->d;
@@ -307,7 +307,7 @@ void sub_45e9e0(s16 slot, s16 type)
             point.vx = command->a;
             point.vy = command->b;
             point.vz = command->c;
-            sub_43e1f0(car, g_4f7210[slot].placement, &point, &out);
+            sub_43e1f0(car, g_4f7210[slot].object, &point, &out);
             car->x = out.vx << 8;
             car->y = out.vy << 8;
             car->z = out.vz << 8;
@@ -322,9 +322,9 @@ void sub_45e9e0(s16 slot, s16 type)
             break;
         case 6:
             car = &g_cars[slot];
-            g_4f7210[slot].velocity.vx = ((command->a - car->world.vx) << 8) / command->d;
-            g_4f7210[slot].velocity.vy = ((command->b - car->world.vy) << 8) / command->d;
-            g_4f7210[slot].velocity.vz = ((command->c - car->world.vz) << 8) / command->d
+            g_4f7210[slot].velocity[0] = ((command->a - car->world.vx) << 8) / command->d;
+            g_4f7210[slot].velocity[1] = ((command->b - car->world.vy) << 8) / command->d;
+            g_4f7210[slot].velocity[2] = ((command->c - car->world.vz) << 8) / command->d
                                          - command->d * GRAVITY / 2;
             break;
         case 7:
@@ -343,7 +343,7 @@ void sub_45e9e0(s16 slot, s16 type)
     } while (command->op != 3 && command->op != 6);
     for (i = 0; i < 8; i++)
     {
-        if (g_4f7210[i].active && g_4f7210[i].type == type)
+        if (g_4f7210[i].busy && g_4f7210[i].event == type)
         {
             if (time - g_race.unk_434 < g_4f7210[i].time)
             {
@@ -370,7 +370,7 @@ void sub_45ece0(int type)
 
     for (i = 0; i < 8; i++)
     {
-        if (g_4f7210[i].active && g_4f7210[i].type == type)
+        if (g_4f7210[i].busy && g_4f7210[i].event == type)
         {
             time[count] = g_4f7210[i].time;
             index[count] = count; /* BUG: the slot number i was probably meant */
@@ -413,7 +413,7 @@ void sub_45eda0(void)
     {
         car_t *car = &g_cars[i];
 
-        if (!g_4f7210[i].active && !car->unk_150 && !car->unk_154)
+        if (!g_4f7210[i].busy && !car->unk_150 && !car->unk_154)
         {
             sub_425a40(i);
         }
@@ -471,7 +471,7 @@ void sub_45ee90(void)
 }
 
 // FUNCTION: 0x0045eed0
-int sub_45eed0(int tune)
+int sub_45eed0(int tune, int loop)
 {
     char path[512];
     MCI_OPEN_PARMSA open;
@@ -753,9 +753,9 @@ void sub_45f420(void)
     }
     else
     {
-        frames = overlay->unk_11c - overlay->state.unk_12;
+        frames = overlay->unk_11c - overlay->state.rotation.pad; // pad: a heading or a time, see netmsg.h
     }
-    overlay->unk_11c = overlay->state.unk_12;
+    overlay->unk_11c = overlay->state.rotation.pad; // pad: a heading or a time, see netmsg.h
     for (i = 0; i < frames; i++)
     {
         if (g_race.unk_41c > 0)

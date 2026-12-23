@@ -47,7 +47,7 @@ typedef struct
     s32 unk_30;                 /* 0x30 */
     s32 unk_34;                 /* 0x34 */
     s32 unk_38;                 /* 0x38 */
-    u8 unk_3c[4];               /* 0x3c */
+    s32 unk_3c;                 /* 0x3c shots, and things dropped by cars */
     s32 unk_40;                 /* 0x40 font */
     s32 unk_44;                 /* 0x44 state 6 animation */
     s32 unk_48;                 /* 0x48 */

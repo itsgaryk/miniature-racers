@@ -12,14 +12,21 @@
 #include "object.h"
 #include "option.h"
 
-/* A flat model's origin is not always in its middle, so its radius is made larger. */
-#define MODEL_RADIUS()                                                                             \
-    (g_race.unk_410 != 0 && g_race.unk_414 * ONE / g_race.unk_410 < 2900 ? g_race.unk_410 * 4700 / ONE : g_race.unk_410)
+/* The radius of the vertices that sub_404bb0 has seen. A flat model's origin is not always in its
+   middle, so its radius is made larger. The name is a guess: this is code inlined twice. */
+static __inline s32 ModelRadius(void)
+{
+    if (g_race.unk_410)
+    {
+        return g_race.unk_414 * ONE / g_race.unk_410 < 2900 ? g_race.unk_410 * 4700 / ONE
+                                                             : g_race.unk_410;
+    }
+    return g_race.unk_410;
+}
 
 /* Measure the models of the objects and place the shadows of those that cast one. The shadow
    models are used from the last to the first, in the order of the list of objects. */
-/* NOT MATCHING: the first assignments to light and rotation are scheduled differently. */
-// STUB: 0x00404880
+// FUNCTION: 0x00404880
 void sub_404880(void)
 {
     SVECTOR light = {0, ONE, 0, 0}, rotation;
@@ -35,10 +42,10 @@ void sub_404880(void)
     s32 shadow;
     s32 i;
 
+    shadow = g_levelData.shadowCount - 1;
     rotation.vx = 0x800 - g_race.unk_3d4;
     rotation.vy = 0;
     rotation.vz = 0;
-    shadow = g_levelData.shadowCount - 1;
     RotMatrix(&rotation, &heightMatrix);
     rotation.vx = 0;
     rotation.vy = 0;
@@ -61,7 +68,7 @@ void sub_404880(void)
             {
                 sub_404bb0(&g_levelData.models[object->model]->vertices[i]);
             }
-            object->radius = MODEL_RADIUS();
+            object->radius = ModelRadius();
             if (object->castsShadow)
             {
                 if (shadow < 0)
@@ -73,7 +80,7 @@ void sub_404880(void)
                     sprintf(text, "%d   %d,%d,%d\n", object->model, object->position.vx,
                             object->position.vy, object->position.vz);
                     height = object->position.vz - object->sheet->position.vz;
-                    g_levelData.shadows[shadow].position = object->position;
+                    memcpy(&g_levelData.shadows[shadow].position, &object->position, sizeof(SVECTOR));
                     if (height != 0)
                     {
                         g_levelData.shadows[shadow].position.vz = object->sheet->position.vz;
@@ -99,7 +106,7 @@ void sub_404880(void)
                     {
                         sub_404bb0(&g_levelData.shadows[shadow].model->vertices[i]);
                     }
-                    g_levelData.shadows[shadow].radius = MODEL_RADIUS();
+                    g_levelData.shadows[shadow].radius = ModelRadius();
                     if (g_levelData.number == 3 && object->model == 21)
                     {
                         g_levelData.shadows[shadow].depthBias = 50;
@@ -126,12 +133,14 @@ void sub_404bb0(SVECTOR *v)
 }
 
 /* Draw the shadows that are in view. m is the camera: its rotation and minus its position. */
-/* NOT MATCHING: the original walks the array from its model member. */
+/* NOT MATCHING: the original tests the model with a load where ours compares it in memory, and
+   sets the loop pointer one call later. Everything else is the same. */
 // STUB: 0x00404bf0
 void sub_404bf0(MATRIX *m)
 {
     shadow_t *shadow;
     s32 depth;
+    s32 i;
 
     if (g_4734d0)
     {
@@ -141,11 +150,12 @@ void sub_404bf0(MATRIX *m)
         SetTransMatrix(&g_4734f8);
         SetRotMatrix(m);
         sub_4491c0(&g_47b5f0, &g_5445a0, (VECTOR *)g_47b5f8.t);
-        for (shadow = g_levelData.shadows; shadow < g_levelData.shadows + MAX_SHADOWS; shadow++)
+        for (i = 0; i < MAX_SHADOWS; i++)
         {
             SetTransMatrix(&g_47b5f8);
-            if (shadow->model)
+            if (g_levelData.shadows[i].model)
             {
+                shadow = &g_levelData.shadows[i];
                 depth = sub_449410(&shadow->position, &g_5445a0, shadow->radius);
                 if (depth >= 64 && depth <= g_race.unk_218 / 4)
                 {

@@ -14,6 +14,7 @@
 #include <dinput.h>
 #include <dsound.h>
 #include "directx.h"
+#include "loader.h"
 #include "trackobj.h"
 
 #define MAX_DRIVERS         3
@@ -27,6 +28,7 @@
 #define TEXTURE_SIZE 256
 #define MAX_MATERIALS 512
 #define MAX_SOUND_BUFFERS 540
+#define FIRST_CAR_BUFFER 500            /* the buffers before it hold the sound file */
 #define VOLUME_LEVELS 128
 
 #define REGISTRY_KEY "Software\\Toolbox Design\\Micro Machines V3"
@@ -102,6 +104,19 @@ typedef struct
     int count;
 } soundGroup_t;
 
+/* a sample, as the sound file (after the chunk id) and the car data store it */
+typedef struct
+{
+    int size;                           /* 0 in the sound file if there is no sound */
+    int unk_4;
+    int bits;
+    int blockAlign;
+    int stereo;
+    char samples[1];
+} sampleChunk_t;
+
+#define SAMPLE_HEADER_SIZE 20
+
 /* Report a failed call and leave the program */
 #define DD_CHECK(call)                                                                             \
     {                                                                                              \
@@ -168,8 +183,10 @@ extern DWORD g_4c6eb0;                          // drivers enumerated so far
 extern int g_4c6eb8[MAX_JOYSTICKS];             // x below this is left
 extern int g_4c6ef8[MAX_JOYSTICKS];             // x above this is right
 extern driverList_t g_drivers;                  // 0x004c6f38
+extern int g_470b30[82];                        // playing rate of each note
 extern int g_4c7110[MAX_JOYSTICKS];             // y below this is up
 extern int g_4c7150[MAX_JOYSTICKS];             // y above this is down
+extern int g_4c7190[CAR_SLOTS];                 // player whose car sounds are loaded
 extern displayMode_t g_4c71b0[MAX_MODES];       // 16-bit modes found
 extern int g_4c7250;                            // set when the materials are created
 extern int g_screenWidth;                       // 0x004c7258
@@ -198,15 +215,18 @@ extern LPDIRECTSOUNDBUFFER g_soundBuffers[MAX_SOUND_BUFFERS];// 0x004c8f10
 extern soundGroup_t g_soundGroups[256];         // 0x004c9780
 extern DWORD g_palette16[256];                  // 0x004c9f80
 extern IDirectInputDevice *g_4ca380;            // keyboard
+extern int g_4ca388[8];                         // car whose sounds each player uses
 extern int g_4ca3a8;                            // keyboard acquired
 extern IDirectInput *g_4ca3ac;
 extern UINT g_4ca3b0;                           // joysticks supported by the driver
 extern joystickState_t *g_4ca3b4;
 extern int g_volumes[VOLUME_LEVELS];            // 0x004ca3b8
+extern char *g_4ca5b8;                          // copy of the car samples
 extern int g_4ca5bc;                            // number of 8-bit modes
 extern int g_4cadc0;                            // number of 16-bit modes
 extern JOYCAPS g_4cadc8[MAX_JOYSTICKS];
 extern controls_t *g_4cc708;           // control settings
+extern sampleChunk_t *g_4cc710[CAR_SLOTS * CAR_SAMPLES];
 extern int g_hardware3D;                        // 0x004cc7b0
 extern D3DTLVERTEX g_polyVerts[4];              // 0x004cc7b8
 extern BYTE *g_4cc838;                          // keyboard state

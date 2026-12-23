@@ -21,7 +21,4 @@ extern u8 g_players_517738;
 
 s32 sub_454f80(void);
 
-tile_t *sub_455940(s32 columns, s32 rows);
-sheet_t *sub_4559d0(void);
-
 #endif

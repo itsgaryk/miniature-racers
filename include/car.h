@@ -83,23 +83,41 @@ typedef union
     struct effect_s *parts[EFFECT_PARTS];
 } carEffect_t;                      /* 0x50 */
 
+/* WEAPON_1: a mallet that swings round */
+typedef struct
+{
+    s16         swings;             /* 0x00 left */
+    s16         length;             /* 0x02 */
+    sprite_t    *head;              /* 0x04 */
+    sprite_t    *handle;            /* 0x08 */
+    s16         speed;              /* 0x0c */
+    s16         victim;             /* 0x0e index into g_cars, -1 for none */
+    s16         headX;              /* 0x10 */
+    s16         headY;              /* 0x12 */
+    s16         headZ;              /* 0x14 */
+} mallet_t;                         /* 0x18 */
+
+/* WEAPON_PULSE */
+typedef struct
+{
+    s16         unk_0;              /* 0x00 */
+    s16         power;              /* 0x02 size at rest */
+    sprite_t    *sprite;            /* 0x04 */
+    s16         size;               /* 0x08 */
+    s16         radius;             /* 0x0a largest size */
+    s16         delay;              /* 0x0c growth, or frames until it can go off */
+    s16         unk_e;              /* 0x0e */
+    s32         isNew;              /* 0x10 until it has grown to its power */
+    s16         frame;              /* 0x14 */
+    s16         shade;              /* 0x16 */
+} pulse_t;                          /* 0x18 */
+
 /* What a weapon keeps in the car. The names are guesses from the use. */
 typedef union
 {
     s16         ammo;               /* 0x00 all weapons: shots or time left */
-    struct                          /* WEAPON_PULSE */
-    {
-        s16     unk_0;              /* 0x00 */
-        s16     power;              /* 0x02 */
-        sprite_t *sprite;           /* 0x04 */
-        s16     unk_8;              /* 0x08 */
-        s16     radius;             /* 0x0a */
-        s16     delay;              /* 0x0c frames until it can go off */
-        s16     unk_e;              /* 0x0e */
-        s32     unk_10;             /* 0x10 */
-        s16     unk_14;             /* 0x14 */
-        s16     unk_16;             /* 0x16 */
-    } pulse;
+    mallet_t    mallet;             /* WEAPON_1 */
+    pulse_t     pulse;              /* WEAPON_PULSE */
     struct                          /* WEAPON_SHIELD */
     {
         s16     timer;              /* 0x00 */
@@ -290,7 +308,7 @@ typedef struct car_s
     s16         place;              /* 0x278 */
     s16         unk_27a;            /* 0x27a */
     struct icon_s *unk_27c;         /* 0x27c the player's HUD icon */
-    s16         weapon;             /* 0x280 WEAPON_NONE or another of weapon.h */
+    u16         weapon;             /* 0x280 WEAPON_NONE or another of weapon.h */
     s16         unk_282;            /* 0x282 */
     s32         unk_284;            /* 0x284 */
     s32         unk_288;            /* 0x288 */

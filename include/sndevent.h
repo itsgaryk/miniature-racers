@@ -74,7 +74,6 @@ extern netMsg_t *g_58fcd4;
 
 void sub_450020(void);
 void sub_450ce0(void);
-s32 sub_450ed0(s32 arg1);
 
 void sub_43a3f0(s32 type);
 s32 sub_43a450(netMsg_t *event);

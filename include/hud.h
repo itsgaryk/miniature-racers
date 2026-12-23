@@ -1,4 +1,4 @@
-/* Types and globals of the unit at 0x40cff0-0x40e85e: track pickups, the chase
+/* Types and globals of the unit at 0x40cf90-0x40e85e: track pickups, the chase
  * camera and per-car handling values.  The file name follows the progress
  * table; the unit draws no HUD of its own.
  */
@@ -13,6 +13,8 @@
 #include "game.h"
 #include "directx.h"
 #include "effect.h"
+#include "powerup.h"
+#include "weapon.h"
 #include "race.h"
 #include "object.h"
 #include "sound.h"
@@ -80,16 +82,12 @@ extern pickup_t g_543180[50];
 
 /* other units */
 void sub_409500(void);
-void __cdecl sub_462a20(s32 status);      /* CRT _exit */
-void sub_42cbf0(car_t *car);
-void sub_42d020(car_t *car);
-void sub_42d0e0(car_t *car);
-void sub_42d4e0(car_t *car);
-void sub_42d590(void);
 s32 sub_448f40(s32 value);
 void sub_4494f0(MATRIX *m, VECTOR *v);                  /* set the translation */
 
 /* this unit */
+void sub_40cf90(void);
+void sub_40cfa0(u16 type, SVECTOR *position, sheet_t *sheet);
 void sub_40cff0(void);
 pickup_t *sub_40d110(void);
 void sub_40d140(u16 type, VECTOR *pos, sheet_t *sheet, s32 index);
@@ -116,7 +114,5 @@ void sub_40e470(car_t *car);
 void sub_40e610(car_t *car, s32 scale);
 s32 sub_40e760(car_t *car, s32 scale);
 
-void sub_40cf90(void);
-void sub_40cfa0(u16 kind, SVECTOR *position, sheet_t *sheet);
 
 #endif

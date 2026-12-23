@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "game.h"
+#include "directx.h"
 #include "music.h"
 #include "sound.h"
 

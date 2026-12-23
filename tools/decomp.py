@@ -63,8 +63,10 @@ class Image:
         table = optional + struct.unpack_from("<H", data, header + 20)[0]
         self.base, = struct.unpack_from("<I", data, optional + 28)
         self.memory = bytearray(struct.unpack_from("<I", data, optional + 56)[0])
+        self.sections = []      # (name, address, size, bytes stored in the file)
         for i in range(count):
-            _, size, address, raw_size, raw = struct.unpack_from("<8sIIII", data, table + i * 40)
+            name, size, address, raw_size, raw = struct.unpack_from("<8sIIII", data, table + i * 40)
+            self.sections.append((name.rstrip(b"\0").decode(), self.base + address, size, raw_size))
             raw_size = min(raw_size, size)
             self.memory[address:address + raw_size] = data[raw:raw + raw_size]
             if i == 0:
@@ -366,11 +368,27 @@ MIXED_FRONT = 16         # last resort: 1 to 16 in front, each with 1 to 17 late
 MIXED_LATE = 17
 
 
+def tool_environment():
+    """Return the environment for the Visual C++ programs."""
+    tools = HOME / "msvc-4.10-6038"
+    sdk = HOME / "dxsdk-6.0" / "include"
+    # Wine 9 crashes when the environment is large, so pass only what is needed.
+    return {
+        "HOME": str(Path.home()),
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "WINEPREFIX": os.environ.get("WINEPREFIX", str(HOME / "wine")),
+        "WINEDEBUG": "-all",
+        "WINEDLLOVERRIDES": "mscoree,mshtml=",
+        "WINEPATH": f"Z:{tools}/BIN",
+        "INCLUDE": f"Z:{sdk};Z:{tools}/INCLUDE",
+        "LIB": f"Z:{tools}/LIB",
+    }
+
+
 def compile_unit(source, unit, contexts):
     """Compile a unit in several contexts. Return ({context: Object}, compiler messages)."""
     path = source.files[unit]
     tools = HOME / "msvc-4.10-6038"
-    sdk = HOME / "dxsdk-6.0" / "include"
     if not (tools / "BIN").exists():
         raise Error(f"{tools} not found. Run tools/setup.sh first.")
     build = source.root / "build" / unit
@@ -391,19 +409,9 @@ def compile_unit(source, unit, contexts):
             text = f'{declarations}{code[:split]}{after}#line {line} "../../{source.rel(path)}"\n{code[split:]}'
         (build / wrappers[n]).write_text(text, encoding="utf-8")
     extra = next(u["flags"] for u in source.units if u["unit"] == unit).split()
-    # Wine 9 crashes when the environment is large, so pass only what is needed.
-    environment = {
-        "HOME": str(Path.home()),
-        "PATH": "/usr/local/bin:/usr/bin:/bin",
-        "WINEPREFIX": os.environ.get("WINEPREFIX", str(HOME / "wine")),
-        "WINEDEBUG": "-all",
-        "WINEDLLOVERRIDES": "mscoree,mshtml=",
-        "WINEPATH": f"Z:{tools}/BIN",
-        "INCLUDE": f"Z:{sdk};Z:{tools}/INCLUDE",
-    }
     command = ["wine", str(tools / "BIN" / "cl.exe"), *FLAGS, *extra, "/I..\\..\\include",
                *wrappers.values()]
-    result = subprocess.run(command, cwd=build, env=environment, capture_output=True, timeout=600)
+    result = subprocess.run(command, cwd=build, env=tool_environment(), capture_output=True, timeout=600)
     messages = []
     for line in result.stdout.decode("latin1").replace("\r", "").splitlines():
         # Every context gives the same messages, so show them once.

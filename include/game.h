@@ -88,8 +88,8 @@ typedef struct
     s8          gameType;           /* 0x06c 2 to 11; see sub_409b40 */
     s8          mode;               /* 0x06d 4 for a network game */
     u8          unk_6e;             /* 0x06e */
-    u8          unk_6f;             /* 0x06f */
-    u8          unk_70;             /* 0x070 */
+    s8          unk_6f;             /* 0x06f */
+    s8          unk_70;             /* 0x070 */
     s8          unk_71;             /* 0x071 */
     s8          unk_72;             /* 0x072 */
     u8          unk_73;             /* 0x073 */

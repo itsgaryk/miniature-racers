@@ -10,6 +10,7 @@
 #include "game.h"
 #include "race.h"
 #include "lapmenu.h"
+#include "netplayer.h"
 #include "raceflow.h"
 #include "sndevent.h"
 #include "video.h"
@@ -31,14 +32,14 @@ void sub_45e3b0(int script);
 void sub_45e3d0(void);
 void sub_45e3e0(void);
 void sub_45e3f0(void);
-void sub_45e9e0(s16 slot, s16 type);
+void sub_45e9e0(s16 car, s16 event);
 void sub_45ece0(int type);
 void sub_45eda0(void);
 void sub_45ee00(void);
 void sub_45ee40(void);
 void sub_45ee80(void);
 void sub_45ee90(void);
-int sub_45eed0(int tune);
+int sub_45eed0(int tune, int loop);
 void sub_45efa0(void);
 void sub_45f020(void);
 void sub_45f060(int track);
