@@ -182,7 +182,7 @@ extern s16 g_592e00;
 extern u16 g_521132;
 extern s32 g_592658;
 
-int sub_404d20(u8 id);
+int sub_404d20(int id);
 u16 sub_445cc0(u8 character);
 void sub_443170(s32 page);
 int sub_444710(void);
@@ -199,9 +199,9 @@ void sub_45c580(void);
 void sub_45c5c0(void);
 void sub_45c660(u16 face, u16 slot, int active);
 void sub_45c780(u16 face);
-int sub_45c840(u8 group);
+int sub_45c840(int group);
 int sub_45c870(int group, int track);
-int sub_45c9c0(Player *player, int group, u8 track);
-void sub_45ca40(Player *player, int group, u8 track, u8 result);
+int sub_45c9c0(Player *player, int group, int track);
+void sub_45ca40(Player *player, int group, int track, u8 result);
 
 #endif

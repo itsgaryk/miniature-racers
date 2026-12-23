@@ -2,12 +2,14 @@
 #include <stdio.h>
 #include "video.h"
 
+
 /* FUNCTION: 0x0045bee0 */
 void sub_45bee0(u32 *out)
 {
     u32 value = 0;
+    int phase = g_592e00;
 
-    if (g_592e00 >= 3 && g_592e00 <= 4)
+    if (phase >= 3 && phase <= 4)
         value = g_50d2a4 & 0xff;
     out[0] = value;
     if (g_516840 != -1)
@@ -367,7 +369,7 @@ void sub_45c800(void)
 }
 
 /* FUNCTION: 0x0045c840 */
-int sub_45c840(u8 group)
+int sub_45c840(int group)
 {
     switch (g_473580->gameMode) {
     case 4:
@@ -428,7 +430,7 @@ s32 sub_45c990(int group)
 }
 
 /* FUNCTION: 0x0045c9c0 */
-int sub_45c9c0(Player *player, int group, u8 track)
+int sub_45c9c0(Player *player, int group, int track)
 {
     u8 race = sub_45c870(group, track);
 
@@ -445,7 +447,7 @@ int sub_45c9c0(Player *player, int group, u8 track)
 }
 
 /* FUNCTION: 0x0045ca40 */
-void sub_45ca40(Player *player, int group, u8 track, u8 result)
+void sub_45ca40(Player *player, int group, int track, u8 result)
 {
     u8 race = sub_45c870(group, track);
 
@@ -475,13 +477,12 @@ void sub_45cad0(Player *player)
     u8 track;
 
     if (g_473580->group < 3) {
-        first = 0;
-        last = 2;
         next = 4;
+        last = 2;
+        first = 0;
     } else {
-        first = g_473580->group;
-        last = first;
-        next = first + 2;
+        first = last = g_473580->group;
+        next = last + 2;
     }
     for (group = first; group <= last; group++) {
         for (track = 0; track < sub_45c840(group); track++) {
@@ -525,22 +526,25 @@ int sub_45cbe0(Player *player)
 /* FUNCTION: 0x0045cc20 */
 s32 sub_45cc20(int group, int track)
 {
-    return g_46c5f0[(u8)sub_404d20(g_473f90[(u8)sub_45c870(group, track)])].unk0;
+    u8 race = sub_45c870(group, track);
+    u8 name = sub_404d20(g_473f90[race]);
+
+    return g_46c5f0[name].unk0;
 }
 
 /* FUNCTION: 0x0045cc50 */
 void sub_45cc50(void)
 {
     Player *player = &g_473580->players[g_473580->playerIndex].player;
-    int i;
     int count = sub_45c840(g_473580->group);
+    int i;
 
     for (i = 0; i < count; i++)
         sub_45ca40(player, g_473580->group, i, 3);
 }
 
 /* FUNCTION: 0x0045ccb0 */
-int sub_45ccb0(u8 i)
+int sub_45ccb0(int i)
 {
     return g_473ff8[i];
 }
@@ -619,8 +623,8 @@ void sub_45d000(s32 *phrase)
             SmackGoto(g_475468, phrase[0] - 10);
         else
             SmackGoto(g_475468, phrase[0]);
-        g_4cd878 = 0;
         g_4cd87c = phrase[1] - 10;
+        g_4cd878 = 0;
     }
 }
 
