@@ -489,8 +489,7 @@ void sub_40da20(car_t *car)
 }
 
 /* aim the chase camera so that all the cars still racing stay on screen */
-/* NOT MATCHING: two compares with their operands swapped, and where minY is set (14 bytes) */
-// STUB: 0x0040da40
+// FUNCTION: 0x0040da40
 void sub_40da40(camera_t *camera)
 {
     SVECTOR shift;
@@ -541,9 +540,9 @@ void sub_40da40(camera_t *camera)
             SetTransMatrix(&g_47b688);
             minX = 1000000;
             minY = 1000000;
+            nearest = 1000000;
             maxX = -1000000;
             maxY = -1000000;
-            nearest = 1000000;
             low = 1000000;
             high = -1000000;
             sum = 0;
