@@ -795,7 +795,7 @@ s32 sub_404300(s32 player)
     }
 }
 
-// STUB: 0x004043a0
+// FUNCTION: 0x004043a0
 void sub_4043a0(void)
 {
     s32 count, i;

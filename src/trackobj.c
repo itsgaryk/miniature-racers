@@ -888,7 +888,7 @@ image_t *sub_450810(s32 col, s32 row)
 }
 
 /* u and v are in each other's registers. */
-// STUB: 0x00450990
+// FUNCTION: 0x00450990
 void sub_450990(image_t *sprite, s32 u, s32 v, s32 dx, s32 dy, u16 z)
 {
     s32 bottom, x, top;
