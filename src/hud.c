@@ -155,8 +155,7 @@ void sub_40d260(void)
 }
 
 /* apply a collected pickup to a car that holds none */
-/* NOT MATCHING: the original builds the message word in cl and ch; ours masks and shifts */
-// STUB: 0x0040d280
+// FUNCTION: 0x0040d280
 void sub_40d280(car_t *car, pickup_t *pickup)
 {
     int holding;
@@ -209,7 +208,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     sub_41d070(30, car->index, 0, 0x80, &car->world);
     if (g_game->mode == 4 && g_netActive != 0)
     {
-        g_58fcd4->car = pickup->obj->u.pickup.unk_6a | (car->index << 8);
+        g_58fcd4->car = (pickup->obj->u.pickup.unk_6a & 0xff) | (car->index << 8);
         sub_43a3f0(12);
     }
 }
