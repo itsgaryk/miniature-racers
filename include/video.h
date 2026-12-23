@@ -92,6 +92,13 @@ typedef struct
     u16         activeStep;         /* 0x5a */
 } portrait_t;                           /* 0x5c */
 
+/* A phrase of the race commentator: a range of frames in the commentary video */
+typedef struct
+{
+    s32         firstFrame;         /* 0x0 */
+    s32         lastFrame;          /* 0x4 */
+} phrase_t;                         /* 0x8 */
+
 typedef struct
 {
     u8          character;          /* 0x00 */
@@ -133,7 +140,7 @@ u32 sub_45ccd0(void);
 void sub_45cce0(void);
 int sub_45cd10(void);
 void sub_45ce60(int stream);
-void sub_45d000(s32 *phrase);
+void sub_45d000(phrase_t *phrase);
 s32 sub_45d050(void);
 int sub_45d060(void *directSound);
 void sub_45d090(void);
