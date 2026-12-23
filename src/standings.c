@@ -403,57 +403,62 @@ s32 sub_4156c0(void)
             g_race.unk_dc = 1;
         return 1;
     }
-    if (g_game->gameType == 10)
-        return 1;
-    if (g_race.unk_dc && g_game->gameType == 7)
-        return 1;
-    if (g_race.unk_dc && g_race.unk_e8 && g_game->mode == 1 && g_game->unk_29a2 > 0)
+    if (g_game->gameType != 10 && (!g_race.unk_dc || g_game->gameType != 7))
     {
-        g_game->players[0].unk_4 = NO_TIME;
-        g_game->players[0].unk_0 = g_game->players[0].unk_4;
-        g_race.unk_dc = 0;
-    }
-    sub_458410();
-    sub_414f70();
-    sub_4151b0(0);
-    switch (g_game->gameType)
-    {
-    case 3:
-    case 4:
-    case 11:
-        g_game->unk_29a3 = g_game->mode != 0;
-        if (!g_game->mode)
-            break;
-        if (g_game->playerCount - g_game->unk_29a2 == 1)
+        if (g_race.unk_dc && g_race.unk_e8 && g_game->mode == 1 && g_game->unk_29a2 > 0)
         {
-            *(standings_t *)g_spritePool = g_standings;
-            return 2;
+            g_game->players[0].unk_4 = NO_TIME;
+            g_game->players[0].unk_0 = g_game->players[0].unk_4;
+            g_race.unk_dc = 0;
         }
-        if (g_race.unk_dc)
+        sub_458410();
+        sub_414f70();
+        sub_4151b0(0);
+        switch (g_game->gameType)
         {
+        default:
             sub_458210(&g_standings.tweenTitle, 0, 12, 0, 0, 48, 1);
             sub_4557c0(5, 3);
-            g_game->unk_29a3 = 0;
-            for (i = 0; i < g_game->playerCount; i++)
-            {
-                g_game->players[i].unk_4 = NO_TIME;
-                g_game->players[i].unk_0 = g_game->players[i].unk_4;
-                g_game->players[i].character = g_game->unk_2988[i];
-            }
             return sub_415980();
+        case 3:
+        case 4:
+        case 11:
+            g_game->unk_29a3 = g_game->mode != 0;
+            if (!g_game->mode)
+            {
+                sub_458210(&g_standings.tweenTitle, 0, 12, 0, 0, 48, 1);
+                sub_4557c0(5, 3);
+                return sub_415980();
+            }
+            if (g_game->playerCount - g_game->unk_29a2 == 1)
+            {
+                *(standings_t *)g_spritePool = g_standings;
+                return 2;
+            }
+            if (g_race.unk_dc)
+            {
+                sub_458210(&g_standings.tweenTitle, 0, 12, 0, 0, 48, 1);
+                sub_4557c0(5, 3);
+                g_game->unk_29a3 = 0;
+                for (i = 0; i < g_game->playerCount; i++)
+                {
+                    g_game->players[i].unk_4 = NO_TIME;
+                    g_game->players[i].unk_0 = g_game->players[i].unk_4;
+                    g_game->players[i].character = g_game->unk_2988[i];
+                }
+                return sub_415980();
+            }
+            *(standings_t *)g_spritePool = g_standings;
+            return 1;
+        case 8:
+            *(standings_t *)g_spritePool = g_standings;
+            sub_43caa0();
+            sub_415480();
+            sub_43cb00();
+            return g_game->unk_29a1 == 3 ? 3 : 1;
         }
-        *(standings_t *)g_spritePool = g_standings;
-        return 1;
-    case 8:
-        *(standings_t *)g_spritePool = g_standings;
-        sub_43caa0();
-        sub_415480();
-        sub_43cb00();
-        return g_game->unk_29a1 == 3 ? 3 : 1;
     }
-    sub_458210(&g_standings.tweenTitle, 0, 12, 0, 0, 48, 1);
-    sub_4557c0(5, 3);
-    return sub_415980();
+    return 1;
 }
 
 /* sets up the results screen */
@@ -681,8 +686,7 @@ s32 sub_415e80(s32 team)
 }
 
 /* works out the announcer's reaction without changing the standings */
-/* NON-MATCHING: register allocation */
-// STUB: 0x00415ef0
+// FUNCTION: 0x00415ef0
 void sub_415ef0(void)
 {
     player_t *saved;
@@ -721,8 +725,12 @@ void sub_415ef0(void)
             sub_415aa0(3);
             break;
         case 9:
-            if (g_game->gameType >= 0 && g_game->gameType <= 2)
-                sub_43cb00();
+            switch (g_game->gameType)
+            {
+            case 0:
+            case 1:
+            case 2: sub_43cb00(); break;
+            }
             sub_415aa0(1);
             break;
         }
