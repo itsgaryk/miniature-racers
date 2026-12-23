@@ -721,11 +721,11 @@ void sub_427ce0(s32 r, s32 g, s32 b)
     g_race.unk_404 = r;
 }
 
-/* The next three functions are open for the same reason. In the original's jump tables, the cases
-   that do nothing (9 and 19 in the first) have entries of their own; here some share the default's.
-   Probably something that leaves no code follows each switch, and the default skips it. */
+/* The next three functions list tracks with nothing to set. Where several follow each other, the
+   compiler folds every other one into the default, which shows in the jump tables that the original
+   listed the tracks between them as well. */
 
-// STUB: 0x00427d00
+// FUNCTION: 0x00427d00
 void sub_427d00(s32 track)
 {
     g_race.unk_234 = 1;
@@ -846,7 +846,11 @@ void sub_427d00(s32 track)
         g_race.unk_218 = 7000;
         g_race.unk_3b8 = 1000;
         break;
+    case 8:
+        break;
     case 9:
+        break;
+    case 10:
         break;
     case 11:
         g_race.unk_3d0 = 500;
@@ -930,7 +934,11 @@ void sub_427d00(s32 track)
         sub_427cc0(80, 80, 80);
         sub_427ce0(0, 0, 0);
         break;
+    case 18:
+        break;
     case 19:
+        break;
+    case 20:
         break;
     case 21:
     case 22:
@@ -1247,7 +1255,7 @@ void sub_427d00(s32 track)
     }
 }
 
-// STUB: 0x00429010
+// FUNCTION: 0x00429010
 void sub_429010(s32 track)
 {
     g_4d10b2.vx = g_race.unk_1d0;
@@ -1264,6 +1272,8 @@ void sub_429010(s32 track)
             g_race.unk_1c4 = 1;
             g_race.unk_1c8 = g_4d10b2.vx;
         }
+        break;
+    case 3:
         break;
     case 4:
         break;
@@ -1332,9 +1342,15 @@ void sub_429010(s32 track)
         sub_45ee40();
         sub_427c00(0);
         break;
+    case 41:
+        break;
     case 42:
         break;
+    case 43:
+        break;
     case 44:
+        break;
+    case 45:
         break;
     case 51:
         g_4d10b2.vy = 600;
@@ -1356,15 +1372,23 @@ void sub_429010(s32 track)
     case 61:
         g_4d10b2.vz = 900;
         break;
+    case 62:
+        break;
     case 63:
         break;
     case 64:
         g_4d10b2.vz = 800;
         g_4d10b2.vx = 1500;
         break;
+    case 65:
+        break;
     case 66:
         break;
+    case 67:
+        break;
     case 68:
+        break;
+    case 71:
         break;
     case 72:
         if (g_race.unk_e4 == 1)
@@ -1388,7 +1412,7 @@ void sub_429010(s32 track)
     }
 }
 
-// STUB: 0x00429300
+// FUNCTION: 0x00429300
 void sub_429300(s32 track)
 {
     VECTOR pos;
@@ -1407,13 +1431,23 @@ void sub_429300(s32 track)
         pos.vz = 0;
         sub_4278f0(0x3200, &pos);
         break;
+    case 11:
+        break;
     case 12:
+        break;
+    case 13:
         break;
     case 14:
         break;
+    case 15:
+        break;
     case 21:
         break;
+    case 22:
+        break;
     case 23:
+        break;
+    case 24:
         break;
     case 25:
         break;
@@ -1422,6 +1456,8 @@ void sub_429300(s32 track)
         pos.vy = 4050;
         pos.vz = 0;
         sub_4277f0(56, 0, 0x1e00, &pos);
+        break;
+    case 32:
         break;
     case 33:
         pos.vx = 4008;
@@ -1449,29 +1485,55 @@ void sub_429300(s32 track)
         pos.vz = 0;
         sub_4277f0(56, 1, 0x1e00, &pos);
         break;
+    case 51:
+        break;
     case 52:
+        break;
+    case 53:
         break;
     case 54:
         break;
+    case 55:
+        break;
     case 56:
+        break;
+    case 57:
         break;
     case 58:
         break;
+    case 61:
+        break;
     case 62:
+        break;
+    case 63:
         break;
     case 64:
         break;
+    case 65:
+        break;
     case 66:
+        break;
+    case 67:
         break;
     case 68:
         break;
+    case 71:
+        break;
     case 72:
+        break;
+    case 73:
         break;
     case 74:
         break;
+    case 75:
+        break;
     case 76:
         break;
+    case 77:
+        break;
     case 78:
+        break;
+    case 79:
         break;
     }
 }
