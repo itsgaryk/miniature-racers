@@ -54,7 +54,7 @@ effect_t *sub_44c090(VECTOR *pos, SVECTOR *velocity)
 
 /* update: fall until something is hit, then burst. A stub although the bytes are the same,
  * because of the MATCH-PENDING arms below. */
-// FUNCTION: 0x0044c190
+// STUB: 0x0044c190
 void sub_44c190(effect_t *e)
 {
     s16 id;
