@@ -449,7 +449,7 @@ void sub_412e70(void)
     }
 }
 
-// STUB: 0x00412f30
+// FUNCTION: 0x00412f30
 void sub_412f30(car_t *car)
 {
     s32 i, best;
@@ -473,13 +473,13 @@ void sub_412f30(car_t *car)
         return;
     }
     g_race.unk_458 = 0;
-    if (g_race.unk_5fc[1] > g_race.unk_5fc[0])
+    if (g_race.unk_5fc[0] > g_race.unk_5fc[1])
     {
-        best = g_race.unk_5fc[1];
+        best = g_race.unk_5fc[0];
     }
     else
     {
-        best = g_race.unk_5fc[0];
+        best = g_race.unk_5fc[1];
     }
     if (g_cars[0].finished)
     {
