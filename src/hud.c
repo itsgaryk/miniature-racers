@@ -1,6 +1,6 @@
 /* Track pickups, chase camera and car handling values (0x40cf90-0x40e85e). */
-#include "hud.h"
 #include "netgame.h"
+#include "hud.h"
 
 /* forget where the pickups of the last track were */
 // FUNCTION: 0x0040cf90
