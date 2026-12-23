@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 1,335 of 1,417 (94.2%), or 86.3% of the code by size.**
+**Functions rebuilt: 1,336 of 1,417 (94.2%), or 86.4% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
@@ -53,7 +53,7 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | hud | 33 | 1 | 34 | 97.0% | 91.0% |
 | maths-and-geometry | 36 | 7 | 43 | 83.7% | 49.9% |
 | maths-and-race-state | 47 | 1 | 48 | 97.9% | 97.0% |
-| menus | 129 | 16 | 145 | 88.9% | 79.8% |
+| menus | 130 | 15 | 145 | 89.6% | 80.7% |
 | music | 26 | 0 | 26 | 100.0% | 100.0% |
 | net-comms | 37 | 0 | 37 | 100.0% | 100.0% |
 | net-game | 44 | 1 | 45 | 97.7% | 94.5% |

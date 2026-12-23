@@ -783,7 +783,7 @@ address,size,name,area,status,notes
 0x00433080,772,sub_433080,menus,done,
 0x00433390,85,sub_433390,menus,in-progress,
 0x004333f0,740,sub_4333f0,menus,done,
-0x004336e0,372,sub_4336e0,menus,in-progress,
+0x004336e0,372,sub_4336e0,menus,done,
 0x00433860,424,sub_433860,controllers,done,
 0x00433a10,21,sub_433a10,controllers,done,
 0x00433a30,64,sub_433a30,controllers,done,
