@@ -176,7 +176,7 @@ void sub_45dca0(car_t *car, s32 event)
         g_4f7210[i].busy = 1;
         g_4f7210[i].time = g_race.unk_420;
         g_4f7210[i].event = event;
-        g_4f7210[i].unk_1c = g_race.unk_438;
+        g_4f7210[i].object = g_race.unk_438;
         g_race.unk_420 += g_race.unk_434;
     }
     else
@@ -188,7 +188,7 @@ void sub_45dca0(car_t *car, s32 event)
         i = car->index;
         g_4f7210[i].busy = 1;
         g_4f7210[i].event = event;
-        g_4f7210[i].unk_1c = g_race.unk_438;
+        g_4f7210[i].object = g_race.unk_438;
         g_4f7210[i].time = 0;
     }
 

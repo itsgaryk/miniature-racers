@@ -26,6 +26,8 @@ typedef struct
     s16         d;                  /* 0x8 */
 } scriptCommand_t;                  /* 0xa */
 
+#define GRAVITY     220             /* added to a falling car's speed each frame */
+
 void sub_45e3b0(int script);
 void sub_45e3d0(void);
 void sub_45e3e0(void);

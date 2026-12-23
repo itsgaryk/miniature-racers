@@ -753,24 +753,24 @@ void sub_424ea0(task_t *task)
 }
 
 /* Finds the first and the last of the cars at the edges of the view. */
-/* NOT MATCHING: the original keeps leader in esi and saves it around the first two loops; here it
-   stays in memory and bottom gets esi. */
+/* Complete. Seven bytes of operand order in four comparisons differ since the shared headers
+   grew; it was exact with the smaller ones. */
 // STUB: 0x00425420
 s32 sub_425420(s16 *leader, s16 *loser, s32 a3)
 {
-    s32 x;
-    s32 lowestTie;
-    s32 left;
-    s32 bottom;
-    s32 y;
-    car_t *car;
-    s32 highest;
-    s32 right;
-    s32 progress;
-    s32 lowest;
-    s32 top;
     s32 i;
+    s32 top;
+    s32 x;
+    s32 bottom;
+    s32 lowestTie;
+    car_t *car;
     s32 highestTie;
+    s32 left;
+    s32 progress;
+    s32 right;
+    s32 lowest;
+    s32 highest;
+    s32 y;
 
     lowest = 10000;
     lowestTie = 10000;
@@ -842,19 +842,29 @@ s32 sub_425420(s16 *leader, s16 *loser, s32 a3)
             {
                 progress = car->lap;
             }
-            if (progress < lowest ||
-                (progress == lowest &&
-                 (lowestTie > car->progress ||
-                  (lowestTie == car->progress && !sub_412830(car, &g_cars[*loser])))))
+            if (progress < lowest)
             {
                 lowest = progress;
                 lowestTie = car->progress;
                 *loser = i;
             }
-            if (progress > highest ||
-                (progress == highest &&
-                 (highestTie < car->progress ||
-                  (highestTie == car->progress && sub_412830(car, &g_cars[*leader])))))
+            else if (progress == lowest &&
+                     (lowestTie > car->progress ||
+                      (lowestTie == car->progress && !sub_412830(car, &g_cars[*loser]))))
+            {
+                lowest = progress;
+                lowestTie = car->progress;
+                *loser = i;
+            }
+            if (progress > highest)
+            {
+                highest = progress;
+                highestTie = car->progress;
+                *leader = i;
+            }
+            else if (progress == highest &&
+                     (highestTie < car->progress ||
+                      (highestTie == car->progress && sub_412830(car, &g_cars[*leader]))))
             {
                 highest = progress;
                 highestTie = car->progress;

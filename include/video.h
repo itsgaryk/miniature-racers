@@ -86,6 +86,7 @@ typedef struct
     u8          unk_1[0xdf];        /* 0x01 */
 } entrant_t;                        /* 0xe0 */
 
+void sub_45bba0(void);
 void sub_45bee0(u32 *out);
 void sub_45bf30(faceAnim_t *anim, int frame);
 void sub_45bfd0(faceAnim_t *anim);
@@ -110,7 +111,7 @@ int sub_45c870(int group, int track);
 int sub_45c8b0(void);
 char *sub_45c990(int group);
 int sub_45c9c0(character_t *player, int group, int track);
-void sub_45ca40(character_t *player, int group, int track, u8 result);
+void sub_45ca40(character_t *player, int group, int track, int result);
 void sub_45cad0(character_t *player);
 int sub_45cbe0(character_t *player);
 s32 sub_45cc20(int group, int track);
@@ -137,6 +138,7 @@ extern char *g_473fb0[];
 extern u8 g_473fd0[];
 extern u8 g_473fd8[];
 extern u8 g_473ff8[];
+extern u16 g_474d28[15];            /* image of the icon by overlayState_t.unk_41 */
 extern u16 g_474d48;
 extern u16 g_474d4c;
 extern u16 g_474d50;
@@ -166,7 +168,5 @@ extern faceAnim_t **g_519238;
 extern faceAnim_t **g_51923c;
 extern u16 g_519234;                /* current entrant */
 extern u16 g_519b08;                /* number of entrants */
-extern s32 g_592658;
-void sub_45bba0(void);
 
 #endif

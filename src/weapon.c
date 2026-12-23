@@ -479,11 +479,15 @@ void sub_42e920(car_t *car)
     }
 }
 
-/* The original keeps four more bytes on the stack, which nothing uses. */
-// STUB: 0x0042ea00
+/* The original's frames show that the weapons that shoot or leave a trail each set up four bytes they
+   never use. A colour is a guess: the hammer's rotation at 0x00470040 is followed by an unused one,
+   100, 100, 100, like the colours that the weapons with a sprite do use. */
+
+// FUNCTION: 0x0042ea00
 void sub_42ea00(car_t *car)
 {
     weaponState_t *weapon = &car->weaponState;
+    color_t color = { 100, 100, 100 };  /* never used */
 
     sub_42d000(car);
     car->unk_28c = 1;
@@ -651,11 +655,11 @@ void sub_42edd0(car_t *car, s32 range)
     }
 }
 
-/* The original keeps four more bytes on the stack, which nothing uses. */
-// STUB: 0x0042ef00
+// FUNCTION: 0x0042ef00
 void sub_42ef00(car_t *car)
 {
     weaponState_t *weapon;
+    color_t color = { 100, 100, 100 };  /* never used */
 
     sub_42d000(car);
     car->unk_28c = 1;
@@ -703,11 +707,11 @@ void sub_42ef80(car_t *car)
     sub_41d250(car->unk_268, car->index, &car->world, car->unk_288);
 }
 
-/* The original keeps four more bytes on the stack, which nothing uses. */
-// STUB: 0x0042f060
+// FUNCTION: 0x0042f060
 void sub_42f060(car_t *car)
 {
     weaponState_t *weapon = &car->weaponState;
+    color_t color = { 100, 100, 100 };  /* never used */
 
     sub_42d000(car);
     car->unk_28c = 1;
@@ -816,11 +820,11 @@ void sub_42f360(car_t *car)
     }
 }
 
-/* The original keeps four more bytes on the stack, which nothing uses. */
-// STUB: 0x0042f380
+// FUNCTION: 0x0042f380
 void sub_42f380(car_t *car)
 {
     weaponState_t *weapon = &car->weaponState;
+    color_t color = { 100, 100, 100 };  /* never used */
 
     sub_42d000(car);
     car->unk_28c = 1;

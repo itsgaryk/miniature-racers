@@ -16,7 +16,7 @@ typedef struct
     s16 velocity[3];         /* 0x0e given back to the car */
     u8 unk_14[4];            /* 0x14 */
     struct effect_s *effect; /* 0x18 from sub_44e540 */
-    s32 unk_1c;              /* 0x1c g_race.unk_438 */
+    struct object_s *object; /* 0x1c g_race.unk_438 */
 } playerEvent_t;             /* 0x20 */
 
 extern playerEvent_t g_4f7210[MAX_CARS];

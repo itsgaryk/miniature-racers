@@ -57,9 +57,9 @@ typedef struct
     s16 unk_3a;          /* 0x3a speed */
     s16 unk_3c;          /* 0x3c speed */
     s8 sheet;            /* 0x3e index into g_sheetPool, -1 for none */
-    u8 rank;             /* 0x3f g_race.unk_61c or unk_5fc */
-    u8 energy;           /* 0x40 value, 0x80 for the other style */
-    u8 unk_41;           /* 0x41 car_t.weapon */
+    s8 rank;             /* 0x3f g_race.unk_61c or unk_5fc */
+    s8 energy;           /* 0x40 value, 0x80 for the other style */
+    s8 unk_41;           /* 0x41 car_t.weapon */
     s8 lapsLeft;         /* 0x42 */
     u8 unk_43;           /* 0x43 */
 } overlayState_t;        /* 0x44 */

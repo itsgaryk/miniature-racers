@@ -178,8 +178,7 @@ void sub_458700(void)
     g_4732bc = 0;
 }
 
-/* Differs only in the order of the operands where g_4732c0 is compared. */
-// STUB: 0x00458820
+// FUNCTION: 0x00458820
 u8 sub_458820(s16 rule, carReport_t *report)
 {
     u8 fired = 0;
@@ -207,7 +206,7 @@ u8 sub_458820(s16 rule, carReport_t *report)
         sub_458650(33);
         g_4732c0 = 0;
     }
-    if (rule == 3 && (report->unk_2c & 0x3))
+    if (rule == 3 && ((report->unk_2c & 0x1) || (report->unk_2c & 0x2)))
     {
         sub_4586a0(4);
         fired = 1;
@@ -333,7 +332,7 @@ u8 sub_458820(s16 rule, carReport_t *report)
         fired = 1;
         sub_4112e0();
     }
-    if (rule == 20 && (report->unk_2c & 0x3))
+    if (rule == 20 && ((report->unk_2c & 0x1) || (report->unk_2c & 0x2)))
     {
         sub_4586a0(9);
         fired = 1;
