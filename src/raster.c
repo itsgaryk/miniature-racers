@@ -1066,47 +1066,66 @@ void sub_40b7c0(void)
     g_8b6ba4->x = SPAN_END;
 }
 
-/* Draw an opaque textured span. The loop is assembly in the original too: it steps u and v with
-   adc on al and ah, and packs four pixels with ror. */
-/* NOT MATCHING: the original loads the texture through the span pointer that the compiler left in
-   edi, and keeps the span in edx until after the first test. */
-// STUB: 0x0040bb70
-void sub_40bb70(u8 *dst, span_t *span)
+/* Draw a textured span. The function name is a guess. Only the test in sub_40bb70 is C:
+   - the pixel loops add with carry to al and ah, which a compiler never does;
+   - "lea ebx, [eax + ebx]" is only in this function and the next one in the whole program, where
+     compiled code has "add ebx, eax"; and ebx is the scratch register where ecx and edx are free;
+   - span moves to edi after the test, and the test is before the pushes. With any of the setup in
+     C, every version tried moved span first and tested after the pushes. */
+static __inline void DrawTextured(u8 *dst, span_t *span)
 {
-    s32 total;
-    s32 step;
-
-    if (span->skipLeft < 0)
+    __asm   // asm: adc on al and ah; lea ebx, [eax + ebx], found nowhere else
     {
-        return;
-    }
-    g_47b628 = span->length;
-    if (g_47b628 < 1)
-    {
-        return;
-    }
-    total = span->skipLeft + g_47b628 + span->skipRight;
-    if (total == 0)
-    {
-        return;
-    }
-    g_47b61c = span->u0;
-    g_47b618 = (span->u1 - g_47b61c) / total;
-    g_47b620 = span->v0;
-    g_47b62c = (span->v1 - g_47b620) / total;
-    if (span->skipLeft)
-    {
-        g_47b61c += span->skipLeft * g_47b618;
-        g_47b620 += span->skipLeft * g_47b62c;
-    }
-    step = g_47b618;
-    g_47b618 = (u32)step >> 16;
-    g_47b630 = step << 16;
-    step = g_47b62c;
-    g_47b62c = (u32)step >> 16;
-    g_47b634 = step << 16;
-    __asm   // asm: adc on al and ah, as a compiler never uses them
-    {
+        mov ebx, [edx]span_t.length
+        mov edi, edx
+        mov g_47b628, ebx
+        cmp ebx, 1
+        jl end
+        mov ecx, [edi]span_t.skipLeft
+        mov eax, [edi]span_t.skipRight
+        lea esi, [ecx + ebx]
+        add esi, eax
+        test esi, esi
+        je end
+        mov ebx, [edi]span_t.u0
+        mov eax, [edi]span_t.u1
+        mov g_47b61c, ebx
+        sub eax, ebx
+        cdq
+        idiv esi
+        mov edx, [edi]span_t.v0
+        mov g_47b618, eax
+        mov eax, [edi]span_t.v1
+        mov g_47b620, edx
+        sub eax, edx
+        cdq
+        idiv esi
+        mov g_47b62c, eax
+        test ecx, ecx
+        je start
+         /* go past the texels to the left of the span */
+        mov eax, ecx
+        imul eax, g_47b618
+        lea ebx, [eax + ebx]
+        mov eax, g_47b62c
+        imul eax, ecx
+        mov g_47b61c, ebx
+        add eax, g_47b620
+        mov g_47b620, eax
+    start:
+         /* split each step into its whole part and its fraction */
+        mov eax, g_47b618
+        mov ebx, eax
+        shr ebx, 16
+        shl eax, 16
+        mov g_47b618, ebx
+        mov g_47b630, eax
+        mov eax, g_47b62c
+        mov ebx, eax
+        shr ebx, 16
+        shl eax, 16
+        mov g_47b62c, ebx
+        mov g_47b634, eax
         mov esi, dst
         mov edi, span
         mov edi, [edi]span_t.texture
@@ -1200,48 +1219,70 @@ void sub_40bb70(u8 *dst, span_t *span)
         jg last
     done:
         pop ebp
+    end:
     }
 }
 
-/* Draw a masked textured span: pixels of colour 0 are left out. The loop is assembly in the
-   original too, for the same reasons as in sub_40bb70. */
-/* NOT MATCHING: as sub_40bb70. */
-// STUB: 0x0040bdb0
-void sub_40bdb0(u8 *dst, span_t *span)
+/* Draw a textured span. */
+// FUNCTION: 0x0040bb70
+void sub_40bb70(u8 *dst, span_t *span)
+{
+    if (span->skipLeft >= 0)
+    {
+        DrawTextured(dst, span);
+    }
+}
+
+/* Draw a masked textured span: pixels of colour 0 are left out. Assembly for the same reasons as
+   DrawTextured, and the name is a guess too. */
+static __inline void DrawMasked(u8 *dst, span_t *span)
 {
     s32 width;
-    s32 total;
     s32 count;
     s32 u;
     s32 v;
     s32 du;
     s32 dv;
 
-    if (span->skipLeft < 0)
+    __asm   // asm: adc on al and ah; lea ebx, [eax + ebx], found nowhere else
     {
-        return;
-    }
-    width = span->length;
-    if (width < 1)
-    {
-        return;
-    }
-    total = span->skipLeft + width + span->skipRight;
-    if (total == 0)
-    {
-        return;
-    }
-    u = span->u0;
-    du = (span->u1 - u) / total;
-    v = span->v0;
-    dv = (span->v1 - v) / total;
-    if (span->skipLeft)
-    {
-        u += span->skipLeft * du;
-        v += span->skipLeft * dv;
-    }
-    __asm   // asm: adc on al and ah, as a compiler never uses them
-    {
+        mov ebx, [edx]span_t.length
+        mov edi, edx
+        mov width, ebx
+        cmp ebx, 1
+        jl done
+        mov ecx, [edi]span_t.skipLeft
+        mov eax, [edi]span_t.skipRight
+        lea esi, [ecx + ebx]
+        add esi, eax
+        test esi, esi
+        je done
+        mov ebx, [edi]span_t.u0
+        mov eax, [edi]span_t.u1
+        mov u, ebx
+        sub eax, ebx
+        cdq
+        idiv esi
+        mov edx, [edi]span_t.v0
+        mov du, eax
+        mov eax, [edi]span_t.v1
+        mov v, edx
+        sub eax, edx
+        cdq
+        idiv esi
+        mov dv, eax
+        test ecx, ecx
+        je start
+         /* go past the texels to the left of the span */
+        mov eax, ecx
+        imul eax, du
+        lea ebx, [eax + ebx]
+        mov eax, dv
+        imul eax, ecx
+        mov u, ebx
+        add eax, v
+        mov v, eax
+    start:
         mov esi, dst
         mov edi, span
         mov edi, [edi]span_t.texture
@@ -1337,6 +1378,16 @@ void sub_40bdb0(u8 *dst, span_t *span)
         test ecx, ecx
         jg last
     done:
+    }
+}
+
+/* Draw a masked textured span. */
+// FUNCTION: 0x0040bdb0
+void sub_40bdb0(u8 *dst, span_t *span)
+{
+    if (span->skipLeft >= 0)
+    {
+        DrawMasked(dst, span);
     }
 }
 
