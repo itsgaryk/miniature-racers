@@ -23,6 +23,29 @@
 #include "tween.h"
 #include "video.h"
 
+// GLOBAL: 0x0046c940
+MessageHandler g_46c940[8] =
+{ sub_408190, 0, 0, sub_408220, sub_408280, sub_4082d0, sub_408500, sub_408530 };
+// GLOBAL: 0x0046c960
+s32 g_46c960 = 0;
+// GLOBAL: 0x0046e668
+const GUID g_46e668 = { 0, 0, 0, { 0 } };
+
+// GLOBAL: 0x008c08b0
+char g_8c08b0[16];
+// GLOBAL: 0x008c08c0
+DPID g_8c08c0[MAX_NET_PLAYERS];
+// GLOBAL: 0x008c08e0
+GUID g_8c08e0;
+// GLOBAL: 0x008c0ac0
+s32 g_8c0ac0;
+// GLOBAL: 0x008c0ac4
+s32 g_8c0ac4;
+// GLOBAL: 0x008c0ac8
+s16 g_8c0ac8;
+// GLOBAL: 0x008c0ad0
+s32 g_8c0ad0;
+
 // FUNCTION: 0x00404e50
 void sub_404e50(s32 join)
 {

@@ -21,6 +21,14 @@
 #include "video.h"
 #include "standings.h"
 
+// GLOBAL: 0x0046db60
+spriteDef_t g_46db60 = { 149, 13, { 32, 32, 32 }, 1, 0 };
+
+// GLOBAL: 0x00592e18
+s32 g_592e18;
+// GLOBAL: 0x00592e20
+s32 g_592e20;
+
 // FUNCTION: 0x0041a830
 void sub_41a830(s32 screen, s16 x, s16 y)
 {

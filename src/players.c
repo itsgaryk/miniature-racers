@@ -11,6 +11,15 @@
 #include "titlebar.h"
 #include "tween.h"
 
+// GLOBAL: 0x00473208
+s16 g_473208[8] = { 126, 175, 223, 95, 143, 31, 79, 127 };
+// GLOBAL: 0x00473218
+s16 g_473218[8] = { 28, 52, 76, 60, 84, 76, 100, 124 };
+// GLOBAL: 0x00473228
+s16 g_473228[4] = { 126, 174, 72, 120 };
+// GLOBAL: 0x00473230
+s16 g_473230[4] = { 52, 76, 78, 102 };
+
 /* Not matched yet: register choice and the order of the sprite index sum (208 bytes). */
 // FUNCTION: 0x00454f80
 s32 sub_454f80(void)

@@ -30,6 +30,16 @@
 #include "video.h"
 #include "standings.h"
 
+// GLOBAL: 0x0046da48
+s32 g_46da48 = 0;
+// GLOBAL: 0x0046db48
+u8 g_46db48[3][8] =
+{
+    { 255, 255, 255, 255, 255, 255, 0, 0 },
+    { 76, 207, 207, 76, 76, 207, 0, 0 },
+    { 72, 0, 0, 72, 72 }
+};
+
 // FUNCTION: 0x00417350
 void sub_417350(s32 screen, s32 hideLeft, s32 hideRight)
 {

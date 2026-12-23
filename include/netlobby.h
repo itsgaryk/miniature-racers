@@ -30,7 +30,7 @@ extern textBox_t g_netlobby_51a698;
 extern textBox_t g_netlobby_51a6bc;
 extern image_t *g_netlobby_519c4c; /* the background */
 extern s32 g_46c960;               /* counts frames, 0 to 11 */
-extern MessageHandler g_46c940[];  /* handlers of the menu messages */
+extern MessageHandler g_46c940[8]; /* handlers of the menu messages; [5] takes in a session message */
 extern const GUID g_46e668;        /* no session */
 extern GUID g_8c08e0;              /* the session shown */
 extern char g_8c08b0[];
@@ -38,7 +38,6 @@ extern char g_8c08f0[];       /* name of the session shown */
 extern s32 g_8c0ac0;          /* frames until the next search */
 extern s32 g_8c0ac4;          /* more than one session was found */
 extern s32 g_8c0ad4;          /* the session shown can be joined */
-extern s32 (*g_46c954)(void); /* takes in a session message */
 extern s32 (*g_51a6e0)(void); /* runs the current screen */
 extern s32 (*g_51a6e4)(void); /* the screen to switch to */
 extern s32 g_51a6e8;          /* state of the screen */

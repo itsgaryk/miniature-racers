@@ -27,7 +27,7 @@ typedef struct resultsScreen_t
     u8 state;               /* step of the points animation */
 } resultsScreen_t;
 
-extern image_t g_46db60;
+extern spriteDef_t g_46db60;
 extern resultsScreen_t g_results_519df8;
 extern s32 g_51b5e8[8]; /* value shown on each row */
 extern s32 g_592e18;

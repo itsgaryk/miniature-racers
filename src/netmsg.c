@@ -281,22 +281,22 @@ void sub_408020(s32 message)
     {
     case 0:
         sub_423030(0, sizeof(Session));
-        g_46c954 = sub_4082d0;
+        g_46c940[5] = sub_4082d0;
         break;
     case 1:
-        g_46c954 = sub_4083c0;
+        g_46c940[5] = sub_4083c0;
         sub_423030(sub_407990, sizeof(msgSetup_t));
         break;
     case 2:
         sub_423030(sub_407a20, sizeof(msgStart_t));
-        g_46c954 = sub_408450;
+        g_46c940[5] = sub_408450;
         break;
     case 3:
         sub_423030(sub_407ae0, g_592af0.playerCount * sizeof(overlayState_t) + RACE_HEADER_SIZE);
-        g_46c954 = sub_408480;
+        g_46c940[5] = sub_408480;
         break;
     case 4:
-        g_46c954 = sub_4084c0;
+        g_46c940[5] = sub_4084c0;
         sub_423030(sub_407f00, sizeof(msgResults_t));
         break;
     }
