@@ -1,0 +1,11 @@
+{
+  "summary": "Analysis under way. The disc is being examined to find the compiler, the engine's parts and the list of functions. No game code has been rebuilt yet.",
+  "approach": "Not decided. Whether the rebuilt code must compile to the same bytes as the original, or only behave the same, depends on what the analysis finds out about the compiler.",
+  "milestones": [
+    {"name": "M1 Foundation", "goal": "Disc extracted, compiler identified, approach chosen, functions mapped", "status": "in-progress"},
+    {"name": "M2 Asset importer", "goal": "Convert the player's own copy into formats the rebuilt game can load", "status": "not-started"},
+    {"name": "M3 Engine decomp", "goal": "Engine and game logic rebuilt", "status": "not-started"},
+    {"name": "M4 Playable on desktop", "goal": "A full local race plays from start to finish", "status": "not-started"},
+    {"name": "M5 Mobile and Web", "goal": "iOS, Android and Web builds; still to be confirmed", "status": "not-started"}
+  ]
+}

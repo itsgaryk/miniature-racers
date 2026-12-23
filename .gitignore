@@ -1,0 +1,25 @@
+build*/
+.cache/
+compile_commands.json
+__pycache__/
+
+# Never commit game data: disc images, original files, extracted assets
+assets/
+game/
+disc/
+*.img
+*.ccd
+*.sub
+*.cue
+*.iso
+*.bin
+*.exe
+*.dll
+*.zip
+
+# Never commit analysis databases or raw decompiler output
+*.gpr
+*.rep/
+*.gzf
+*.idb
+*.i64
