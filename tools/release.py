@@ -139,7 +139,7 @@ def compile_windows(output, sources, *options):
 def make_display():
     folder = WINDOWS / "display"
     compile_windows(BUILD / "ddraw.dll", [*sorted(folder.glob("*.cpp")), folder / "ddraw.def"], "-shared",
-                    "-Wl,--enable-stdcall-fixup", "-lgdi32", "-ladvapi32", "-ldxguid")
+                    "-Wl,--enable-stdcall-fixup", "-lgdi32", "-ladvapi32", "-ldxguid", "-lwinmm", "-lole32")
 
 
 def make_launcher():

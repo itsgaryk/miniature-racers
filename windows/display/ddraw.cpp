@@ -654,6 +654,8 @@ extern "C" BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, void *)
         LoadSettings(self);
         RedirectRegistry();
         WatchProgram();
+        WatchTime();
+        MoveMusicToThread();
     }
     else if (reason == DLL_PROCESS_DETACH)
         Log("The program ended");

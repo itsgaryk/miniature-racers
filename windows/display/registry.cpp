@@ -51,6 +51,14 @@ static void WriteFolders()
     RegCloseKey(key);
 }
 
+static bool IsNamed(BYTE *base, const IMAGE_THUNK_DATA *entry, const char *name)
+{
+    if (IS_INTRESOURCE(name))
+        return IMAGE_SNAP_BY_ORDINAL(entry->u1.Ordinal) && IMAGE_ORDINAL(entry->u1.Ordinal) == LOWORD(name);
+    return !IMAGE_SNAP_BY_ORDINAL(entry->u1.Ordinal) &&
+           !strcmp((char *)((IMAGE_IMPORT_BY_NAME *)(base + entry->u1.AddressOfData))->Name, name);
+}
+
 void ReplaceImport(const char *library, const char *name, void *replacement)
 {
     BYTE *base = (BYTE *)GetModuleHandleA(NULL);
@@ -66,10 +74,7 @@ void ReplaceImport(const char *library, const char *name, void *replacement)
         auto *addresses = (IMAGE_THUNK_DATA *)(base + entry->FirstThunk);
         for (; names->u1.AddressOfData; names++, addresses++)
         {
-            if (IMAGE_SNAP_BY_ORDINAL(names->u1.Ordinal))
-                continue;
-            auto *import = (IMAGE_IMPORT_BY_NAME *)(base + names->u1.AddressOfData);
-            if (strcmp((char *)import->Name, name))
+            if (!IsNamed(base, names, name))
                 continue;
             DWORD protection;
             VirtualProtect(addresses, sizeof(*addresses), PAGE_READWRITE, &protection);

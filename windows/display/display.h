@@ -13,6 +13,22 @@ void StartLog(HMODULE self);
 void Log(const char *format, ...) __attribute__((format(printf, 1, 2)));
 /* Also logs the files that the game does not find, and from where it ends itself. */
 void WatchProgram();
+/* "micro.exe+0x3a4b0": the module that an address is in */
+void NameAddress(const void *address, char *text, size_t size);
+/* Copies a stack, up to its end. Returns how many values. */
+int CopyStack(const DWORD *stack, DWORD *copy, int most);
+/* Collects the values on a stack that point into the program's code, as offsets in micro.exe: each
+   is likely a caller. Returns how many. */
+int FindCallers(const DWORD *stack, int length, DWORD *callers, int most);
+
+/* -- timing.cpp: also logs what takes long -- */
+
+void WatchTime();
+void LogIfSlow(const char *name, DWORD start);
+
+/* -- music.cpp: plays music without holding up the game -- */
+
+void MoveMusicToThread();
 
 /* -- window.cpp: the window, the screen mode and display.ini -- */
 
@@ -30,7 +46,7 @@ extern void (*g_repaint)(HDC dc);
 /* -- registry.cpp: tells the game where its files are -- */
 
 void RedirectRegistry();
-/* Points the program's import of one Windows function at another function. */
+/* Points the program's import of one Windows function at another. The name may be an ordinal. */
 void ReplaceImport(const char *library, const char *name, void *replacement);
 
 /* -- smacker.cpp: mends a fault in the video library -- */
