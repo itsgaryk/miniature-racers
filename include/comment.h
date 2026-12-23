@@ -35,7 +35,7 @@ extern s32 g_543ad0;                /* length of the last phrase, in the unit of
 extern phrase_t *g_543ad4;          /* this commentator's phrases */
 
 void sub_458430(s32 phrase);
-void sub_458480(u8 commentator);
+void sub_458480(s32 track);
 void sub_4585e0(carReport_t *report);
 void sub_458650(s16 rule);
 void sub_4586a0(u16 rule);

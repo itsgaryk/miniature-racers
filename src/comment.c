@@ -24,10 +24,12 @@ void sub_458430(s32 phrase)
     g_543ad0 = frames * 5;
 }
 
-// STUB: 0x00458480
-void sub_458480(u8 commentator)
+// FUNCTION: 0x00458480
+void sub_458480(s32 track)
 {
-    g_543ace = commentator - 40;
+    s16 fired[2] = { 0 };           /* never used, like those of the functions that run the rules */
+
+    g_543ace = track - 40;
     g_543a90[0] = 1;
     g_543a90[1] = 0;
     g_4732b4 = 1;
@@ -35,10 +37,10 @@ void sub_458480(u8 commentator)
     g_4732bc = 0;
     g_4732c0 = 0;
     g_4732c4 = 0;
-    g_4732c8 = 0;
     g_4732cc = 0;
-    g_4732d0 = 0;
+    g_4732c8 = 0;
     g_4732d4 = 1;
+    g_4732d0 = 0;
     g_4732d8 = 0;
     g_51b794 = 0;
     switch (g_543ace)
@@ -179,6 +181,7 @@ void sub_458700(void)
 u8 sub_458820(s16 rule, carReport_t *report)
 {
     u8 fired = 0;
+    u8 phrase;
 
     if (rule == 1)
     {
@@ -236,7 +239,8 @@ u8 sub_458820(s16 rule, carReport_t *report)
     }
     if (rule == 7 && g_4732c0 > g_543ad0 + 135)
     {
-        sub_458430((u8)(sub_409b00() % 3 + 4));
+        phrase = sub_409b00() % 3 + 4;
+        sub_458430(phrase);
         fired = 1;
         sub_458650(30);
         g_4732c0 = 0;
@@ -272,7 +276,8 @@ u8 sub_458820(s16 rule, carReport_t *report)
     }
     if (rule == 12 && g_4732c0 > g_543ad0 + 95 && report->speed > -1)
     {
-        sub_458430((u8)(sub_409b00() % 2 + 11));
+        phrase = sub_409b00() % 2 + 11;
+        sub_458430(phrase);
         sub_458650(31);
         fired = 1;
         g_4732c0 = 0;
@@ -298,7 +303,8 @@ u8 sub_458820(s16 rule, carReport_t *report)
     }
     if (rule == 16 && g_4732c0 > g_543ad0 + 95)
     {
-        sub_458430((u8)(sub_409b00() % 2 + 16));
+        phrase = sub_409b00() % 2 + 16;
+        sub_458430(phrase);
         sub_458650(25);
         fired = 1;
         g_4732c0 = 0;
@@ -369,7 +375,8 @@ u8 sub_458820(s16 rule, carReport_t *report)
     }
     if (rule == 25 && g_4732c0 > g_543ad0 + 200)
     {
-        sub_458430((u8)(sub_409b00() % 3 + 25));
+        phrase = sub_409b00() % 3 + 25;
+        sub_458430(phrase);
         fired = 0;
         g_4732c0 = 0;
     }
@@ -381,14 +388,16 @@ u8 sub_458820(s16 rule, carReport_t *report)
     }
     if (rule == 30 && g_4732c0 > g_543ad0 + 135)
     {
-        sub_458430((u8)(sub_409b00() % 3 + 5));
+        phrase = sub_409b00() % 3 + 5;
+        sub_458430(phrase);
         sub_458650(25);
         fired = 1;
         g_4732c0 = 0;
     }
     if (rule == 31 && g_4732c0 > g_543ad0 + 135)
     {
-        sub_458430((u8)(sub_409b00() % 2 + 11));
+        phrase = sub_409b00() % 2 + 11;
+        sub_458430(phrase);
         sub_458650(25);
         fired = 1;
         g_4732c0 = 0;
