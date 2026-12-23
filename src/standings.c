@@ -329,18 +329,17 @@ void sub_415480(void)
 
 // FUNCTION: 0x00415630
 void sub_415630(s32 sound)
-{ g_519b70 = sound; }
+{ g_519b6c.wanted = sound; }
 
 /* starts the queued music if it changed */
-/* NON-MATCHING: operands of one compare reversed */
-// STUB: 0x00415640
+// FUNCTION: 0x00415640
 void sub_415640(void)
 {
-    if (g_519b6c != g_519b70)
+    if (g_519b6c.playing != g_519b6c.wanted)
     {
-        g_519b6c = g_519b70;
-        if (g_519b6c)
-            sub_45eed0(g_519b6c, 1);
+        g_519b6c.playing = g_519b6c.wanted;
+        if (g_519b6c.playing)
+            sub_45eed0(g_519b6c.playing, 1);
     }
 }
 
@@ -348,19 +347,18 @@ void sub_415640(void)
 // FUNCTION: 0x00415670
 void sub_415670(s32 sound, s32 delay)
 {
-    g_519b74 = delay;
+    g_519b6c.delay = delay;
     if (sound)
         sub_45eed0(sound, 0);
 }
 
-/* NON-MATCHING: the original loads g_519b6c into eax first */
-// STUB: 0x00415690
+// FUNCTION: 0x00415690
 void sub_415690(void)
 {
-    if (g_519b74 > 0 && --g_519b74 == 0)
+    if (g_519b6c.delay > 0 && --g_519b6c.delay == 0)
     {
-        if (g_519b6c)
-            sub_45eed0(g_519b6c, 1);
+        if (g_519b6c.playing)
+            sub_45eed0(g_519b6c.playing, 1);
     }
 }
 
@@ -442,8 +440,7 @@ s32 sub_4156c0(void)
 }
 
 /* sets up the results screen */
-/* NON-MATCHING: stores scheduled differently */
-// STUB: 0x00415980
+// FUNCTION: 0x00415980
 s32 sub_415980(void)
 {
     sub_414cc0();
@@ -456,20 +453,20 @@ s32 sub_415980(void)
         sub_415af0(1);
     g_standings_519b78.unk_1a90 = 0;
     g_standings_519b78.step = 0;
+    g_standings_519b78.nextStep = g_race.unk_dc ? 11 : 3;
     g_standings_519b78.unk_1a60 = 0;
     g_standings_519b78.unk_1a92 = 1;
     g_standings_519b78.frame = 0;
-    g_standings_519b78.unk_aeb = 0;
     g_standings_519b78.unk_aec = 0;
+    g_standings_519b78.unk_aeb = 0;
     g_standings_519b78.unk_ae8 = -1;
-    g_standings_519b78.nextStep = g_race.unk_dc ? 11 : 3;
     sub_415a60(1);
     sub_458210(&g_standings_519b78.tweenLeft, 2, 12, 0, -320, 0, 1);
     sub_458210(&g_standings_519b78.tweenRight, 2, 12, 0, 320, 0, 1);
     sub_41b780();
     sub_416100();
     sub_415ef0();
-    sub_45b890(&g_standings_519b78.unk_1318);
+    sub_45b890(&g_standings_519b78.unk_1418);
     return 0;
 }
 
@@ -800,20 +797,18 @@ void sub_416240(void)
 }
 
 /* the standings columns */
-/* NON-MATCHING: a sign extension of y is missing */
-// STUB: 0x004162e0
+// FUNCTION: 0x004162e0
 void sub_4162e0(void)
 {
-    s16 y;
     s32 i;
+    s16 y;
 
-    y = -48;
     for (i = 0; i < 8; i++)
     {
+        y = i * 14 - 48;
         sub_40cd30(&g_standings_519b78.boxes[i], &g_51763c, 0, 1, 8, y, 32, 12);
         sub_40cd30(&g_standings_519b78.boxes[i + 8], &g_51763c, 0, 1, 40, y, 64, 12);
         sub_40cd30(&g_standings_519b78.boxes[i + 16], &g_51763c, 0, 1, 104, y, 64, 12);
-        y += 14;
     }
 }
 
