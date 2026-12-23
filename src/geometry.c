@@ -664,7 +664,7 @@ MATRIX *MulMatrix2(MATRIX *m0, MATRIX *m1)
     ((m0->m[r][0] * m1->m[0][c] >> 12) + (m0->m[r][1] * m1->m[1][c] >> 12) \
         + (m0->m[r][2] * m1->m[2][c] >> 12))
 
-// STUB: 0x00449cd0
+// FUNCTION: 0x00449cd0
 MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2)
 {
     m2->m[0][0] = MUL(0, 0);

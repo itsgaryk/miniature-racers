@@ -1069,7 +1069,7 @@ address,size,name,area,status,notes
 0x00449870,208,ScaleMatrix,maths-and-geometry,in-progress,
 0x00449940,444,MulMatrix,maths-and-geometry,in-progress,
 0x00449b00,458,MulMatrix2,maths-and-geometry,in-progress,
-0x00449cd0,474,MulMatrix0,maths-and-geometry,in-progress,
+0x00449cd0,474,MulMatrix0,maths-and-geometry,done,
 0x00449eb0,123,InitClip,maths-and-geometry,done,
 0x00449f30,108,Clip4F,maths-and-geometry,done,
 0x00449fa0,207,sub_449fa0,maths-and-geometry,done,
