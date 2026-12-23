@@ -52,12 +52,18 @@ These headers belong to no unit, because several lanes use what they declare:
 | `object.h` | `object_t` | 3D objects on a track |
 | `sprite.h` | `sprite_t` | flat rectangles in the 3D scene |
 | `car.h` | `car_t` | one car in a race |
+| `race.h` | `race_t`, `camera_t` | the state of the race: `g_race`, counts, lists, screen, HUD |
 | `game.h` | `gameState_t`, `character_t` | options, characters, starters and results |
 | `task.h` | `task_t` | small jobs run once a frame |
 
 Prototypes still go in the unit headers. Offsets and sizes are checked, but the split of an `unk_`
 range into members is only what the code has shown so far. Rename or retype an `unk_` member when a
 function proves it, keep the offsets of the rest, and run the whole gate, since other lanes use it.
+
+Everything from 0x0050d1c4 to 0x0050db77 is a member of `g_race`, never a variable of its own. A
+struct changes the code: after a store to one member through an index, the compiler reads the other
+members again, which it does not do for separate variables. If the original reads a global again
+for no visible reason, look for a struct that holds both. `disasm` shows members as `g_race+0xf0`.
 
 ## Names
 

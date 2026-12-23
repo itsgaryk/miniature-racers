@@ -5,6 +5,7 @@
 
 #include "table.h"
 #include "video.h"
+#include "race.h"
 
 /* Distance between two rows. The original computes it at run time. */
 #define ROW_SIZE ((s32)&g_game->players[1] - (s32)&g_game->players[0])
@@ -83,12 +84,12 @@ void sub_43c9e0(void)
 {
     if (g_game->unk_6b == 1)
     {
-        sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+        sub_43c830((s32)g_game->players, g_race.carCount, ROW_SIZE,
                    (compareFn_t)sub_43c8f0);
     }
     else
     {
-        sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+        sub_43c830((s32)g_game->players, g_race.carCount, ROW_SIZE,
                    (compareFn_t)sub_43c900);
     }
 }
@@ -96,35 +97,35 @@ void sub_43c9e0(void)
 // FUNCTION: 0x0043ca40
 void sub_43ca40(void)
 {
-    sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+    sub_43c830((s32)g_game->players, g_race.carCount, ROW_SIZE,
                (compareFn_t)sub_43c910);
 }
 
 // FUNCTION: 0x0043ca70
 void sub_43ca70(void)
 {
-    sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+    sub_43c830((s32)g_game->players, g_race.carCount, ROW_SIZE,
                (compareFn_t)sub_43c960);
 }
 
 // FUNCTION: 0x0043caa0
 void sub_43caa0(void)
 {
-    sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+    sub_43c830((s32)g_game->players, g_race.carCount, ROW_SIZE,
                (compareFn_t)sub_43c9b0);
 }
 
 // FUNCTION: 0x0043cad0
 void sub_43cad0(void)
 {
-    sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+    sub_43c830((s32)g_game->players, g_race.carCount, ROW_SIZE,
                (compareFn_t)sub_43c9c0);
 }
 
 // FUNCTION: 0x0043cb00
 void sub_43cb00(void)
 {
-    sub_43c830((s32)g_game->players, g_carCount, ROW_SIZE,
+    sub_43c830((s32)g_game->players, g_race.carCount, ROW_SIZE,
                (compareFn_t)sub_43c9d0);
 }
 
@@ -132,7 +133,7 @@ void sub_43cb00(void)
 // FUNCTION: 0x0043cb30
 void sub_43cb30(void)
 {
-    sub_43c830((s32)g_game->players, g_carCount / 2,
+    sub_43c830((s32)g_game->players, g_race.carCount / 2,
                (ROW_SIZE) * 2,
                (compareFn_t)sub_43cb60);
 }
@@ -147,7 +148,7 @@ s32 sub_43cb60(player_t *a, player_t *b)
 // FUNCTION: 0x0043cba0
 void sub_43cba0(void)
 {
-    sub_43c830((s32)g_game->players, g_carCount / 2,
+    sub_43c830((s32)g_game->players, g_race.carCount / 2,
                (ROW_SIZE) * 2,
                (compareFn_t)sub_43c9b0);
 }

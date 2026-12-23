@@ -36,9 +36,6 @@ typedef struct sprite_s
     s32         unk_b8;             /* 0xb8 */
 } sprite_t;                         /* 0xbc */
 
-extern sprite_t *g_freeSprites;                 // 0x0050db6c
-extern sprite_t *g_sprites;                     // 0x0050db70
-extern s32 g_freeSpriteCount;                   // 0x0050db74
 extern sprite_t g_spritePool[MAX_SPRITES];      // 0x004f7310
 
 #endif
