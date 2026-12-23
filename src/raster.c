@@ -8,7 +8,6 @@
 #include "comm.h"
 #include "directx.h"
 #include "game.h"
-#include "hud.h"
 #include "loader.h"
 #include "savefile.h"
 

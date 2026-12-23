@@ -13,7 +13,7 @@ extern s32 g_46da48;
 extern u8 g_46db48[][8]; /* colour ramps */
 extern MATRIX g_519b78;  /* camera */
 extern char g_519bd2[];  /* text being built */
-extern placedModel_t *g_challenge_519cc4;
+extern worldObject_t *g_challenge_519cc4;
 extern SVECTOR g_challenge_519cd4; /* rotation of the unlocked car */
 extern VECTOR g_challenge_519cdc;  /* its position */
 extern s32 g_challenge_519cf0;

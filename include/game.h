@@ -140,6 +140,8 @@ typedef struct
 
 extern gameState_t *g_game;                     // 0x00473580 always &g_gameState, as far as seen
 extern s32 g_netActive;                         // 0x0046e658
+extern s32 g_516840;
+extern s16 g_592e00;
 extern gameState_t g_gameState;                 // 0x005367a0
 
 #endif

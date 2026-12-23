@@ -5,8 +5,8 @@
 
 #include "draw2d.h"
 #include "menu.h"
+#include "video.h"
 
-extern u8 g_473f90[]; /* lives and medals table: group * 10 + race + 1 */
 extern panel_t g_raceover_51a234[7];
 extern image_t *g_raceover_51a3f4;
 extern u8 g_raceover_51a3f8;  /* state of the screen */

@@ -1,7 +1,6 @@
 /* overlay.c -- cars drawn from recorded or received state */
 
 #include "overlay.h"
-#include "menumodel.h"
 
 /* draw every car that has state this frame */
 /* NOT MATCHING: the stack slots of position and of the saved camera are swapped (6 bytes) */
@@ -40,15 +39,14 @@ void sub_453ef0(MATRIX *camera)
             position.z -= overlay->state.height / 256;
             if (overlay->state.sheet != -1)
             {
-                g_4cdcb0[slot].unk_64 = &g_sheetPool[overlay->state.sheet];
+                g_4cdcb0[slot].owner = &g_sheetPool[overlay->state.sheet];
             }
             else
             {
-                g_4cdcb0[slot].unk_64 = 0;
+                g_4cdcb0[slot].owner = 0;
             }
             sub_41c850(slot, &position, &overlay->state.rotation);
-            sub_449cd0(&g_4cdcb0[slot].local, (MATRIX *)overlay->state.matrix,
-                    &g_4cdcb0[slot].local);
+            sub_449cd0(&g_4cdcb0[slot].local, (MATRIX *)overlay->state.matrix, &g_4cdcb0[slot].local);
             g_4cdcb0[slot].unk_54 = depth;
             sub_4545e0(overlay);
         }
@@ -152,7 +150,7 @@ void sub_454360(camera_t *view)
     int y;
     int z;
 
-    if (view->unk_54 != 0)
+    if (view->moving != 0)
     {
         sub_457f40(view);
         return;

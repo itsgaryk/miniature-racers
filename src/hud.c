@@ -1,5 +1,6 @@
 /* Track pickups, chase camera and car handling values (0x40cff0-0x40e85e). */
 #include "hud.h"
+#include "racecamera.h"
 #include "menumodel.h"
 #include "netgame.h"
 
@@ -420,7 +421,7 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
             sub_41c670(car->unk_8e, 1);
             slot = car->unk_8e;
         }
-        g_4cdcb0[slot].unk_64 = car->sheet;
+        g_4cdcb0[slot].owner = car->sheet;
         sub_41c850(slot, pos, &car->rotation);
         sub_449cd0(&g_4cdcb0[slot].local, &car->matrix, &g_4cdcb0[slot].local);
         g_4cdcb0[slot].unk_54 = height;
@@ -471,7 +472,7 @@ void sub_40da40(camera_t *camera)
     SVECTOR shift;
     int tries;
     VECTOR offset;
-    viewpoint_t view;
+    viewPoint_t view;
     SVECTOR v;
     SVECTOR p;
     car_t *car;
@@ -501,7 +502,7 @@ void sub_40da40(camera_t *camera)
     sub_4495b0(&v, &g_47b6f0);
     sub_4495b0(&view.angle, &g_47b778);
     sub_4494f0(&g_47b778, &view.pos);
-    if (g_race.unk_e0 == -1 && camera->unk_54 == 0)
+    if (g_race.unk_e0 == -1 && camera->moving == 0)
     {
         sub_448f80(g_4734e0 * 2, g_4734e4 * 2);
         sub_448f90(g_4734e8 * 2);

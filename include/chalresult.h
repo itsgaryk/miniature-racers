@@ -35,11 +35,11 @@ extern u8 g_chalresult_51a27c; /* tween id */
 extern u8 g_chalresult_51a27d; /* state of the challenge-completed screen */
 extern u16 g_chalresult_51a27e;
 extern scroller_t g_chalresult_51a280;
-extern char *g_51b5dc;
+extern image_t *g_51b5dc;
 extern u8 g_51b60b;
 extern u8 g_51b610;
 extern s32 g_592e1c;
-extern char *g_5940f0;
+extern image_t *g_5940f0;
 
 void sub_417fe0(s32 screen, s16 x, s16 y);
 void sub_418270(s32 screen, s16 x, s16 y);

@@ -509,7 +509,7 @@ void sub_419a60(void)
 /* The trophy car in the corner of the collection. */
 /* Not matched yet: stack slots of the two local vectors are swapped (13 bytes). */
 // STUB: 0x00419ad0
-void sub_419ad0(placedModel_t *model, MATRIX *camera)
+void sub_419ad0(worldObject_t *model, MATRIX *camera)
 {
     s32 flag;
     screenPoint_t screen;
@@ -519,7 +519,7 @@ void sub_419ad0(placedModel_t *model, MATRIX *camera)
     sub_449cd0(camera, &model->local, &model->world);
     SetTransMatrix(camera);
     SetRotMatrix(&g_4734f8);
-    sub_4491c0(&model->position, &g_5445a0, model->world.t);
+    sub_4491c0(&model->pos, &g_5445a0, model->world.t);
     SetTransMatrix(&g_4734f8);
     SetRotMatrix(camera);
     v.vx = model->world.t[0];

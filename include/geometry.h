@@ -50,6 +50,7 @@ void sub_448cd0(light_t *light);                            /* clear */
 void sub_448cf0(light_t *light);                            /* add to the list of lights */
 void sub_448d10(light_t *light, s16 x, s16 y);              /* direction from two angles */
 void sub_448da0(light_t *light, u8 r, u8 g, u8 b);          /* colour */
+s32 sub_448f40(s32 value);                                  /* square root */
 void sub_448f80(s32 x, s32 y);                              /* projection centre */
 void sub_448f90(s32 distance);                              /* projection distance */
 void SetRotMatrix(MATRIX *m);                               // 0x00448fa0
@@ -59,8 +60,11 @@ void PushMatrix(void);                                      // 0x00449060
 void ApplyMatrix(SVECTOR *v, MATRIX *m, VECTOR *out);       // 0x004490a0
 void ApplyMatrixSV(SVECTOR *v, MATRIX *m, SVECTOR *out);    // 0x00449130
 void sub_4491c0(SVECTOR *v, MATRIX *m, VECTOR *out);        /* rotate and translate */
+s32 sub_449250(SVECTOR *in, MATRIX *m, screenPoint_t *out, s32 *z);
 s32 sub_449410(SVECTOR *v, MATRIX *m, s32 radius);          /* depth, or less than 0 if not in view */
+s32 sub_449510(s32 y, s32 x);                               /* arctangent */
 void sub_4495b0(SVECTOR *rotation, MATRIX *m);              // 0x004495b0
+void sub_449870(MATRIX *m, VECTOR *scale);                   // 0x00449870
 void sub_449cd0(MATRIX *a, MATRIX *b, MATRIX *out);         // 0x00449cd0
 
 extern MATRIX g_4734f8;             /* view matrix */
@@ -69,7 +73,6 @@ extern MATRIX g_5445d0[20];         /* saved by PushMatrix */
 extern s32 g_471fd8;                /* number of saved matrices */
 
 void sub_448e50(s32 arg);
-void sub_449940(MATRIX *matrix, MATRIX *out);
 void sub_44a7c0(MATRIX *in, MATRIX *out);
 
 void sub_448df0(s32 r, s32 g, s32 b);

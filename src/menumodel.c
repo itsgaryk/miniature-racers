@@ -3,11 +3,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "menumodel.h"
 #include "directx.h"
 #include "geometry.h"
 #include "hud.h"
 #include "loader.h"
-#include "menumodel.h"
 #include "object.h"
 #include "race.h"
 #include "raster.h"
@@ -220,7 +220,7 @@ static __inline void toSVec(SVECTOR *out, floatVector_t *in)
 
 /* Lights every face corner of a model. */
 // FUNCTION: 0x0041bce0
-void sub_41bce0(s32 mesh, u32 *colours, placedModel_t *model, s32 draw)
+void sub_41bce0(s32 mesh, s32 *colours, MATRIX *rotation, s32 draw)
 {
     model_t *m = g_5934e8[mesh];
     u16 flags;
@@ -243,7 +243,7 @@ void sub_41bce0(s32 mesh, u32 *colours, placedModel_t *model, s32 draw)
     {
         vertices = g_5938e8[mesh];
         sub_44a7c0(&g_race.unk_2f8, &matrix);
-        sub_449940(&matrix, &model->local);
+        sub_449940(&matrix, rotation);
         matrix.t[0] = 0;
         matrix.t[1] = 0;
         matrix.t[2] = 0;
@@ -323,7 +323,7 @@ void sub_41bce0(s32 mesh, u32 *colours, placedModel_t *model, s32 draw)
 }
 
 // FUNCTION: 0x0041c2f0
-void sub_41c2f0(placedModel_t *model)
+void sub_41c2f0(worldObject_t *model)
 {
     model_t *mesh = g_5934e8[model->model];
     poly_t *face;
@@ -348,7 +348,7 @@ void sub_41c2f0(placedModel_t *model)
         }
         model->colours = malloc(count * 4);
         memset(model->colours, 0, count * 4);
-        sub_41bce0(model->model, model->colours, model, 1);
+        sub_41bce0(model->model, model->colours, &model->local, 1);
     }
 }
 
@@ -366,7 +366,7 @@ static __inline s32 takeModel(void)
 // FUNCTION: 0x0041c380
 s32 sub_41c380(s32 mesh, SVECTOR *position, SVECTOR *angle, s16 a, s16 b, s32 c)
 {
-    placedModel_t *model;
+    worldObject_t *model;
     s32 id;
 
     if (g_race.unk_298 == -1)
@@ -374,20 +374,20 @@ s32 sub_41c380(s32 mesh, SVECTOR *position, SVECTOR *angle, s16 a, s16 b, s32 c)
     id = takeModel();
     model = &g_4cdcb0[id];
     model->unk_6c = -1;
-    model->angle.vx = angle->vx;
-    model->angle.vy = angle->vy;
-    model->angle.vz = angle->vz;
-    sub_4495b0(&model->angle, &model->local);
-    model->position.vx = position->vx;
-    model->position.vy = position->vy;
-    model->position.vz = position->vz;
+    model->rot.vx = angle->vx;
+    model->rot.vy = angle->vy;
+    model->rot.vz = angle->vz;
+    sub_4495b0(&model->rot, &model->local);
+    model->pos.vx = position->vx;
+    model->pos.vy = position->vy;
+    model->pos.vz = position->vz;
     model->model = mesh;
     model->unk_58 = 1;
     model->unk_5a = a;
     model->unk_5c = b;
     model->unk_60 = c;
     model->unk_54 = 0;
-    model->unk_64 = 0;
+    model->owner = 0;
     model->colours = 0;
     if (g_4734c8)
         sub_41c2f0(model);

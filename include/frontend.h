@@ -8,6 +8,7 @@
 #include "menu.h"
 #include "menumodel.h"
 #include "text.h"
+#include "video.h"
 
 /* The menus and the races share memory: the 0x1a98 bytes from g_519b78 are kept in g_spritePool
    while a race runs. */
@@ -16,7 +17,7 @@
 /* The car of a preview and where it stands */
 typedef struct previewModel_t
 {
-    placedModel_t *model;
+    worldObject_t *model;
     s32 scaleX;
     s32 scaleY;
     s32 scaleZ;
@@ -73,7 +74,6 @@ extern s16 g_470654[];
 extern u8 g_470658[][3];
 extern u8 g_470670[][5];
 extern s32 g_470690;
-extern u8 g_4cd880[];
 extern u8 g_519b1c;
 extern u8 g_519b1d;
 extern u8 g_519b27;

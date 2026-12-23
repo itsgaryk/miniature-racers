@@ -692,7 +692,7 @@ void sub_4357e0(void)
     case 4:
     case 11:
         g_frontend_519e7c = sub_414d90(0);
-        g_4cdcb0[g_frontend_519e7c].position.vx = 1000;
+        g_4cdcb0[g_frontend_519e7c].pos.vx = 1000;
         g_4cdcb0[g_frontend_519e7c].unk_54 = 1000;
         break;
     case 9:

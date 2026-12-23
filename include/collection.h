@@ -67,6 +67,6 @@ s32 sub_419870(void);
 s32 sub_4198e0(void);
 s32 sub_4199a0(void);
 void sub_419a60(void);
-void sub_419ad0(placedModel_t *model, MATRIX *camera);
+void sub_419ad0(worldObject_t *model, MATRIX *camera);
 
 #endif

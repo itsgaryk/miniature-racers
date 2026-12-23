@@ -367,7 +367,7 @@ void sub_4179b0(void)
 void sub_417c30(void)
 {
     SVECTOR position;
-    placedModel_t *model;
+    worldObject_t *model;
 
     sub_41b780();
     sub_4085f0();

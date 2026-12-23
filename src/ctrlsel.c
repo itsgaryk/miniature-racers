@@ -187,7 +187,7 @@ s32 sub_433ca0(s32 refresh)
     return 1;
 }
 
-// FUNCTION: 0x00433e20
+// STUB: 0x00433e20
 s32 sub_433e20(s32 group, s32 index)
 {
     s32 i, sum;

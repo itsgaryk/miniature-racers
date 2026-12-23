@@ -9,6 +9,7 @@
 #include <stdlib.h>
 
 #include "car.h"
+#include "draw2d.h"
 #include "game.h"
 #include "directx.h"
 #include "effect.h"
@@ -16,13 +17,9 @@
 #include "object.h"
 #include "sound.h"
 #include "sndevent.h"
-
-/* where sub_4576c0 says a camera is */
-typedef struct viewpoint_t
-{
-    SVECTOR angle;
-    VECTOR pos;
-} viewpoint_t;
+#include "geometry.h"
+#include "option.h"
+#include "menumodel.h"
 
 typedef struct pickup_t
 {
@@ -84,12 +81,6 @@ extern pickup_t g_543180[50];
 
 /* other units */
 void sub_409500(void);
-char sub_409870(s32 car);
-s32 sub_409b00(void);
-void sub_41b800(s32 handle);
-void sub_41c670(s32 slot, s32 on);
-void sub_420e30(void *sprite, screenPoint_t *at);
-void sub_425690(void);
 void sub_4270c0(void);
 void __cdecl sub_462a20(s32 status);      /* CRT _exit */
 void sub_42cbf0(car_t *car);
@@ -109,10 +100,7 @@ void sub_42f060(car_t *car);
 void sub_42f380(car_t *car);
 void sub_42f6b0(void);
 void sub_4456c0(car_t *car, SVECTOR *at, s32 a, s32 b);
-s32 sub_448f40(s32 value);
 void sub_4494f0(MATRIX *m, VECTOR *v);                  /* set the translation */
-void sub_4495b0(SVECTOR *angle, MATRIX *m);             /* rotation matrix */
-void sub_4576c0(camera_t *camera, viewpoint_t *out);
 
 /* this unit */
 void sub_40cff0(void);
@@ -132,7 +120,6 @@ void sub_40da10(car_t *car);
 void sub_40da20(car_t *car);
 void sub_40da40(camera_t *camera);
 s32 sub_40ded0(car_t *car);
-s32 sub_449250(SVECTOR *v, MATRIX *m, screenPoint_t *pos, s32 *z);    /* transform and project */
 s32 sub_40dfe0(s32 x, s32 y, s32 z);
 s32 sub_40e000(car_t *car);
 void sub_40e0d0(car_t *car);
@@ -141,7 +128,5 @@ void sub_40e430(void);
 void sub_40e470(car_t *car);
 void sub_40e610(car_t *car, s32 scale);
 s32 sub_40e760(car_t *car, s32 scale);
-
-void sub_40cf90(void);
 
 #endif
