@@ -4,12 +4,12 @@
 #include <mmsystem.h>
 #include <string.h>
 
+#include "savefile.h"
 #include "raster.h"
 #include "comm.h"
 #include "directx.h"
 #include "game.h"
 #include "loader.h"
-#include "savefile.h"
 
 #define SWAP(a, b)      { (a) ^= (b); (b) ^= (a); (a) ^= (b); }
 

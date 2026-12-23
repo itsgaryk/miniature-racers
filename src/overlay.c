@@ -2,7 +2,6 @@
 
 #include <stddef.h>
 
-#include "draw2d.h"
 #include "gamemath.h"
 #include "menumodel.h"
 #include "music.h"
@@ -12,6 +11,7 @@
 #include "shot.h"
 #include "sound.h"
 #include "video.h"
+#include "draw2d.h"
 
 static __inline int ClampDigit(int value)
 {
