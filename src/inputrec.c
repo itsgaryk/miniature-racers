@@ -22,8 +22,7 @@ void sub_41db30(void)
     dst->track = -1;
 }
 
-/* Not matched yet: operand order of two compares, one load scheduled later */
-// STUB: 0x0041db70
+// FUNCTION: 0x0041db70
 void sub_41db70(void)
 {
     s32 i;
@@ -41,15 +40,15 @@ void sub_41db70(void)
                 dst->data[src->pos] = 0;
                 dst->data[src->pos + 1] = 0xff;
             }
-            dst->time = src->time;
-            dst->track = src->track;
+            g_53ae2c.time = g_53a650.time;
+            g_53ae2c.track = g_53a650.track;
             g_5169a8.playing = 1;
         }
     }
     else
     {
         dst->time = -1;
-        sub_40da20(g_522e08);
+        sub_40da20(&g_cars[1]);
         g_5169a8.playing = 0;
     }
     src->track = g_race.track;

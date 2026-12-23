@@ -109,15 +109,16 @@ void sub_44b080(effect_t *shot)
     }
 }
 
-// STUB: 0x0044b290
+// FUNCTION: 0x0044b290
 void sub_44b290(void)
 {
     s32 i;
+    effect_t *effects = g_50db78;
 
-    for (i = 0; i < MAX_EFFECTS; i++)
-        g_50db78[i].next = &g_50db78[i + 1];
-    g_50db78[MAX_EFFECTS - 1].next = 0;
-    g_515c60 = g_50db78;
+    for (i = 0; i < MAX_EFFECTS - 1; i++)
+        effects[i].next = &effects[i + 1];
+    effects[MAX_EFFECTS - 1].next = 0;
+    g_515c60 = effects;
     g_515c64 = 0;
 }
 

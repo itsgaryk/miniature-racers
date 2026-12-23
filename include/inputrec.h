@@ -26,7 +26,6 @@ typedef struct inputRepeat_t
 } inputRepeat_t;
 
 extern inputRepeat_t g_5169a8;
-extern u8 g_522e08[];
 extern inputRecord_t g_53a650; /* being recorded */
 extern inputRecord_t g_53ae2c; /* being played back */
 

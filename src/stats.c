@@ -174,7 +174,6 @@ s32 sub_42c230(void)
     return 0;
 }
 
-/* Not matched yet: the first loop has the box pointer and the counter in each other's registers (16 bytes). */
 // FUNCTION: 0x0042c620
 void sub_42c620(void)
 {

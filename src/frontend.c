@@ -2,44 +2,44 @@
 
 #include <string.h>
 
-#include "car.h"
+#include "trackobj.h"
 #include "carphys.h"
-#include "challenge.h"
-#include "comm.h"
 #include "course.h"
-#include "chalresult.h"
-#include "ctrlsel.h"
-#include "directx.h"
 #include "draw2d.h"
-#include "frontend.h"
+#include "comm.h"
+#include "challenge.h"
+#include "race.h"
+#include "objectpool.h"
 #include "game.h"
+#include "tween.h"
+#include "netmsg.h"
 #include "gamemath.h"
 #include "geometry.h"
-#include "hud.h"
-#include "loader.h"
-#include "menu.h"
-#include "menumodel.h"
-#include "music.h"
-#include "netmsg.h"
-#include "objectpool.h"
-#include "option.h"
-#include "panel.h"
-#include "quad.h"
-#include "race.h"
 #include "racesetup.h"
-#include "scene.h"
-#include "sound.h"
-#include "sprite.h"
 #include "squarefx.h"
 #include "table.h"
+#include "quad.h"
+#include "sprite.h"
+#include "chalresult.h"
+#include "option.h"
+#include "frontend.h"
+#include "music.h"
+#include "loader.h"
+#include "car.h"
+#include "panel.h"
+#include "menumodel.h"
+#include "scene.h"
+#include "hud.h"
+#include "sound.h"
 #include "text.h"
 #include "titlebar.h"
 #include "trackcol.h"
-#include "trackobj.h"
 #include "ttresult.h"
-#include "tween.h"
+#include "directx.h"
 #include "winner.h"
+#include "ctrlsel.h"
 #include "standings.h"
+#include "menu.h"
 
 // FUNCTION: 0x00434240
 void sub_434240(void)
@@ -174,8 +174,7 @@ void sub_4343a0(void)
         start = sub_409b00();
         for (i = 0; i < 4; i++)
         {
-            car = (n + start) % 8;
-            n++;
+            car = (i + start) % 8;
             g_game->players[i].character = car;
             g_game->players[i].controller = car;
             g_game->players[i].team = 0;
@@ -316,8 +315,7 @@ s32 sub_434a90(s32 index, s32 count, s16 size, s16 gap)
     return (size + gap) * index + ((1 - count) * gap - count * size) / 2;
 }
 
-/* Not matched yet: the case 6 block is not merged with cases 0-2 (12 bytes longer). */
-// STUB: 0x00434ac0
+// FUNCTION: 0x00434ac0
 void sub_434ac0(void)
 {
     sub_41c930();
@@ -362,6 +360,7 @@ void sub_434ac0(void)
         case 0:
         case 1:
         case 2:
+        case 6:
             sub_435090();
             break;
         case 3:
@@ -374,9 +373,6 @@ void sub_434ac0(void)
                 sub_415630(g_46da48);
                 sub_415640();
             }
-            break;
-        case 6:
-            sub_435090();
             break;
         }
     }
@@ -484,8 +480,7 @@ void sub_435030(void)
     sub_415440();
 }
 
-/* Not matched yet: one load and address calculation scheduled differently (12 bytes). */
-// STUB: 0x00435090
+// FUNCTION: 0x00435090
 void sub_435090(void)
 {
     if (g_game->gameType == 9)
@@ -497,9 +492,9 @@ void sub_435090(void)
         if (g_519b64)
         {
             g_course_519e7d = 0;
+            g_course_519e80 = &g_levelData.images[g_levelData.groups->first[11] + 1];
             g_519b64 = 0;
             g_519b1c = 0;
-            g_course_519e80 = &g_levelData.images[g_levelData.groups->first[11] + 1];
             g_519b1d = 0;
         }
         else
@@ -543,7 +538,6 @@ void sub_4351d0(void)
         g_519b27 = 4;
 }
 
-/* Not matched yet: the source pointer of the copy loop is loaded into a different register. */
 // FUNCTION: 0x00435210
 void sub_435210(void)
 {

@@ -29,8 +29,6 @@
 #include "video.h"
 #include "standings.h"
 
-/* Not matched yet: the two 0x3D4-byte palette copies are rep movsb in the original (rep movsd here),
- * and base and index are swapped in five byte loads. */
 // FUNCTION: 0x00418950
 void sub_418950(s32 screen, s16 x, s16 y)
 {

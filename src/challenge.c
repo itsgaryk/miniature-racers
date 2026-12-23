@@ -363,11 +363,11 @@ void sub_4179b0(void)
     }
 }
 
-/* Not matched yet: how the address of the new model is computed (13 bytes). */
-// STUB: 0x00417c30
+// FUNCTION: 0x00417c30
 void sub_417c30(void)
 {
     SVECTOR position;
+    worldObject_t *models = g_4cdcb0;
     worldObject_t *model;
 
     sub_41b780();
@@ -382,8 +382,8 @@ void sub_417c30(void)
     g_challenge_519cd4.vy = 0;
     g_challenge_519cd4.vz = 0;
     g_challenge_519cf0 = sub_41c380(0x80, &position, &g_challenge_519cd4, 0, 0, 1);
-    model = g_4cdcb0 + g_challenge_519cf0;
-    model->unk_54 = 0;
+    model = &models[g_challenge_519cf0];
+    models[g_challenge_519cf0].unk_54 = 0;
     g_challenge_519cc4 = model;
 }
 
