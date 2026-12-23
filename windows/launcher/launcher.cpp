@@ -45,9 +45,6 @@ static const DisplayMode MODES[] = {
     {L"Window", L"windowed"}, {L"Full screen", L"fullscreen"}, {L"Borderless full screen", L"borderless"}};
 enum { MODE_WINDOW, MODE_FULL_SCREEN, MODE_BORDERLESS };
 
-static const wchar_t *const DRAWINGS[] = {L"Full resolution (3D card)", L"Original (640 x 480, enlarged)"};
-enum { DRAWING_FULL, DRAWING_ORIGINAL };
-
 struct Size
 {
     int width, height;
@@ -210,10 +207,6 @@ static void LoadChoices()
             select = i;
     }
     SendDlgItemMessageW(g_dialog, IDC_MODE, CB_SETCURSEL, select, 0);
-    for (const wchar_t *drawing : DRAWINGS)
-        SendDlgItemMessageW(g_dialog, IDC_DRAWING, CB_ADDSTRING, 0, (LPARAM)drawing);
-    SendDlgItemMessageW(g_dialog, IDC_DRAWING, CB_SETCURSEL,
-                        ReadSetting(L"Drawing") == L"original" ? DRAWING_ORIGINAL : DRAWING_FULL, 0);
     g_screenSize = DesktopSize();
     Size size;
     if (swscanf(ReadSetting(L"Window").c_str(), L"%dx%d", &size.width, &size.height) == 2)
@@ -229,7 +222,6 @@ static void SaveChoices()
     WriteSetting(L"Mode", MODES[Selected(IDC_MODE)].name);
     WriteSetting(L"Window", SizeText(g_windowSize));
     WriteSetting(L"Screen", SizeText(g_screenSize));
-    WriteSetting(L"Drawing", Selected(IDC_DRAWING) == DRAWING_ORIGINAL ? L"original" : L"full");
 }
 
 /* -- states -- */
@@ -246,8 +238,7 @@ static void SetState(State state)
     } controls[] = {{IDC_BROWSE, !busy},
                     {IDC_PLAY, state == State::READY},
                     {IDC_MODE, !playing},
-                    {IDC_RESOLUTION, !playing && Selected(IDC_MODE) != MODE_BORDERLESS},
-                    {IDC_DRAWING, !playing}};
+                    {IDC_RESOLUTION, !playing && Selected(IDC_MODE) != MODE_BORDERLESS}};
     for (const auto &item : controls)
         EnableWindow(GetDlgItem(g_dialog, item.control), item.enabled);
     ShowWindow(GetDlgItem(g_dialog, IDC_PROGRESS), importing ? SW_SHOW : SW_HIDE);
@@ -369,9 +360,7 @@ static void Play()
     WritePrivateProfileStringW(L"Display", L"Height", std::to_wstring(size.height).c_str(), settings.c_str());
 
     const std::wstring program = (g_folder / L"micro.exe").wstring();
-    std::wstring command = L"\"" + program + L"\"";
-    if (Selected(IDC_DRAWING) == DRAWING_ORIGINAL)
-        command += L" -software";       /* any argument makes the game draw by itself */
+    std::wstring command = L"\"" + program + L"\"";     /* no arguments: any would turn off the 3D card */
     STARTUPINFOW start = {};
     start.cb = sizeof(start);
     PROCESS_INFORMATION process;
