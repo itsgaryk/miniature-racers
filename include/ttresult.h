@@ -11,7 +11,6 @@
 extern SVECTOR g_470620;
 extern spriteDef_t g_470628;
 extern u16 g_470638; /* text flash phase */
-extern s8 g_473584[];
 extern char *g_473a18[];         /* knockout round names */
 extern char *g_47bda4;           /* name of the record holder */
 extern char g_frontend_519c36[]; /* record time */

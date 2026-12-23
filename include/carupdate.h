@@ -19,14 +19,6 @@ typedef struct
     s16 track;                      /* 0x12 */
 } magnet_t;                         /* 0x14 */
 
-typedef struct
-{
-    u8 unk_0[0xc];
-    s16 timer;                      /* 0x0c */
-    u8 unk_e[0xe];
-    s16 voice;                      /* 0x1c */
-} magnetTask_t;
-
 void sub_444570(s32 *textures, s32 *unk);
 void sub_444640(s32 player, s32 car);
 void sub_444720(void);
@@ -59,7 +51,6 @@ void sub_446ac0(void);
 
 extern u8 g_471d68[4][16];          /* direction by quarter turns and entry in a direction map */
 extern magnet_t g_4735b8[];
-extern magnetTask_t *g_516850[8];
 extern mapRace_t g_519248[10];      /* paths found by sub_446100 */
 
 #endif

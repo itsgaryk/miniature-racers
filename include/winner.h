@@ -13,7 +13,9 @@ typedef struct standing_t
 {
     s16 wins;
     s16 points;
-    u8 unk_4[0x10];
+    u8 unk_4;
+    s8 character; /* -1 for none */
+    char name[14];
 } standing_t; /* 0x14 */
 
 /* The boxes of the screen; like the results screen they are one object. */

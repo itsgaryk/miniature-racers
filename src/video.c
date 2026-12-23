@@ -715,19 +715,19 @@ void sub_45ce60(int stream)
 }
 
 // FUNCTION: 0x0045d000
-void sub_45d000(s32 *phrase)
+void sub_45d000(phrase_t *phrase)
 {
     if (g_4cd874)
     {
-        if (phrase[0])
+        if (phrase->firstFrame)
         {
-            SmackGoto(g_475468, phrase[0] - 10);
+            SmackGoto(g_475468, phrase->firstFrame - 10);
         }
         else
         {
-            SmackGoto(g_475468, phrase[0]);
+            SmackGoto(g_475468, phrase->firstFrame);
         }
-        g_4cd87c = phrase[1] - 10;
+        g_4cd87c = phrase->lastFrame - 10;
         g_4cd878 = 0;
     }
 }

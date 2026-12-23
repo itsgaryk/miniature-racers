@@ -1362,7 +1362,7 @@ void sub_44e460(effect_t *e)
 }
 
 // FUNCTION: 0x0044e540
-effect_t *sub_44e540(VECTOR *pos)
+effect_t *sub_44e540(VECTOR *pos, int car)
 {
     effect_t *e;
 
