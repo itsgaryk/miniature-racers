@@ -12,29 +12,13 @@ void sub_45bee0(u32 *out)
     int phase = g_592e00;
 
     if (phase >= 3 && phase <= 4)
+    {
         value = g_50d2a4 & 0xff;
+    }
     out[0] = value;
     if (g_516840 != -1)
-        out[1] = (g_4cdcb0[g_516840].y << 16) | g_521132;
-}
-
-// FUNCTION: 0x0045bf30
-void sub_45bf30(faceAnim_t *anim, int frame)
-{
-    texRect_t *sprite;
-    u8 *src;
-    u8 *dst;
-    int row;
-
-    sprite = &g_5934e4[anim->sprite];
-    src = (u8 *)anim->offsets + (anim->offsets[frame] & ~3) + 8;
-    dst = g_5930e4[sprite->page & 0xff] + (sprite->y << 8) + sprite->x;
-    g_4cd880[sprite->page & 0xff] = 1;
-    for (row = 0; row < sprite->h; row++)
     {
-        memcpy(dst, src, sprite->w);
-        dst += 0x100;
-        src += sprite->w;
+        out[1] = (g_4cdcb0[g_516840].y << 16) | g_521132;
     }
 }
 
@@ -151,16 +135,6 @@ void sub_45c200(u8 character)
     }
 }
 
-// FUNCTION: 0x0045c250
-void sub_45c250(u16 current)
-{
-    sub_45c200(g_519258[g_519234].character);
-    g_4d5340[sub_445cc0(g_519258[g_519234].character)].activeStep = 0;
-    sub_45c1b0(g_519258[current].character);
-    g_4d5340[sub_445cc0(g_519258[current].character)].activeStep = 0;
-    g_519234 = current;
-}
-
 // FUNCTION: 0x0045c300
 void sub_45c300(void)
 {
@@ -180,15 +154,23 @@ void sub_45c300(void)
         {
         case 2:
             if (face->expression < 5)
+            {
                 face->expression++;
+            }
             else
+            {
                 face->mood = 1;
+            }
             break;
         case 3:
             if (face->expression != 0)
+            {
                 face->expression--;
+            }
             else
+            {
                 face->mood = 0;
+            }
             break;
         }
         face->image = &g_5171a0[face->baseImage + face->expression];
@@ -216,7 +198,9 @@ void sub_45c3b0(void)
             if (bob->slide != 0)
             {
                 if (++bob->bobStep == 14)
+                {
                     bob->bobStep = 0;
+                }
             }
         }
         current = sub_445cc0(g_519258[g_519234].character);
@@ -224,7 +208,9 @@ void sub_45c3b0(void)
         {
             face = &g_4d5340[current];
             if (++face->activeStep >= 8)
+            {
                 face->activeStep = 0;
+            }
         }
     }
     for (i = 1; i <= 0x1b; i++)
@@ -269,7 +255,9 @@ void sub_45c520(void)
     {
         face = sub_445cc0(g_519258[i].character);
         if (face >= 1 && face <= 0x15)
+        {
             sub_45bfd0(g_519238[face - 1]);
+        }
     }
 }
 
@@ -282,7 +270,9 @@ void sub_45c580(void)
         return;
     }
     if (++g_474d54 >= 4)
+    {
         g_474d54 = 0;
+    }
     g_474d50 = 6;
 }
 
@@ -294,7 +284,9 @@ void sub_45c5c0(void)
     if (sub_444710())
     {
         for (i = 0; i < 0x15; i++)
+        {
             sub_45bfd0(g_51923c[i]);
+        }
     }
 }
 
@@ -302,7 +294,9 @@ void sub_45c5c0(void)
 void sub_45c5f0(void)
 {
     if (g_4734c8)
+    {
         memset(g_4cd880, 0, sizeof(g_4cd880));
+    }
 }
 
 // FUNCTION: 0x0045c610
@@ -325,7 +319,9 @@ void sub_45c630(void)
         for (i = 0; i < 0x100; i++)
         {
             if (g_4cd880[i])
+            {
                 sub_443170(i);
+            }
         }
     }
 }
@@ -358,16 +354,6 @@ void sub_45c660(u16 face, u16 slot, int active)
     }
 }
 
-// FUNCTION: 0x0045c720
-void sub_45c720(u16 current)
-{
-    u16 i;
-
-    g_519234 = current;
-    for (i = 0; i < g_519b08; i++)
-        sub_45c660(sub_445cc0(g_519258[i].character), i, i == current);
-}
-
 // FUNCTION: 0x0045c780
 void sub_45c780(u16 face)
 {
@@ -395,7 +381,9 @@ void sub_45c800(void)
     g_519238 = g_594100;
     g_51923c = g_594154;
     for (i = 0; i < 0x15; i++)
+    {
         g_51923c[i]->state = 1;
+    }
 }
 
 // FUNCTION: 0x0045c840
@@ -418,7 +406,9 @@ int sub_45c870(int group, int track)
     u8 i;
 
     for (i = 0; i < group; i++)
+    {
         sum += sub_45c840(i);
+    }
     return sum + track;
 }
 
@@ -430,12 +420,16 @@ int sub_45c8b0(void)
 
     group = g_game->unk_2974;
     if (group == 6)
+    {
         return sub_404d20((&g_game->unk_2978)[g_game->unk_2975]);
+    }
     race = sub_45c870(group, g_game->unk_2975);
     if (g_game->mode == 4 && g_game->unk_6e == 1)
     {
         if (g_473fd8[race] == 13)
+        {
             return sub_404d20(54);
+        }
         return sub_404d20(g_473fd8[race]);
     }
     switch (g_game->gameType)
@@ -483,28 +477,6 @@ int sub_45c9c0(character_t *player, int group, int track)
     }
 }
 
-// FUNCTION: 0x0045ca40
-void sub_45ca40(character_t *player, int group, int track, u8 result)
-{
-    u8 race = sub_45c870(group, track);
-
-    switch (g_game->gameType)
-    {
-    case 0:
-        player->unk_375[race] &= ~3;
-        player->unk_375[race] |= result;
-        break;
-    case 1:
-        player->unk_375[race] &= ~0x30;
-        player->unk_375[race] |= result << 4;
-        break;
-    case 2:
-        player->unk_375[race] &= ~0xc;
-        player->unk_375[race] |= result << 2;
-        break;
-    }
-}
-
 // FUNCTION: 0x0045cad0
 void sub_45cad0(character_t *player)
 {
@@ -530,24 +502,34 @@ void sub_45cad0(character_t *player)
         for (track = 0; track < sub_45c840(group); track++)
         {
             if (sub_45c9c0(player, group, track) == 3)
+            {
                 return;
+            }
         }
     }
     if (next > 6)
+    {
         next = 6;
+    }
     switch (g_game->gameType)
     {
     case 0:
         if (player->unk_372[0] < next)
+        {
             player->unk_372[0] = next;
+        }
         break;
     case 1:
         if (player->unk_372[2] < next)
+        {
             player->unk_372[2] = next;
+        }
         break;
     case 2:
         if (player->unk_372[1] < next)
+        {
             player->unk_372[1] = next;
+        }
         break;
     }
 }
@@ -585,7 +567,9 @@ void sub_45cc50(void)
     int i;
 
     for (i = 0; i < count; i++)
+    {
         sub_45ca40(player, g_game->unk_2974, i, 3);
+    }
 }
 
 // FUNCTION: 0x0045ccb0
@@ -616,9 +600,13 @@ int sub_45cd10(void)
 
     SmackSoundCheck();
     if (g_4cd878)
+    {
         return 0;
+    }
     if (SmackWait(g_475468))
+    {
         return 0;
+    }
     if (g_475470 && g_475468->NewPalette)
     {
         PALETTEENTRY *entry;
@@ -639,7 +627,9 @@ int sub_45cd10(void)
     }
     SmackDoFrame(g_475468);
     if (g_4734c8 && g_475474 != -1)
+    {
         sub_443170(g_475474);
+    }
     if (g_475468->Frames - g_475468->FrameNum == 1)
     {
         g_475474 = -1;
@@ -652,7 +642,9 @@ int sub_45cd10(void)
     {
         SmackNextFrame(g_475468);
         if (g_475468->FrameNum == g_4cd87c)
+        {
             g_4cd878 = 1;
+        }
     }
     return paletteChanged;
 }
@@ -663,9 +655,13 @@ void sub_45d000(s32 *phrase)
     if (g_4cd874)
     {
         if (phrase[0])
+        {
             SmackGoto(g_475468, phrase[0] - 10);
+        }
         else
+        {
             SmackGoto(g_475468, phrase[0]);
+        }
         g_4cd87c = phrase[1] - 10;
         g_4cd878 = 0;
     }
@@ -711,6 +707,8 @@ void sub_45d090(void)
     for (i = 1; i >= 0; i--)
     {
         if (g_591e3c & (1 << i))
+        {
             g_5177de = i;
+        }
     }
 }
