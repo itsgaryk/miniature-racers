@@ -159,6 +159,9 @@ collisionLine_t g_53b610[3000];
 // GLOBAL: 0x00542b40
 u8 g_542b40[1600];
 
+// GLOBAL: 0x0047b850
+MATRIX g_47b850;
+
 // FUNCTION: 0x0041c470
 void sub_41c470(void)
 {

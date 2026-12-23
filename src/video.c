@@ -137,6 +137,9 @@ portrait_t g_4d5340[28];
 // GLOBAL: 0x005171a0
 image_t *g_5171a0;
 
+// GLOBAL: 0x004cd880
+u8 g_4cd880[256];
+
 /* Follow the state that the host sent: its phase, engine sounds, places, energy bars and icons */
 // FUNCTION: 0x0045bba0
 void sub_45bba0(void)

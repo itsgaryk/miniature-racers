@@ -78,6 +78,9 @@ u16 g_5169b8[1000];
 // GLOBAL: 0x0051719c
 s32 g_51719c;
 
+// GLOBAL: 0x00517188
+u16 g_517188;
+
 #define COLUMN_TO_X(column) (((column) * 5 - 75) << 12)
 #define ROW_TO_Y(row)       (((row) * 5 - 125) << 12)
 

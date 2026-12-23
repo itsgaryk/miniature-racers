@@ -271,6 +271,13 @@ window_t g_536200[10];
 // GLOBAL: 0x00590d30
 SVECTOR g_590d30[20];
 
+// GLOBAL: 0x0047b8b0
+EVECTOR g_47b8b0[30];
+// GLOBAL: 0x0047bd28
+point_t g_47bd28[10];
+// GLOBAL: 0x00590dd0
+SVECTOR *g_590dd0[40];
+
 /* An angle is 4096 to the turn, and a result is 4096 = 1.0. */
 // FUNCTION: 0x00429550
 s32 Sin(s32 angle)

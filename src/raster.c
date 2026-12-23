@@ -82,6 +82,27 @@ u32 g_8b6bdc;
 // GLOBAL: 0x008b6c30
 edge_t g_8b6c30[MAX_LINES];
 
+// GLOBAL: 0x0047b618
+s32 g_47b618;
+// GLOBAL: 0x0047b61c
+s32 g_47b61c;
+// GLOBAL: 0x00594d4c
+face_t *g_594d4c;
+// GLOBAL: 0x00594d50
+span_t *g_594d50;
+// GLOBAL: 0x0059d274
+u8 *g_59d274;
+// GLOBAL: 0x0059e220
+s32 g_59e220;
+// GLOBAL: 0x007ad8b0
+s32 g_7ad8b0;
+// GLOBAL: 0x00810b50
+s32 g_810b50;
+// GLOBAL: 0x008b6ba4
+span_t *g_8b6ba4;
+// GLOBAL: 0x008b6c24
+s32 g_8b6c24;
+
 #define SWAP(a, b)      { (a) ^= (b); (b) ^= (a); (a) ^= (b); }
 
 /* Turn one side of a polygon into an edge. */

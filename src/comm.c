@@ -44,8 +44,6 @@ s16 g_592620;
 void (*g_592a30)(void);
 // GLOBAL: 0x00592a40
 playerSync_t g_592a40[MAX_NET_PLAYERS];
-// GLOBAL: 0x00592b08
-s32 g_592b08;
 // GLOBAL: 0x00592bf0
 BYTE g_592bf0[0x200];
 // GLOBAL: 0x00592df0
@@ -64,6 +62,19 @@ s32 g_592e04;
 LPDIRECTPLAY3A g_592e08;
 // GLOBAL: 0x00592e10
 void *g_592e10[2];
+
+// GLOBAL: 0x00591230
+BYTE *g_591230;
+// GLOBAL: 0x00591640
+BlockMsg *g_591640;
+// GLOBAL: 0x00592624
+s32 g_592624;
+// GLOBAL: 0x00592a34
+s32 g_592a34;
+// GLOBAL: 0x00592ae0
+s16 g_592ae0;
+// GLOBAL: 0x00592af0
+Session g_592af0;
 
 /* the error calls record the original source path and line */
 #line 16 "D:\\prog\\micro_sdk\\comm.c"

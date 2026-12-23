@@ -6,7 +6,7 @@
 #include "carphys.h"
 #include "course.h"
 #include "draw2d.h"
-#include "comm.h"
+#include "comm_local.h"
 #include "challenge.h"
 #include "race.h"
 #include "objectpool.h"
@@ -92,6 +92,9 @@ u16 g_4706a0[12] = { 16, 16, 16, 16, 16, 16, 16, 16, 17, 18, 1, 2 };
 s32 g_58fcd8;
 // GLOBAL: 0x0058fcdc
 s32 g_58fcdc;
+
+// GLOBAL: 0x0051b794
+s32 g_51b794;
 
 // FUNCTION: 0x00434240
 void sub_434240(void)
@@ -793,7 +796,7 @@ void sub_435870(void)
             g_race.humanCount = g_race.carCount = g_game->playerCount;
         break;
     case 4:
-        g_race.carCount = g_race.humanCount = g_592b3e.count;
+        g_race.carCount = g_race.humanCount = g_592af0.playerCount;
         break;
     }
 }

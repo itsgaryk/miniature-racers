@@ -23,6 +23,9 @@
 #include "netplayer.h"
 #include "racerecord.h"
 
+// GLOBAL: 0x00592630
+hostMsg_t g_592630;
+
 static __inline void UnpackSettings(u32 settings)
 {
     g_game->unk_70 = settings;

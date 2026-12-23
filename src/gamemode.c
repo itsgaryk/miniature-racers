@@ -91,6 +91,9 @@ s32 g_58f860;
 // GLOBAL: 0x0058f884
 s32 g_58f884;
 
+// GLOBAL: 0x004cd980
+s32 g_4cd980;
+
 /* Sets the starting mode and the 640x480 screen. */
 // FUNCTION: 0x004473c0
 void sub_4473c0(void)
@@ -791,7 +794,7 @@ void sub_4480a0(void)
         sub_43c520(0);
         break;
     case 5:
-        if (g_netActive || !g_592b08)
+        if (g_netActive || !g_592af0.hostId)
         {
             sub_450fd0(0);
         }

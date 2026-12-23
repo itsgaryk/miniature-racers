@@ -41,6 +41,9 @@ VECTOR g_47b6e0;
 // GLOBAL: 0x0047b770
 SVECTOR g_47b770;
 
+// GLOBAL: 0x0047b730
+VECTOR g_47b730;
+
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 
 /* Put a car on a road tile, facing the way to drive. Returns the height of the ground there. */

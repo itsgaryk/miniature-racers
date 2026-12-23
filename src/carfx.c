@@ -39,6 +39,9 @@ s16 g_473518[8] = { -40, 40, -80, 0, 80, -80, 0, 80 };
 // GLOBAL: 0x00473528
 s16 g_473528[8] = { 0, 0, 80, 80, 80, 160, 160, 160 };
 
+// GLOBAL: 0x0047bdc0
+s32 g_47bdc0;
+
 /* Run the current effect for one frame. */
 // FUNCTION: 0x0043cd20
 void sub_43cd20(car_t *car)

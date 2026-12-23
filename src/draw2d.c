@@ -29,6 +29,13 @@ image_t *g_52007c;
 // GLOBAL: 0x00520080
 s32 g_520080;
 
+// GLOBAL: 0x0051b874
+s32 g_51b874;
+// GLOBAL: 0x0051fc78
+prim_t *g_51fc78;
+// GLOBAL: 0x00543570
+prim_t *g_543570[DEPTH_MAX + 1];
+
 /* Queue a sprite at a depth. */
 // FUNCTION: 0x0043c1b0
 void sub_43c1b0(image_t *spr, s32 depth, s32 x, s32 y)

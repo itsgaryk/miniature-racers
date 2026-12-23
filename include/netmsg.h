@@ -107,6 +107,7 @@ typedef union
     msgResults_t results;
     msgStart_t start;
     msgRace_t race;
+    u8 data[0x400]; /* room for the events that follow the cars */
 } hostMsg_t;
 
 #define RACE_HEADER_SIZE 0x2c /* of msgRace_t, up to the cars */

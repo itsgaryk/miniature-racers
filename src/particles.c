@@ -23,6 +23,11 @@ spriteDef_t g_473318 = { 3, 3, { 255, 255, 255 }, 0, 97 };
 // GLOBAL: 0x0051b78f
 u8 g_51b78f;
 
+// GLOBAL: 0x00516074
+s16 g_516074;
+// GLOBAL: 0x00516124
+s32 g_516124;
+
 #define MAX_PARTICLES   100
 
 // FUNCTION: 0x0045b6c0

@@ -185,6 +185,9 @@ char g_4d3700[32];
 // GLOBAL: 0x00543180
 pickup_t g_543180[50];
 
+// GLOBAL: 0x0047b6f0
+MATRIX g_47b6f0;
+
 /* forget where the pickups of the last track were */
 // FUNCTION: 0x0040cf90
 void sub_40cf90(void)

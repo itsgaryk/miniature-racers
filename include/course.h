@@ -24,7 +24,6 @@ extern u8 g_frontend_519e79;
 extern u8 g_course_519e7e;
 extern u8 g_frontend_51a84b;
 extern u8 g_frontend_51a84c;
-extern char g_592b0c[];
 
 s32 sub_437f60(void);
 void sub_4386f0(char *text, s32 first);

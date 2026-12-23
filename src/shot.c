@@ -42,6 +42,9 @@ effect_t *g_515c60;
 // GLOBAL: 0x00515c64
 effect_t *g_515c64;
 
+// GLOBAL: 0x0050db78
+effect_t g_50db78[MAX_EFFECTS];
+
 // FUNCTION: 0x0044b060
 void sub_44b060(void)
 {

@@ -96,11 +96,11 @@ s32 sub_42bef0(MATRIX *matrix, sheet_t *sheet);
 extern u16 g_46ebc0[1028]; /* sines of 0 to 90 degrees */
 extern u16 g_46f3c8[1028]; /* tangents of 0 to 90 degrees */
 extern u16 g_46fbd0[512];  /* square roots of 0 to 511, times 16 */
-extern EVECTOR g_47b8b0[24];
+extern EVECTOR g_47b8b0[30];
 extern MATRIX g_47bc70; /* from a sheet to the current window */
 extern MATRIX g_47bc90; /* from a sheet to the camera */
 extern EVECTOR *g_47bcb0[30];
-extern point_t g_47bd28[30]; /* the length is a guess */
+extern point_t g_47bd28[10];
 extern effect_t *g_516048;
 extern object_t *g_51604c;
 extern object_t *g_516050;

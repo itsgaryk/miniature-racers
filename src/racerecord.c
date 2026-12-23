@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "comm_local.h"
 #include "racerecord.h"
 #include "effect.h"
 #include "netmsg.h"
@@ -16,7 +17,7 @@ u8 *g_58fcd0;
 // FUNCTION: 0x0043a350
 void sub_43a350(void)
 {
-    g_58f8c8 = (u8 *)&g_592630.race.cars[g_592b3e.count];
+    g_58f8c8 = (u8 *)&g_592630.race.cars[g_592af0.playerCount];
     g_58fcd0 = g_58f8c8;
     g_58fcd4 = (netMsg_t *)g_58f8c8;
     g_58f888 = 0;

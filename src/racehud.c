@@ -20,6 +20,9 @@ int g_473560[8] = { 10, 10, 10, 10, 6, 10, 10, 10 };
 // GLOBAL: 0x004d0a00
 icon_t g_4d0a00[ICON_COUNT];
 
+// GLOBAL: 0x00543970
+icon_t *g_543970[60];
+
 /* Add ticks to the race clock and the countdown, with beeps near the end. */
 // FUNCTION: 0x0041fe20
 void sub_41fe20(s32 ticks)

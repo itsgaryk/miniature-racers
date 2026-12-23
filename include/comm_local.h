@@ -124,8 +124,7 @@ extern Session g_591650[MAX_SESSIONS];          /* filled by the enumeration in 
 extern MessageHandler *g_591e30;                /* handlers indexed by message type */
 extern Session g_591e40[MAX_SESSIONS];          /* last complete session list */
 extern void (*g_592a30)(void);                  /* builds g_592630 before it is sent */
-extern Session g_592af0;                        /* the current session */
-extern BYTE g_592bf0[0x200];                    /* service provider addresses; size unknown */
+extern Session g_592af0;                        /* the current session; hostId is not 0 while in one */
 extern DPID g_592df0;                           /* local player */
 extern LPDIRECTPLAY3A g_592e08;
 extern void *g_592e10[2];                       /* service provider address: TCP/IP, IPX */

@@ -58,6 +58,113 @@ int g_470b30[90] =
 // GLOBAL: 0x004734c8
 s32 g_4734c8 = 0;
 
+// GLOBAL: 0x004c6e08
+displayMode_t g_4c6e08[MAX_MODES];
+// GLOBAL: 0x004c6ea8
+HINSTANCE g_4c6ea8;
+// GLOBAL: 0x004c6eac
+HWND g_window;
+// GLOBAL: 0x004c6eb0
+DWORD g_4c6eb0;
+// GLOBAL: 0x004c6eb8
+int g_4c6eb8[MAX_JOYSTICKS];
+// GLOBAL: 0x004c6ef8
+int g_4c6ef8[MAX_JOYSTICKS];
+// GLOBAL: 0x004c6f38
+driverList_t g_drivers;
+// GLOBAL: 0x004c7110
+int g_4c7110[MAX_JOYSTICKS];
+// GLOBAL: 0x004c7150
+int g_4c7150[MAX_JOYSTICKS];
+// GLOBAL: 0x004c7190
+int g_4c7190[CAR_SLOTS];
+// GLOBAL: 0x004c71b0
+displayMode_t g_4c71b0[MAX_MODES];
+// GLOBAL: 0x004c7250
+int g_4c7250;
+// GLOBAL: 0x004c7258
+int g_screenWidth;
+// GLOBAL: 0x004c725c
+int g_screenHeight;
+// GLOBAL: 0x004c7260
+int g_screenDepth;
+// GLOBAL: 0x004c7264
+LPDIRECTDRAWSURFACE g_primarySurface;
+// GLOBAL: 0x004c7268
+LPDIRECTDRAWSURFACE g_backSurface;
+// GLOBAL: 0x004c726c
+int g_fullScreen;
+// GLOBAL: 0x004c7270
+textureFormat_t g_textureFormat;
+// GLOBAL: 0x004c72e0
+int g_4c72e0;
+// GLOBAL: 0x004c72e4
+int g_soundAvailable;
+// GLOBAL: 0x004c72e8
+LPDIRECTDRAW g_directDraw;
+// GLOBAL: 0x004c72ec
+LPDIRECTDRAW2 g_directDraw2;
+// GLOBAL: 0x004c72f0
+LPDIRECT3D2 g_direct3D;
+// GLOBAL: 0x004c72f4
+LPDIRECTSOUND g_directSound;
+// GLOBAL: 0x004c72f8
+LPDIRECTDRAWSURFACE g_zBuffer;
+// GLOBAL: 0x004c72fc
+LPDIRECTDRAWPALETTE g_palette;
+// GLOBAL: 0x004c7300
+LPDIRECT3DVIEWPORT2 g_viewport;
+// GLOBAL: 0x004c7304
+LPDIRECT3DDEVICE2 g_device;
+// GLOBAL: 0x004c7308
+LPDIRECT3DMATERIAL2 g_background;
+// GLOBAL: 0x004c730c
+LPDIRECT3DMATERIAL2 g_materials[MAX_MATERIALS];
+// GLOBAL: 0x004c7b0c
+D3DMATERIALHANDLE g_materialHandles[MAX_MATERIALS];
+// GLOBAL: 0x004c830c
+textureCache_t g_textureCache;
+// GLOBAL: 0x004c8f0c
+LPDIRECTDRAWSURFACE3 g_stagingSurface;
+// GLOBAL: 0x004c8f10
+LPDIRECTSOUNDBUFFER g_soundBuffers[MAX_SOUND_BUFFERS];
+// GLOBAL: 0x004c9780
+soundGroup_t g_soundGroups[256];
+// GLOBAL: 0x004c9f80
+DWORD g_palette16[256];
+// GLOBAL: 0x004ca380
+IDirectInputDevice *g_4ca380;
+// GLOBAL: 0x004ca388
+int g_4ca388[8];
+// GLOBAL: 0x004ca3a8
+int g_4ca3a8;
+// GLOBAL: 0x004ca3ac
+IDirectInput *g_4ca3ac;
+// GLOBAL: 0x004ca3b0
+UINT g_4ca3b0;
+// GLOBAL: 0x004ca3b4
+joystickState_t *g_4ca3b4;
+// GLOBAL: 0x004ca3b8
+int g_volumes[VOLUME_LEVELS];
+// GLOBAL: 0x004ca5b8
+char *g_4ca5b8;
+// GLOBAL: 0x004ca5bc
+int g_4ca5bc;
+// GLOBAL: 0x004cadc0
+int g_4cadc0;
+// GLOBAL: 0x004cadc8
+JOYCAPS g_4cadc8[MAX_JOYSTICKS];
+// GLOBAL: 0x004cc708
+controls_t *g_4cc708;
+// GLOBAL: 0x004cc710
+sampleChunk_t *g_4cc710[CAR_SLOTS * CAR_SAMPLES];
+// GLOBAL: 0x004cc7b0
+int g_hardware3D;
+// GLOBAL: 0x004cc7b8
+D3DTLVERTEX g_polyVerts[4];
+// GLOBAL: 0x004cc838
+BYTE *g_4cc838;
+
 #line 1 "D:\\prog\\micro_sdk\\directx.cpp"
 /* Reports a failed DirectDraw call, then leaves the program */
 // FUNCTION: 0x0043fb60
