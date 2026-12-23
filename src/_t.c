@@ -1,5 +1,5 @@
 /* Track pickups, chase camera and car handling values (0x40cff0-0x40e85e). */
-#include "hud.h"
+#include "_t.h"
 
 /* reset the pickup lists and spawn the pickups of the track */
 void sub_40cff0(void)
@@ -232,6 +232,7 @@ void sub_40d610(Matrix *camera)
 }
 
 /* project one car; update its sprite when on screen */
+/* MATCH-PENDING: margin is turned into the right edge inside the condition */
 void sub_40d670(int index, Matrix *camera)
 {
     Car *car;
@@ -239,15 +240,15 @@ void sub_40d670(int index, Matrix *camera)
     SVector eye;
     SVector rel;
     Matrix m;
-    ScreenXY sxy;
     int z;
     int depth;
     int margin;
+    int min;
 
     car = &g_522b60[index];
     eye.vx = camera->t[0];
-    eye.vz = camera->t[2];
     eye.vy = camera->t[1];
+    eye.vz = camera->t[2];
     sub_448fe0(&g_4734f8);
     sub_448fa0(camera);
     sub_4491c0(&eye, &g_5445a0, m.t);
@@ -255,18 +256,18 @@ void sub_40d670(int index, Matrix *camera)
     rel.vx = car->pos.vx;
     rel.vy = car->pos.vy;
     rel.vz = car->pos.vz - car->unk_28 / 256;
-    depth = sub_449250(&rel, &g_5445a0, &sxy, &z);
+    depth = sub_449250(&rel, &g_5445a0, (ScreenXY *)&eye, &z);
     if (depth == 0)
         depth = 1;
     margin = g_4734e8 / 4 * 50 / depth;
     if (depth >= 0 && depth <= g_50d3dc / 4
-            && -margin <= sxy.x && margin + g_4734d8 >= sxy.x
-            && -margin <= sxy.y && margin + g_4734d8 >= sxy.y
+            && eye.vx >= (min = -margin) && eye.vx <= (margin += g_4734d8)
+            && eye.vy >= min && eye.vy <= margin
             && car->unk_94 != 0) {
         sub_40d800(car, depth, &rel);
         car->unk_a0 = 1;
-        mark.x = sxy.x - 5;
-        mark.y = sxy.y - 45;
+        mark.x = eye.vx - 5;
+        mark.y = eye.vy - 45;
         sub_420e30(car->unk_108, &mark);
     } else {
         sub_40d9e0(car);
@@ -291,8 +292,7 @@ void sub_40d800(Car *car, int depth, SVector *pos)
             if (surface >= 15 && surface <= 16)
                 car->unk_92 = 0;
         } else {
-            surface = car->unk_12c->unk_06;
-            switch (surface) {
+            switch (car->unk_12c->unk_06) {
             case 15:
             case 16:
                 car->unk_92 = 0;
@@ -393,8 +393,10 @@ int sub_40dfe0(int x, int y, int z)
 int sub_40e000(Car *car)
 {
     int position;
+    int score;
     int i;
-    short score;
+    int row;
+    int col;
 
     position = 0;
     score = g_46ce70[sub_409870(car->index)];
@@ -406,9 +408,11 @@ int sub_40e000(Car *car)
     if (g_50d410 != 0)
         position = g_50d410 - 1;
     if (g_50d2f4 == 0) {
+        row = g_473580->unk_2974;
+        col = g_473580->unk_2975;
         if (g_50d2a8 == 1)
-            return g_46cf70[g_473580->unk_2974][g_473580->unk_2975];
-        return g_46ce80[position][g_473580->unk_2974][g_473580->unk_2975];
+            return g_46cf70[row][col];
+        return g_46ce80[position][row][col];
     }
     return (position * 4 + 0x90) * 25;
 }

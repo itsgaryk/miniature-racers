@@ -276,7 +276,6 @@ extern int g_50d2a4;
 extern int g_50d2a8;
 extern int g_50d2ac;
 extern int g_50d2b0;
-extern int g_50d2b4;            /* number of cars */
 extern int g_50d2b8;
 extern int g_50d2cc;
 extern int g_50d2f4;
@@ -307,6 +306,8 @@ extern Car g_522b60[];
 extern Pickup g_543180[50];
 extern Matrix g_5445a0;         /* current geometry transform */
 extern Message *g_58fcd4;
+
+extern int g_50d2b4;            /* number of cars */
 
 /* other units */
 void sub_409500(void);
