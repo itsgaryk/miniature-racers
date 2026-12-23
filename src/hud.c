@@ -1,5 +1,4 @@
 /* Track pickups, chase camera and car handling values (0x40cf90-0x40e85e). */
-#include <stdlib.h>
 
 #include "netgame.h"
 #include "hud.h"
@@ -7,6 +6,7 @@
 #include "menumodel.h"
 #include "racesetup.h"
 #include "carupdate.h"
+#include <stdlib.h>
 
 /* forget where the pickups of the last track were */
 // FUNCTION: 0x0040cf90
@@ -491,7 +491,8 @@ void sub_40da20(car_t *car)
 }
 
 /* aim the chase camera so that all the cars still racing stay on screen */
-/* NOT MATCHING: two compares with their operands swapped, and where minY is set (14 bytes) */
+/* NOT MATCHING: one compare with its operands swapped (2 bytes). This source was exact with the
+   headers of commit 72ad6e9, so only the declarations before it decide this. */
 // STUB: 0x0040da40
 void sub_40da40(camera_t *camera)
 {
@@ -543,9 +544,9 @@ void sub_40da40(camera_t *camera)
             SetTransMatrix(&g_47b688);
             minX = 1000000;
             minY = 1000000;
+            nearest = 1000000;
             maxX = -1000000;
             maxY = -1000000;
-            nearest = 1000000;
             low = 1000000;
             high = -1000000;
             sum = 0;
