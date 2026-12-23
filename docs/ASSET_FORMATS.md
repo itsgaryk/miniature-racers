@@ -22,7 +22,11 @@ Numbers are little-endian unless stated. `u8`, `s16` and so on give sign and bit
 | `LEVELS/FRONT/FRONTEND.TBS` | Menu sounds |
 | `LEVELS/FRONT/PRERACE.BIN` | The screens before a race, and the credits text |
 
-Not covered here: the Smacker videos in `STREAMS` and the music in `TUNES`.
+| `STREAMS/**/*.SMK` | Videos, the credits sound and the spoken driving lessons |
+| `TUNES/*.MID` | Menu and results music, as standard MIDI files |
+| Audio tracks 2 to 9 of the disc | Race music |
+
+[Where the game looks for files](#where-the-game-looks-for-files) lists what is read from where.
 
 ## Container
 
@@ -246,6 +250,65 @@ itself.
 
 Each theme's bank has 102 slots and the menu bank has 62. A sample keeps its number in every
 theme's bank, and unused slots have size 0.
+
+## Videos
+
+The `.SMK` files are Smacker 2 videos, which the game plays through `smackw32.dll`. The format
+belongs to RAD Game Tools, and the readers here only check the header and that the frame sizes add
+up to the length of the file.
+
+| Videos | Picture | Frames per second |
+|---|---|---|
+| Characters, `STREAMS/<character>/*.SMK` | 96 × 128, 64 × 92, 128 × 96 or 160 × 112 | 15 |
+| `CREDITS.SMK`, `WIN.SMK` and the driving lessons, `DRIV/<language>/*.SMK` | 4 × 4, only there to carry the sound | 10 |
+
+Their sound is 22,050 Hz and 16-bit, in stereo for `CREDITS.SMK` and mono for the rest.
+
+`STREAMS/INTRO.AVI` and the pictures in `LOGOS` are used by the separate `INTRO.EXE`, not by the
+game.
+
+## Music
+
+Races play the disc's own audio tracks through Windows (`0x45F340` picks the track, `0x45F060`
+starts it):
+
+| Disc track | Played on |
+|---|---|
+| 2 | `BREAKY4`, `BREAKY5` |
+| 3 | `GARDEN1` to `GARDEN5` |
+| 4 | `GARDEN6`, `GARDEN7` |
+| 5 | `BEACH1` to `BEACH6` |
+| 6 | `REST1`, `REST2` |
+| 7 | `REST3` to `REST5` |
+| 8 | `SCHOOL1` to `SCHOOL6` |
+
+No other track file is given music there. Disc track 9 lasts six seconds and is not in that list.
+
+## Where the game looks for files
+
+The game reads two text values from the registry key
+`HKEY_LOCAL_MACHINE\Software\Toolbox Design\Micro Machines V3` (`0x4133F0`). On 64-bit Windows, a
+32-bit program finds that key under `SOFTWARE\WOW6432Node`.
+
+* `Path` is the folder that the game was installed to.
+* `Drive` is the disc.
+
+File names are joined straight onto these values, so both must end in a backslash. They may name the
+same folder.
+
+| Files | Read from |
+|---|---|
+| Menus, cars and sound banks | `Path`, then `Drive` |
+| Tracks | `Drive`, copied to `levels\cached.bin` in `Path` before a race |
+| Driving lessons | `Drive`, copied to `cdscache.smk` in `Path` |
+| Other videos | `Drive`, except `win.smk` in `Path` |
+| MIDI music | `Path` |
+| `micro.eng` | `Drive`. The game only checks that it exists, and shows "NO CD PRESENT" if not |
+| Saved games, `savetest.bin` | `Path` |
+
+The original installer renames `FRONTEND.ENG` to `frontend.bin`, and puts `WIN.SMK` straight in
+`Path`. The game also names three videos that are not on the disc: `mma1_c.smk`, `mma2_c.smk` and
+`mma3_c.smk`.
 
 ## Loaded form
 

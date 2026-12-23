@@ -205,7 +205,7 @@ class ExportTest(unittest.TestCase):
             + chunk(b"SAMP", sample_bytes()))
         with redirect_stdout(io.StringIO()) as printed:
             self.assertEqual(command_line.check([source]), 0)
-        self.assertIn("7 chunks read, 0 errors", printed.getvalue())
+        self.assertIn("7 chunks and 0 videos read, 0 errors", printed.getvalue())
 
         command_line.export_file(source, folder / "out", None)
         self.assertEqual({path.name for path in (folder / "out").iterdir()}, {
