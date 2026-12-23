@@ -201,7 +201,7 @@ address,size,name,area,status,notes
 0x0040fa40,366,sub_40fa40,car-physics,done,
 0x0040fbb0,327,sub_40fbb0,car-physics,done,
 0x0040fd00,822,sub_40fd00,car-physics,done,
-0x00410040,658,sub_410040,car-physics,in-progress,
+0x00410040,658,sub_410040,car-physics,done,
 0x004102e0,505,sub_4102e0,car-physics,done,
 0x004104e0,233,sub_4104e0,car-physics,done,
 0x004105d0,663,sub_4105d0,car-physics,done,

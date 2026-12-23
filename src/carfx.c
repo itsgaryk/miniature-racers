@@ -20,6 +20,7 @@
 #include "shot.h"
 #include "sndevent.h"
 #include "sound.h"
+#include "spritesize.h"
 
 /* Run the current effect for one frame. */
 // FUNCTION: 0x0043cd20

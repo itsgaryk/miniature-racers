@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 1,351 of 1,417 (95.3%), or 88.0% of the code by size.**
+**Functions rebuilt: 1,352 of 1,417 (95.4%), or 88.1% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
@@ -40,7 +40,7 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | camera | 30 | 2 | 32 | 93.7% | 70.5% |
 | car-control | 16 | 0 | 16 | 100.0% | 100.0% |
 | car-ground-collision | 34 | 0 | 34 | 100.0% | 100.0% |
-| car-physics | 84 | 2 | 86 | 97.6% | 94.7% |
+| car-physics | 85 | 1 | 86 | 98.8% | 97.1% |
 | challenge-screens | 29 | 4 | 33 | 87.8% | 78.1% |
 | cheats | 7 | 0 | 7 | 100.0% | 100.0% |
 | commentary | 21 | 0 | 21 | 100.0% | 100.0% |
