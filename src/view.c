@@ -8,6 +8,32 @@
 #include "raster.h"
 #include "results.h"
 
+// GLOBAL: 0x00473258
+s32 g_473258 = 0;
+// GLOBAL: 0x0047325c
+s32 g_47325c = 0;
+// GLOBAL: 0x00473260
+s32 g_473260 = 0;
+// GLOBAL: 0x00473264
+s32 g_473264 = 0;
+// GLOBAL: 0x00473268
+s32 g_473268 = 0;
+// GLOBAL: 0x0047326c
+s32 g_47326c = 0;
+// GLOBAL: 0x00473270
+s32 g_473270 = 0;
+// GLOBAL: 0x00473274
+s32 g_473274 = 0;
+// GLOBAL: 0x00473278
+s32 g_473278 = 0;
+// GLOBAL: 0x0047327c
+s32 g_47327c = 0;
+// GLOBAL: 0x00473280
+s32 g_473280 = 0;
+
+// GLOBAL: 0x00543ad8
+s32 g_543ad8;
+
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 #define MAX(a, b)   ((a) > (b) ? (a) : (b))
 

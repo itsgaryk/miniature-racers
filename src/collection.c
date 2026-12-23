@@ -20,6 +20,7 @@
 #include "raster.h"
 #include "scene.h"
 #include "sound.h"
+#include "stats.h"
 #include "table.h"
 #include "text.h"
 #include "titlebar.h"
@@ -28,6 +29,26 @@
 #include "tween.h"
 #include "video.h"
 #include "standings.h"
+
+// GLOBAL: 0x0046dae8
+s8 g_46dae8[6] = { 6, 5, 4, 3, 2, 1 };
+// GLOBAL: 0x0046daf0
+s32 g_46daf0[6] = { 60, 70, 80, 90, 110, 150 };
+// GLOBAL: 0x0046db08
+s8 g_46db08[8] = { 0, 1, 2, 3, 4, 5, 0, 0 };
+// GLOBAL: 0x0046db10
+s8 g_46db10[8] = { 1, 2, 3, 4, 5, 6, 0, 0 };
+// GLOBAL: 0x0046db18
+s8 g_46db18[8] = { 1, 2, 3, 4, 5, 7, 0, 0 };
+// GLOBAL: 0x0046db20
+s8 g_46db20[8] = { 1, 2, 3, 4, 5, 8, 0, 0 };
+// GLOBAL: 0x0046db28
+s8 g_46db28[8] = { 2, 3, 4, 5, 6, 9, 0, 0 };
+// GLOBAL: 0x0046db30
+s8 g_46db30[8] = { 3, 4, 5, 6, 9, 10, 0, 0 };
+
+// GLOBAL: 0x004cd881
+u8 g_4cd881;
 
 // FUNCTION: 0x00418950
 void sub_418950(s32 screen, s16 x, s16 y)
@@ -360,12 +381,12 @@ s32 sub_419580(void)
     if (g_game->unk_6b == 1)
     {
         time = g_game->players[0].unk_0;
-        target = g_46c5e8[g_game->unk_72].unk_0;
+        target = g_46c5e0[g_game->unk_72].unk_8[0];
     }
     else
     {
         time = g_game->players[0].unk_4;
-        target = g_46c5e8[g_game->unk_72].unk_4;
+        target = g_46c5e0[g_game->unk_72].unk_8[1];
     }
     if (time < best && time < 0x7fffffff)
     {

@@ -15,6 +15,22 @@
 #include "loader.h"
 #include "savefile.h"
 
+// GLOBAL: 0x004734dc
+s32 g_4734dc = 240;
+
+// GLOBAL: 0x004cc840
+u8 g_4cc840[SAVE_PORTS][SAVE_SLOTS];
+// GLOBAL: 0x004cc848
+char g_4cc848[0x240];
+// GLOBAL: 0x004cca88
+u8 g_4cca88[SAVE_PORTS][SAVE_SLOTS];
+// GLOBAL: 0x004cca90
+saveHeader_t g_4cca90;
+// GLOBAL: 0x004ccc90
+char g_4ccc90[0x20];
+// GLOBAL: 0x004cccb0
+saveDirectory_t g_4cccb0;
+
 /*
  * The original's list of headers is unknown. VC 4.1 breaks ties between
  * registers by how many symbols it has seen, and this list reproduces the

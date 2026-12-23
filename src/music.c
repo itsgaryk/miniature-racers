@@ -8,6 +8,54 @@
 #include "racecamera.h"
 #include "racesetup.h"
 
+// GLOBAL: 0x0047a568
+s32 g_47a568 = -1;
+// GLOBAL: 0x0047a56c
+MCIDEVICEID g_47a56c = 0xffffffff;
+// GLOBAL: 0x0047a570
+MCIDEVICEID g_47a570 = 0xffffffff;
+// GLOBAL: 0x0047a574
+MCIDEVICEID g_47a574 = 0xffffffff;
+// GLOBAL: 0x0047a578
+s32 g_47a578 = -1;
+// GLOBAL: 0x0047a57c
+MCIDEVICEID g_47a57c = 0xffffffff;
+// GLOBAL: 0x0047a580
+s32 g_47a580 = 0;
+// GLOBAL: 0x0047a588
+char *g_47a588[23] =
+{
+    "", "\\TUNES\\CHLONG.MID",
+    "\\TUNES\\CHRES.MID", "\\TUNES\\CHSHT.MID",
+    "\\TUNES\\H2HLONG.MID", "\\TUNES\\H2HRES.MID",
+    "\\TUNES\\H2HSHT.MID", "\\TUNES\\KPLONG.MID",
+    "\\TUNES\\KPRES.MID", "\\TUNES\\KPSHT.MID",
+    "\\TUNES\\TDLONG.MID", "\\TUNES\\TDRES.MID",
+    "\\TUNES\\TDSHT.MID", "\\TUNES\\TTLONG.MID",
+    "\\TUNES\\TTRES.MID", "\\TUNES\\TTSHT.MID",
+    "\\TUNES\\TOWN.MID", "\\TUNES\\FAVOUR.MID",
+    "\\TUNES\\LOSTLIFE.MID", "\\TUNES\\PRIZE.MID",
+    "\\TUNES\\UNFAVOU.MID", "\\TUNES\\WINGROU.MID",
+    "\\TUNES\\GOVER.MID"
+};
+// GLOBAL: 0x0047a5e4
+DWORD g_47a5e4[9] = { 0, 258, 259, 260, 261, 262, 263, 264, 265 };
+// GLOBAL: 0x0047a608
+s32 g_47a608[7] = { 240000, 240000, 240000, 230000, 220000, 210000, 220000 };
+
+// GLOBAL: 0x004cd65c
+DWORD g_4cd65c;
+// GLOBAL: 0x004cd660
+char g_4cd660[512];
+// GLOBAL: 0x004cd860
+HWND g_4cd860;
+// GLOBAL: 0x004cd864
+DWORD g_4cd864;
+// GLOBAL: 0x004cd868
+s32 g_4cd868;
+// GLOBAL: 0x004cd86c
+s32 g_4cd86c;
+
 // FUNCTION: 0x0045e3b0
 void sub_45e3b0(int script)
 {
@@ -547,7 +595,7 @@ void sub_45f060(int track)
         play.dwCallback = (DWORD)g_4cd860;
         mciSendCommandA(g_47a56c, MCI_PLAY, MCI_NOTIFY | MCI_FROM | MCI_TO, (DWORD)&play);
         g_47a580 = 1;
-        g_4cd86c = g_47a604[track] + g_58f864;
+        g_4cd86c = g_47a608[track - 1] + g_58f864;
     }
 }
 

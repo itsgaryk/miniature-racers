@@ -39,8 +39,16 @@ the right contents. It must also pass `rules`.
 - Functions in a file are in address order. Each has a marker on the line directly above it:
   - `// FUNCTION: 0x00449020` for a finished function. The gate fails if it does not match.
   - `// STUB: 0x00449020` for one that does not match yet. It is compared and reported only.
-- A global's definition in `src/` has `// GLOBAL: 0x0050d2b4` directly above it. An initialised
-  one is compared with the original. Uninitialised globals only need the header declaration.
+- A global's definition in `src/` has `// GLOBAL: 0x0050d2b4` directly above it, after the last
+  `#include`. An initialised one is compared with the original. The linked game takes a variable
+  that has no definition from your copy of the original; `link.py missing` lists those.
+- Check a table's size before you define it. The comparison only covers the declared size, so a
+  table that is declared too short passes, but the linked game then reads the next variable. Values
+  that nothing refers to, right after a table, usually belong to it.
+- The compiler folds a constant index into the address, so `table[i - 1]` refers to a place before
+  the table. Do not declare the table there.
+- An unfinished function comes from the original and may reach a variable from its neighbour, or
+  compare with the address of the next one. Define such a variable once the function is finished.
 - `include/<unit>.h` holds the unit's prototypes, `extern` globals and types. There is one
   declaration of each, in the header of the unit that owns it, and no `extern` in `src/`. Add what
   you need to another lane's header, in address order, but tell that lane before changing what is
@@ -107,7 +115,8 @@ style from, so this is our choice.
   and accepts a function that one of these contexts makes exact (`context 4` in the output). A
   `FUNCTION` that is still inexact is also tried with up to 144 declarations between the last
   `#include` and the code, shown as `context 1001` and up, then
-  with up to 159 in front, and last with a mix of both (`context 7012` is 6 in front and 12 late). So
+  with up to 191 in front, and last with a mix of both (`context 7012` is 6 in front and 12 late). The
+  contexts that worked are kept in `build/` and tried first the next time. So
   adding to a header does not break finished functions, and you should never add or reorder
   declarations to fix a mismatch.
 - `D:\prog\micro_sdk\directx.cpp` and `comm.c` pass `__FILE__` and `__LINE__` to error handlers.

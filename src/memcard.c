@@ -13,6 +13,22 @@
 #include "trackobj.h"
 #include "tween.h"
 
+// GLOBAL: 0x00470060
+u8 g_470060[512] = { 83, 67, 1, 1 };
+// GLOBAL: 0x00470260
+u32 g_470260 = 0;
+// GLOBAL: 0x00470268
+spriteDef_t g_470268 = { 104, 16, { 1, 1, 1 }, 1, 0 };
+// GLOBAL: 0x00470278
+spriteDef_t g_470278 = { 80, 16, { 1, 1, 1 }, 1, 0 };
+// GLOBAL: 0x00470288
+spriteDef_t g_470288 = { 81, 96, { 1, 1, 1 }, 1, 0 };
+
+// GLOBAL: 0x0047bda0
+s32 g_47bda0;
+// GLOBAL: 0x0058fd30
+u8 g_58fd30[4096];
+
 /* Writes the player's save file again, if it is on the card. */
 // FUNCTION: 0x0042f9e0
 s32 sub_42f9e0(s32 player)

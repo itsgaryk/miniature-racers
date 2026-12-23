@@ -12,6 +12,27 @@
 #include "object.h"
 #include "option.h"
 
+// GLOBAL: 0x0046c2e8
+s32 g_46c2e8[4] = { 0x60000000, 0x60000000, 0x60000000, 0x60000000 };
+// GLOBAL: 0x0046c5b0
+u8 g_46c5b0[TRACK_COUNT] =
+{
+     1, 11, 21, 31, 51, 61, 71,  2, 12, 22, 32, 52, 62, 72,  3, 13,
+    23, 33, 53, 63, 73,  4, 14, 24, 34, 54, 64, 74,  5, 15, 25, 35,
+    55, 65, 75,  6, 16, 36, 56, 76,  7, 17, 37
+};
+// GLOBAL: 0x004734d0
+s32 g_4734d0 = 0;
+// GLOBAL: 0x004734f0
+s32 g_4734f0 = 1;
+// GLOBAL: 0x0047b5f0
+SVECTOR g_47b5f0 = { 0, 0, 0, 0 };
+// GLOBAL: 0x0047b5f8
+MATRIX g_47b5f8 = { { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }, { 0, 0, 0 } };
+
+// GLOBAL: 0x0058f868
+s32 g_58f868;
+
 /* The radius of the vertices that sub_404bb0 has seen. A flat model's origin is not always in its
    middle, so its radius is made larger. The name is a guess: this is code inlined twice. */
 static __inline s32 ModelRadius(void)

@@ -21,6 +21,48 @@
 #include "tween.h"
 #include "winner.h"
 
+// GLOBAL: 0x00470928
+s32 g_470928[NET_EVENT_TYPES] = { 0, 24, 6, 20, 6, 24, 24, 12, 6, 8, 6, 6, 6, 6, 8, 4, 4 };
+// GLOBAL: 0x00470970
+s32 g_470970[10] = { 0, -512, 512, -512, 512, 0, 0, -600, 600, 0 };
+// GLOBAL: 0x00470998
+s32 g_470998[9] = { 0, -512, 512, 512, -512, -600, 600, 0, 0 };
+// GLOBAL: 0x004709ec
+u16 g_4709ec = 0;
+
+// GLOBAL: 0x0047bda8
+s16 g_47bda8;
+// GLOBAL: 0x0047bdac
+s16 g_47bdac;
+// GLOBAL: 0x0047bdb0
+u8 g_47bdb0;
+// GLOBAL: 0x0047bdb4
+s32 g_47bdb4;
+// GLOBAL: 0x0047bdb8
+u8 g_47bdb8;
+// GLOBAL: 0x0047bdbc
+u16 g_47bdbc;
+// GLOBAL: 0x005171b0
+s32 g_5171b0;
+// GLOBAL: 0x005171b4
+u16 g_5171b4;
+// GLOBAL: 0x005171b8
+s32 g_5171b8;
+// GLOBAL: 0x005200c8
+s16 g_5200c8;
+// GLOBAL: 0x00539d90
+struct mapRace_s g_539d90[10];
+// GLOBAL: 0x0058f888
+s16 g_58f888;
+// GLOBAL: 0x0058f890
+char g_58f890[50];
+// GLOBAL: 0x0058f8c4
+s16 g_58f8c4;
+// GLOBAL: 0x0058f8d0
+netMsg_t g_58f8d0[85];
+// GLOBAL: 0x0058fcd4
+netMsg_t *g_58fcd4;
+
 // FUNCTION: 0x0043a3f0
 void sub_43a3f0(s32 type)
 {

@@ -14,6 +14,13 @@
 #include "trackobj.h"
 #include "tween.h"
 
+// GLOBAL: 0x00474230
+char *g_474230[6] =
+{
+    "HEAD-TO-HEAD", "CHALLENGE", "TIME TRIAL CHALLENGE", "TIME TRIAL",
+    "TEST DRIVE", "VEHICLE COLLECTION"
+};
+
 // FUNCTION: 0x00460e20
 void sub_460e20(void)
 {

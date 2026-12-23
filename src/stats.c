@@ -17,6 +17,57 @@
 #include "trackobj.h"
 #include "tween.h"
 
+// GLOBAL: 0x0046c5e0
+trackInfo_t g_46c5e0[43] =
+{
+    { "CHEESEY\nJUMPS", 9472, { 1358, 3924, 6500 } },
+    { "DESTRUCTION\nDIRTBOX", 641, { 2902, 8492, 6800 } },
+    { "SWERVE\nSHOT", 8960, { 1407, 3972, 5500 } },
+    { "STINKY\nSINKS", 5122, { 2018, 5910, 0 } },
+    { "PEBBLE\nDASH", 12352, { 2810, 7708, 6500 } },
+    { "VINDALOO\nDRIVE-THRU", 12289, { 3040, 9148, 10200 } },
+    { "CALCULATOR\nRISK", 385, { 2406, 7278, 0 } },
+    { "CEREAL\nKILLER", 517, { 4517, 14084, 13000 } },
+    { "BEWARE OF\nTHE DOG", 8452, { 3506, 10281, 10200 } },
+    { "RACK\n'N ROLL", 321, { 5041, 15232, 14300 } },
+    { "PULLING\nPOWER", 8705, { 3800, 11650, 11400 } },
+    { "BIKINI\nBLAZER", 8768, { 2514, 7662, 0 } },
+    { "BAGUETTE\nBALANCE", 8321, { 2831, 8567, 8200 } },
+    { "TRUCKER'S\nLUCK", 8321, { 2094, 6471, 7200 } },
+    { "BREAKFAST\nAT CHERRY'S", 9472, { 2315, 6634, 0 } },
+    { "TOAD RAGE", 4120, { 4914, 14532, 0 } },
+    { "RIGHT\nON CUE", 8705, { 2209, 6328, 7100 } },
+    { "INTERESTING\nVOYAGE", 4384, { 6236, 18586, 19300 } },
+    { "BEACHED\nBUGGIES", 12544, { 2264, 6756, 7300 } },
+    { "THE MAIN\nCOURSE", 9472, { 2060, 5988, 6800 } },
+    { "TEXT BOOK\nMANOEUVER", 769, { 3522, 12246, 9700 } },
+    { "SUPER\nBOWL", 9217, { 2228, 6415, 7000 } },
+    { "SNAIL\nTRAIL", 8328, { 4256, 12268, 11200 } },
+    { "POT\nLUCK", 832, { 4259, 12672, 11000 } },
+    { "FORMULA X", 545, { 2946, 8730, 9500 } },
+    { "BUCKET\nAND SPEED", 4864, { 3040, 12806, 9200 } },
+    { "TANKS\nALOT", 9472, { 3012, 8974, 8700 } },
+    { "MUST TRY\nHARDER", 4225, { 2278, 6298, 6300 } },
+    { "HAIR OF\nTHE DOG", 517, { 4020, 11532, 10900 } },
+    { "SPLASH\n'N DASH", 2308, { 5138, 15170, 15000 } },
+    { "LOVE\nTRIANGLE", 8512, { 4082, 11950, 0 } },
+    { "BIO-HAZARD", 672, { 5362, 15972, 13400 } },
+    { "SAND\nBLASTER", 12352, { 3576, 10513, 0 } },
+    { "FAST FOOD", 12800, { 1186, 3408, 0 } },
+    { "LEARNING\nCURVES", 8384, { 2726, 8381, 7900 } },
+    { "WIPEUP", 9472, { 3420, 9781, 0 } },
+    { "POND\nLIFE", 10248, { 2522, 7472, 8000 } },
+    { "PERIODIC\nPARK", 13312, { 2232, 6674, 7100 } },
+    { "DUNES OF\nHAZARD", 4736, { 3330, 9581, 8500 } },
+    { "SCHOOL\nRULEZ", 4736, { 1771, 5409, 0 } },
+    { "BRAKE-FAST\nBENDS", 261, { 3874, 11138, 0 } },
+    { "CRASH AND\nFERN", 10752, { 2318, 6680, 6000 } },
+    { "CHEMICAL\nWARFARE", 4225, { 2344, 6913, 0 } }
+};
+
+// GLOBAL: 0x00520084
+u8 g_520084;
+
 // FUNCTION: 0x0042c070
 void sub_42c070(void)
 {

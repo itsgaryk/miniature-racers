@@ -13,6 +13,27 @@
 #include "trackobj.h"
 #include "tween.h"
 
+// GLOBAL: 0x00470420
+cheat_t g_470420[4] =
+{
+    { 1, "TANKS4ME", "NOTANKS" },
+    { 2, "GIMMEALL", "#" },
+    { 3, "WINTERY", "CONFETTI" },
+    { 4, "CATLIVES", "3LIVES" }
+};
+// GLOBAL: 0x0047045c
+s32 g_47045c = 0;
+// GLOBAL: 0x00474248
+char g_474248[40] =
+{
+    65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
+    81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 48, 49, 50, 51, 52, 53,
+    54, 55, 56, 57, 46, 33, 60, 64
+};
+
+// GLOBAL: 0x005200cc
+s32 g_5200cc;
+
 // FUNCTION: 0x00432020
 s32 sub_432020(void)
 {

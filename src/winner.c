@@ -28,6 +28,26 @@
 #include "winner.h"
 #include "standings.h"
 
+// GLOBAL: 0x0046e3c8
+lightSetup_t g_46e3c8[3] =
+{ { 265, 239, 190, 160, 145 }, { 188, 161, 125, 100, 75 }, { 277, 171, 90, 75, 40 } };
+// GLOBAL: 0x0046e3e0
+spriteDef_t g_46e3e0 = { 95, 14, { 0, 0, 0 }, 1, 0 };
+// GLOBAL: 0x0046e3f0
+s32 g_46e3f0[7][8] =
+{
+    { 8, 1 },
+    { 8, 4, 1 },
+    { 8, 5, 3, 1 },
+    { 8, 6, 4, 2, 1 },
+    { 8, 7, 5, 4, 3, 1, 0, 0 },
+    { 8, 7, 6, 5, 4, 3, 1, 0 },
+    { 8, 7, 6, 5, 4, 3, 2, 1 }
+};
+
+// GLOBAL: 0x00592b3e
+standings_t g_592b3e;
+
 // FUNCTION: 0x0041e490
 void sub_41e490(void)
 {
@@ -297,7 +317,8 @@ s32 sub_41ee90(void)
             for (i = 0; i < g_592b3e.count; i++)
             {
                 g_592b3e.entry[i].wins++;
-                g_592b3e.entry[i].points += g_46e3ac[g_592b3e.count][g_592630.results.places[i]];
+                g_592b3e.entry[i].points +=
+                    g_46e3f0[g_592b3e.count - 2][g_592630.results.places[i] - 1];
             }
             sub_41eaa0(3);
         }

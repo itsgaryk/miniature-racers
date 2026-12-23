@@ -129,7 +129,7 @@ extern s32 g_471fdc;                /* set by SetGeomOffset */
 extern s32 g_471fe0;
 extern s32 g_471fe4;                /* set by SetGeomScreen, 16.16 */
 extern s32 g_4756e0[4096];          /* cosine << 16 | sine */
-extern s16 g_479660[];              /* square roots */
+extern s16 g_4796e0[192];            /* square roots of 64 to 255 */
 extern s16 g_479bb0[];              /* arc tangents */
 extern s32 g_544588;                /* set by InitClip, like the others below */
 extern s32 g_54458c;

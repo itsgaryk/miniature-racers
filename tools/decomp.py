@@ -163,6 +163,23 @@ class Object:
                  if s.section == symbol.section and s.value > symbol.value and s.storage in (2, 3)]
         return min(later, default=len(self.sections[symbol.section][0]))
 
+    def variable_size(self, symbol, original):
+        """Return the size of an initialised variable that starts the bytes `original`.
+
+        Its extent may end in up to 7 zeros that align the next variable. They are not part of it,
+        which shows where the original has something else there.
+        """
+        body, relocations, _ = self.sections[symbol.section]
+        end = self.extent(symbol)
+        used = max((o + 4 for o, _, _ in relocations if symbol.value <= o < end), default=symbol.value + 1)
+        size = least = end - symbol.value
+        if end % 8 == 0:
+            least = max(used - symbol.value, size - 7)
+        ours = body[symbol.value:end]
+        while size > least and ours[size - 1] == 0 and ours[least:size] != original[least:size]:
+            size -= 1
+        return size
+
 
 def plain_name(symbol):
     """Undo the compiler's name decoration, as far as this project needs."""
@@ -357,7 +374,7 @@ class Source:
 # contexts reproduces it. Operand order was measured to repeat about every 17 declarations and
 # register choice about every 32.
 CONTEXTS = 40
-MORE_CONTEXTS = 160      # tried only when a finished function still differs in all other contexts
+MORE_CONTEXTS = 192      # tried only when a finished function still differs in all other contexts
 # The distance between a global and a function's locals matters too, which declarations in front of
 # everything leave unchanged. So a finished function that is still inexact is also compiled with
 # 1, 2, 3... declarations between the last #include and the code. Context 1005 has 5 there and none in
@@ -554,7 +571,8 @@ def compare_object(image, source, unit, context, obj):
         end = obj.extent(symbol)
         data = linker.place(symbol.section, symbol.value, end, marked.address, result.problems)
         if marked.kind == "GLOBAL":
-            result.code, result.original = data, image.read(marked.address, len(data))
+            size = obj.variable_size(symbol, image.read(marked.address, len(data)))
+            result.code, result.original = data[:size], image.read(marked.address, size)
             continue
         size = int(source.functions[marked.address]["size"])
         result.original = image.read(marked.address, size)
@@ -592,6 +610,9 @@ def compare_unit(image, source, unit):
     messages = attempt([0])
     if not best and messages and not (source.root / "build" / unit / "c0.obj").exists():
         return None, messages
+    remembered = source.root / "build" / unit / "contexts.txt"     # what worked last time
+    if remembered.exists() and not all(result.exact for result in best.values()):
+        attempt([int(n) for n in remembered.read_text().split()])
     if not all(result.exact for result in best.values()):
         attempt(range(1, CONTEXTS))
     step = LATE_CONTEXTS // 4
@@ -607,6 +628,8 @@ def compare_unit(image, source, unit):
             compiled = list(pool.map(lambda n: compile_unit(source, unit, contexts[n::workers]), range(workers)))
         for objects, _ in compiled:
             consider(objects)
+    worked = {result.context for result in best.values() if result.exact and result.context}
+    remembered.write_text(" ".join(map(str, sorted(worked))))
     return list(best.values()), messages
 
 

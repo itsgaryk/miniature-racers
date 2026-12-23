@@ -24,6 +24,16 @@
 #include "video.h"
 #include "particles.h"
 
+// GLOBAL: 0x00474210
+u8 g_474210[32] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9 };
+
+// GLOBAL: 0x00520088
+s32 g_520088;
+// GLOBAL: 0x0052008c
+s32 g_52008c;
+// GLOBAL: 0x00592e24
+u8 g_592e24;
+
 /* steps a 16-frame animation counter */
 // FUNCTION: 0x00414c80
 void sub_414c80(void)

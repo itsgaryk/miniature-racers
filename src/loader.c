@@ -11,6 +11,105 @@
 #include "loader_local.h"
 #include "trackcol.h"
 
+// GLOBAL: 0x0046d760
+carCache_t g_carCache = { 0, 0, 0, { 0 } };
+// GLOBAL: 0x0046d7ac
+carEntry_t *g_carDirectory = 0;
+// GLOBAL: 0x0046d7b0
+s32 g_46d7b0 = -1;
+// GLOBAL: 0x0046d7b4
+s32 g_levelFileSize = 0;
+// GLOBAL: 0x0046d7b8
+u8 *g_levelFile = 0;
+// GLOBAL: 0x0046d7bc
+void *g_tileData = 0;
+// GLOBAL: 0x0046d7c0
+s32 g_tileSize = 0;
+// GLOBAL: 0x0046d7c8
+char *g_levelNames[LEVEL_COUNT] =
+{
+    "", "levels\\breaky\\breaky1.bin",
+    "levels\\breaky\\breaky2.bin", "levels\\breaky\\breaky3.bin",
+    "levels\\breaky\\breaky4.bin", "levels\\breaky\\breaky5.bin",
+    "levels\\breaky\\breaky6.bin", "levels\\breaky\\breaky7.bin",
+    "", "",
+    "", "levels\\garden\\garden1.bin",
+    "levels\\garden\\garden2.bin", "levels\\garden\\garden3.bin",
+    "levels\\garden\\garden4.bin", "levels\\garden\\garden5.bin",
+    "levels\\garden\\garden6.bin", "levels\\garden\\garden7.bin",
+    "", "",
+    "", "levels\\pool\\pool1.bin",
+    "levels\\pool\\pool2.bin", "levels\\pool\\pool3.bin",
+    "levels\\pool\\pool4.bin", "levels\\pool\\pool5.bin",
+    "", "",
+    "", "",
+    "", "levels\\lab\\lab1.bin",
+    "levels\\lab\\lab2.bin", "levels\\lab\\lab3.bin",
+    "levels\\lab\\lab4.bin", "levels\\lab\\lab5.bin",
+    "levels\\lab\\lab6.bin", "levels\\lab\\lab7.bin",
+    "", "",
+    "", "levels\\cherry\\cherry1.bin",
+    "levels\\cherry\\cherry2.bin", "levels\\cherry\\cherry3.bin",
+    "levels\\cherry\\cherry4.bin", "levels\\cherry\\cherry5.bin",
+    "", "",
+    "", "",
+    "", "levels\\beach\\beach1.bin",
+    "levels\\beach\\beach2.bin", "levels\\beach\\beach3.bin",
+    "levels\\beach\\beach4.bin", "levels\\beach\\beach5.bin",
+    "levels\\beach\\beach6.bin", "",
+    "", "",
+    "", "levels\\rest\\rest1.bin",
+    "levels\\rest\\rest2.bin", "levels\\rest\\rest3.bin",
+    "levels\\rest\\rest4.bin", "levels\\rest\\rest5.bin",
+    "", "",
+    "", "",
+    "", "levels\\school\\school1.bin",
+    "levels\\school\\school2.bin", "levels\\school\\school3.bin",
+    "levels\\school\\school4.bin", "levels\\school\\school5.bin",
+    "levels\\school\\school6.bin", "",
+    "", "",
+    "", "levels\\front\\frontend.bin",
+    "levels\\front\\prerace.bin", "levels\\cars.bin"
+};
+// GLOBAL: 0x0046d918
+char *g_tileSetNames[10] =
+{
+    "levels\\breaky\\breaky.tbs", "levels\\garden\\garden.tbs",
+    "levels\\pool\\pool.tbs", "levels\\lab\\lab.tbs",
+    "levels\\cherry\\cherry.tbs", "levels\\beach\\beach.tbs",
+    "levels\\rest\\rest.tbs", "levels\\school\\school.tbs",
+    "levels\\front\\frontend.tbs", 0
+};
+// GLOBAL: 0x0046d940
+char *g_lessonNames[LESSON_COUNT + 1] =
+{
+    "streams\\driv\\english\\lesson1.smk", "streams\\driv\\english\\lesson2.smk",
+    "streams\\driv\\english\\lesson3.smk", "streams\\driv\\english\\lesson4.smk",
+    "streams\\driv\\english\\lesson5.smk", 0
+};
+// GLOBAL: 0x0046d958
+carPageRect_t g_carRects[CAR_SLOTS] =
+{
+    { 1, 0, 0 },
+    { 1, 128, 0 },
+    { 1, 0, 128 },
+    { 0, 0, 0 },
+    { 0, 0, 128 },
+    { 0, 128, 0 },
+    { 0, 128, 128 },
+    { 1, 128, 128 }
+};
+// GLOBAL: 0x0046d988
+carRect_t g_carSmallRects[CAR_SLOTS] =
+{ { 0, 64 }, { 64, 64 }, { 128, 64 }, { 0, 0 }, { 128, 0 }, { 64, 0 }, { 192, 0 }, { 192, 64 } };
+
+// GLOBAL: 0x00539d80
+s16 g_539d80[8];
+// GLOBAL: 0x00592e30
+carSlot_t g_carSlots[CAR_SLOTS];
+// GLOBAL: 0x005930d0
+image_t g_5930d0;
+
 /* returns the loaded tile file */
 // FUNCTION: 0x004133e0
 void sub_4133e0(char **data, int *size)

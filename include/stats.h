@@ -10,7 +10,7 @@
 typedef struct trackInfo_t
 {
     char *name;
-    char *subtitle;
+    s32 buttons;                    /* for the title bar */
     s32 unk_8[3];
 } trackInfo_t; /* 0x14 */
 

@@ -31,6 +31,24 @@
 #include "video.h"
 #include "standings.h"
 
+// GLOBAL: 0x004705c8
+s16 g_4705c8[8] = { 24, 48, 72, 112, 136 };
+// GLOBAL: 0x004705d8
+s16 g_4705d8[8] = { 136, 140, 164, 184, 180 };
+// GLOBAL: 0x004705e8
+s16 g_4705e8[24] =
+{
+     24,  48,  72, 112, 136, 160,   0,   0, 704,   0, 256,   0, 160,   0, 112,   0,
+    864,   0, 256,   0, 160,   0, 112,   0
+};
+// GLOBAL: 0x00470618
+u8 g_470618 = 0;
+// GLOBAL: 0x004706b8
+s32 g_4706b8 = 1;
+
+// GLOBAL: 0x00592b0c
+char g_592b0c[50];
+
 #define MENU_STATE_SIZE 0x1a98
 /* Slides in and draws the pre-race screen; returns nonzero once it has settled.
  */
@@ -526,7 +544,7 @@ void sub_4391b0(s32 event)
         sub_458210(&g_frontend_51a848, 2, 12, 0, 320, 0, 1);
         sub_415440();
         g_frontend_51a856 = 13;
-        sub_415280("SELECT\nCOURSE", g_46c5e0[g_game->unk_72].subtitle);
+        sub_415280("SELECT\nCOURSE", g_46c5e0[g_game->unk_72].buttons);
         break;
     case 21:
         sub_415420();
@@ -553,7 +571,7 @@ void sub_4391b0(s32 event)
         sub_458210(&g_frontend_51a848, 2, 12, 0, 320, 0, 1);
         sub_415440();
         g_frontend_51a856 = 14;
-        sub_415280("SELECT\nCOURSE", g_46c5e0[g_game->unk_72].subtitle);
+        sub_415280("SELECT\nCOURSE", g_46c5e0[g_game->unk_72].buttons);
         break;
     case 23:
         sub_415420();
@@ -579,7 +597,7 @@ void sub_4391b0(s32 event)
         sub_458210(&g_frontend_51a848, 2, 12, 0, -320, 0, 1);
         sub_415440();
         g_frontend_51a856 = 16;
-        sub_415280("SELECT\nCOURSE", g_46c5e0[g_game->unk_72].subtitle);
+        sub_415280("SELECT\nCOURSE", g_46c5e0[g_game->unk_72].buttons);
         break;
     case 25:
         sub_415420();
@@ -604,7 +622,7 @@ void sub_4391b0(s32 event)
         sub_458210(&g_frontend_51a848, 2, 12, 0, -320, 0, 1);
         sub_415440();
         g_frontend_51a856 = 17;
-        sub_415280("SELECT\nCOURSE", g_46c5e0[g_game->unk_72].subtitle);
+        sub_415280("SELECT\nCOURSE", g_46c5e0[g_game->unk_72].buttons);
         break;
     case 27:
         sub_415420();
@@ -801,7 +819,7 @@ s32 sub_439810(void)
                 sub_4557c0(5, 1);
                 sub_415440();
             }
-            sub_415280(g_46c5e0[g_game->unk_72].name, g_46c5e0[g_game->unk_72].subtitle);
+            sub_415280(g_46c5e0[g_game->unk_72].name, g_46c5e0[g_game->unk_72].buttons);
             return 1;
         }
         break;
@@ -896,7 +914,7 @@ void sub_439e50(void)
     }
     else
     {
-        sub_415280(g_46c5e0[g_game->unk_72].name, g_46c5e0[g_game->unk_72].subtitle);
+        sub_415280(g_46c5e0[g_game->unk_72].name, g_46c5e0[g_game->unk_72].buttons);
     }
     if (!g_race.unk_130)
     {
@@ -930,7 +948,7 @@ void sub_43a110(void)
         sub_423000(18);
     sub_458210(&g_frontend_519e78, 0, 1, 0, 128, 128, 0);
     sub_458210(&g_frontend_519e79, 2, 12, 0, 320, 0, 1);
-    sub_415280("SELECT\nCOURSE", g_46c5e0[g_game->unk_72].subtitle);
+    sub_415280("SELECT\nCOURSE", g_46c5e0[g_game->unk_72].buttons);
     for (i = 0; i < 8; i++)
     {
         for (j = 0; j < g_519b2a[i]; j++)
