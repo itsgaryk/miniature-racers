@@ -13,6 +13,8 @@ disc/
 *.cue
 *.iso
 *.bin
+*.ENG
+*.obj
 *.exe
 *.dll
 *.zip
