@@ -1,4 +1,4 @@
-/* Types and globals of the unit at 0x40cff0-0x40e85e: track pickups, the chase
+/* Types and globals of the unit at 0x40cf90-0x40e85e: track pickups, the chase
  * camera and per-car handling values.  The file name follows the progress
  * table; the unit draws no HUD of its own.
  */
@@ -128,6 +128,8 @@ void sub_4495b0(SVECTOR *angle, MATRIX *m);             /* rotation matrix */
 void sub_4576c0(camera_t *camera, viewpoint_t *out);
 
 /* this unit */
+void sub_40cf90(void);
+void sub_40cfa0(u16 type, SVECTOR *position, sheet_t *sheet);
 void sub_40cff0(void);
 pickup_t *sub_40d110(void);
 void sub_40d140(u16 type, VECTOR *pos, sheet_t *sheet, s32 index);

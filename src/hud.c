@@ -1,6 +1,29 @@
-/* Track pickups, chase camera and car handling values (0x40cff0-0x40e85e). */
+/* Track pickups, chase camera and car handling values (0x40cf90-0x40e85e). */
 #include "hud.h"
 #include "netgame.h"
+
+/* forget where the pickups of the last track were */
+// FUNCTION: 0x0040cf90
+void sub_40cf90(void)
+{
+    g_race.unk_994 = 0;
+}
+
+/* note a place where a pickup appears; the pickups are made later, by sub_40cff0 */
+// FUNCTION: 0x0040cfa0
+void sub_40cfa0(u16 type, SVECTOR *position, sheet_t *sheet)
+{
+    pickupSpawn_t *spawn;
+
+    spawn = &g_4cd990[g_race.unk_994];
+    g_race.unk_994++;
+    spawn->type = type;
+    spawn->unk_2 = 1;
+    spawn->unk_c = sheet;
+    spawn->position.vx = position->vx;
+    spawn->position.vy = position->vy;
+    spawn->position.vz = position->vz;
+}
 
 /* reset the pickup lists and spawn the pickups of the track */
 // FUNCTION: 0x0040cff0
