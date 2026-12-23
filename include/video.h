@@ -46,27 +46,6 @@ __declspec(dllimport) void __stdcall SmackToBuffer(Smack *smk, u32 left, u32 top
 __declspec(dllimport) void __stdcall SmackSoundCheck(void);
 __declspec(dllimport) u8 __stdcall SmackSoundUseDirectSound(void *directSound);
 
-/* One blink or talk cycle of a character portrait */
-typedef struct
-{
-    u16         frames;             /* 0x0 */
-    u16         delay;              /* 0x2 ticks per frame */
-    u16         minPause;           /* 0x4 */
-    u16         maxPause;           /* 0x6 */
-} faceCycle_t;                      /* 0x8 */
-
-/* Animation of one character's portrait texture */
-typedef struct
-{
-    faceCycle_t cycle[2];           /* 0x00 */
-    s16         state;              /* 0x10 */
-    u16         unk_12;             /* 0x12 */
-    u16         frame;              /* 0x14 */
-    u16         timer;              /* 0x16 */
-    s32         sprite;             /* 0x18 index into the rectangle table */
-    u32         offsets[1];         /* 0x1c per frame, byte offset of the pixels from here */
-} faceAnim_t;
-
 /* A character portrait on screen. Entry 0 is unused. */
 typedef struct
 {
@@ -94,6 +73,19 @@ typedef struct
     u16         activeStep;         /* 0x5a */
 } portrait_t;                           /* 0x5c */
 
+/* A phrase of the race commentator: a range of frames in the commentary video */
+typedef struct
+{
+    s32         firstFrame;         /* 0x0 */
+    s32         lastFrame;          /* 0x4 */
+} phrase_t;                         /* 0x8 */
+
+typedef struct
+{
+    u8          character;          /* 0x00 */
+    u8          unk_1[0xdf];        /* 0x01 */
+} entrant_t;                        /* 0xe0 */
+
 void sub_45bee0(u32 *out);
 void sub_45bf30(faceAnim_t *anim, int frame);
 void sub_45bfd0(faceAnim_t *anim);
@@ -116,7 +108,7 @@ void sub_45c800(void);
 int sub_45c840(int group);
 int sub_45c870(int group, int track);
 int sub_45c8b0(void);
-s32 sub_45c990(int group);
+char *sub_45c990(int group);
 int sub_45c9c0(character_t *player, int group, int track);
 void sub_45ca40(character_t *player, int group, int track, u8 result);
 void sub_45cad0(character_t *player);
@@ -129,22 +121,20 @@ u32 sub_45ccd0(void);
 void sub_45cce0(void);
 int sub_45cd10(void);
 void sub_45ce60(int stream);
-void sub_45d000(s32 *phrase);
+void sub_45d000(phrase_t *phrase);
 s32 sub_45d050(void);
 int sub_45d060(void *directSound);
 void sub_45d090(void);
 
 /* Functions of other units, to move to their owners' headers */
-s32 sub_4133f0(char *tunePath, char *streamPath);
-void sub_443170(s32 page);
 int sub_444710(void);
 u16 sub_445cc0(u8 character);
 
 extern s32 g_4739e0[];
 extern u8 g_473f88[];
-extern s32 g_473f70[];
+extern char *g_473f70[];
 extern u8 g_473f90[];
-extern s32 g_473fb0[];
+extern char *g_473fb0[];
 extern u8 g_473fd0[];
 extern u8 g_473fd8[];
 extern u8 g_473ff8[];
@@ -177,9 +167,7 @@ extern faceAnim_t **g_519238;
 extern faceAnim_t **g_51923c;
 extern u16 g_519234;                /* current entrant */
 extern u16 g_519b08;                /* number of entrants */
-extern faceAnim_t *g_594100[];
-extern faceAnim_t *g_594154[];
 extern s32 g_592658;
-extern u32 g_591e3c;
+void sub_45bba0(void);
 
 #endif

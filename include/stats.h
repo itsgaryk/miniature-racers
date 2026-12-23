@@ -10,7 +10,8 @@
 typedef struct trackInfo_t
 {
     char *name;
-    s32 unk_4[4];
+    char *subtitle;
+    s32 unk_8[3];
 } trackInfo_t; /* 0x14 */
 
 extern trackInfo_t g_46c5e0[];
@@ -35,6 +36,5 @@ void sub_42cb40(record_t *record, char *out);
 void sub_42cc50(car_t *car);
 void sub_42cce0(car_t *car);
 void sub_42ce30(car_t *car);
-void sub_42cf10(car_t *car);
 
 #endif

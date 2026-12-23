@@ -5,6 +5,7 @@
 
 #include "draw2d.h"
 #include "geometry.h"
+#include "sheet.h"
 #include "sprite.h"
 
 #define MAX_LINES               500
@@ -41,10 +42,15 @@ typedef struct
     corner_t    corners[7];         /* 0x04 the last one used repeats the first */
 } poly_t;                           /* 0x58 */
 
-/* sub_40b0a0 draws one. What the rest of it is belongs to another unit. */
-typedef struct
+/* A textured square placed in the scene; squarefx.c keeps a list of them */
+typedef struct placedQuad_s
 {
-    u8          unk_0[0x14];        /* 0x00 */
+    u8          unk_0;              /* 0x00 */
+    u8          unk_1;              /* 0x01 */
+    u16         texture;            /* 0x02 index into g_5934e4 */
+    SVECTOR     position;           /* 0x04 */
+    struct placedQuad_s *next;      /* 0x0c */
+    sheet_t     *sheet;             /* 0x10 the one it lies on */
     s16         depthBias;          /* 0x14 in units of 4 */
     SVECTOR     vertices[4];        /* 0x16 */
     u8          unk_36[2];          /* 0x36 */
@@ -125,7 +131,7 @@ extern s32 g_46cd64;                    /* time spent making spans */
 extern s32 g_46cd68;                    /* time spent on everything else */
 extern s32 g_46cd6c;                    /* spans drawn */
 extern s32 g_46cd70;                    /* edges inserted */
-extern s32 g_46cd74;                    /* a third of what is added to the depth of a face */
+extern s32 g_depthBias;                 // 0x0046cd74 a third of what is added to a face's depth
 extern edge_t g_46cd78;                 /* the end of every edge list */
 extern s32 g_46cdbc;                    /* screen width */
 extern s32 g_46cdc0;                    /* screen height */
@@ -196,6 +202,6 @@ void sub_40c9c0(s32 width, s32 height);
 void sub_40c9f0(void);
 void sub_40ca10(u8 *frame, s32 pitch);
 void sub_40ca80(u8 *frame, s32 pitch);
-s32 sub_40cb20(void);
+s32 sub_40cb20(u8 *frame, s32 pitch);
 
 #endif

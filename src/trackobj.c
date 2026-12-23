@@ -23,6 +23,7 @@
 #include "trackcol.h"
 #include "trackmap.h"
 #include "video.h"
+#include "ctrlsel.h"
 
 // FUNCTION: 0x0044f0a0
 void sub_44f0a0(effect_t *cup)
@@ -241,7 +242,7 @@ effect_t *sub_44f6b0(VECTOR *pos, SVECTOR *rot)
             angle.vx = Sin(rot->vz) / 4;
             angle.vy = -(Cos(rot->vz) / 4);
             angle.vz = rot->vz + 0x400;
-            g_4cd228 = g_5940f8->unk_4 + 0x23;
+            g_4cd228 = g_levelData.marks->unk_4 + 0x23;
             puff->u.puff.sprite = sub_408630(g_4cd228, pos, &angle, 220, 220, g_4722a0, 0, 1, 4);
             if (puff->u.puff.sprite != NULL)
             {
@@ -276,7 +277,7 @@ void sub_44f790(effect_t *puff)
     }
     if (puff->u.puff.life == 10)
     {
-        sub_408cd0(puff->u.puff.sprite, g_5940f8->unk_4 + 0x24);
+        sub_408cd0(puff->u.puff.sprite, g_levelData.marks->unk_4 + 0x24);
     }
     if (puff->u.puff.life-- < 1)
     {
@@ -327,7 +328,7 @@ effect_t *sub_44f940(u16 first, u16 last, s16 timer)
     u8 color[4] = {100, 100, 100};
     s16 image;
 
-    image = g_5940f8->unk_4 + 0x23;
+    image = g_levelData.marks->unk_4 + 0x23;
     pos.vx = g_515c68[first].vx;
     pos.vy = g_515c68[first].vy;
     pos.vz = g_515c68[first].vz;
@@ -365,7 +366,7 @@ void sub_44fa30(effect_t *firework)
     }
     if (life % 5 == 0)
     {
-        sub_408cd0(firework->u.firework.sprite, g_5940f8->unk_4 + g_4722b4);
+        sub_408cd0(firework->u.firework.sprite, g_levelData.marks->unk_4 + g_4722b4);
         g_4722b4++;
         if (g_4722b4 > 50)
         {
@@ -590,7 +591,7 @@ s32 sub_44fff0(void)
 // FUNCTION: 0x00450000
 void sub_450000(void)
 {
-    g_5171a0 = g_5934e4;
+    g_5171a0 = g_levelData.images;
     g_5171a0[96].flags.all |= 0x1000;
 }
 
@@ -605,7 +606,7 @@ void sub_450020(void)
     u16 letter;
 
     current = (u16)sub_445cc0('a');
-    g_519214 = g_594504;
+    g_519214 = g_levelData.camp;
     sub_450000();
     sub_45c800();
     sub_422700();
@@ -670,8 +671,8 @@ void sub_450020(void)
             g_4d5340[i].unk_40 = NULL;
         }
     }
-    g_519244 = *g_594508;
-    g_519240 = (nameDecor_t *)(g_594508 + 1);
+    g_519244 = *g_levelData.bobj;
+    g_519240 = (nameDecor_t *)(g_levelData.bobj + 1);
 }
 
 /* Only the address the cursor loop counts from differs. */
@@ -760,8 +761,7 @@ void sub_450230(void)
     sub_43c1b0(&g_5171a0[96], 2, 0x1a4, 0x20);
 }
 
-/* The second pass sets sy and i through eax, not straight into their registers. sub_41d3a0 needs
-   the parameters (s32 channel, s16 volume); its header still says void. */
+/* The second pass sets sy and i through eax, not straight into their registers. */
 // STUB: 0x004505a0
 void sub_4505a0(s32 cameraX, s32 cameraY)
 {
@@ -981,15 +981,15 @@ u8 *sub_450bc0(void)
 }
 
 // FUNCTION: 0x00450bd0
-s32 *sub_450bd0(void)
+joystickState_t *sub_450bd0(void)
 {
-    return g_544530;
+    return &g_544530;
 }
 
 // FUNCTION: 0x00450be0
-u32 *sub_450be0(void)
+controls_t *sub_450be0(void)
 {
-    return g_472c10[0];
+    return g_472c10;
 }
 
 // FUNCTION: 0x00450bf0
@@ -1129,7 +1129,7 @@ s32 sub_450e60(s32 pad)
     s32 i;
 
     keys = 0;
-    buttons = g_544530[pad];
+    buttons = g_544530.state[pad - 1];
     if (buttons == -1)
     {
         return -1;
@@ -1450,7 +1450,7 @@ s32 sub_4512c0(void)
 }
 
 // FUNCTION: 0x004512f0
-void sub_4512f0(trackObj_t *object)
+void sub_4512f0(menuModel_t *object)
 {
     MATRIX m;
     model_t *model;
@@ -1458,14 +1458,14 @@ void sub_4512f0(trackObj_t *object)
     s32 vertices;
     s32 i;
 
-    RotMatrix(&object->rot, &m);
+    RotMatrix(&object->angle, &m);
     ScaleMatrix(&m, &object->scale);
     TransMatrix(&m, &object->pos);
     if (g_4734c8 != 0)
     {
-        if (object->light == NULL)
+        if (object->colours == NULL)
         {
-            model = g_5934e8[object->model];
+            model = g_levelData.models[object->model];
             if (model == NULL)
             {
                 return;
@@ -1482,14 +1482,14 @@ void sub_4512f0(trackObj_t *object)
                 }
                 part = (poly_t *)((u8 *)part + part->size);
             }
-            object->light = malloc(vertices * 4);
-            memset(object->light, 0, vertices * 4);
+            object->colours = malloc(vertices * 4);
+            memset(object->colours, 0, vertices * 4);
         }
-        sub_41bce0(object->model, object->light, &m, 1);
+        sub_41bce0(object->model, object->colours, &m, 1);
         SetRotMatrix(&m);
         SetTransMatrix(&m);
         sub_442a50();
-        sub_40adb0(g_5934e8[object->model], 0, object->light);
+        sub_40adb0(g_levelData.models[object->model], 0, object->colours);
         sub_442aa0();
     }
     else
@@ -1498,11 +1498,11 @@ void sub_4512f0(trackObj_t *object)
         SetTransMatrix(&m);
         if (object->pos.vz < 2000)
         {
-            sub_40adb0(g_5934e8[object->model], 0, NULL);
+            sub_40adb0(g_levelData.models[object->model], 0, NULL);
         }
         else
         {
-            sub_40adb0(g_5934e8[object->model + 1], 0, NULL);
+            sub_40adb0(g_levelData.models[object->model + 1], 0, NULL);
         }
     }
 }

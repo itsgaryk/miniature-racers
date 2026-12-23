@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "loader.h"
 #include "draw2d.h"
 #include "directx.h"
 #include "gamemath.h"
@@ -44,7 +45,7 @@ void sub_43c240(s32 depth, s32 x, s32 y, s32 frame)
 {
     image_t *spr;
 
-    spr = g_5934e4 + g_5940fc->first[15];
+    spr = g_levelData.images + g_levelData.groups->first[15];
     if (depth > DEPTH_MAX)
     {
         depth = DEPTH_MAX;

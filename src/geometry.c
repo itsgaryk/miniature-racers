@@ -2,10 +2,10 @@
 
 #include <string.h>
 #include <windows.h>
+#include "hud.h"
 #include "geometry.h"
 #include "game.h"
 #include "racehud.h"
-#include "hud.h"
 #include "loader.h"
 #include "music.h"
 #include "raceflow.h"
@@ -171,15 +171,19 @@ void sub_448cf0(light_t *light)
     }
 }
 
-// STUB: 0x00448d10
+// FUNCTION: 0x00448d10
 void sub_448d10(light_t *light, s16 heading, s16 height)
 {
-    SVECTOR rotation = {0, 0, 0, 0};
-    SVECTOR forward = {-ONE, 0, 0, 0};
+    SVECTOR rotation, forward;
     MATRIX m;
 
+    rotation.vx = 0;
     rotation.vy = (heading << 12) / -360;
     rotation.vz = (height << 12) / -360;
+    rotation.pad = forward.vy = 0;
+    forward.vx = -ONE;
+    forward.vz = 0;
+    forward.pad = 0;
     RotMatrix(&rotation, &m);
     TransMatrix(&m, &g_471e78);
     SetRotMatrix(&m);
@@ -195,18 +199,13 @@ void sub_448da0(light_t *light, u8 red, u8 green, u8 blue)
     light->blue = (blue << 12) / 256;
 }
 
-// STUB: 0x00448df0
-void sub_448df0(u32 red, u32 green, u32 blue)
+// FUNCTION: 0x00448df0
+void sub_448df0(u8 red, u8 green, u8 blue)
 {
-    u16 r, g, b;
-
-    r = red & 0xff;
-    g = green & 0xff;
-    b = blue & 0xff;
-    sub_44a7f0(r, g, b);
-    g_race.unk_3fa[0] = r;
-    g_race.unk_3fa[1] = g;
-    g_race.unk_3fa[2] = b;
+    sub_44a7f0(red, green, blue);
+    g_race.unk_3fa.vx = red;
+    g_race.unk_3fa.vy = green;
+    g_race.unk_3fa.vz = blue;
 }
 
 // FUNCTION: 0x00448e50
@@ -680,34 +679,46 @@ MATRIX *MulMatrix0(MATRIX *m0, MATRIX *m1, MATRIX *m2)
     return m2;
 }
 
-// STUB: 0x00449eb0
+/* The view is halved by hand, as libgte does it: rounded towards 0. */
+// FUNCTION: 0x00449eb0
 void InitClip(EVECTOR *work, s32 hw, s32 vw, s32 h, s32 nearZ, s32 farZ)
 {
-    hw /= 2;
-    vw /= 2;
+    s32 scaleX, scaleY;
+
+    if (hw < 0)
+        hw++;
+    hw >>= 1;
+    scaleX = (h << 12) / hw;
+    if (vw < 0)
+        vw++;
+    vw >>= 1;
+    scaleY = (h << 12) / vw;
+    hw <<= 12;
+    hw /= h;
+    vw <<= 12;
+    vw /= h;
+    g_544854 = nearZ;
+    g_544588 = farZ;
     g_544850 = work;
-    g_54458c = (h << 12) / hw;
-    g_544590 = (h << 12) / vw;
-    g_5445c0 = (hw << 12) / h;
-    g_5445c4 = (vw << 12) / h;
-    g_544588 = nearZ;
-    g_544854 = farZ;
+    g_54458c = scaleX;
+    g_544590 = scaleY;
+    g_5445c0 = hw;
+    g_5445c4 = vw;
 }
 
-
-// STUB: 0x00449f30
+// FUNCTION: 0x00449f30
 s32 Clip4F(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, EVECTOR **corners)
 {
-    s32 n, i, p, x, y;
     EVECTOR *ev;
+    s32 n, i, p, x, y;
 
     n = sub_449fa0(v0, v1, v2, v3, corners);
     for (i = 0; i < n; i++)
     {
-        ev = *corners++;
+        ev = corners[i];
         p = g_471fe4 / ev->sxyz.vz;
         x = (ev->sxyz.vx * p >> 16) + g_471fdc;
-        y = (ev->sxyz.vy * p & 0xffff0000) + (g_471fe0 << 16);
+        y = (ev->sxyz.vy * p >> 16 << 16) + (g_471fe0 << 16);
         *(s32 *)&ev->sxy = (x & 0xffff) | y;
     }
     return n;
@@ -731,7 +742,6 @@ s32 sub_449fa0(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, EVECTOR **cor
     }
     return sub_44a070(4, corners);
 }
-
 
 // FUNCTION: 0x0044a6e0
 void sub_44a6e0(EVECTOR *a, EVECTOR *b, EVECTOR *out, s32 part, s32 whole)

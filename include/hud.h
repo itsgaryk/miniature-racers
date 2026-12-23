@@ -21,13 +21,6 @@
 #include "option.h"
 #include "menumodel.h"
 
-/* where sub_4576c0 says a camera is */
-typedef struct viewpoint_t
-{
-    SVECTOR angle;
-    VECTOR pos;
-} viewpoint_t;
-
 typedef struct pickup_t
 {
     u16 type;
@@ -87,25 +80,14 @@ extern pickup_t g_543180[50];
 
 /* other units */
 void sub_409500(void);
-void sub_4270c0(void);
 void __cdecl sub_462a20(s32 status);      /* CRT _exit */
 void sub_42cbf0(car_t *car);
 void sub_42d020(car_t *car);
 void sub_42d0e0(car_t *car);
 void sub_42d4e0(car_t *car);
 void sub_42d590(void);
-void sub_42dcd0(car_t *car);
-void sub_42ddf0(void);
-void sub_42e1e0(car_t *car);
-void sub_42e370(car_t *car);
-void sub_42e5b0(car_t *car);
-void sub_42e630(void);
-void sub_42ea00(car_t *car);
-void sub_42ef00(car_t *car);
-void sub_42f060(car_t *car);
-void sub_42f380(car_t *car);
-void sub_42f6b0(void);
-void sub_4576c0(camera_t *camera, viewpoint_t *out);
+s32 sub_448f40(s32 value);
+void sub_4494f0(MATRIX *m, VECTOR *v);                  /* set the translation */
 
 /* this unit */
 void sub_40cff0(void);
@@ -134,6 +116,7 @@ void sub_40e470(car_t *car);
 void sub_40e610(car_t *car, s32 scale);
 s32 sub_40e760(car_t *car, s32 scale);
 
+void sub_40cf90(void);
 void sub_40cfa0(u16 kind, SVECTOR *position, sheet_t *sheet);
 
 #endif

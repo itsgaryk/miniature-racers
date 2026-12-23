@@ -11,8 +11,7 @@
 #include "loader.h"
 #include "types.h"
 #include "car.h"
-
-camera_t;
+#include "race.h"
 
 void sub_40e860(void);
 s32 sub_40ee30(SVECTOR *velocity, SVECTOR *slope, s16 *onGround, groundHit_t *contact,

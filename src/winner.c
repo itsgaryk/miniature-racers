@@ -1,0 +1,367 @@
+/* winner.c -- the winner and standings screens */
+
+#include <stdio.h>
+
+#include "challenge.h"
+#include "chalresult.h"
+#include "comm.h"
+#include "particles.h"
+#include "draw2d.h"
+#include "game.h"
+#include "geometry.h"
+#include "hud.h"
+#include "loader.h"
+#include "menu.h"
+#include "menumodel.h"
+#include "netmsg.h"
+#include "option.h"
+#include "panel.h"
+#include "race.h"
+#include "racescreen.h"
+#include "racesetup.h"
+#include "sound.h"
+#include "text.h"
+#include "titlebar.h"
+#include "trackobj.h"
+#include "tween.h"
+#include "video.h"
+#include "winner.h"
+#include "standings.h"
+
+// FUNCTION: 0x0041e490
+void sub_41e490(void)
+{
+    s32 i;
+
+    sub_415630(0x15);
+    sub_458210(&g_winner_51a234.modelTween, 1, 0xc, 0, -1000, 0, 1);
+    sub_41b780();
+    g_51b610 = 0xff;
+    for (i = 0; i < 3; i++)
+    {
+        sub_448cd0(&g_winner_51aee0[i]);
+        sub_448d10(&g_winner_51aee0[i], g_46e3c8[i].x, g_46e3c8[i].y);
+        sub_448da0(&g_winner_51aee0[i], g_46e3c8[i].r, g_46e3c8[i].g, g_46e3c8[i].b);
+        sub_448cf0(&g_winner_51aee0[i]);
+    }
+    sub_427cc0(0x32, 0x32, 0x32);
+    sub_448e50(0);
+    g_winner_51af34.vx = 200;
+    g_winner_51af34.vz = 1000;
+    g_winner_51af3c.vx = 0xe3;
+    g_winner_51af34.vy = 0;
+    g_winner_51af3c.vy = 0;
+    g_winner_51af3c.vz = 0;
+    g_winner_51af44 = sub_41c380(0xa, &g_winner_51af34, &g_winner_51af3c, 0, 0, 0);
+    sub_40cd30(&g_winner_51af48, &g_517650, 1, 1, -0xa0, -0x78, 0x140, 0x40);
+    sub_40cd30(&g_winner_51af6c, &g_517650, 1, 1, -0xa0, 0x58, 0x140, 0x20);
+}
+
+/* The finishing order of the last race. */
+// FUNCTION: 0x0041e5c0
+void sub_41e5c0(s16 x)
+{
+    s16 offset;
+    s16 first;
+    s32 i;
+
+    offset = sub_458060(g_winner_51a234.listTween);
+    first = sub_458060(g_winner_51a234.winsTween);
+    for (i = 0; g_race.carCount > i; i++)
+    {
+        if (i == 0)
+        {
+            sub_40cca0(&g_winner_51a234.order[0][i], x, first);
+            sub_40cca0(&g_winner_51a234.order[1][i], x, first);
+        }
+        else
+        {
+            sub_40cca0(&g_winner_51a234.order[0][i], x, offset);
+            sub_40cca0(&g_winner_51a234.order[1][i], x, offset);
+        }
+        if (i > 0 && g_592630.results.places[i - 1] == g_592630.results.places[i])
+            sub_40cda0(" = ", &g_winner_51a234.order[0][i], 0xf4);
+        else
+            sub_40cda0(g_473a28[i], &g_winner_51a234.order[0][i], 0xf4);
+        sub_40cda0(sub_4097e0(g_592630.results.finished[i]), &g_winner_51a234.order[1][i], 0xf4);
+    }
+}
+
+/* The drivers in order of races won. */
+// FUNCTION: 0x0041e6c0
+void sub_41e6c0(s16 x)
+{
+    s32 i;
+
+    for (i = 0; i < g_race.carCount; i++)
+    {
+        sub_40cca0(&g_winner_51a234.wins[0][i], x, 0);
+        sub_40cca0(&g_winner_51a234.wins[1][i], x, 0);
+        sub_40cca0(&g_winner_51a234.wins[2][i], x, 0);
+        if (i > 0 && g_592630.results.wins[i - 1] == g_592630.results.wins[i])
+            sub_40cda0(" = ", &g_winner_51a234.wins[0][i], 0xf4);
+        else
+            sub_40cda0(g_473a28[i], &g_winner_51a234.wins[0][i], 0xf4);
+        sub_40cda0(sub_4097e0(g_592630.results.order[i]), &g_winner_51a234.wins[1][i], 0xf4);
+        sprintf(g_519bd2, "WINS %d ", g_592630.results.wins[i]);
+        sub_40cda0(g_519bd2, &g_winner_51a234.wins[2][i], 0xf4);
+    }
+}
+
+/* The winner's name and picture. */
+// FUNCTION: 0x0041e7b0
+void sub_41e7b0(s16 x, s32 driver)
+{
+    sub_43c1b0(g_winner_51a234.sprites, 0xf1, x - 0x73, -0x33);
+    sub_43c1b0(&g_winner_51a234.sprites[sub_409870(driver) + 7], 0xf4, x - 0x70, -0x30);
+    sub_40cda0(sub_4097e0(driver), &g_winner_51a234.nameBox, 0xf2);
+    sub_43c3b0(&g_46e3e0, 0xf3, x - 0x70, 0x42);
+}
+
+// FUNCTION: 0x0041e820
+void sub_41e820(void)
+{
+    s16 head;
+    s16 in;
+    s16 out;
+    s32 page;
+
+    head = sub_458060(g_winner_51a234.headTween);
+    in = sub_458060(g_winner_51a234.inTween);
+    out = sub_458060(g_winner_51a234.outTween);
+    sub_40cca0(&g_winner_51a234.topBox, -head, 0);
+    sub_40cca0(&g_winner_51a234.nameBox, head, 0);
+    sub_40cca0(&g_winner_51a234.bottomBox, head, 0);
+    sub_4323c0(&g_winner_51a234.title, 0, out);
+    if (g_winner_51a234.page == 0xe)
+        page = g_winner_51a234.oldPage;
+    else
+        page = g_winner_51a234.page;
+    switch (page)
+    {
+    case 1:
+    case 2:
+    case 3:
+        sub_41e7b0(head, g_592630.results.finished[0]);
+        sub_41e5c0(in);
+        sub_40cda0("RACE RESULTS", &g_winner_51a234.topBox, 0xf4);
+        if (sub_414ca0())
+            sub_40cda0("WINNER", &g_winner_51a234.bottomBox, 0xf4);
+        break;
+    case 4:
+    case 5:
+    case 6:
+        sub_41e5c0(head);
+        sub_41e6c0(in);
+        break;
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+        sprintf(g_519bd2, "1ST TO %d WINS", sub_45ccb0(g_game->unk_2974));
+        sub_40cda0(g_519bd2, &g_winner_51a234.topBox, 0xf4);
+        sub_41e6c0(in);
+        sub_41e7b0(head, g_592630.results.order[0]);
+        break;
+    case 11:
+    case 12:
+    case 13:
+        sub_41e7b0(head, g_592630.results.order[0]);
+        g_winner_51af3c.vy += 0x2d;
+        g_winner_51af34.vy = sub_458060(g_winner_51a234.modelTween) + 0x4b;
+        sub_41c850(g_winner_51af44, &g_winner_51af34, &g_winner_51af3c);
+        sub_41c710(&g_4cdcb0[g_winner_51af44], &g_519b78);
+        sub_40cca0(&g_winner_51af48, 0, head);
+        sub_40cca0(&g_winner_51af6c, 0, in);
+        if (sub_414ca0())
+            sub_40cda0("CONGRATULATIONS!!!", &g_winner_51af6c, 0xf4);
+        sprintf(g_519bd2, "%s\n%s", sub_45c990(g_game->unk_2974), "WINNER");
+        sub_40cda0(g_519bd2, &g_winner_51af48, 0xf4);
+        break;
+    }
+    if (page)
+    {
+        sub_4328f0(&g_winner_51a234.title, 1, 0x1800);
+        sub_432560("OK", &g_winner_51a234.title, 0xf4);
+    }
+}
+
+// FUNCTION: 0x0041eaa0
+void sub_41eaa0(s32 page)
+{
+    if (g_winner_51a234.page == 3 || g_winner_51a234.page == 9 || g_winner_51a234.page == 0xd)
+        return;
+    g_winner_51a234.page = page;
+    switch (page)
+    {
+    case 1:
+        sub_458210(&g_winner_51a234.headTween, 2, 0xc, 0, -0x140, 0, 1);
+        sub_458210(&g_winner_51a234.inTween, 2, 0xc, 0, 0x140, 0, 1);
+        sub_458210(&g_winner_51a234.outTween, 2, 0xc, 0, 0x140, 0, 1);
+        g_winner_51a234.nextPage = 2;
+        sub_415640();
+        break;
+    case 3:
+        if (g_game->gameType != 6)
+        {
+            sub_4557c0(6, 3);
+            sub_458210(&g_winner_51a234.inTween, 3, 0xc, 0, 0, 0x140, 1);
+        }
+        else
+        {
+            g_winner_51a234.nextPage = 4;
+        }
+        sub_458210(&g_winner_51a234.headTween, 3, 0xc, 0, 0, -0x140, 1);
+        sub_458210(&g_winner_51a234.outTween, 3, 0xc, 0, 0, 0x140, 1);
+        break;
+    case 4:
+        sub_458210(&g_winner_51a234.inTween, 0, 0xc, 0, 0xa0, 0, 1);
+        sub_458210(&g_winner_51a234.headTween, 0, 0xc, 0, 0, -0x90, 1);
+        g_winner_51a234.nextPage = 5;
+        break;
+    case 5:
+        sub_458210(&g_winner_51a234.listTween, 3, 0xc, 0, 0, 0x140, 1);
+        g_winner_51a234.nextPage = 6;
+        break;
+    case 6:
+        sub_458210(&g_winner_51a234.winsTween, 3, 0xc, 0, 0, 0x140, 1);
+        g_winner_51a234.nextPage = 7;
+        if (g_netActive)
+            g_592a40[g_592630.results.finished[0]].wins++;
+        break;
+    case 7:
+        sub_458210(&g_winner_51a234.headTween, 2, 0xc, 0, -0x140, 0, 1);
+        sub_458210(&g_winner_51a234.outTween, 2, 0xc, 0, 0x140, 0, 1);
+        g_winner_51a234.nextPage = 8;
+        break;
+    case 9:
+        sub_458210(&g_winner_51a234.headTween, 3, 0xc, 0, 0, -0x140, 1);
+        sub_458210(&g_winner_51a234.inTween, 3, 0xc, 0, 0, 0x140, 1);
+        sub_458210(&g_winner_51a234.outTween, 3, 0xc, 0, 0, 0x140, 1);
+        sub_4557c0(6, 3);
+        g_game->unk_2975++;
+        if (g_game->unk_2975 >= sub_45c840(g_game->unk_2974))
+            g_game->unk_2975 = 0;
+        break;
+    case 10:
+        sub_415640();
+        g_winner_51a234.nextPage = 0xb;
+        sub_458210(&g_winner_51a234.headTween, 3, 0xc, 0, 0, -0x140, 1);
+        sub_458210(&g_winner_51a234.inTween, 3, 0xc, 0, 0, 0x140, 1);
+        sub_458210(&g_winner_51a234.outTween, 3, 0xc, 0, 0, 0x140, 1);
+        sub_4557c0(6, 3);
+        break;
+    case 11:
+        sub_458210(&g_winner_51a234.headTween, 2, 0xc, 0, -0x140, 0, 1);
+        sub_458210(&g_winner_51a234.inTween, 2, 0xc, 0, 0x140, 0, 1);
+        sub_41e490();
+        g_winner_51a234.nextPage = 0xc;
+        break;
+    case 13:
+        sub_458210(&g_winner_51a234.headTween, 3, 0xc, 0, 0, -0x140, 1);
+        sub_458210(&g_winner_51a234.inTween, 3, 0xc, 0, 0, 0x140, 1);
+        sub_458210(&g_winner_51a234.modelTween, 3, 0xc, 0, 0, 1000, 1);
+        break;
+    }
+}
+
+// FUNCTION: 0x0041ee90
+s32 sub_41ee90(void)
+{
+    u16 buttons;
+    s32 i;
+
+    buttons = sub_409bb0(sub_450eb0(), 5);
+    sub_414c80();
+    sub_415230(g_winner_519c4c, 0);
+    sub_41e820();
+    if (!sub_4551e0())
+        return 0;
+    switch (g_winner_51a234.page)
+    {
+    case 0:
+    case 1:
+    case 4:
+    case 7:
+    case 10:
+    case 11:
+        if (!sub_458010(g_winner_51a234.headTween) && !sub_458010(g_winner_51a234.inTween))
+        {
+            g_winner_51a234.oldPage = g_winner_51a234.page;
+            g_winner_51a234.page = 0xe;
+        }
+        break;
+    case 2:
+        if (g_netActive && (buttons & 0x140))
+        {
+            for (i = 0; i < g_592b3e.count; i++)
+            {
+                g_592b3e.entry[i].wins++;
+                g_592b3e.entry[i].points += g_46e3ac[g_592b3e.count][g_592630.results.places[i]];
+            }
+            sub_41eaa0(3);
+        }
+        break;
+    case 3:
+        if (!sub_458010(g_winner_51a234.headTween) && !sub_458010(g_winner_51a234.inTween))
+        {
+            if (g_game->gameType != 6)
+            {
+                g_race.unk_dc = 1;
+                return 1;
+            }
+            g_winner_51a234.oldPage = 3;
+            g_winner_51a234.page = 0xe;
+        }
+        break;
+    case 5:
+    case 6:
+        if (!sub_458010(g_winner_51a234.listTween) && !sub_458010(g_winner_51a234.winsTween))
+        {
+            g_winner_51a234.oldPage = g_winner_51a234.page;
+            g_winner_51a234.page = 0xe;
+        }
+        break;
+    case 8:
+        if (g_netActive && (buttons & 0x140))
+        {
+            if (sub_45ccb0(g_game->unk_2974) <= g_592a40[g_592630.results.order[0]].wins)
+                sub_41eaa0(10);
+            else
+                sub_41eaa0(9);
+        }
+        break;
+    case 9:
+        if (!sub_458010(g_winner_51a234.headTween) && !sub_458010(g_winner_51a234.inTween))
+            return 1;
+        break;
+    case 12:
+        sub_45b6c0(1);
+        if (g_netActive && (buttons & 0x140))
+            sub_41eaa0(0xd);
+        break;
+    case 13:
+        if (!sub_45b6c0(0))
+        {
+            g_race.unk_dc = 1;
+            return 1;
+        }
+        break;
+    case 14:
+        if (g_netActive)
+        {
+            if (sub_423cb0(5000))
+                sub_41eaa0(g_winner_51a234.nextPage);
+            sub_423c20();
+        }
+        break;
+    }
+    sub_423000(g_winner_51a234.page);
+    return 0;
+}
+
+// FUNCTION: 0x0041f160
+void sub_41f160(void)
+{
+    sub_41c800();
+}

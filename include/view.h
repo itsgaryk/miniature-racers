@@ -29,7 +29,6 @@ void sub_4564e0(camera_t *camera);
 void DrawSheet(point_t *points, s32 count, sheet_t *sheet);     // 0x004566b0
 s32 sub_456fc0(SVECTOR *corners);
 void sub_457030(SVECTOR *corners, s32 sprite, s32 size, s32 *shades);
-void sub_4585e0(carReport_t *follow);
 
 extern s32 g_473258;                                /* offset of the animated tile's picture */
 extern s32 g_47325c;
@@ -47,5 +46,7 @@ extern point_t *g_leftEdge[10];                     // 0x004cd388
 extern point_t *g_rightEdge[10];                    // 0x004cd3b0
 extern s32 g_isCorner[10];                          // 0x004cd3d8
 extern s32 g_543ad8;                                /* counts calls of DrawSheet */
+void MoveSheets(void);
+void SortSheets(void);
 
 #endif

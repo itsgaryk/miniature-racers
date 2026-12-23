@@ -98,15 +98,6 @@ typedef struct
     s16 pushX, pushY;               /* push away from the wall */
 } collisionPath_t;
 
-/* Provisional: a movable obstacle, 0x90 bytes */
-typedef struct obstacle_s
-{
-    s32 unk_00;
-    s16 x, y, z;
-    s16 unk_0a;
-    struct obstacle_s *next;
-} obstacle_t;
-
 /* Provisional: a character on foot */
 typedef struct
 {
@@ -168,7 +159,6 @@ extern VECTOR g_47b590;
 extern VECTOR g_47b5a0;
 extern SVECTOR g_47b5b0;
 extern SVECTOR g_47b5b8;
-extern obstacle_t *g_516870;
 extern collisionTest_t g_51687c;
 extern collisionPath_t g_5168ac;
 extern object_t *g_516960;    /* last object that was hit */

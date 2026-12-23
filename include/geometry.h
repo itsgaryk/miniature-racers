@@ -23,6 +23,18 @@ typedef struct
     s32 vx, vy, vz;         /* libgte's fourth member has no room in stack frames here */
 } VECTOR;
 
+/* libgte macros */
+#define setVector(v, x, y, z) \
+    ((v)->vx = (x), (v)->vy = (y), (v)->vz = (z))
+#define copyVector(v0, v1) \
+    ((v0)->vx = (v1)->vx, (v0)->vy = (v1)->vy, (v0)->vz = (v1)->vz)
+
+/* Three coordinates without the padding of SVECTOR, as in network messages */
+typedef struct
+{
+    s16 x, y, z;
+} shortVec_t;                       /* 0x6 */
+
 typedef struct
 {
     s16 vx, vy;
@@ -68,7 +80,7 @@ void sub_448cd0(light_t *light);
 void sub_448cf0(light_t *light);
 void sub_448d10(light_t *light, s16 heading, s16 height);
 void sub_448da0(light_t *light, u8 red, u8 green, u8 blue);
-void sub_448df0(u32 red, u32 green, u32 blue);
+void sub_448df0(u8 red, u8 green, u8 blue);
 void sub_448e50(void);
 s32 sub_448ee0(u32 value);                                  /* leading zero bits */
 s32 SquareRoot12(u32 value);                                // 0x00448f40
@@ -129,5 +141,6 @@ extern s32 g_5445c4;
 extern MATRIX g_5445d0[20];         /* saved by PushMatrix */
 extern EVECTOR *g_544850;
 extern s32 g_544854;
+extern s32 g_4734d4;
 
 #endif

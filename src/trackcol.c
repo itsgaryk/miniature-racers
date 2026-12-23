@@ -13,6 +13,8 @@
 #include "players.h"
 #include "sound.h"
 #include "tourney.h"
+#include "squarefx.h"
+#include "racecamera.h"
 
 #define CELL_SIZE       0x40                    /* a cell in the units of collisionLine_t */
 #define FAR_AWAY        0xff
@@ -448,63 +450,63 @@ sheet_t *sub_403790(u8 *data)
         sheet->unk_c0 = b2;
         READ_S16(sheet->depthBias);
         sheet->unk_c8 = 0;
-        if (g_5930e0 == 2 && sheet->id == 109)
+        if (g_levelData.number == 2 && sheet->id == 109)
         {
             sheet->depthBias = -20;
         }
-        if (g_5930e0 == 12 && sheet->id == 303)
+        if (g_levelData.number == 12 && sheet->id == 303)
         {
             sheet->depthBias = 30;
         }
-        if (g_5930e0 == 14 && sheet->id == 302)
+        if (g_levelData.number == 14 && sheet->id == 302)
         {
             sheet->depthBias = -60;
         }
-        if (g_5930e0 == 15 && sheet->id == 303)
+        if (g_levelData.number == 15 && sheet->id == 303)
         {
             sheet->depthBias = 0;
         }
-        if (g_5930e0 == 16 && sheet->id == 302)
+        if (g_levelData.number == 16 && sheet->id == 302)
         {
             sheet->depthBias = -20;
         }
-        if (g_5930e0 == 17 && sheet->id == 311)
+        if (g_levelData.number == 17 && sheet->id == 311)
         {
             sheet->depthBias = 1;
         }
-        if (g_5930e0 == 21 && sheet->id == 201)
+        if (g_levelData.number == 21 && sheet->id == 201)
         {
             sheet->depthBias = 10;
         }
-        if (g_5930e0 == 23 && sheet->id == 201)
+        if (g_levelData.number == 23 && sheet->id == 201)
         {
             sheet->depthBias = 20;
         }
-        if (g_5930e0 == 23 && sheet->id == 202)
+        if (g_levelData.number == 23 && sheet->id == 202)
         {
             sheet->depthBias = -20;
         }
-        if (g_5930e0 == 23 && sheet->id == 203)
+        if (g_levelData.number == 23 && sheet->id == 203)
         {
             sheet->depthBias = -100;
         }
-        if (g_5930e0 == 24 && sheet->id == 202)
+        if (g_levelData.number == 24 && sheet->id == 202)
         {
             sheet->depthBias = -30;
         }
-        if (g_5930e0 == 24 && sheet->id == 206)
+        if (g_levelData.number == 24 && sheet->id == 206)
         {
             sheet->depthBias = -30;
         }
-        if (g_5930e0 == 25 && sheet->id == 202)
+        if (g_levelData.number == 25 && sheet->id == 202)
         {
             sheet->depthBias = -30;
         }
-        if (g_5930e0 == 35 && (sheet->id == 226 || sheet->id == 227))
+        if (g_levelData.number == 35 && (sheet->id == 226 || sheet->id == 227))
         {
             sheet->depthBias = 100;
         }
-        if (g_5930e0 == 71 && sheet->id == 211)
+        if (g_levelData.number == 71 && sheet->id == 211)
         {
             sheet->depthBias = -30;
         }
@@ -513,31 +515,31 @@ sheet_t *sub_403790(u8 *data)
             sheet->hasCornerHeights = 1;
         }
         sheet->unk_aa = 1;
-        if (g_5930e0 == 11 && sheet->id == 310)
+        if (g_levelData.number == 11 && sheet->id == 310)
         {
             sheet->unk_aa = 0;
         }
-        if (g_5930e0 == 12 && sheet->id == 310)
+        if (g_levelData.number == 12 && sheet->id == 310)
         {
             sheet->unk_aa = 0;
         }
-        if (g_5930e0 == 12 && sheet->id == 309)
+        if (g_levelData.number == 12 && sheet->id == 309)
         {
             sheet->unk_aa = 0;
         }
-        if (g_5930e0 == 13 && sheet->id == 313)
+        if (g_levelData.number == 13 && sheet->id == 313)
         {
             sheet->unk_aa = 0;
         }
-        if (g_5930e0 == 14 && sheet->id == 307)
+        if (g_levelData.number == 14 && sheet->id == 307)
         {
             sheet->unk_aa = 0;
         }
-        if (g_5930e0 == 15 && sheet->id == 308)
+        if (g_levelData.number == 15 && sheet->id == 308)
         {
             sheet->unk_aa = 0;
         }
-        if (g_5930e0 == 16 && sheet->id == 302)
+        if (g_levelData.number == 16 && sheet->id == 302)
         {
             sheet->unk_aa = 0;
         }
@@ -579,7 +581,7 @@ sheet_t *sub_403790(u8 *data)
                 READ_U8(object->castsShadow);
                 READ_U8(object->collides);
                 READ_S16(object->depthBias);
-                if (g_5930e0 == 64)
+                if (g_levelData.number == 64)
                 {
                     if (model == 0x17)
                     {
@@ -594,7 +596,7 @@ sheet_t *sub_403790(u8 *data)
                         object->depthBias = 30;
                     }
                 }
-                if (g_5930e0 == 71)
+                if (g_levelData.number == 71)
                 {
                     if (model == 0x34 && object->position.vx == 3326)
                     {
@@ -605,7 +607,7 @@ sheet_t *sub_403790(u8 *data)
                         object->unk_6c = 0;
                     }
                 }
-                if (g_5930e0 == 11)
+                if (g_levelData.number == 11)
                 {
                     if (model == 0x34)
                     {
@@ -616,23 +618,23 @@ sheet_t *sub_403790(u8 *data)
                         object->depthBias = -100;
                     }
                 }
-                if (g_5930e0 == 15 && model == 0x14)
+                if (g_levelData.number == 15 && model == 0x14)
                 {
                     object->depthBias -= 30;
                 }
-                if (g_5930e0 == 17 && model == 0x24)
+                if (g_levelData.number == 17 && model == 0x24)
                 {
                     object->depthBias = 10;
                 }
-                if (g_5930e0 == 25 && model == 0x17)
+                if (g_levelData.number == 25 && model == 0x17)
                 {
                     object->depthBias = -40;
                 }
-                if (g_5930e0 == 2 && (model == 0x11 || model == 0x12))
+                if (g_levelData.number == 2 && (model == 0x11 || model == 0x12))
                 {
                     object->depthBias = 10;
                 }
-                if (g_5930e0 == 21 && model == 0x1f)
+                if (g_levelData.number == 21 && model == 0x1f)
                 {
                     object->depthBias = -10;
                 }
@@ -746,13 +748,13 @@ sheet_t *sub_403790(u8 *data)
         {
             exit(1);
         }
-        READ_S16(g_4d1040[i].unk_0);
-        READ_S16(g_4d1040[i].unk_2);
-        READ_S16(g_4d1040[i].unk_4);
+        READ_S16(g_4d1040[i].heading);
+        READ_S16(g_4d1040[i].distance);
+        READ_S16(g_4d1040[i].height);
     }
-    g_race.unk_1d0 = g_4d1040[19].unk_0 = 0x200;
-    g_4d1040[19].unk_2 = 400;
-    g_4d1040[19].unk_4 = 700;
+    g_race.unk_1d0 = g_4d1040[19].heading = 0x200;
+    g_4d1040[19].distance = 400;
+    g_4d1040[19].height = 700;
 
     READ_S16(surfaceMapCount);
     for (i = 0; i < surfaceMapCount; i++)
@@ -844,7 +846,7 @@ void sub_4043a0(void)
 }
 
 // FUNCTION: 0x00404500
-void sub_404500(s16 car)
+void sub_404500(s32 car)
 {
     g_539d80[0] = car;
     sub_413eb0();
@@ -856,7 +858,7 @@ void sub_404500(s16 car)
 }
 
 // FUNCTION: 0x00404540
-void sub_404540(normal_t *vector, normal_t *out)
+void sub_404540(floatVector_t *vector, floatVector_t *out)
 {
     float scale;
 
@@ -894,9 +896,9 @@ void sub_4045c0(void)
     s32 i;
     poly_t *face;
 
-    if (g_4734c8 && g_5934e8[0])
+    if (g_4734c8 && g_levelData.models[0])
     {
-        model = g_5934e8[0];
+        model = g_levelData.models[0];
         face = model->polygons;
         for (i = 0; i < model->polygonCount; i++)
         {
@@ -910,23 +912,23 @@ void sub_4045c0(void)
 void sub_404610(s32 number)
 {
     model_t *model;
-    normal_t *normal;
+    floatVector_t *normal;
     poly_t *face;
-    normal_t edge0, edge1, cross;
+    floatVector_t edge0, edge1, cross;
     s32 vertex0, vertex1, vertex2;
     s32 vertex, i, corner;
 
-    if (g_4734c8 && g_5934e8[number])
+    if (g_4734c8 && g_levelData.models[number])
     {
-        model = g_5934e8[number];
-        if (g_5938e8[number])
+        model = g_levelData.models[number];
+        if (g_levelData.normals[number])
         {
-            free(g_5938e8[number]);
-            g_5938e8[number] = 0;
+            free(g_levelData.normals[number]);
+            g_levelData.normals[number] = 0;
         }
-        g_5938e8[number] = malloc(model->vertexCount * sizeof(normal_t));
-        memset(g_5938e8[number], 0, model->vertexCount * sizeof(normal_t));
-        normal = g_5938e8[number];
+        g_levelData.normals[number] = malloc(model->vertexCount * sizeof(floatVector_t));
+        memset(g_levelData.normals[number], 0, model->vertexCount * sizeof(floatVector_t));
+        normal = g_levelData.normals[number];
         for (vertex = 0; vertex < model->vertexCount; vertex++)
         {
             face = model->polygons;

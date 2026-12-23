@@ -17,7 +17,7 @@ typedef struct
     u16         height;             /* 0x00 of a line */
     u8          *widths;            /* 0x04 half the width of each character, from ' ' */
     s32         unk_8;              /* 0x08 */
-    void        *unk_c;             /* 0x0c */
+    s32         unk_c;              /* 0x0c */
     image_t     *glyphs;            /* 0x10 from ' ' */
 } font_t;                           /* 0x14 */
 
@@ -48,7 +48,7 @@ typedef struct
 extern font_t *g_51b7a4;
 
 s16 sub_40cb40(font_t *font, char *text);
-s16 sub_40cb80(image_t *glyphs, font_t *font, u8 *widths, void *unk_c);
+s16 sub_40cb80(image_t *glyphs, font_t *font, u8 *widths, s32 unk_c);
 void sub_40cbe0(textBox_t *box, u8 r, u8 g, u8 b, s32 unk_18, s16 scale);
 void sub_40cc10(textBox_t *box, s16 x, s16 y);
 void sub_40cca0(textBox_t *box, s16 x, s16 y);

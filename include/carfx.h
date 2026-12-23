@@ -30,12 +30,4 @@ void sub_43d4c0(s32 car);
 void sub_43d4e0(car_t *car);
 void sub_43d6e0(car_t *car);
 
-/* Effect handlers. They sit in the range config/units.csv gives to winmain, but take a car. */
-void sub_43d820(car_t *car);
-void sub_43da20(car_t *car);
-void sub_43dba0(car_t *car);
-void sub_43dd50(car_t *car);
-void sub_43e1d0(car_t *car);
-void sub_43e630(car_t *car);
-
 #endif

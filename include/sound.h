@@ -12,7 +12,7 @@
 #include "sheet.h"
 
 /* An object that moves, linked by index into the list of used or free ones */
-typedef struct
+typedef struct worldObject_s
 {
     MATRIX      local;              /* 0x00 */
     MATRIX      world;              /* 0x20 */
@@ -22,7 +22,8 @@ typedef struct
     s32         unk_54;             /* 0x54 */
     s16         unk_58;             /* 0x58 drawn only if not zero */
     s16         unk_5a;             /* 0x5a */
-    s32         unk_5c;             /* 0x5c */
+    s16         unk_5c;             /* 0x5c */
+    s16         unk_5e;             /* 0x5e */
     s32         unk_60;             /* 0x60 */
     sheet_t     *owner;             /* 0x64 */
     s32         next;               /* 0x68 */
@@ -90,10 +91,7 @@ extern collisionLine_t *g_4d1e00[];
 extern collisionMap_t g_50ca30[MAX_COLLISION_MAPS];
 extern collisionLine_t g_53b610[];
 extern u8 g_542b40[];
-extern u8 *g_593ce8[];
 
-void sub_41b8b0(void);
-void sub_41bce0(s32 model, s32 *colours, MATRIX *m, s32 arg4);
 void sub_444320(s32 sample, s32 handle, s32 pitch, s32 volume, s32 flags);
 void sub_444450(s32 sample, s32 handle);
 void sub_444490(s32 sample, s32 handle, s32 volume);
@@ -129,11 +127,11 @@ void sub_41d230(s16 sample, s32 handle, s16 pitch);
 void sub_41d250(s16 sample, s32 handle, VECTOR *pos, s16 volume);
 void sub_41d2d0(VECTOR *pos, s16 volume, s16 minimum);
 void sub_41d350(s16 sample, s32 handle);
-void sub_41d360(void);
+void sub_41d360(s32 left, s32 right);
 void sub_41d370(s32 arg1);
 void sub_41d380(s32 arg1);
 void sub_41d390(void);
-void sub_41d3a0(void);
+void sub_41d3a0(s32 channel, s16 volume);
 void sub_41d3b0(s16 sample, s32 handle);
 void sub_41d3f0(void);
 s32 sub_41d480(u8 *data, u16 size);

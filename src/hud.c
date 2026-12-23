@@ -1,6 +1,10 @@
 /* Track pickups, chase camera and car handling values (0x40cff0-0x40e85e). */
 #include "hud.h"
+#include "racecamera.h"
+#include "menumodel.h"
 #include "netgame.h"
+#include "racesetup.h"
+#include "carupdate.h"
 
 /* reset the pickup lists and spawn the pickups of the track */
 // FUNCTION: 0x0040cff0
@@ -156,7 +160,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     case 1: sub_42d4e0(car); break;
     case 2: sub_42dcd0(car); break;
     case 3: sub_42ea00(car); break;
-    case 5: sub_42e1e0(car); car->unk_298.whole = 1; break;
+    case 5: sub_42e1e0(car); car->weaponState.shield.unk_8 = 1; break;
     case 6: sub_42e370(car); break;
     case 7: sub_42e5b0(car); break;
     case 8: sub_42ea00(car); break;
@@ -307,6 +311,7 @@ static __inline int InRange(int v, int lo, int hi)
 // FUNCTION: 0x0040d670
 void sub_40d670(int index, MATRIX *camera)
 {
+    int margin;
     car_t *car;
     screenPoint_t mark;
     union
@@ -318,7 +323,6 @@ void sub_40d670(int index, MATRIX *camera)
     MATRIX m;
     int z;
     int depth;
-    int margin;
 
     car = &g_cars[index];
     u.eye.vx = camera->t[0];
@@ -470,7 +474,7 @@ void sub_40da40(camera_t *camera)
     SVECTOR shift;
     int tries;
     VECTOR offset;
-    viewpoint_t view;
+    viewPoint_t view;
     SVECTOR v;
     SVECTOR p;
     car_t *car;
@@ -500,7 +504,7 @@ void sub_40da40(camera_t *camera)
     RotMatrix(&v, &g_47b6f0);
     RotMatrix(&view.angle, &g_47b778);
     TransMatrix(&g_47b778, &view.pos);
-    if (g_race.unk_e0 == -1 && camera->unk_54 == 0)
+    if (g_race.unk_e0 == -1 && camera->moving == 0)
     {
         SetGeomOffset(g_4734e0 * 2, g_4734e4 * 2);
         SetGeomScreen(g_4734e8 * 2);

@@ -895,8 +895,8 @@ void sub_42ab70(void)
             sub_44e990(object, 9, 17, 30);
         }
     }
-    g_516054[0] = g_5934e8[43];
-    g_516054[1] = g_5934e8[45];
+    g_516054[0] = g_levelData.models[43];
+    g_516054[1] = g_levelData.models[45];
     vertices = g_516054[0]->vertices;
     for (i = 0; i < g_516054[0]->vertexCount; i++)
     {
@@ -941,7 +941,7 @@ void sub_42aca0(void)
             object->rotation.vz = 0;
         }
     }
-    g_516054[1] = g_5934e8[45];
+    g_516054[1] = g_levelData.models[45];
     vertices = g_516054[1]->vertices;
     for (i = 0; i < g_516054[1]->vertexCount; i++)
     {
@@ -975,7 +975,7 @@ void sub_42ad50(void)
             sub_44e990(object, 0, 6, 50);
         }
     }
-    g_516054[0] = g_5934e8[44];
+    g_516054[0] = g_levelData.models[44];
     vertices = g_516054[0]->vertices;
     for (i = 0; i < g_516054[0]->vertexCount; i++)
     {
@@ -1040,8 +1040,8 @@ void sub_42ae00(void)
             }
         }
     }
-    g_516054[0] = g_5934e8[44];
-    g_516054[1] = g_5934e8[45];
+    g_516054[0] = g_levelData.models[44];
+    g_516054[1] = g_levelData.models[45];
     vertex = g_516054[0]->vertices;
     for (i = 0; i < g_516054[0]->vertexCount; i++)
     {
@@ -1095,8 +1095,8 @@ void sub_42af90(void)
             sub_44e990(object, 6, 13, 20);
         }
     }
-    g_516054[0] = g_5934e8[44];
-    g_516054[1] = g_5934e8[45];
+    g_516054[0] = g_levelData.models[44];
+    g_516054[1] = g_levelData.models[45];
     vertices = g_516054[0]->vertices;
     for (i = 0; i < g_516054[0]->vertexCount; i++)
     {
@@ -1147,7 +1147,7 @@ void sub_42b0c0(void)
     {
         g_516048 = sub_44f160(second, first, 300, 0);
     }
-    g_516054[0] = g_5934e8[33];
+    g_516054[0] = g_levelData.models[33];
     sub_42aaf0();
     sub_427ac0();
 }
@@ -1214,7 +1214,7 @@ void sub_42b1d0(void)
     {
         g_516048 = sub_44f160(first, second, 300, 0);
     }
-    g_516054[0] = g_5934e8[33];
+    g_516054[0] = g_levelData.models[33];
     sub_42aaf0();
     sub_427ac0();
 }

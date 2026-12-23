@@ -4,6 +4,7 @@
 
 #include "music.h"
 #include "racecamera.h"
+#include "racesetup.h"
 
 // FUNCTION: 0x0045e3b0
 void sub_45e3b0(int script)
@@ -256,7 +257,7 @@ void sub_45f190(HWND window)
 }
 
 // FUNCTION: 0x0045f290
-void sub_45f290(HWND window, int device)
+void sub_45f290(WPARAM flags, int device)
 {
     if (device != g_47a56c)
     {
@@ -367,11 +368,11 @@ void sub_45f4d0(void)
     case 0:
         if (command->d == 1)
         {
-            g_race.unk_0.targetX = command->a;
-            g_race.unk_0.targetY = command->b;
-            g_race.unk_0.targetZ = command->c;
-            g_race.unk_0.unk_6c = 10000;
-            g_race.unk_0.unk_5c = 1;
+            g_race.camera.targetX = command->a;
+            g_race.camera.targetY = command->b;
+            g_race.camera.targetZ = command->c;
+            g_race.camera.preset = 10000;
+            g_race.camera.unk_5c = 1;
         }
         else
         {
@@ -381,7 +382,7 @@ void sub_45f4d0(void)
         break;
     case 1:
         /* BUG: the second coordinate is offset by the third origin, not the second */
-        sub_457e20(command->a + g_race.unk_0.targetX, command->b + g_race.unk_0.targetZ, command->c + g_race.unk_0.targetZ, 0,
+        sub_457e20(command->a + g_race.camera.targetX, command->b + g_race.camera.targetZ, command->c + g_race.camera.targetZ, 0,
                    command->d);
         break;
     case 3:
@@ -401,10 +402,10 @@ void sub_45f4d0(void)
         sub_457e20(command->a, command->b, command->c, 1, command->d);
         break;
     case 8:
-        sub_4578d0(&g_race.unk_0, command->a, command->b, command->c, command->d);
+        sub_4578d0(&g_race.camera, command->a, command->b, command->c, command->d);
         break;
     case 11:
-        sub_4579a0(&g_race.unk_0, command->a, command->b, command->c);
+        sub_4579a0(&g_race.camera, command->a, command->b, command->c);
         break;
     case 14:
         sub_41d070(command->d, 0, 0, 0x80, 0);
