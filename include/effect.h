@@ -149,7 +149,7 @@ typedef struct effect_s
     } u;                            /* 0x48 */
 } effect_t;
 
-effect_t *sub_44c090(VECTOR *pos, shortVec_t *velocity);    // 0x0044c090
+effect_t *sub_44c090(VECTOR *pos, SVECTOR *velocity);   // 0x0044c090
 void sub_44c190(effect_t *e);                           // 0x0044c190
 void sub_44c250(VECTOR *pos);                           // 0x0044c250
 void sub_44c3a0(effect_t *e);                           // 0x0044c3a0

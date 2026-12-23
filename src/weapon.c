@@ -1,6 +1,7 @@
 /* weapon.c -- what each weapon does when a car gets it, holds it, fires it and loses it */
 
 #include <stdlib.h>
+#include <string.h>
 #include "carphys.h"
 #include "loader.h"
 #include "netgame.h"
@@ -213,6 +214,8 @@ void sub_42e1e0(car_t *car)
     car->unk_288 = 0x3f80;
 }
 
+/* Exact, but listed with a size of 49: the last byte is the empty function at 0x0042e2d0, which
+ * sub_42cbf0 calls for WEAPON_CLOAK. */
 // STUB: 0x0042e2a0
 void sub_42e2a0(car_t *car)
 {
@@ -472,6 +475,7 @@ void sub_42e920(car_t *car)
     }
 }
 
+/* The original keeps four more bytes on the stack, which nothing uses. */
 // STUB: 0x0042ea00
 void sub_42ea00(car_t *car)
 {
@@ -501,14 +505,14 @@ void sub_42ea50(car_t *car)
     }
 }
 
-// STUB: 0x0042ea70
+// FUNCTION: 0x0042ea70
 void sub_42ea70(car_t *car)
 {
     weaponState_t *weapon;
     shotEvent_t *message;
     SVECTOR rotation;
     SVECTOR offset;
-    shortVec_t velocity;
+    SVECTOR velocity;
     VECTOR position;
     VECTOR out;
     MATRIX matrix;
@@ -529,9 +533,7 @@ void sub_42ea70(car_t *car)
     }
     offset.vz = -4375;
     sub_4491c0(&offset, &g_5445a0, &out);
-    velocity.x = out.vx;
-    velocity.y = out.vy;
-    velocity.z = out.vz;
+    copyVector(&velocity, &out);
     copyVector(&position, &car->world);
     weapon = &car->weaponState;
     if (weapon->gun.ammo > 0)
@@ -540,7 +542,7 @@ void sub_42ea70(car_t *car)
         {
             message = (shotEvent_t *)g_58fcd4;
             message->position = position;
-            message->velocity = velocity;
+            memcpy(&message->velocity, &velocity, sizeof(message->velocity));
             message->car = car->index;
             sub_43a3f0(5);
         }
@@ -563,7 +565,7 @@ void sub_42ec20(car_t *car)
     shotEvent_t *message;
     SVECTOR rotation;
     SVECTOR offset;
-    shortVec_t velocity;
+    SVECTOR velocity;
     VECTOR position;
     VECTOR out;
     MATRIX matrix;
@@ -576,9 +578,7 @@ void sub_42ec20(car_t *car)
     SetRotMatrix(&matrix);
     setVector(&offset, 0, -2666, -3200);
     sub_4491c0(&offset, &g_5445a0, &out);
-    velocity.x = out.vx;
-    velocity.y = out.vy;
-    velocity.z = out.vz;
+    copyVector(&velocity, &out);
     copyVector(&position, &car->world);
     weapon = &car->weaponState;
     if (weapon->gun.reload == 0)
@@ -587,7 +587,7 @@ void sub_42ec20(car_t *car)
         {
             message = (shotEvent_t *)g_58fcd4;
             message->position = position;
-            message->velocity = velocity;
+            memcpy(&message->velocity, &velocity, sizeof(message->velocity));
             message->car = car->index;
             sub_43a3f0(6);
         }
@@ -647,6 +647,7 @@ void sub_42edd0(car_t *car, s32 range)
     }
 }
 
+/* The original keeps four more bytes on the stack, which nothing uses. */
 // STUB: 0x0042ef00
 void sub_42ef00(car_t *car)
 {
@@ -698,6 +699,7 @@ void sub_42ef80(car_t *car)
     sub_41d250(car->unk_268, car->index, &car->world, car->unk_288);
 }
 
+/* The original keeps four more bytes on the stack, which nothing uses. */
 // STUB: 0x0042f060
 void sub_42f060(car_t *car)
 {
@@ -723,7 +725,7 @@ void sub_42f0b0(car_t *car)
     shotEvent_t *message;
     SVECTOR rotation;
     SVECTOR offset;
-    shortVec_t velocity;
+    SVECTOR velocity;
     VECTOR position;
     VECTOR out;
     MATRIX matrix;
@@ -735,9 +737,7 @@ void sub_42f0b0(car_t *car)
     SetRotMatrix(&matrix);
     setVector(&offset, 0, -3600, 0);
     sub_4491c0(&offset, &g_5445a0, &out);
-    velocity.x = out.vx;
-    velocity.y = out.vy;
-    velocity.z = out.vz;
+    copyVector(&velocity, &out);
     copyVector(&position, &car->world);
     weapon = &car->weaponState;
     if (weapon->gun.ammo > 0)
@@ -747,7 +747,7 @@ void sub_42f0b0(car_t *car)
         {
             message = (shotEvent_t *)g_58fcd4;
             message->position = position;
-            message->velocity = velocity;
+            memcpy(&message->velocity, &velocity, sizeof(message->velocity));
             message->car = car->index;
             sub_43a3f0(1);
         }
@@ -812,6 +812,7 @@ void sub_42f360(car_t *car)
     }
 }
 
+/* The original keeps four more bytes on the stack, which nothing uses. */
 // STUB: 0x0042f380
 void sub_42f380(car_t *car)
 {
