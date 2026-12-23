@@ -279,7 +279,8 @@ class Source:
             else:
                 count = 1
             address = self.address_of(name)
-            if kind in sizes and count and address is not None:
+            overlay = re.fullmatch(r"g_[a-z]\w*_[0-9a-f]{6}", name)     # one screen's use of shared memory
+            if kind in sizes and count and address is not None and not overlay:
                 self.objects.append((address, address + sizes[kind] * count, name))
 
     def inside(self, address):
@@ -343,9 +344,9 @@ class Source:
 # Visual C++ 4.1 lets the number of symbols declared above a function decide how it orders
 # operands and picks registers. The original's headers are unknown, so the tool compiles each
 # unit with 0, 1, 2... unused declarations in front, and a function is exact if one of these
-# contexts reproduces it. The effect was measured to repeat about every 17 declarations.
+# contexts reproduces it. Most effects repeat about every 17 declarations; sub_40e270 needs far more.
 CONTEXTS = 40
-MORE_CONTEXTS = 80     # those from CONTEXTS on declare functions instead of variables
+MORE_CONTEXTS = 128      # tried only when a finished function still differs
 
 
 def compile_unit(source, unit, contexts):
@@ -361,11 +362,7 @@ def compile_unit(source, unit, contexts):
     for n in contexts:
         wrappers[n] = f"c{n}{path.suffix}"
         (build / f"c{n}.obj").unlink(missing_ok=True)
-        if n < CONTEXTS:
-            declarations = "".join(f"extern int context_{i};\n" for i in range(n))
-        else:
-            declarations = "".join(f"int context_{i}(int a, int b);\n"
-                                   for i in range(n - CONTEXTS + 1))
+        declarations = "".join(f"extern int context_{i};\n" for i in range(n))
         (build / wrappers[n]).write_text(f'{declarations}#include "../../{source.rel(path)}"\n')
     extra = next(u["flags"] for u in source.units if u["unit"] == unit).split()
     # Wine 9 crashes when the environment is large, so pass only what is needed.
@@ -560,7 +557,7 @@ def compare_unit(image, source, unit):
         return None, messages
     if not all(result.exact for result in best.values()):
         attempt(range(1, CONTEXTS))
-    if any(not r.exact and r.marked.kind != "STUB" for r in best.values()):
+    if not all(result.exact or result.marked.kind == "STUB" for result in best.values()):
         attempt(range(CONTEXTS, MORE_CONTEXTS))
     return list(best.values()), messages
 
@@ -570,6 +567,9 @@ def compare_unit(image, source, unit):
 # ---------------------------------------------------------------------------------------------
 
 BYTE = r"(?:const\s+)?(?:unsigned\s+|signed\s+)?(?:char|u8|s8|BYTE|UCHAR)"
+# A balanced pair of parentheses, up to three levels deep
+PARENS = r"\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)"
+
 RULES = [
     ("R4", "offset cast; use a typed member", re.compile(
         r"\*\s*\(\s*[\w\s]+\*+\s*\)\s*\(\s*\(\s*" + BYTE + r"\s*\*\s*\)[^;]*?\+")),
@@ -578,9 +578,9 @@ RULES = [
     ("R4", "offset arithmetic on this", re.compile(r"\)\s*this\s*\+")),
     ("R17", "volatile without a '// volatile: <evidence>' note", re.compile(r"\bvolatile\b")),
     ("R17", "do { } while ( 0 ) outside a macro", re.compile(r"\bwhile\s*\(\s*0\s*\)")),
-    ("R17", "empty block", re.compile(r"\b(?:if\s*\([^;{}]*\)|else)\s*(?:\{\s*\}|;)")),
+    ("R17", "empty block", re.compile(r"\b(?:if\s*" + PARENS + r"|else)\s*(?:\{\s*\}|;)")),
     ("R17", "constant condition", re.compile(r"\bif\s*\(\s*[01]\s*\)")),
-    ("R17", "empty statement", re.compile(r"[;{}]\s*;")),
+    ("R17", "empty statement", re.compile(r"(?<!for \()[;{]\s*;")),
     ("R17", "self-assignment", re.compile(r"(?<![\w.>\]])(\w+)\s*=\s*\1\s*;")),
     ("R17", "+ 0 or * 1", re.compile(r"\+\s*0\b(?![.x])|\*\s*1\b(?![.x])")),
     ("R18", "assembly without an '// asm: <evidence>' note", re.compile(r"\b_?_asm\b|\b_?_emit\b")),

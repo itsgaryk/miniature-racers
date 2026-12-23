@@ -141,8 +141,8 @@ void sub_43cb30(void)
 // FUNCTION: 0x0043cb60
 s32 sub_43cb60(player_t *a, player_t *b)
 {
-    return g_game->unk_297e[(u8)(b->character >> 1)] -
-           g_game->unk_297e[(u8)(a->character >> 1)];
+    return g_game->teamWins[(u8)(b->character >> 1)] -
+           g_game->teamWins[(u8)(a->character >> 1)];
 }
 
 // FUNCTION: 0x0043cba0
@@ -196,15 +196,15 @@ s32 sub_43cc70(void)
         case 11:
             if (g_game->unk_6b == 1)
             {
-                return g_game->records[g_game->unk_72][2].unk_0;
+                return g_game->records[g_game->unk_72][2].time;
             }
-            return g_game->records[g_game->unk_72][3].unk_0;
+            return g_game->records[g_game->unk_72][3].time;
         default:
             if (g_game->unk_6b == 1)
             {
-                return g_game->records[g_game->unk_72][0].unk_0;
+                return g_game->records[g_game->unk_72][0].time;
             }
-            return g_game->records[g_game->unk_72][1].unk_0;
+            return g_game->records[g_game->unk_72][1].time;
         }
     }
     return g_game->unk_29a4;

@@ -5,12 +5,12 @@
 
 #include "carctrl.h"
 #include "carfx.h"
-#include "character.h"
 #include "draw2d.h"
 #include "game.h"
 #include "gamemath.h"
+#include "menumodel.h"
 #include "overlay.h"
-#include "results.h"
+#include "shot.h"
 #include "sound.h"
 #include "trackobj.h"
 

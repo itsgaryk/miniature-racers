@@ -61,28 +61,28 @@ void sub_40cc10(textBox_t *box, s16 x, s16 y)
 {
     box->x = x;
     box->y = y;
-    switch (box->halign)
+    switch (box->alignX)
     {
     case ALIGN_START:
         box->drawX = x;
         break;
     case ALIGN_CENTRE:
-        box->drawX = x + box->w / 2;
+        box->drawX = x + box->width / 2;
         break;
     case ALIGN_END:
-        box->drawX = x + box->w;
+        box->drawX = x + box->width;
         break;
     }
-    switch (box->valign)
+    switch (box->alignY)
     {
     case ALIGN_START:
         box->drawY = y;
         break;
     case ALIGN_CENTRE:
-        box->drawY = y + box->h / 2;
+        box->drawY = y + box->height / 2;
         break;
     case ALIGN_END:
-        box->drawY = y + box->h;
+        box->drawY = y + box->height;
         break;
     }
 }
@@ -95,41 +95,41 @@ void sub_40cca0(textBox_t *box, s16 x, s16 y)
     box->offsetY = y;
     x += box->x;
     y += box->y;
-    switch (box->halign)
+    switch (box->alignX)
     {
     case ALIGN_START:
         box->drawX = x;
         break;
     case ALIGN_CENTRE:
-        box->drawX = x + box->w / 2;
+        box->drawX = x + box->width / 2;
         break;
     case ALIGN_END:
-        box->drawX = x + box->w;
+        box->drawX = x + box->width;
         break;
     }
-    switch (box->valign)
+    switch (box->alignY)
     {
     case ALIGN_START:
         box->drawY = y;
         break;
     case ALIGN_CENTRE:
-        box->drawY = y + box->h / 2;
+        box->drawY = y + box->height / 2;
         break;
     case ALIGN_END:
-        box->drawY = y + box->h;
+        box->drawY = y + box->height;
         break;
     }
 }
 
 /* Set up a text box. */
 // FUNCTION: 0x0040cd30
-void sub_40cd30(textBox_t *box, font_t *font, s32 halign, s32 valign, s16 x, s16 y, s16 w, s16 h)
+void sub_40cd30(textBox_t *box, font_t *font, s32 alignX, s32 alignY, s16 x, s16 y, s16 w, s16 h)
 {
     box->font = font;
-    box->halign = halign;
-    box->valign = valign;
-    box->w = w;
-    box->h = h;
+    box->alignX = alignX;
+    box->alignY = alignY;
+    box->width = w;
+    box->height = h;
     box->offsetX = 0;
     box->offsetY = 0;
     sub_40cbe0(box, 0x80, 0x80, 0x80, 0, TEXT_SCALE_ONE);
@@ -146,16 +146,16 @@ void sub_40cda0(char *text, textBox_t *box, u16 depth)
 
     font = box->font;
     size = sub_40cee0(font, text);
-    switch (box->valign)
+    switch (box->alignY)
     {
     case ALIGN_START:
         y = (box->y + box->offsetY) * 2;
         break;
     case ALIGN_CENTRE:
-        y = (box->y + box->offsetY) * 2 + (box->h * 2 - size) / 2;
+        y = (box->y + box->offsetY) * 2 + (box->height * 2 - size) / 2;
         break;
     case ALIGN_END:
-        y = (box->y + box->offsetY + box->h) * 2 - size;
+        y = (box->y + box->offsetY + box->height) * 2 - size;
         break;
     default:
         return;
@@ -163,16 +163,16 @@ void sub_40cda0(char *text, textBox_t *box, u16 depth)
     while (*text)
     {
         size = sub_40cb40(font, text);
-        switch (box->halign)
+        switch (box->alignX)
         {
         case ALIGN_START:
             x = (box->offsetX + box->x) * 2;
             break;
         case ALIGN_CENTRE:
-            x = (box->offsetX + box->x) * 2 + (box->w * 2 - size) / 2;
+            x = (box->offsetX + box->x) * 2 + (box->width * 2 - size) / 2;
             break;
         case ALIGN_END:
-            x = (box->offsetX + box->w + box->x) * 2 - size;
+            x = (box->offsetX + box->width + box->x) * 2 - size;
             break;
         default:
             return;
