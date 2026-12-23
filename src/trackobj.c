@@ -593,8 +593,7 @@ void sub_450000(void)
     g_5171a0[96].flags.all |= 0x1000;
 }
 
-/* The index arithmetic for the first loop's letter gets other registers. */
-// STUB: 0x00450020
+// FUNCTION: 0x00450020
 void sub_450020(void)
 {
     s32 current;
@@ -602,6 +601,7 @@ void sub_450020(void)
     s32 col;
     s32 i;
     u8 c;
+    u16 letter;
 
     current = (u16)sub_445cc0('a');
     g_519214 = g_594504;
@@ -615,27 +615,27 @@ void sub_450020(void)
             c = g_472438[row * MAP_COLUMNS + col];
             if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
             {
-                i = (u16)sub_445cc0(c);
-                g_4d5340[i].mapX = col * 0x5000 - 0x4afff;
-                g_4d5340[i].mapY = row * 0x5000 - 0x7d000;
-                g_4d5340[i].mood = 0;
-                g_4d5340[i].expression = 0;
-                g_4d5340[i].bobStep = 0;
-                g_4d5340[i].slide = 0;
-                g_4d5340[i].visible = 0;
-                g_4d5340[i].unk_c = 0;
+                letter = sub_445cc0(c);
+                g_4d5340[letter].mapX = col * 0x5000 - 0x4afff;
+                g_4d5340[letter].mapY = row * 0x5000 - 0x7d000;
+                g_4d5340[letter].mood = 0;
+                g_4d5340[letter].expression = 0;
+                g_4d5340[letter].bobStep = 0;
+                g_4d5340[letter].slide = 0;
+                g_4d5340[letter].visible = 0;
+                g_4d5340[letter].unk_c = 0;
                 if (c >= 'A' && c <= 'Z')
                 {
-                    g_4d5340[i].isLetter = 1;
+                    g_4d5340[letter].isLetter = 1;
                 }
                 else
                 {
-                    g_4d5340[i].isLetter = 0;
+                    g_4d5340[letter].isLetter = 0;
                 }
-                g_4d5340[i].unk_14 = 1;
+                g_4d5340[letter].unk_14 = 1;
                 if (c == 'a')
                 {
-                    g_4d5340[i].image = g_5171a0 + 12;
+                    g_4d5340[letter].image = g_5171a0 + 12;
                 }
             }
         }
