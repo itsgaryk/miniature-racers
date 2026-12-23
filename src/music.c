@@ -25,6 +25,51 @@ void sub_45e3e0(void)
     g_race.unk_43c = 0;
 }
 
+// FUNCTION: 0x0045ece0
+void sub_45ece0(int type)
+{
+    s16 index[8];
+    s16 time[8];
+    int count = 0;
+    int sorted;
+    int i;
+    int next;
+
+    for (i = 0; i < 8; i++)
+    {
+        if (g_4f7210[i].active && g_4f7210[i].type == type)
+        {
+            index[count] = count; /* BUG: the slot number i was probably meant */
+            time[count] = g_4f7210[i].time;
+            count++;
+        }
+    }
+    do
+    {
+        sorted = 1;
+        for (i = 0; i < count - 1; i++)
+        {
+            if (time[i + 1] < time[i])
+            {
+                s16 oldTime = time[i];
+                s16 oldIndex = index[i];
+
+                time[i] = time[i + 1];
+                index[i] = index[i + 1];
+                time[i + 1] = oldTime;
+                index[i + 1] = oldIndex;
+                sorted = 0;
+            }
+        }
+    } while (!sorted);
+    next = g_4f7210[0].time;
+    for (i = 0; i < count; i++)
+    {
+        g_4f7210[index[i]].time = next;
+        next += g_race.unk_434;
+    }
+}
+
 // FUNCTION: 0x0045eda0
 void sub_45eda0(void)
 {
@@ -214,7 +259,7 @@ void sub_45f170(void)
     }
 }
 
-// STUB: 0x0045f190
+// FUNCTION: 0x0045f190
 void sub_45f190(HWND window)
 {
     AUXCAPSA caps;
@@ -355,6 +400,43 @@ void sub_45f340(int track)
     {
         sub_45f300(0x3000);
         sub_45f060(g_4cd868);
+    }
+}
+
+// FUNCTION: 0x0045f420
+void sub_45f420(void)
+{
+    overlay_t *overlay = &g_543ae0[g_592df8];
+    int frames;
+    int i;
+
+    if (overlay->unk_11c == 0)
+    {
+        g_race.unk_41c = 0;
+        g_race.unk_418 = g_474d00[overlay->state.unk_a];
+        frames = 1;
+        g_race.unk_1b4 = 1;
+    }
+    else
+    {
+        frames = overlay->unk_11c - overlay->state.rotation.pad;
+    }
+    overlay->unk_11c = overlay->state.rotation.pad;
+    for (i = 0; i < frames; i++)
+    {
+        if (g_race.unk_41c > 0)
+        {
+            g_race.unk_41c--;
+        }
+        else if (g_race.camera.moving == 0 && g_race.unk_418 >= 0)
+        {
+            sub_45f4d0();
+        }
+        if (g_race.camera.moving)
+        {
+            sub_457f40(&g_race.camera);
+        }
+        sub_457b00(&g_race.camera);
     }
 }
 
