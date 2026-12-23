@@ -53,12 +53,12 @@ extern netMsg_t *g_58fcd4;
 
 void sub_450020(void);
 void sub_450ce0(void);
-s32 sub_450ed0(s32 arg1);
 
 void sub_43a3f0(s32 type);
 s32 sub_43a450(netMsg_t *event);
 void sub_43a4c0(s16 arg1);
 void sub_43a580(struct overlay_s *overlay);
+void sub_43a6d0(void *events);
 void sub_43ada0(void);
 void sub_43bcc0(s32 command);
 s32 sub_43bd80(void);

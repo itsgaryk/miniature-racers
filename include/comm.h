@@ -6,37 +6,43 @@
 #include "race.h"
 #include "types.h"
 
-#define MAX_NET_PLAYERS  8
+#define MAX_NET_PLAYERS 8
+
+/* a player's buttons for one frame */
+typedef struct
+{
+    u16 buttons;                /* 0x0 */
+    u8 unk_2[2];
+    s16 frame;   /* 0x4 */
+    s16 seq;
+} playerInput_t; /* 0x8 */
 
 /* what is known about each player of a network game */
 typedef struct
 {
-    u16 buttons;                /* 0x00 */
-    u8 unk_2[2];
-    s16 frame;                  /* 0x04 */
-    s16 seq;
-    s32 state;                  /* 0x08 0 in step, 1 late, 2 dropped (guess) */
+    playerInput_t input; /* 0x00 */
+    s32 state;           /* 0x08 0 in step, 1 late, 2 dropped (guess) */
     s32 time;
-    s16 wins;                   /* 0x10 */
+    s16 wins; /* 0x10 */
     s16 points;
 } playerSync_t;
 
-extern s16 g_46e65c;                            /* mask of dropped players */
-extern s32 g_46e660;                            /* size of the host's sync message */
-extern s32 g_591e34;                            /* number of entries in g_591650 */
-extern s32 g_58f864;                            /* current time in ms */
-extern s32 g_591e38;                            /* time waited */
-extern s32 g_591e3c;                            /* bit 0 TCP/IP works, bit 1 IPX works */
-extern s16 g_592620;                            /* message sequence number */
-extern s32 g_592624;                            /* number of entries in g_591e40 */
-extern s32 g_592a34;                            /* non-zero while waiting */
+extern s16 g_46e65c; /* mask of dropped players */
+extern s32 g_46e660; /* size of the host's sync message */
+extern s32 g_591e34; /* number of entries in g_591650 */
+extern s32 g_58f864; /* current time in ms */
+extern s32 g_591e38; /* time waited */
+extern s32 g_591e3c; /* bit 0 TCP/IP works, bit 1 IPX works */
+extern s16 g_592620; /* message sequence number */
+extern s32 g_592624; /* number of entries in g_591e40 */
+extern s32 g_592a34; /* non-zero while waiting */
 extern playerSync_t g_592a40[MAX_NET_PLAYERS];
 extern s16 g_592ae0;
-extern s32 g_592b08;                            /* not 0: run the network code */
-extern s32 g_592df4;                            /* time out in ms */
-extern s32 g_592df8;                            /* local player index, -1 if none */
-extern s32 g_592dfc;                            /* when the current wait began, 0 if none */
-extern s16 g_592e00;                            /* current frame */
+extern s32 g_592b08; /* not 0: run the network code */
+extern s32 g_592df4; /* time out in ms */
+extern s32 g_592df8; /* local player index, -1 if none */
+extern s32 g_592dfc; /* when the current wait began, 0 if none */
+extern s16 g_592e00; /* current frame */
 extern s32 g_592e04;
 
 /* The functions that return a long return a DirectPlay HRESULT */

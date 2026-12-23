@@ -43,7 +43,7 @@ static __inline void SendCarSound(car_t *car, int sound)
 void sub_43d740(car_t *car)
 {
     static SVECTOR offset = {0, 0, 0, 0};
-    static unsigned char colour[4] = {200, 200, 200};
+    static color_t colour = {200, 200, 200};
     short id;
 
     car->state = 1;
@@ -53,7 +53,7 @@ void sub_43d740(car_t *car)
     sub_40da20(car);
     id = g_levelData.marks->unk_4 + 2;
     car->effect.sink.sprite =
-        sub_408630(id, &car->world, &offset, car->effect.sink.size, car->effect.sink.size, colour, 1, 1, 4);
+        sub_408630(id, &car->world, &offset, car->effect.sink.size, car->effect.sink.size, &colour, 1, 1, 4);
     car->effect.sink.timer = 60;
 }
 
@@ -81,7 +81,7 @@ void sub_43d820(car_t *car)
 void sub_43d840(car_t *car)
 {
     static SVECTOR offset = {0, 0, 0, 0};
-    static unsigned char colour[4] = {200, 200, 200};
+    static color_t colour = {200, 200, 200};
     short id;
 
     car->state = 6;
@@ -90,7 +90,7 @@ void sub_43d840(car_t *car)
     id = g_levelData.marks->unk_44;
     car->effect.spin.spriteSize = 100;
     car->effect.spin.sprite = sub_408630(id, &car->world, &offset, car->effect.spin.spriteSize,
-                                      car->effect.spin.spriteSize, colour, 1, 1, 4);
+                                      car->effect.spin.spriteSize, &colour, 1, 1, 4);
     car->effect.spin.sprite->unk_96 = -100;
     car->effect.spin.spin = 0;
     car->effect.spin.timer = 60;

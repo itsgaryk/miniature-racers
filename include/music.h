@@ -10,6 +10,7 @@
 #include "game.h"
 #include "race.h"
 #include "lapmenu.h"
+#include "netplayer.h"
 #include "raceflow.h"
 #include "sndevent.h"
 #include "video.h"
@@ -28,6 +29,8 @@ typedef struct
 void sub_45e3b0(int script);
 void sub_45e3d0(void);
 void sub_45e3e0(void);
+void sub_45e3f0(void);
+void sub_45e9e0(s16 car, s16 event);
 void sub_45ece0(int type);
 void sub_45eda0(void);
 void sub_45ee00(void);

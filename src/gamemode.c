@@ -928,10 +928,10 @@ void sub_4484d0(void)
         }
         if (!g_game->unk_6e)
         {
-            g_race.unk_c4 = g_592630.view.view;
+            g_race.unk_c4 = g_592630.race.view;
             camera->view = g_race.unk_c4.pos;
-            g_race.unk_1e4 = g_592630.view.offsetX;
-            g_race.unk_1e6 = g_592630.view.offsetY;
+            g_race.unk_1e4 = g_592630.race.offsetX;
+            g_race.unk_1e6 = g_592630.race.offsetY;
         }
         else
         {

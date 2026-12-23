@@ -7,8 +7,10 @@
 #ifndef OVERLAY_H
 #define OVERLAY_H
 
+#include "effect.h"
 #include "geometry.h"
 #include "hud.h"
+#include "netmsg.h"
 #include "racecamera.h"
 #include "sheet.h"
 #include "sprite.h"
@@ -20,30 +22,6 @@
 #define OVERLAY_NO_FALL     0x1000
 #define OVERLAY_RAISED      0x2000
 #define OVERLAY_KEEP_11C    0x4000
-
-/* one car's state as it is handed to sub_454090 */
-typedef struct
-{
-    s32         flags;              /* 0x00 */
-    shortVec_t  position;           /* 0x04 */
-    s16         unk_a;              /* 0x0a */
-    SVECTOR     rotation;           /* 0x0c pad holds a heading */
-    s16         height;             /* 0x14 subtracted from z, 256 = one unit */
-    s16         depth;              /* 0x16 drawing depth override, 0 for none */
-    u8          unk_18[6];          /* 0x18 */
-    s16         weapon;             /* 0x1e */
-    s16         unk_20;             /* 0x20 */
-    s16         unk_22;             /* 0x22 */
-    s16         matrix[3][3];       /* 0x24 rotation part of a MATRIX */
-    s16         unk_36;             /* 0x36 */
-    s16         size;               /* 0x38 */
-    s16         unk_3a;             /* 0x3a speed */
-    s16         unk_3c;             /* 0x3c speed */
-    s8          sheet;              /* 0x3e index into g_sheetPool, -1 for none */
-    u8          unk_3f[3];          /* 0x3f */
-    s8          unk_42;             /* 0x42 a number from 0 to 9 for the player's icon */
-    u8          unk_43;             /* 0x43 */
-} overlayState_t;                   /* 0x44 */
 
 /* the sprite of an effect that has only one */
 typedef struct
@@ -70,14 +48,14 @@ typedef struct overlay_s
     overlayState_t state;           /* 0x000 */
     groundHit_t ground;             /* 0x044 */
     sprite_t    *sprite;            /* 0x06c */
-    u8          unk_70[4];          /* 0x070 */
+    struct icon_s *unk_70;          /* 0x070 */
     struct icon_s *icon;            /* 0x074 the car's ranking icon */
-    s32         unk_78;             /* 0x078 set to 0 by sub_44cde0 */
+    effect_t    *skid;              /* 0x078 from sub_44cf10; set to 0 by sub_44cde0 */
     s32         lastSize;           /* 0x07c */
     s16         slot;               /* 0x080 draw slot */
     s16         frontSlot;          /* 0x082 draw slot used when in front */
-    s16         unk_84;             /* 0x084 countdown */
-    s16         unk_86;             /* 0x086 */
+    s16         unk_84;             /* 0x084 countdown to the next effect */
+    s16         unk_86;             /* 0x086 angle of the next effect */
     u8          unk_88[2];          /* 0x088 */
     s16         car;                /* 0x08a car number */
     s16         lastWeapon;         /* 0x08c what the members up to 0x10c were set up for */
@@ -99,14 +77,18 @@ typedef struct overlay_s
     sprite_t    *unk_f8;            /* 0x0f8 */
     u8          unk_fc[8];          /* 0x0fc */
     s16         unk_104;            /* 0x104 */
-    u8          unk_106[2];         /* 0x106 */
+    s16         unk_106;            /* 0x106 */
     s16         sound;              /* 0x108 -1 for none */
     u8          unk_10a[2];         /* 0x10a */
     s32         volume;             /* 0x10c */
-    u8          unk_110[0xa];       /* 0x110 */
-    s16         unk_11a;            /* 0x11a */
+    s16         spinVoice;          /* 0x110 the sounds of the car, -1 for none */
+    s16         engineVoice;        /* 0x112 */
+    s16         engineSound;        /* 0x114 */
+    s16         surfaceVoice;       /* 0x116 */
+    s16         surfaceSound;       /* 0x118 0 for none */
+    s16         model;              /* 0x11a */
     s16         unk_11c;            /* 0x11c */
-    u8          unk_11e[2];         /* 0x11e */
+    s16         hornVoice;          /* 0x11e */
 } overlay_t;                        /* 0x120 */
 
 extern SVECTOR g_4cd300;
@@ -122,10 +104,6 @@ extern SVECTOR g_473190;
 void sub_411d40(groundHit_t *ground, s32 column, s32 row);
 s32 sub_456320(sheet_t *sheet, s32 angle);
 
-void sub_452bb0(overlay_t *overlay);
-void sub_452d10(overlay_t *overlay);
-void sub_452dc0(overlay_t *overlay);
-void sub_452f90(overlay_t *overlay);
 
 /* this unit */
 void sub_453460(void);

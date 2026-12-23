@@ -5,11 +5,16 @@
 
 #include "types.h"
 
-/* Every item starts with the link to the next one. */
+/* What every item starts with */
+typedef struct poolItem_s
+{
+    struct poolItem_s *next;
+} poolItem_t;
+
 typedef struct
 {
-    void        *free;              /* 0x0 */
-    void        *used;              /* 0x4 */
+    poolItem_t  *free;              /* 0x0 */
+    poolItem_t  *used;              /* 0x4 */
 } pool_t;                           /* 0x8 */
 
 void *sub_408540(pool_t *pool);                 // 0x00408540 take a free item, NULL if none

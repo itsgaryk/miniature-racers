@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include "netgame.h"
 #include "overlay.h"
+#include "playercount.h"
 #include "sndevent.h"
 
 // FUNCTION: 0x0043a3f0

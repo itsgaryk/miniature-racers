@@ -256,7 +256,7 @@ HRESULT sub_422be0(char *name, int maxPlayers) {
     g_592af0.type = MSG_SYNC;
     g_592af0.unk_2 = 0;
     for (i = 0; i < MAX_NET_PLAYERS; i++)
-        g_592af0.players[i].unk_9 = 0xff;
+        g_592af0.players[i].character = -1;
     strcpy(g_592af0.name, name);
     return hr;
 }
@@ -914,20 +914,20 @@ int sub_423cb0(int timeout) {
 
     if (!g_592dfc)
         return done;
-    g_592a40[g_592df8].frame = g_592e00;
-    g_592a40[g_592df8].seq = g_592620;
+    g_592a40[g_592df8].input.frame = g_592e00;
+    g_592a40[g_592df8].input.seq = g_592620;
     if (g_58f864 - g_592dfc > timeout) {
         for (i = 0; i < g_592af0.playerCount; i++) {
-            if (g_592a40[i].state < 2 && (g_592a40[i].frame != g_592e00 || g_592a40[i].seq != g_592620)) {
+            if (g_592a40[i].state < 2 && (g_592a40[i].input.frame != g_592e00 || g_592a40[i].input.seq != g_592620)) {
                 g_592a40[i].state++;
                 sprintf(text, "Player %d time out with (%d,%d) server was (%d,%d)\n",
-                        i, g_592a40[i].frame, g_592a40[i].seq, g_592e00, g_592620);
+                        i, g_592a40[i].input.frame, g_592a40[i].input.seq, g_592e00, g_592620);
             }
         }
     } else {
         for (i = 0; i < g_592af0.playerCount; i++) {
             if (g_592a40[i].state < 2) {
-                if (g_592a40[i].frame == g_592e00 && g_592a40[i].seq == g_592620)
+                if (g_592a40[i].input.frame == g_592e00 && g_592a40[i].input.seq == g_592620)
                     g_592a40[i].state = 0;
                 else
                     done = 0;
@@ -1035,7 +1035,7 @@ HRESULT sub_423fd0(void) {
 
     memset(g_592af0.players, 0, sizeof(g_592af0.players));
     for (i = 0; i < MAX_NET_PLAYERS; i++)
-        g_592af0.players[i].unk_9 = 0xff;
+        g_592af0.players[i].character = -1;
     g_46e65c = 0;
     if (g_592e08) {
         g_592af0.playerCount = 0;
