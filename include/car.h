@@ -1,0 +1,199 @@
+/* car.h -- the cars in a race */
+
+#ifndef CAR_H
+#define CAR_H
+
+#include "geometry.h"
+#include "sheet.h"
+#include "sprite.h"
+
+#define MAX_CARS        8
+
+typedef struct car_s
+{
+    s32         x;                  /* 0x000 position, 256 = one world unit */
+    s32         y;                  /* 0x004 */
+    s32         z;                  /* 0x008 the z axis points down */
+    s32         lastX;              /* 0x00c position in the previous frame */
+    s32         lastY;              /* 0x010 */
+    s32         lastZ;              /* 0x014 */
+    s32         fallZ;              /* 0x018 z when it last touched the ground */
+    s32         groundGap;          /* 0x01c ground z minus z */
+    s32         unk_20;             /* 0x020 */
+    s32         unk_24;             /* 0x024 */
+    s32         unk_28;             /* 0x028 */
+    s32         unk_2c;             /* 0x02c */
+    s32         unk_30;             /* 0x030 */
+    s32         unk_34;             /* 0x034 */
+    s32         unk_38;             /* 0x038 */
+    SVECTOR     velocity;           /* 0x03c */
+    SVECTOR     unk_44;             /* 0x044 */
+    s32         unk_4c;             /* 0x04c */
+    s32         unk_50;             /* 0x050 */
+    s32         unk_54;             /* 0x054 */
+    MATRIX      matrix;             /* 0x058 */
+    s16         unk_78;             /* 0x078 */
+    s16         unk_7a;             /* 0x07a */
+    s16         unk_7c;             /* 0x07c */
+    s16         unk_7e;             /* 0x07e */
+    s32         speed;              /* 0x080 */
+    s32         unk_84;             /* 0x084 */
+    s32         unk_88;             /* 0x088 */
+    s16         unk_8c;             /* 0x08c */
+    s16         unk_8e;             /* 0x08e */
+    s16         unk_90;             /* 0x090 */
+    s16         unk_92;             /* 0x092 */
+    s32         unk_94;             /* 0x094 */
+    s32         onGround;           /* 0x098 */
+    s32         unk_9c;             /* 0x09c */
+    s32         unk_a0;             /* 0x0a0 */
+    s32         unk_a4;             /* 0x0a4 */
+    s32         unk_a8;             /* 0x0a8 */
+    s32         unk_ac;             /* 0x0ac */
+    s32         unk_b0;             /* 0x0b0 */
+    s32         unk_b4;             /* 0x0b4 */
+    s32         unk_b8;             /* 0x0b8 */
+    s32         unk_bc;             /* 0x0bc */
+    s32         unk_c0;             /* 0x0c0 */
+    s16         unk_c4;             /* 0x0c4 */
+    s16         unk_c6;             /* 0x0c6 */
+    s16         unk_c8;             /* 0x0c8 */
+    s16         unk_ca;             /* 0x0ca */
+    s32         maxFall;            /* 0x0cc falling further than this wrecks the car */
+    s16         unk_d0;             /* 0x0d0 */
+    s16         unk_d2;             /* 0x0d2 */
+    s16         unk_d4;             /* 0x0d4 */
+    s16         unk_d6;             /* 0x0d6 */
+    s16         unk_d8;             /* 0x0d8 */
+    s16         unk_da;             /* 0x0da */
+    s16         unk_dc;             /* 0x0dc */
+    s16         unk_de;             /* 0x0de */
+    SVECTOR     unk_e0;             /* 0x0e0 */
+    SVECTOR     rotation;           /* 0x0e8 vz is the heading, 4096 = full turn */
+    VECTOR      world;              /* 0x0f0 x, y, z in whole world units */
+    s32         unk_100;            /* 0x100 */
+    sprite_t    *sprite;            /* 0x104 */
+    u16         *unk_108;           /* 0x108 from sub_420cd0 */
+    s32         unk_10c;            /* 0x10c */
+    groundHit_t ground;             /* 0x110 what is under the car */
+    s16         model;              /* 0x138 index into character_t.carStats */
+    s16         team;               /* 0x13a 0 or 1 in team races */
+    s16         isComputer;         /* 0x13c */
+    s16         unk_13e;            /* 0x13e */
+    s16         unk_140;            /* 0x140 */
+    s16         unk_142;            /* 0x142 */
+    s16         unk_144;            /* 0x144 */
+    s16         unk_146;            /* 0x146 */
+    s32         unk_148;            /* 0x148 */
+    s32         unk_14c;            /* 0x14c */
+    s32         unk_150;            /* 0x150 */
+    s32         unk_154;            /* 0x154 */
+    s32         unk_158;            /* 0x158 */
+    s32         unk_15c;            /* 0x15c */
+    s16         unk_160;            /* 0x160 */
+    s16         character;          /* 0x162 */
+    s16         unk_164;            /* 0x164 */
+    s16         unk_166;            /* 0x166 */
+    sheet_t     *sheet;             /* 0x168 */
+    s16         unk_16c;            /* 0x16c */
+    s16         unk_16e;            /* 0x16e */
+    s16         unk_170;            /* 0x170 */
+    s16         unk_172;            /* 0x172 */
+    s16         unk_174;            /* 0x174 */
+    s16         unk_176;            /* 0x176 */
+    tileRef_t   lastTile;           /* 0x178 */
+    s32         lastGroundX;        /* 0x184 where it last touched the ground, on lastGroundSheet */
+    s32         lastGroundY;        /* 0x188 */
+    sheet_t     *lastGroundSheet;   /* 0x18c */
+    s16         unk_190;            /* 0x190 */
+    s16         unk_192;            /* 0x192 */
+    s16         unk_194;            /* 0x194 */
+    s16         unk_196;            /* 0x196 */
+    s16         unk_198;            /* 0x198 */
+    s16         unk_19a;            /* 0x19a */
+    s16         unk_19c;            /* 0x19c */
+    s16         unk_19e;            /* 0x19e */
+    s16         unk_1a0;            /* 0x1a0 */
+    s16         unk_1a2;            /* 0x1a2 */
+    s16         unk_1a4;            /* 0x1a4 */
+    s16         unk_1a6;            /* 0x1a6 */
+    s16         unk_1a8;            /* 0x1a8 */
+    s16         unk_1aa;            /* 0x1aa */
+    s32         unk_1ac;            /* 0x1ac */
+    u8          unk_1b0[0x38];      /* 0x1b0 */
+    s16         unk_1e8;            /* 0x1e8 */
+    s16         unk_1ea;            /* 0x1ea */
+    s16         unk_1ec;            /* 0x1ec */
+    u8          unk_1ee[0x6];       /* 0x1ee */
+    s16         unk_1f4;            /* 0x1f4 */
+    s16         unk_1f6;            /* 0x1f6 */
+    s32         unk_1f8;            /* 0x1f8 */
+    s16         unk_1fc;            /* 0x1fc 0x1fc to 0x218 come from carStats_t */
+    s16         unk_1fe;            /* 0x1fe */
+    s16         unk_200;            /* 0x200 */
+    s16         unk_202;            /* 0x202 */
+    s32         unk_204;            /* 0x204 */
+    s32         unk_208;            /* 0x208 */
+    s16         unk_20c;            /* 0x20c */
+    s16         unk_20e;            /* 0x20e */
+    s32         unk_210;            /* 0x210 */
+    s32         unk_214;            /* 0x214 */
+    s32         unk_218;            /* 0x218 */
+    s32         unk_21c;            /* 0x21c */
+    s32         unk_220;            /* 0x220 */
+    s16         unk_224;            /* 0x224 */
+    s16         unk_226;            /* 0x226 */
+    s32         unk_228;            /* 0x228 */
+    s32         unk_22c;            /* 0x22c */
+    s32         unk_230;            /* 0x230 */
+    s32         unk_234;            /* 0x234 */
+    s32         unk_238;            /* 0x238 */
+    s16         unk_23c;            /* 0x23c */
+    s16         index;              /* 0x23e position in g_cars */
+    s32         unk_240;            /* 0x240 */
+    s16         unk_244;            /* 0x244 */
+    s16         unk_246;            /* 0x246 */
+    s16         unk_248;            /* 0x248 */
+    s16         unk_24a;            /* 0x24a */
+    s32         unk_24c;            /* 0x24c */
+    s16         unk_250;            /* 0x250 */
+    s16         unk_252;            /* 0x252 */
+    s32         unk_254;            /* 0x254 */
+    s32         unk_258;            /* 0x258 */
+    s16         unk_25c;            /* 0x25c */
+    s16         unk_25e;            /* 0x25e */
+    s16         unk_260;            /* 0x260 */
+    s16         unk_262;            /* 0x262 */
+    s16         unk_264;            /* 0x264 */
+    s16         unk_266;            /* 0x266 */
+    s16         unk_268;            /* 0x268 */
+    s16         unk_26a;            /* 0x26a */
+    s32         unk_26c;            /* 0x26c */
+    s32         unk_270;            /* 0x270 */
+    s32         unk_274;            /* 0x274 */
+    s16         unk_278;            /* 0x278 */
+    s16         unk_27a;            /* 0x27a */
+    s32         unk_27c;            /* 0x27c */
+    s16         weapon;             /* 0x280 0 for none; the members below depend on it */
+    s16         unk_282;            /* 0x282 */
+    s32         unk_284;            /* 0x284 */
+    s32         unk_288;            /* 0x288 */
+    s32         unk_28c;            /* 0x28c */
+    s16         unk_290;            /* 0x290 */
+    s16         unk_292;            /* 0x292 */
+    s16         unk_294;            /* 0x294 */
+    s16         unk_296;            /* 0x296 */
+    s16         unk_298;            /* 0x298 */
+    s16         unk_29a;            /* 0x29a */
+    s16         unk_29c;            /* 0x29c */
+    s16         unk_29e;            /* 0x29e */
+    s32         unk_2a0;            /* 0x2a0 */
+    s16         unk_2a4;            /* 0x2a4 */
+    s16         unk_2a6;            /* 0x2a6 */
+} car_t;                            /* 0x2a8 */
+
+extern s32 g_carCount;                          // 0x0050d2b4
+extern s32 g_humanCount;                        // 0x0050d2b0
+extern car_t g_cars[MAX_CARS];                  // 0x00522b60
+
+#endif

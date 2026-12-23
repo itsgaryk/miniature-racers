@@ -41,6 +41,24 @@ the right contents. It must also pass `rules`.
   you need to another lane's header, in address order, but tell that lane before changing what is
   already there.
 
+## Shared types
+
+These headers belong to no unit, because several lanes use what they declare:
+
+| Header | Main type | What it is |
+|---|---|---|
+| `geometry.h` | `SVECTOR`, `VECTOR`, `MATRIX` | the PlayStation library's vectors and matrices |
+| `sheet.h` | `sheet_t`, `tileRef_t`, `groundHit_t` | the flat sheets of tiles a track is made of |
+| `object.h` | `object_t` | 3D objects on a track |
+| `sprite.h` | `sprite_t` | flat rectangles in the 3D scene |
+| `car.h` | `car_t` | one car in a race |
+| `game.h` | `gameState_t`, `character_t` | options, characters, starters and results |
+| `task.h` | `task_t` | small jobs run once a frame |
+
+Prototypes still go in the unit headers. Offsets and sizes are checked, but the split of an `unk_`
+range into members is only what the code has shown so far. Rename or retype an `unk_` member when a
+function proves it, keep the offsets of the rest, and run the whole gate, since other lanes use it.
+
 ## Names
 
 - Unknown things carry their address: `sub_41f1e0`, `g_50d2b4`, and `unk_1c` for a struct member at
