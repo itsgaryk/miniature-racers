@@ -253,21 +253,21 @@ void sub_45e3f0(void)
     }
 }
 
-// STUB: 0x0045e9e0
+// FUNCTION: 0x0045e9e0
 void sub_45e9e0(s16 slot, s16 type)
 {
-    scriptCommand_t *next;
     scriptCommand_t *command;
     SVECTOR point;
     VECTOR out;
     car_t *car;
     int time = 0;
     int i;
+    int script;
 
-    next = &g_4746e8[g_474d00[type]];
+    script = g_474d00[type];
     do
     {
-        command = next++;
+        command = &g_4746e8[script++];
         switch (command->op)
         {
         case 0:
