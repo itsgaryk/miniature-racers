@@ -98,8 +98,7 @@ void sub_44f220(s16 visible)
     g_516050->rotation.vz &= ONE - 1;
 }
 
-/* The original writes cup->world.vz with a 16-bit store here and a 32-bit one in sub_44f0a0. */
-// STUB: 0x0044f280
+// FUNCTION: 0x0044f280
 void sub_44f280(effect_t *cup)
 {
     SVECTOR offset;
@@ -165,8 +164,10 @@ void sub_44f280(effect_t *cup)
             g_47228c += g_47228c / 64 - cup->u.cup.speed;
             cup->u.cup.unk_76 = cup->u.cup.unk_74 = pos.vx >> 11;
         }
-        cup->world.vz = ((cup->z >> 8) - abs(Sin(g_47228c))) >> 8;
-        cup->u.cup.lid->position.vz = cup->world.vz;
+        /* BUG: this stores 16 bits of a 32-bit member, so the upper half keeps its old value.
+           sub_44f0a0 stores all of it. */
+        cup->u.cup.lid->position.vz = *(s16 *)&cup->world.vz =
+            ((cup->z >> 8) - abs(Sin(g_47228c))) >> 8;
     }
     if (g_47228c < -5000 && g_472290 != 0)
     {
@@ -593,8 +594,7 @@ void sub_450000(void)
     g_5171a0[96].flags.all |= 0x1000;
 }
 
-/* The index arithmetic for the first loop's letter gets other registers. */
-// STUB: 0x00450020
+// FUNCTION: 0x00450020
 void sub_450020(void)
 {
     s32 current;
@@ -602,6 +602,7 @@ void sub_450020(void)
     s32 col;
     s32 i;
     u8 c;
+    u16 letter;
 
     current = (u16)sub_445cc0('a');
     g_519214 = g_594504;
@@ -615,27 +616,27 @@ void sub_450020(void)
             c = g_472438[row * MAP_COLUMNS + col];
             if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
             {
-                i = (u16)sub_445cc0(c);
-                g_4d5340[i].mapX = col * 0x5000 - 0x4afff;
-                g_4d5340[i].mapY = row * 0x5000 - 0x7d000;
-                g_4d5340[i].mood = 0;
-                g_4d5340[i].expression = 0;
-                g_4d5340[i].bobStep = 0;
-                g_4d5340[i].slide = 0;
-                g_4d5340[i].visible = 0;
-                g_4d5340[i].unk_c = 0;
+                letter = sub_445cc0(c);
+                g_4d5340[letter].mapX = col * 0x5000 - 0x4afff;
+                g_4d5340[letter].mapY = row * 0x5000 - 0x7d000;
+                g_4d5340[letter].mood = 0;
+                g_4d5340[letter].expression = 0;
+                g_4d5340[letter].bobStep = 0;
+                g_4d5340[letter].slide = 0;
+                g_4d5340[letter].visible = 0;
+                g_4d5340[letter].unk_c = 0;
                 if (c >= 'A' && c <= 'Z')
                 {
-                    g_4d5340[i].isLetter = 1;
+                    g_4d5340[letter].isLetter = 1;
                 }
                 else
                 {
-                    g_4d5340[i].isLetter = 0;
+                    g_4d5340[letter].isLetter = 0;
                 }
-                g_4d5340[i].unk_14 = 1;
+                g_4d5340[letter].unk_14 = 1;
                 if (c == 'a')
                 {
-                    g_4d5340[i].image = g_5171a0 + 12;
+                    g_4d5340[letter].image = g_5171a0 + 12;
                 }
             }
         }
@@ -759,16 +760,17 @@ void sub_450230(void)
     sub_43c1b0(&g_5171a0[96], 2, 0x1a4, 0x20);
 }
 
-/* Stack slots and registers of the two tile loops differ. */
+/* The second pass sets sy and i through eax, not straight into their registers. sub_41d3a0 needs
+   the parameters (s32 channel, s16 volume); its header still says void. */
 // STUB: 0x004505a0
 void sub_4505a0(s32 cameraX, s32 cameraY)
 {
-    s32 x, y;
-    s32 screenX, screenY;
-    s32 col, row;
-    s32 across, down;
-    s32 sx, sy;
     s32 i, j;
+    s32 sx, sy;
+    s32 startCol, startRow, startY;
+    s32 col;
+    s32 screenX, screenY;
+    s32 x, y;
     image_t *tile;
     s16 volume;
 
@@ -776,49 +778,56 @@ void sub_4505a0(s32 cameraX, s32 cameraY)
     y = (cameraY >> 8) + 0x190000;
     g_5171a4 = 100000;
     screenX = y % 80 - x % 80 + 280;
-    screenY = (-0x190000 - y % 80 - x % 80) / 2 + 0xc80c8;
-    col = x / 80 - 0x5000;
-    row = y / 80 - 0x5000;
+    screenY = startY = sy = (-0x190000 - y % 80 - x % 80) / 2 + 0xc80c8;
+    col = startCol = i = x / 80 - 0x5000;
+    startRow = j = y / 80 - 0x5000;
     sx = screenX;
-    sy = screenY;
-    across = col;
     while (sx > -80)
     {
-        for (down = sy, i = across, j = row; down > -80; down -= 80, i--, j--)
+        for (; sy > -80; sy -= 80, i--, j--)
         {
             tile = sub_450810(i, j);
             tile->flags.all |= 0x8000;
-            sub_43c1b0(tile, 100, sx, down);
+            sub_43c1b0(tile, 100, sx, sy);
         }
-        for (down = sy + 80, i = across + 1, j = row + 1; down < 480; down += 80, i++, j++)
+        i = startCol + 1;
+        j = startRow + 1;
+        sy = startY + 80;
+        for (; sy < 480; sy += 80, i++, j++)
         {
             tile = sub_450810(i, j);
             tile->flags.all |= 0x8000;
-            sub_43c1b0(tile, 100, sx, down);
+            sub_43c1b0(tile, 100, sx, sy);
         }
-        across--;
-        sy -= 40;
+        i = --startCol;
+        j = startRow;
+        sy = startY -= 40;
         sx -= 80;
     }
     sx = screenX + 80;
-    sy = screenY + 40;
-    across = col + 1;
+    sy = startY = screenY + 40;
+    i = startCol = col + 1;
+    startRow = j;
     while (sx < 640)
     {
-        for (down = sy, i = across, j = row; down > -80; down -= 80, i--, j--)
+        for (; sy > -80; sy -= 80, i--, j--)
         {
             tile = sub_450810(i, j);
             tile->flags.all |= 0x8000;
-            sub_43c1b0(tile, 100, sx, down);
+            sub_43c1b0(tile, 100, sx, sy);
         }
-        for (down = sy + 80, i = across + 1, j = row + 1; down < 480; down += 80, i++, j++)
+        i = startCol + 1;
+        j = startRow + 1;
+        sy = startY + 80;
+        for (; sy < 480; sy += 80, i++, j++)
         {
             tile = sub_450810(i, j);
             tile->flags.all |= 0x8000;
-            sub_43c1b0(tile, 100, sx, down);
+            sub_43c1b0(tile, 100, sx, sy);
         }
-        across++;
-        sy += 40;
+        i = ++startCol;
+        j = startRow;
+        sy = startY += 40;
         sx += 80;
     }
     if (g_5171a4 > 400)
@@ -833,7 +842,8 @@ void sub_4505a0(s32 cameraX, s32 cameraY)
     sub_41d3a0(4, volume);
 }
 
-/* The original has one copy of 'return &g_5171a0[166]' for four case groups. */
+/* The last return but one loads g_5171a0 into eax here, into ecx in the original. The other
+   differences follow from that: its instruction is one byte longer and moves the switch table. */
 // STUB: 0x00450810
 image_t *sub_450810(s32 col, s32 row)
 {
@@ -856,45 +866,40 @@ image_t *sub_450810(s32 col, s32 row)
     }
     switch (c)
     {
-    default:
-        for (i = 0; g_472b88[i] != 0; i++)
-        {
-            if (g_472b88[i] == c)
-            {
-                tile = i + 160;
-                if (tile >= 185 && tile <= 193)
-                {
-                    s32 distance;
-
-                    distance = SquareRoot12(u * u + v * v);
-                    if (distance < g_5171a4)
-                    {
-                        g_5171a4 = distance;
-                    }
-                }
-                return &g_5171a0[tile];
-            }
-        }
-        return &g_5171a0[163];
     case '*':
-        return &g_5171a0[166];
     case '0': case '1': case '2': case '3': case '4':
     case '5': case '6': case '7': case '8': case '9':
-        return &g_5171a0[166];
     case 'A': case 'B': case 'C': case 'D': case 'E': case 'F': case 'G':
     case 'H': case 'I': case 'J': case 'K': case 'L': case 'M': case 'N':
     case 'O': case 'P': case 'Q': case 'R': case 'S': case 'T': case 'U':
     case 'V': case 'W': case 'X': case 'Y': case 'Z':
+    case 'b': case 'c': case 'd': case 'e': case 'f':
         return &g_5171a0[166];
     case 'a':
         return &g_5171a0[165];
-    case 'b': case 'c': case 'd': case 'e': case 'f':
-        return &g_5171a0[166];
     }
+    for (i = 0; g_472b88[i] != 0; i++)
+    {
+        if (g_472b88[i] == c)
+        {
+            tile = i + 160;
+            if (tile >= 185 && tile <= 193)
+            {
+                s32 distance;
+
+                distance = SquareRoot12(u * u + v * v);
+                if (distance < g_5171a4)
+                {
+                    g_5171a4 = distance;
+                }
+            }
+            return &g_5171a0[tile];
+        }
+    }
+    return &g_5171a0[163];
 }
 
-/* u and v are in each other's registers. */
-// STUB: 0x00450990
+// FUNCTION: 0x00450990
 void sub_450990(image_t *sprite, s32 u, s32 v, s32 dx, s32 dy, u16 z)
 {
     s32 bottom, x, top;
@@ -902,7 +907,9 @@ void sub_450990(image_t *sprite, s32 u, s32 v, s32 dx, s32 dy, u16 z)
     if (sprite != NULL && u < 640 && u >= -640 && v < 480 && v >= -480)
     {
         bottom = 0xc80f0 - (0x190000 + v + u) / 2 - dy;
-        x = v - (sprite->size.w >> 1) - u + dx + 320;
+        v -= sprite->size.w >> 1;
+        v -= u;
+        x = v + dx + 320;
         top = bottom - sprite->size.h;
         if (top < 480 && bottom >= 0)
         {
@@ -1297,11 +1304,11 @@ void sub_450fd0(s32 split)
     }
 }
 
-/* The original computes the driving bits and both indexes in another order. */
-// STUB: 0x00451060
+// FUNCTION: 0x00451060
 void sub_451060(s32 split, s32 slot, u16 keys, s32 connected)
 {
     s8 controller;
+    s32 drivingSlot, buttonsSlot;
     u16 driving;
     u16 buttons;
     u16 bit;
@@ -1310,13 +1317,15 @@ void sub_451060(s32 split, s32 slot, u16 keys, s32 connected)
     {
         keys = (keys & 0x8000) | g_5200c8;
     }
-    buttons = 0;
     controller = g_game->controllers[slot];
     if (controller >= 0 && controller < 8)
     {
         if (split)
         {
+            drivingSlot = controller * 2;
+            buttonsSlot = drivingSlot + 1;
             driving = 0;
+            buttons = 0;
             if (keys & 4)
             {
                 driving = 1;
@@ -1357,12 +1366,12 @@ void sub_451060(s32 split, s32 slot, u16 keys, s32 connected)
             {
                 buttons |= 0x10;
             }
-            g_5200b4[controller * 2] = driving;
-            g_5200b4[controller * 2 + 1] = buttons;
+            g_5200b4[drivingSlot] = driving;
+            g_5200b4[buttonsSlot] = buttons;
         }
         else
         {
-            g_5200b4[controller * 2] = keys;
+            g_5200b4[controller] = keys;
         }
     }
     else if (split && (keys & 0x202))

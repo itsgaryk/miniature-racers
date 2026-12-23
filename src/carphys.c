@@ -1,5 +1,6 @@
 /* carphys.c -- car movement, collisions and lap counting */
 
+#include "winmain.h"
 #include "carphys.h"
 #include "carctrl.h"
 #include "carupdate.h"
@@ -23,7 +24,6 @@
 #include "trackobj.h"
 #include "view.h"
 #include "weapon.h"
-#include "winmain.h"
 #include "racehud.h"
 
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
@@ -948,7 +948,10 @@ void sub_40fd00(car_t *car)
     ScaleMatrix(&car->matrix, &scale);
 }
 
-/* Place the car's picture on the ground. */
+/* Place the car's picture on the ground.
+ * Exact when no prototype of sub_408e80 is in sight, so that its sizes are passed as ints: the
+ * original carphys.c did not include the header that the other callers did. Ours gets it from
+ * option.h through effect.h, hud.h and others. */
 // STUB: 0x00410040
 void sub_410040(car_t *car, groundHit_t *contact)
 {
@@ -1020,7 +1023,7 @@ void sub_410040(car_t *car, groundHit_t *contact)
 }
 
 /* Aim the view at one car, or at the middle of the players' cars. */
-// STUB: 0x004102e0
+// FUNCTION: 0x004102e0
 void sub_4102e0(camera_t *view)
 {
     s32 minX = 1000000;
@@ -1028,10 +1031,12 @@ void sub_4102e0(camera_t *view)
     s32 maxX = -1000000;
     s32 maxY = -1000000;
     VECTOR position;
-    s32 i, found, ground;
-    u16 tilt;
+    s32 i;
     car_t *car;
     car_t *leader;
+    s32 found, ground;
+    s32 x, y;
+    u16 tilt;
 
     position.vz = 100000;
 
@@ -1081,9 +1086,9 @@ void sub_4102e0(camera_t *view)
         {
             return;
         }
-        position.vx = (minX + maxX) / 2;
-        position.vy = (minY + maxY) / 2;
-        sub_457be0(view, position.vx, position.vy, position.vz);
+        x = (minX + maxX) / 2;
+        y = (minY + maxY) / 2;
+        sub_457be0(view, x, y, position.vz);
         leader = sub_4104e0();
         if (!leader)
         {
@@ -1108,8 +1113,8 @@ void sub_4102e0(camera_t *view)
     {
         if (!g_cars[g_race.unk_e0].state && !g_cars[g_race.unk_e0].unk_148)
         {
-            position.vx = g_cars[g_race.unk_e0].world.vx;
-            position.vy = g_cars[g_race.unk_e0].world.vy;
+            x = g_cars[g_race.unk_e0].world.vx;
+            y = g_cars[g_race.unk_e0].world.vy;
             if (view->started)
             {
                 position.vz = (g_cars[g_race.unk_e0].world.vz - view->targetZ) / 10 + view->targetZ;
@@ -1119,7 +1124,7 @@ void sub_4102e0(camera_t *view)
                 position.vz = g_cars[g_race.unk_e0].world.vz;
                 view->started = 1;
             }
-            sub_457be0(view, position.vx, position.vy, position.vz);
+            sub_457be0(view, x, y, position.vz);
             sub_4577a0(view, g_cars[g_race.unk_e0].ground.road->unk_7);
         }
         sub_40da40(view);
@@ -1127,11 +1132,14 @@ void sub_4102e0(camera_t *view)
 }
 
 /* Find the player who is furthest ahead, counting a car in trouble a thousand laps back. */
-// STUB: 0x004104e0
+// FUNCTION: 0x004104e0
 car_t *sub_4104e0(void)
 {
-    s32 bestLap = -10000; s32 bestProgress = -10000; s32 leader = -1;
-    s32 i, lap; car_t *car;
+    s32 bestLap = -10000;
+    s32 bestProgress = -10000;
+    s32 leader = -1;
+    s32 lap, progress, i;
+    car_t *car;
 
     for (i = 0; i < g_race.unk_158; i++)
     {
@@ -1147,17 +1155,21 @@ car_t *sub_4104e0(void)
             {
                 lap = car->lap - 1000;
             }
-            if (bestLap < lap)
+            if (lap > bestLap)
             {
                 bestProgress = car->progress;
                 bestLap = lap;
                 leader = i;
             }
-            else if (lap == bestLap && car->progress > bestProgress)
+            else if (lap == bestLap)
             {
-                bestLap = lap;
-                bestProgress = car->progress;
-                leader = i;
+                progress = car->progress;
+                if (progress > bestProgress)
+                {
+                    bestLap = lap;
+                    bestProgress = progress;
+                    leader = i;
+                }
             }
         }
     }
@@ -1532,7 +1544,7 @@ void sub_410f50(car_t *car, s32 excess)
 }
 
 /* Move the cars, then the view. */
-// STUB: 0x00411140
+// FUNCTION: 0x00411140
 void sub_411140(void)
 {
     s32 i;
