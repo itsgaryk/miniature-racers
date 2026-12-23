@@ -30,5 +30,6 @@ void sub_41fa70(s32 player);
 void sub_41fbf0(void);
 void sub_41fc60(void);
 void sub_41fcd0(s32 used);
+void sub_41f1e0(void);
 
 #endif

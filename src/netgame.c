@@ -692,7 +692,7 @@ void sub_425c70(s32 player)
     task = sub_424740();
     task->id = TASK_OUT;
     task->run = sub_425ae0;
-    frame = g_5940f8->unk_1c + 1;
+    frame = g_levelData.marks->unk_1c + 1;
     task->u.banner.pos.x = pos.x;
     task->u.banner.pos.y = pos.y;
     task->u.banner.sprite = sub_420cd0(frame, &pos, ICON_VISIBLE);
@@ -884,7 +884,7 @@ void sub_426080(s32 player)
     task = sub_424740();
     task->id = TASK_WIN;
     task->run = sub_425d30;
-    frame = g_5940f8->unk_1c + 2;
+    frame = g_levelData.marks->unk_1c + 2;
     task->u.banner.pos.x = pos.x;
     task->u.banner.pos.y = pos.y;
     task->u.banner.sprite = sub_420cd0(frame, &pos, ICON_VISIBLE);
@@ -1068,7 +1068,7 @@ void sub_4265a0(void)
     task = sub_424740();
     task->id = TASK_BANNER_7;
     task->run = sub_4263f0;
-    frame = g_5940f8->unk_1c;
+    frame = g_levelData.marks->unk_1c;
     task->u.banner.pos.x = pos.x;
     task->u.banner.pos.y = pos.y;
     task->u.banner.sprite = sub_420cd0(frame, &pos, ICON_VISIBLE);
@@ -1169,7 +1169,7 @@ void sub_426810(void)
     task = sub_424740();
     task->id = TASK_BANNER_24;
     task->run = sub_426650;
-    task->u.banner.sprite = sub_420cd0(g_5940f8->unk_1c + 3, &pos, ICON_VISIBLE);
+    task->u.banner.sprite = sub_420cd0(g_levelData.marks->unk_1c + 3, &pos, ICON_VISIBLE);
     task->u.banner.pos.x = pos.x;
     task->u.banner.pos.y = pos.y;
     if (g_4734cc)
@@ -1222,18 +1222,18 @@ void sub_426930(task_t *task)
     if (timer == 0)
     {
         task->u.blink.sprite->u.gfx =
-            &g_5934e4[(u16)(g_5940f8->unk_54 + task->u.blink.frame + 8)];
+            &g_levelData.images[(u16)(g_levelData.marks->unk_54 + task->u.blink.frame + 8)];
         sub_424790(task);
     }
     else if (timer & 8)
     {
         task->u.blink.sprite->u.gfx =
-            &g_5934e4[(u16)(g_5940f8->unk_54 + task->u.blink.frame + 8)];
+            &g_levelData.images[(u16)(g_levelData.marks->unk_54 + task->u.blink.frame + 8)];
     }
     else
     {
         task->u.blink.sprite->u.gfx =
-            &g_5934e4[(u16)(g_5940f8->unk_54 + task->u.blink.altFrame + 8)];
+            &g_levelData.images[(u16)(g_levelData.marks->unk_54 + task->u.blink.altFrame + 8)];
     }
 }
 
@@ -1482,7 +1482,7 @@ void sub_426e60(task_t *task)
     {
         task->u.spin.frame = 0;
     }
-    bases = g_5940f8;
+    bases = g_levelData.marks;
     sub_408cd0(sprite, task->u.spin.frame / 2 + bases->unk_4 + 12);
     if (timer == 30)
     {

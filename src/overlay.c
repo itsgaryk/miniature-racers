@@ -42,7 +42,7 @@ void sub_453460(void)
 
     if (g_race.unk_454 != NULL)
     {
-        g_race.unk_454->u.gfx = &g_5934e4[g_5940f8->unk_c
+        g_race.unk_454->u.gfx = &g_levelData.images[g_levelData.marks->unk_c
                 + ClampDigit(g_543ae0[g_592df8].state.unk_42) + 46];
     }
     for (i = 0; i < g_race.carCount; i++)
@@ -128,7 +128,7 @@ void sub_453460(void)
                 pos.vz = g_543ae0[i].state.position.z;
                 g_543ae0[i].effect.single.sprite = NULL;
                 g_543ae0[i].effect.single.size = 40;
-                id = g_5940f8->unk_4 + 2;
+                id = g_levelData.marks->unk_4 + 2;
                 g_543ae0[i].effect.single.sprite = sub_408630(id, &pos, &g_473190, 40, 40,
                         &colour, 1, 1, 4);
                 if (g_543ae0[i].state.weapon == 1)
@@ -168,7 +168,7 @@ void sub_453460(void)
                 pos.vz = g_543ae0[i].state.position.z;
                 g_543ae0[i].sound = sub_41d140(0, 38, i, 0, 0x80, &pos);
                 g_543ae0[i].volume = 0x1e00;
-                id = g_5940f8->unk_4 + 20;
+                id = g_levelData.marks->unk_4 + 20;
                 g_543ae0[i].u.sprite = sub_408630(id, &pos, &g_473190, 20, 20, &colour,
                         0, 1, 1);
                 g_543ae0[i].unk_104 = 0;
@@ -179,7 +179,7 @@ void sub_453460(void)
                 pos.vz = g_543ae0[i].state.position.z;
                 g_543ae0[i].sound = sub_41d140(0, 32, i, 0, 0x80, &pos);
                 g_543ae0[i].volume = 0x3f80;
-                id = g_5940f8->unk_4 + 12;
+                id = g_levelData.marks->unk_4 + 12;
                 g_543ae0[i].u.sprite = sub_408630(id, &pos, &g_473190, 100, 100, &colour,
                         1, 1, 0);
                 g_543ae0[i].unk_f2 = 0;
@@ -199,10 +199,10 @@ void sub_453460(void)
                 pos.vx = g_543ae0[i].state.position.x;
                 pos.vy = g_543ae0[i].state.position.y;
                 pos.vz = g_543ae0[i].state.position.z;
-                id = g_5940f8->unk_4 + 28;
+                id = g_levelData.marks->unk_4 + 28;
                 g_543ae0[i].u.sprite = sub_408630(id, &pos, &g_473190, 20, 20, &colour,
                         0, 1, 0);
-                id = g_5940f8->unk_4 + 29;
+                id = g_levelData.marks->unk_4 + 29;
                 g_543ae0[i].unk_f8 = sub_408630(id, &pos, &g_473190, 60, 60, &colour,
                         0, 1, 0);
                 break;
@@ -217,7 +217,7 @@ void sub_453460(void)
                 pos.vz = g_543ae0[i].state.position.z;
                 g_543ae0[i].effect.single.unk_c = g_race.unk_368;
                 g_543ae0[i].effect.single.sound = sub_41d140(0, 60, i, 0, 100, &pos);
-                id = g_5940f8->unk_44;
+                id = g_levelData.marks->unk_44;
                 g_543ae0[i].effect.single.timer = 100;
                 g_543ae0[i].effect.single.sprite = sub_408630(id, &pos, &g_473190, 100, 100,
                         &colour, 1, 1, 4);
@@ -320,7 +320,7 @@ void sub_453460(void)
                 {
                     g_543ae0[i].unk_f2 = 0;
                 }
-                sub_408cd0(g_543ae0[i].u.sprite, g_543ae0[i].unk_f2 / 2 + g_5940f8->unk_4 + 12);
+                sub_408cd0(g_543ae0[i].u.sprite, g_543ae0[i].unk_f2 / 2 + g_levelData.marks->unk_4 + 12);
                 g_543ae0[i].u.sprite->visible = overlay->state.flags & 0x80;
                 if (g_543ae0[i].unk_84 == 0)
                 {
@@ -372,7 +372,7 @@ void sub_453460(void)
                         }
                     }
                     g_543ae0[i].effect.single.frame = frame;
-                    sub_408cd0(g_543ae0[i].effect.single.sprite, g_5940f8->unk_44 + frame);
+                    sub_408cd0(g_543ae0[i].effect.single.sprite, g_levelData.marks->unk_44 + frame);
                     g_543ae0[i].effect.single.timer
                             = Sin(g_543ae0[i].effect.single.unk_a * 34) / -40 + 170;
                     sub_408e80(g_543ae0[i].effect.single.sprite, g_543ae0[i].effect.single.timer,

@@ -5,5 +5,6 @@
 
 
 void sub_4085f0(void);
+void sub_409f80(s32 a);
 
 #endif

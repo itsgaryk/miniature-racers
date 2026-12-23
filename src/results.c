@@ -19,6 +19,7 @@
 #include "text.h"
 #include "tween.h"
 #include "video.h"
+#include "standings.h"
 
 // FUNCTION: 0x0041a830
 void sub_41a830(s32 screen, s16 x, s16 y)

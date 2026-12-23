@@ -47,7 +47,7 @@ s32 sub_41d750(void)
         break;
     case 1:
         sub_431d80(buttons);
-        if (g_51919a == 2)
+        if (g_519188.state == 2)
         {
             g_nethost_517738 = 2;
             sub_458210(&g_nethost_517739, TWEEN_SLOW_OUT, 12, 0, 0, -240, 1);

@@ -52,8 +52,6 @@ extern s8 g_collection_51a2c3;  /* player being shown */
 extern u8 g_challenge_51a660;   /* the car just unlocked */
 extern u8 g_challenge_51a662;
 
-extern model_t *g_5936e8; /* the mesh of the car just loaded */
-extern u8 *g_59456c;
 
 void sub_418950(s32 screen, s16 x, s16 y);
 s32 sub_4192e0(s32 withExit);

@@ -129,5 +129,6 @@ extern s32 g_5445c4;
 extern MATRIX g_5445d0[20];         /* saved by PushMatrix */
 extern EVECTOR *g_544850;
 extern s32 g_544854;
+extern s32 g_4734d4;
 
 #endif

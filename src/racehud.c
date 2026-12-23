@@ -1,6 +1,7 @@
 /* racehud.c - in-race overlay (the unit starts before 0x41fe20; only the
    functions from there on are here). */
 #include <stdlib.h>
+#include "loader.h"
 #include "racehud.h"
 #include "netgame.h"
 
@@ -268,11 +269,11 @@ void sub_420250(void)
             j = g_race.carCount - i - 1;
             if (g_race.unk_61c[j] == me)
             {
-                g_race.unk_5f8->u.gfx = &g_5934e4[g_5940f8->unk_20 + 25];
+                g_race.unk_5f8->u.gfx = &g_levelData.images[g_levelData.marks->unk_20 + 25];
                 sub_420e40(g_race.unk_5f8, 18, i * 14 + 32);
             }
-            g_race.unk_4f8[i]->u.gfx = &g_5934e4[g_game->players[g_race.unk_61c[j]].controller
-                + g_5940f8->unk_54];
+            g_race.unk_4f8[i]->u.gfx = &g_levelData.images[g_game->players[g_race.unk_61c[j]].controller
+                + g_levelData.marks->unk_54];
             sub_420e40(g_race.unk_4f8[i], 20, i * 14 + 34);
         }
     }
@@ -350,7 +351,7 @@ void sub_420430(void)
         {
             pos.x = 10;
         }
-        frame = g_5940f8->unk_24;
+        frame = g_levelData.marks->unk_24;
         if (g_race.unk_134)
         {
             frame += 11;
@@ -380,11 +381,11 @@ void sub_420600(void)
 
     pos.x = 14;
     pos.y = 20;
-    frame = g_5940f8->unk_20 + 23;
+    frame = g_levelData.marks->unk_20 + 23;
     sub_420cd0(frame, &pos, ICON_VISIBLE);
     pos.x = 14;
     pos.y = 121;
-    frame = g_5940f8->unk_20 + 24;
+    frame = g_levelData.marks->unk_20 + 24;
     sub_420cd0(frame, &pos, ICON_VISIBLE);
     for (i = 0; i < 2; i++)
     {
@@ -401,11 +402,11 @@ void sub_420600(void)
         }
         if (g_race.unk_134)
         {
-            frame = g_5940f8->unk_24 + 11;
+            frame = g_levelData.marks->unk_24 + 11;
         }
         else
         {
-            frame = g_5940f8->unk_24;
+            frame = g_levelData.marks->unk_24;
         }
         if (g_game->mode == 4 && !g_netActive)
         {
@@ -432,7 +433,7 @@ void sub_420710(void)
     k = 0;
     pos.x = 14;
     pos.y = 20;
-    frame = g_5940f8->unk_20 + 23;
+    frame = g_levelData.marks->unk_20 + 23;
     sub_420cd0(frame, &pos, ICON_VISIBLE);
     if (g_game->mode == 4)
     {
@@ -447,7 +448,7 @@ void sub_420710(void)
     }
     pos.y = 20;
     pos.x = 18;
-    frame = g_5940f8->unk_24;
+    frame = g_levelData.marks->unk_24;
     if (g_game->mode == 4 && !g_netActive)
     {
         g_543ae0[i].icon = sub_420cd0(frame, &pos, ICON_VISIBLE);
@@ -468,7 +469,7 @@ void sub_4207f0(car_t *car)
     {
         if (car->unk_27c)
         {
-            car->unk_27c->u.gfx = &g_5934e4[frames[(u16)car->weapon] + g_5940f8->unk_24];
+            car->unk_27c->u.gfx = &g_levelData.images[frames[(u16)car->weapon] + g_levelData.marks->unk_24];
         }
         switch ((u16)car->weapon)
         {
@@ -576,30 +577,30 @@ void sub_420ad0(char *text, s32 x, s32 y, s32 unk)
         space = 0;
         if (c == '.')
         {
-            c = g_5940f8->unk_40 + 36;
+            c = g_levelData.marks->unk_40 + 36;
         }
         else if (c == '!')
         {
-            c = g_5940f8->unk_40 + 37;
+            c = g_levelData.marks->unk_40 + 37;
         }
         else if (c == '?')
         {
-            c = g_5940f8->unk_40 + 38;
+            c = g_levelData.marks->unk_40 + 38;
         }
         else if (c == ' ')
         {
             space = 1;
-            c = g_5940f8->unk_40;
+            c = g_levelData.marks->unk_40;
         }
         else
         {
             if (c < ':')
             {
-                c += g_5940f8->unk_40 - 22;
+                c += g_levelData.marks->unk_40 - 22;
             }
             else if (c > '@')
             {
-                c += g_5940f8->unk_40 - 'A';
+                c += g_levelData.marks->unk_40 - 'A';
             }
         }
         if (!space)
@@ -608,7 +609,7 @@ void sub_420ad0(char *text, s32 x, s32 y, s32 unk)
             pos.y = y;
             g_543970[g_race.unk_97c++] = sub_420cd0(c, &pos, ICON_VISIBLE);
         }
-        x += g_46e4d0[c - g_5940f8->unk_40];
+        x += g_46e4d0[c - g_levelData.marks->unk_40];
     }
 }
 
@@ -627,28 +628,28 @@ void sub_420bd0(char *text, s32 y, s32 unk)
     {
         if (c == '.')
         {
-            c = g_5940f8->unk_40 + 26;
+            c = g_levelData.marks->unk_40 + 26;
         }
         else if (c == '!')
         {
-            c = g_5940f8->unk_40 + 27;
+            c = g_levelData.marks->unk_40 + 27;
         }
         else if (c == '?')
         {
-            c = g_5940f8->unk_40 + 28;
+            c = g_levelData.marks->unk_40 + 28;
         }
         else
         {
             if (c < ':')
             {
-                c += g_5940f8->unk_40 - 20;
+                c += g_levelData.marks->unk_40 - 20;
             }
             else if (c > '@')
             {
-                c += g_5940f8->unk_40 - 'A';
+                c += g_levelData.marks->unk_40 - 'A';
             }
         }
-        width += g_46e4d0[c - g_5940f8->unk_40];
+        width += g_46e4d0[c - g_levelData.marks->unk_40];
     }
     sub_420ad0(text, (g_4734d8 - width) / 2, y, unk);
 }
@@ -694,7 +695,7 @@ icon_t *sub_420cd0(s16 frame, screenPoint_t *pos, s16 flags)
         icon->x = pos->x;
         icon->y = pos->y;
         icon->flags = flags;
-        icon->u.gfx = &g_5934e4[(u16)frame];
+        icon->u.gfx = &g_levelData.images[(u16)frame];
     }
     return icon;
 }

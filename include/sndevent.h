@@ -64,5 +64,6 @@ void sub_43ada0(void);
 void sub_43bcc0(s32 command);
 s32 sub_43bd80(void);
 void sub_43be20(void);
+s32 sub_43ae00(void);
 
 #endif

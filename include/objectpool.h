@@ -5,5 +5,6 @@
 
 
 void sub_4558d0(void);
+void sub_455a10(void);
 
 #endif

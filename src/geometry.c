@@ -204,9 +204,9 @@ void sub_448df0(u32 red, u32 green, u32 blue)
     g = green & 0xff;
     b = blue & 0xff;
     sub_44a7f0(r, g, b);
-    g_race.unk_3fa[0] = r;
-    g_race.unk_3fa[1] = g;
-    g_race.unk_3fa[2] = b;
+    g_race.unk_3fa.vx = r;
+    g_race.unk_3fa.vy = g;
+    g_race.unk_3fa.vz = b;
 }
 
 // FUNCTION: 0x00448e50
