@@ -24,17 +24,14 @@
 #include "table.h"
 #include "option.h"
 
-
-
-
 /* A network event that plays a sound on the other machines */
 typedef struct
 {
     s16         type;               /* 0x0 */
     u16         sequence;           /* 0x2 */
-    u8          unk_4;              /* 0x4 */
-    u8          unk_5;              /* 0x5 the sound */
-    u8          unk_6;              /* 0x6 */
+    u8          car;                /* 0x4 */
+    u8          sound;              /* 0x5 */
+    u8          volume;             /* 0x6 */
 } soundEvent_t;
 
 /* What sub_425420 needs of the entries at 0x004f7200 or nearby; another unit owns them. */
@@ -43,6 +40,14 @@ typedef struct
     s32         unk_0;              /* 0x0 */
     u8          unk_4[0x1c];        /* 0x4 */
 } gridEntry_t;                      /* 0x20 */
+
+typedef struct
+{
+    u16 buttons;
+    u8 unk_02[6];
+    s32 unk_08;
+    u8 unk_0c[8];
+} netCar_t;
 
 extern s32 g_58f864;                    /* time of the last network update */
 extern char *g_473588[];
@@ -114,7 +119,7 @@ void sub_426810(void);
 void sub_4268c0(task_t *task);
 void sub_4268e0(void);
 void sub_426930(task_t *task);
-void sub_4269c0(s32 frame, s32 altFrame, icon_t *sprite, s32 a4);
+void sub_4269c0(s32 frame, s32 altFrame, struct icon_s *sprite, s32 a4);
 void sub_426a00(task_t *task);
 void sub_426a60(s32 x, s32 y, s32 state);
 void sub_426aa0(task_t *task);
@@ -124,5 +129,7 @@ void sub_426c90(task_t *task);
 void sub_426d40(sheet_t *sheet, s16 x, s16 y, s16 z, s16 steps,
                 s32 objectX, s32 objectY, s32 objectZ);
 void sub_426e60(task_t *task);
+
+extern netCar_t g_592a40[];
 
 #endif

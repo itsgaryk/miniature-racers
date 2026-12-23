@@ -42,21 +42,21 @@ typedef struct
 typedef struct
 {
     bounds_t    bounds;             /* 0x0 */
-    u8          unk_4;              /* 0x4 */
+    u8          kind;               /* 0x4 */
     u8          unk_5;              /* 0x5 */
-    s16         unk_6;              /* 0x6 */
-    s16         unk_8;              /* 0x8 */
+    s16         slope;              /* 0x6 256 = 45 degrees */
+    s16         angle;              /* 0x8 */
 } collisionLine_t;                  /* 0xa */
 
 typedef struct
 {
     s16         width;              /* 0x00 squares */
     s16         height;             /* 0x02 */
-    s16         unk_4;              /* 0x04 */
-    s16         unk_6;              /* 0x06 */
+    s16         centreX;            /* 0x04 */
+    s16         centreY;            /* 0x06 */
     collisionLine_t **cells;        /* 0x08 the first line of each square */
-    s32         unk_c;              /* 0x0c a scale, 4096 = 1.0 */
-    s32         scale;              /* 0x10 the scale as drawn */
+    s32         scale;              /* 0x0c 4096 = 1.0 */
+    s32         drawnScale;         /* 0x10 the scale as drawn */
     u8          *counts;            /* 0x14 the number of lines in each square; NULL if no map */
 } collisionMap_t;                   /* 0x18 */
 
@@ -94,13 +94,10 @@ extern u8 *g_593ce8[];
 
 void sub_41b8b0(void);
 void sub_41bce0(s32 model, s32 *colours, MATRIX *m, s32 arg4);
-s32 sub_429610(s32 angle);
 void sub_444320(s32 sample, s32 handle, s32 pitch, s32 volume, s32 flags);
 void sub_444450(s32 sample, s32 handle);
 void sub_444490(s32 sample, s32 handle, s32 volume);
 void sub_4444f0(s32 sample, s32 handle, s32 pitch);
-MATRIX *sub_449760(s32 angle, MATRIX *m);
-MATRIX *sub_449940(MATRIX *m0, MATRIX *m1);
 
 void sub_41c470(void);
 void sub_41c630(MATRIX *m, s16 *src);
@@ -108,7 +105,6 @@ void sub_41c670(s32 object, s16 value);
 void sub_41c690(MATRIX *view);
 void sub_41c710(worldObject_t *object, MATRIX *view);
 void sub_41c800(void);
-void sub_41c850(s32 index, SVECTOR *pos, SVECTOR *rot);
 void sub_41c8b0(s32 index, SVECTOR *rot);
 void sub_41c8f0(s32 object, MATRIX *m);
 void sub_41c910(s32 object, sheet_t *owner);
@@ -142,5 +138,7 @@ void sub_41d3b0(s16 sample, s32 handle);
 void sub_41d3f0(void);
 s32 sub_41d480(u8 *data, u16 size);
 void sub_41d4b0(u8 *data, collisionMap_t *map);
+
+void sub_41c850(s32 handle, SVECTOR *position, SVECTOR *rotation);
 
 #endif

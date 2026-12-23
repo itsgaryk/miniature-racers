@@ -38,4 +38,6 @@ void sub_404cb0(shadow_t *shadow, MATRIX *m);
 s32 sub_404d20(s32 track);
 void sub_404d40(s32 toMenu);
 
+sprite_t *sub_4088b0(s16 vehicle, s16 width, s16 depth);
+
 #endif
