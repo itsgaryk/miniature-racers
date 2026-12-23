@@ -6,7 +6,7 @@
 #include <string.h>
 #include <io.h>
 #include <fcntl.h>
-#include "comm.h"
+#include "comm_local.h"
 #include "game.h"
 #include "loader.h"
 #include "netgame.h"
@@ -908,8 +908,8 @@ int sub_423c70(void) {
 // FUNCTION: 0x00423cb0
 int sub_423cb0(int timeout) {
     char text[100];
-    int done = 1;
     int i;
+    int done = 1;
 
     if (!g_592dfc)
         return done;

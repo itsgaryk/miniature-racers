@@ -4,17 +4,19 @@
    there to put each call on the line it had in the original file.
 
    sub_440ea0 does not match: the original reads g_592e00 as an int there, although comm.c defines
-   it as a short, so this file must have had its own wrong declaration of it. */
+   it as a short, so this file must have had its own wrong declaration of it. sub_4410a0 differs in the operand
+   order of one compare; it was exact with another set of declarations above it. */
 
 #define INITGUID                    /* the GUIDs used here are defined in this file */
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "directx.h"
+#include "directx_local.h"
 #include "comm.h"
 #include "geometry.h"
 #include "loader.h"
+#include "hud.h"
 #include "savefile.h"
 #include "trackobj.h"
 #include "winmain.h"
@@ -528,7 +530,7 @@ int sub_440ea0(void) {
     return 0;
 }
 /* Lists the DirectDraw drivers with their abilities and picks the best one */
-// FUNCTION: 0x004410a0
+// STUB: 0x004410a0
 int sub_4410a0(void) {
     IDirectDraw *ddraw = NULL;
     IDirectDraw2 *ddraw2 = NULL;
@@ -2391,7 +2393,7 @@ struct poly_t {
  * polygon is textured, else only a colour. It may be NULL.
  */
 // FUNCTION: 0x00443590
-void sub_443590(poly_t *poly, screenPoint_t *points, DWORD *colors) {
+void sub_443590(poly_t *poly, screenPoint_t *points, s32 *colours) {
     if (poly->numVerts == 4) {
         if (points[poly->verts[0].point].z > 500 && points[poly->verts[1].point].z > 500 && points[poly->verts[2].point].z > 500 && points[poly->verts[3].point].z > 500) {
             g_polyVerts[0].rhw = (float)(1.0 / ((float)points[poly->verts[0].point].z + (float)g_depthBias));
@@ -2449,15 +2451,15 @@ void sub_443590(poly_t *poly, screenPoint_t *points, DWORD *colors) {
         }
 
         /* a colour and a specular colour for each vertex */
-        if (colors) {
-            g_polyVerts[0].color = colors[0];
-            g_polyVerts[0].specular = colors[1];
-            g_polyVerts[1].color = colors[2];
-            g_polyVerts[1].specular = colors[3];
-            g_polyVerts[2].color = colors[4];
-            g_polyVerts[2].specular = colors[5];
-            g_polyVerts[3].color = colors[6];
-            g_polyVerts[3].specular = colors[7];
+        if (colours) {
+            g_polyVerts[0].color = colours[0];
+            g_polyVerts[0].specular = colours[1];
+            g_polyVerts[1].color = colours[2];
+            g_polyVerts[1].specular = colours[3];
+            g_polyVerts[2].color = colours[4];
+            g_polyVerts[2].specular = colours[5];
+            g_polyVerts[3].color = colours[6];
+            g_polyVerts[3].specular = colours[7];
         } else {
             g_polyVerts[0].color = 0xffffffff;
             g_polyVerts[1].color = 0xffffffff;
@@ -2479,11 +2481,11 @@ void sub_443590(poly_t *poly, screenPoint_t *points, DWORD *colors) {
 
 
         /* a colour for each vertex, or one from the palette */
-        if (colors) {
-            g_polyVerts[0].color = colors[0];
-            g_polyVerts[1].color = colors[1];
-            g_polyVerts[2].color = colors[2];
-            g_polyVerts[3].color = colors[3];
+        if (colours) {
+            g_polyVerts[0].color = colours[0];
+            g_polyVerts[1].color = colours[1];
+            g_polyVerts[2].color = colours[2];
+            g_polyVerts[3].color = colours[3];
             g_polyVerts[0].specular = 0;
             g_polyVerts[1].specular = 0;
             g_polyVerts[2].specular = 0;
@@ -2585,7 +2587,7 @@ void sub_443590(poly_t *poly, screenPoint_t *points, DWORD *colors) {
 
 /* Draws a sprite as a quad. doubled is set when the screen has twice the resolution of the coordinates. */
 // FUNCTION: 0x00443cf0
-void sub_443cf0(texRect_t *sprite, short x, short y, int doubled, int z, DWORD *colors) {
+void sub_443cf0(image_t *image, s16 x, s16 y, s32 doubled, s32 z, s32 *colours) {
     screenPoint_t points[4];
     poly_t poly;
     int depth;
@@ -2599,32 +2601,32 @@ void sub_443cf0(texRect_t *sprite, short x, short y, int doubled, int z, DWORD *
         points[0].x = x;
         points[0].y = y;
         points[0].z = depth;
-        points[1].x = x + sprite->width;
+        points[1].x = x + image->size.w;
         points[1].y = y;
         points[1].z = depth;
-        points[2].x = x + sprite->width;
-        points[2].y = y + sprite->height;
+        points[2].x = x + image->size.w;
+        points[2].y = y + image->size.h;
         points[2].z = depth;
         points[3].x = x;
-        points[3].y = y + sprite->height;
+        points[3].y = y + image->size.h;
         points[3].z = depth;
     } else {
         points[0].x = x * 2;
         points[0].y = y * 2;
         points[0].z = depth;
-        points[1].x = (x + sprite->width) * 2;
+        points[1].x = (x + image->size.w) * 2;
         points[1].y = y * 2;
         points[1].z = depth;
-        points[2].x = (x + sprite->width) * 2;
-        points[2].y = (y + sprite->height) * 2;
+        points[2].x = (x + image->size.w) * 2;
+        points[2].y = (y + image->size.h) * 2;
         points[2].z = depth;
         points[3].x = x * 2;
-        points[3].y = (y + sprite->height) * 2;
+        points[3].y = (y + image->size.h) * 2;
         points[3].z = depth;
     }
 
     poly.numVerts = 4;
-    poly.verts[0].flags = ((sprite->flags >> 2) & POLY_COLORKEY) | sprite->flags;
+    poly.verts[0].flags = ((image->flags.all >> 2) & POLY_COLORKEY) | image->flags.all;
     poly.verts[0].point = 0;
     poly.verts[1].point = 1;
     poly.verts[2].point = 2;
@@ -2632,27 +2634,27 @@ void sub_443cf0(texRect_t *sprite, short x, short y, int doubled, int z, DWORD *
     poly.verts[4].point = 0;
 
     if (g_linearFiltering == 1) {
-        poly.verts[0].u = (sprite->u << 16) + 0x8000;
-        poly.verts[0].v = (sprite->v << 16) + 0x8000;
-        poly.verts[1].u = ((sprite->u + sprite->width) << 16) - 0x18000;
-        poly.verts[1].v = (sprite->v << 16) + 0x8000;
-        poly.verts[2].u = ((sprite->u + sprite->width) << 16) - 0x18000;
-        poly.verts[2].v = ((sprite->v + sprite->height) << 16) - 0x18000;
-        poly.verts[3].u = (sprite->u + 1) << 16;
-        poly.verts[3].v = ((sprite->v + sprite->height) << 16) - 0x18000;
-        poly.verts[4].u = (sprite->u << 16) + 0x8000;
-        poly.verts[4].v = (sprite->v << 16) + 0x8000;
+        poly.verts[0].u = (image->u << 16) + 0x8000;
+        poly.verts[0].v = (image->v << 16) + 0x8000;
+        poly.verts[1].u = ((image->u + image->size.w) << 16) - 0x18000;
+        poly.verts[1].v = (image->v << 16) + 0x8000;
+        poly.verts[2].u = ((image->u + image->size.w) << 16) - 0x18000;
+        poly.verts[2].v = ((image->v + image->size.h) << 16) - 0x18000;
+        poly.verts[3].u = (image->u + 1) << 16;
+        poly.verts[3].v = ((image->v + image->size.h) << 16) - 0x18000;
+        poly.verts[4].u = (image->u << 16) + 0x8000;
+        poly.verts[4].v = (image->v << 16) + 0x8000;
     } else {
-        poly.verts[0].u = sprite->u << 16;
-        poly.verts[0].v = sprite->v << 16;
-        poly.verts[1].u = (sprite->u + sprite->width - 1) << 16;
-        poly.verts[1].v = sprite->v << 16;
-        poly.verts[2].u = (sprite->u + sprite->width - 1) << 16;
-        poly.verts[2].v = (sprite->v + sprite->height - 1) << 16;
-        poly.verts[3].u = (sprite->u << 16) + 0x8000;
-        poly.verts[3].v = (sprite->v + sprite->height - 1) << 16;
-        poly.verts[4].u = sprite->u << 16;
-        poly.verts[4].v = sprite->v << 16;
+        poly.verts[0].u = image->u << 16;
+        poly.verts[0].v = image->v << 16;
+        poly.verts[1].u = (image->u + image->size.w - 1) << 16;
+        poly.verts[1].v = image->v << 16;
+        poly.verts[2].u = (image->u + image->size.w - 1) << 16;
+        poly.verts[2].v = (image->v + image->size.h - 1) << 16;
+        poly.verts[3].u = (image->u << 16) + 0x8000;
+        poly.verts[3].v = (image->v + image->size.h - 1) << 16;
+        poly.verts[4].u = image->u << 16;
+        poly.verts[4].v = image->v << 16;
     }
 
     poly.verts[1].u += 0x10000;
@@ -2660,7 +2662,7 @@ void sub_443cf0(texRect_t *sprite, short x, short y, int doubled, int z, DWORD *
     poly.verts[2].v += 0x10000;
     poly.verts[3].v += 0x10000;
 
-    sub_443590(&poly, points, colors);
+    sub_443590(&poly, points, colours);
 }
 
 

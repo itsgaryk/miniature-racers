@@ -32,6 +32,8 @@ typedef struct
 
 int sub_448c30(void);
 void sub_448da0(SVECTOR *v, u8 r, u8 g, u8 b);
+void sub_448f80(s32 x, s32 y);                              /* projection centre */
+void sub_448f90(s32 distance);                              /* projection distance */
 void SetRotMatrix(MATRIX *m);                               // 0x00448fa0
 void SetTransMatrix(MATRIX *m);                             // 0x00448fe0
 void PopMatrix(void);                                       // 0x00449020
