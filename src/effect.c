@@ -488,14 +488,20 @@ void sub_44cb50(int i)
     }
 }
 
-/* NOT MATCHING: the original reloads g_race.carCount for the multiply arm (6 bytes). */
-// STUB: 0x0044cc30
+// FUNCTION: 0x0044cc30
 void sub_44cc30(VECTOR *pos, int angle, int speed, int side)
 {
     effect_t *e;
     int a;
 
-    speed /= g_race.carCount <= 2 ? 60 : g_race.carCount * 40;
+    if (g_race.carCount <= 2)
+    {
+        speed /= 60;
+    }
+    else
+    {
+        speed /= g_race.carCount * 40;
+    }
     if (speed >= 10 && g_race.freeSpriteCount > 0)
     {
         e = sub_44b880();
@@ -536,9 +542,7 @@ void sub_44cc30(VECTOR *pos, int angle, int speed, int side)
     }
 }
 
-/* NOT MATCHING: load order in the position update; the original zero-extends
- * the second size argument of sub_408e80. */
-// STUB: 0x0044cde0
+// FUNCTION: 0x0044cde0
 void sub_44cde0(effect_t *e)
 {
     s16 c;
@@ -553,9 +557,10 @@ void sub_44cde0(effect_t *e)
     e->world.vz = e->z / 256;
     if (--e->u.trail.life == 0)
     {
-        int size = e->u.trail.size;
+        u16 width = e->u.trail.size;
+        int height = e->u.trail.size;
 
-        sub_408e80(e->u.trail.sprite, size, size);
+        sub_408e80(e->u.trail.sprite, width, height);
         e->u.trail.life = 4;
         e->u.trail.size -= 4;
         if (e->u.trail.size < 50 && g_race.track > 10)
