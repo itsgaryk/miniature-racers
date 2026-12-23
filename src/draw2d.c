@@ -247,8 +247,8 @@ void sub_43c710(s32 degrees, s32 width, s32 height)
     {
         distance = 1;
     }
-    sub_448f90(distance);
-    sub_448f80(width / 2, height / 2);
+    SetGeomScreen(distance);
+    SetGeomOffset(width / 2, height / 2);
 }
 
 /* Copy the flagged entries, deepest first, into a list ended by a null next. */

@@ -46,7 +46,7 @@ void sub_453ef0(MATRIX *camera)
                 g_4cdcb0[slot].unk_64 = 0;
             }
             sub_41c850(slot, &position, &overlay->state.rotation);
-            sub_449cd0(&g_4cdcb0[slot].matrix, (MATRIX *)overlay->state.matrix,
+            MulMatrix0(&g_4cdcb0[slot].matrix, (MATRIX *)overlay->state.matrix,
                     &g_4cdcb0[slot].matrix);
             g_4cdcb0[slot].unk_54 = depth;
             sub_4545e0(overlay);
@@ -55,7 +55,7 @@ void sub_453ef0(MATRIX *camera)
         {
             sub_41c670(overlay->frontSlot, 0);
             sub_41c670(overlay->slot, 0);
-            overlay->sprite->unk_6e = 0;
+            overlay->sprite->visible = 0;
         }
     }
 }
@@ -204,7 +204,7 @@ void sub_454400(overlay_t *overlay, MATRIX *camera)
         position.vx = overlay->state.position.x;
         position.vy = overlay->state.position.y;
         position.vz = overlay->state.position.z - overlay->state.height / 256;
-        depth = sub_449250(&position, &g_5445a0, &u.screen, &z);
+        depth = RotTransPers(&position, &g_5445a0, &u.screen, &z);
         if (depth == 0)
         {
             depth = 1;
@@ -293,19 +293,19 @@ void sub_4545e0(overlay_t *overlay)
         sub_4491c0(&g_4cd328, &g_5445a0, &g_4cd308);
         g_4cd308.vx += g_race.unk_350;
         g_4cd308.vy += g_race.unk_354;
-        overlay->sprite->unk_58.vx = g_4cd308.vx;
-        overlay->sprite->unk_58.vy = g_4cd308.vy;
-        overlay->sprite->unk_58.vz = g_4cd308.vz;
-        overlay->sprite->unk_60.vz = overlay->state.unk_36;
+        overlay->sprite->position.vx = g_4cd308.vx;
+        overlay->sprite->position.vy = g_4cd308.vy;
+        overlay->sprite->position.vz = g_4cd308.vz;
+        overlay->sprite->rotation.vz = overlay->state.unk_36;
         if (sheet->uneven)
         {
-            overlay->sprite->unk_60.vy = overlay->ground.unk_24;
-            overlay->sprite->unk_60.vx = overlay->ground.unk_22;
+            overlay->sprite->rotation.vy = overlay->ground.slopeY;
+            overlay->sprite->rotation.vx = overlay->ground.slopeX;
         }
         else
         {
-            overlay->sprite->unk_60.vy = -sheet->rotation.vy;
-            overlay->sprite->unk_60.vx = -sheet->rotation.vx;
+            overlay->sprite->rotation.vy = -sheet->rotation.vy;
+            overlay->sprite->rotation.vx = -sheet->rotation.vx;
         }
         if (overlay->lastSize != overlay->state.size)
         {
@@ -320,10 +320,10 @@ void sub_4545e0(overlay_t *overlay)
             sub_408e80(overlay->sprite, size, size);
             overlay->lastSize = overlay->state.size;
         }
-        overlay->sprite->unk_6e = 1;
+        overlay->sprite->visible = 1;
     }
     else
     {
-        overlay->sprite->unk_6e = 0;
+        overlay->sprite->visible = 0;
     }
 }

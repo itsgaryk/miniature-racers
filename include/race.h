@@ -9,12 +9,14 @@
 #ifndef RACE_H
 #define RACE_H
 
+#include "sheet.h"
 #include "geometry.h"
 
 struct car_s;
 struct sheet_s;
 struct object_s;
 struct sprite_s;
+struct window_s;
 struct icon_s;
 struct pickup_t;
 
@@ -102,8 +104,8 @@ typedef struct
     s32         unk_138;                /* 0x138 */
     s32         unk_13c;                /* 0x13c */
     s32         unk_140;                /* 0x140 */
-    s32         unk_144;                /* 0x144 */
-    s32         unk_148;                /* 0x148 */
+    struct icon_s *unk_144;             /* 0x144 */
+    struct icon_s *unk_148;             /* 0x148 */
     s16         unk_14c;                /* 0x14c */
     s16         unk_14e;                /* 0x14e */
     s32         unk_150;                /* 0x150 */
@@ -124,10 +126,7 @@ typedef struct
     s32         unk_18c;                /* 0x18c */
     s32         unk_190;                /* 0x190 */
     s32         unk_194;                /* 0x194 */
-    s32         unk_198;                /* 0x198 */
-    s16         unk_19c;                /* 0x19c */
-    s16         unk_19e;                /* 0x19e */
-    s32         unk_1a0;                /* 0x1a0 */
+    tileRef_t   start;                  /* 0x198 start line */
     s32         roadTilesUsed;          /* 0x1a4 */
     s32         unk_1a8;                /* 0x1a8 */
     s32         unk_1ac;                /* 0x1ac */
@@ -160,16 +159,16 @@ typedef struct
     s32         unk_22c;                /* 0x22c */
     u8          unk_230[0x4];           /* 0x230 */
     s32         unk_234;                /* 0x234 */
-    s32         unk_238;                /* 0x238 */
-    s32         unk_23c;                /* 0x23c */
-    s32         unk_240;                /* 0x240 */
-    s32         unk_244;                /* 0x244 */
+    s32         minX;                   /* 0x238 */
+    s32         maxX;                   /* 0x23c */
+    s32         minY;                   /* 0x240 */
+    s32         maxY;                   /* 0x244 */
     u8          unk_248[0x4];           /* 0x248 */
     s16         unk_24c;                /* 0x24c */
     s32         unk_250;                /* 0x250 */
-    s32         unk_254;                /* 0x254 */
-    s32         unk_258;                /* 0x258 */
-    s32         unk_25c;                /* 0x25c */
+    struct window_s *freeWindows;       /* 0x254 unused windows */
+    struct window_s *newWindows;        /* 0x258 windows left for the next sheet */
+    struct window_s *windows;           /* 0x25c windows for this sheet */
     s32         unk_260;                /* 0x260 */
     s32         unk_264;                /* 0x264 */
     s32         unk_268;                /* 0x268 */
@@ -228,7 +227,8 @@ typedef struct
     s32         unk_3e0;                /* 0x3e0 */
     s32         unk_3e4;                /* 0x3e4 */
     s16         unk_3e8[3][3];          /* 0x3e8 */
-    SVECTOR     unk_3fa;                /* 0x3fa */
+    u16         unk_3fa[3];             /* 0x3fa red, green, blue */
+    u8          unk_400[4];             /* 0x400 */
     s32         unk_404;                /* 0x404 */
     u8          unk_408[0x8];           /* 0x408 */
     s32         unk_410;                /* 0x410 */
@@ -241,7 +241,7 @@ typedef struct
     s32         unk_42c;                /* 0x42c */
     s32         unk_430;                /* 0x430 */
     s32         unk_434;                /* 0x434 */
-    s32         unk_438;                /* 0x438 */
+    struct object_s *unk_438;           /* 0x438 */
     s32         unk_43c;                /* 0x43c */
     s32         unk_440;                /* 0x440 */
     s32         unk_444;                /* 0x444 number of sides shown on the HUD */

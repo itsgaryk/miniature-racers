@@ -62,7 +62,7 @@ void sub_44c190(effect_t *e)
     if (!sub_44b470(e, &hit, 1, 0) && e->unk_30 == 0)
     {
         sub_44fc10(e, &hit);
-        e->u.s.sprite->unk_60.vz += 300;
+        e->u.s.sprite->rotation.vz += 300;
         if (e->u.s.life != 0)
         {
             e->u.s.life++;
@@ -190,12 +190,12 @@ void sub_44c430(VECTOR *pos)
                 rot.vx = sub_409b00() / 128 + angle - 0x80;
                 rot.vy = 0;
                 rot.vz = 0;
-                sub_4495b0(&rot, &g_4cd230);
+                RotMatrix(&rot, &g_4cd230);
                 rot.vx = 0;
                 rot.vy = 0;
                 rot.vz = sub_409b00() / 128 + a - 0x80;
-                sub_4495b0(&rot, &g_4cd200);
-                sub_449cd0(&g_4cd200, &g_4cd230, &g_4cd200);
+                RotMatrix(&rot, &g_4cd200);
+                MulMatrix0(&g_4cd200, &g_4cd230, &g_4cd200);
                 SetTransMatrix(&g_4734f8);
                 SetRotMatrix(&g_4cd200);
                 sub_4491c0(&v, &g_5445a0, (VECTOR *)out);
@@ -306,7 +306,7 @@ void sub_44c7f0(effect_t *e)
     color_t rgb;
     int c;
 
-    e->u.s.sprite->unk_58.vz--;
+    e->u.s.sprite->position.vz--;
     if (--e->u.s.life == 0)
     {
         sub_408e80(e->u.s.sprite, e->u.s.frame, e->u.s.frame);
@@ -369,7 +369,7 @@ void sub_44c950(effect_t *e)
     int end;
     s16 c;
 
-    e->u.s.sprite->unk_58.vz--;
+    e->u.s.sprite->position.vz--;
     end = e->u.s.unk_52;
     if (--e->u.s.life == 0)
     {
@@ -432,7 +432,7 @@ void sub_44cab0(effect_t *e)
     color_t rgb;
     int c;
 
-    e->u.s.sprite->unk_58.vz--;
+    e->u.s.sprite->position.vz--;
     if (--e->u.s.life == 0)
     {
         e->u.s.life = 2;
@@ -477,7 +477,7 @@ void sub_44cb50(int i)
         {
             return;
         }
-        speed = abs(g_cars[i].unk_84);
+        speed = abs(g_cars[i].groundSpeed);
         angle = sub_429670(g_cars[i].velocity.vx, g_cars[i].velocity.vy) + 0x400;
         pos = &g_cars[i].world;
     }
@@ -675,7 +675,7 @@ void sub_44d110(effect_t *e)
     spr = e->u.skid.sprite;
     if (spr != NULL)
     {
-        spr->unk_60.vz = angle;
+        spr->rotation.vz = angle;
     }
     size = abs(speed) / 48;
     if (size > 10)
@@ -978,11 +978,11 @@ effect_t *sub_44da00(VECTOR *pos, int kind, sheet_t *sheet, int index)
         v.vz = pos->vz;
         if (kind >= 12)
         {
-            e->u.pickup.shadow = sub_41cb00(g_4721f0[g_race.track / 10], g_4721e0, &v, sheet);
+            e->u.pickup.shadow = sub_41cb00(g_4721f0[g_race.track / 10], &g_4721e0, &v, sheet);
         }
         else
         {
-            e->u.pickup.shadow = sub_41cb00(1, g_4721e0, &v, sheet);
+            e->u.pickup.shadow = sub_41cb00(1, &g_4721e0, &v, sheet);
         }
         e->u.pickup.shadow->radius = 0;
         e->u.pickup.unk_6a = index;
@@ -1148,7 +1148,7 @@ void sub_44de50(effect_t *e)
     SVECTOR v;
     MATRIX m;
 
-    sub_4495b0(&e->u.debris.rotation, &m);
+    RotMatrix(&e->u.debris.rotation, &m);
     m.t[0] = e->x;
     m.t[1] = e->y;
     m.t[2] = e->z;
@@ -1233,7 +1233,7 @@ void sub_44dfd0(effect_t *e)
     {
         for (i = 0; i < g_race.carCount; i++)
         {
-            if (e->u.s.unk_52 != i && g_cars[i].unk_190 == 0 && g_cars[i].unk_150 == 0
+            if (e->u.s.unk_52 != i && g_cars[i].state == 0 && g_cars[i].unk_150 == 0
                 && abs(g_cars[i].x - e->x) < 0x3200
                 && abs(g_cars[i].y - e->y) < 0x3200
                 && abs(g_cars[i].z - e->z) < 0x3200)
@@ -1364,7 +1364,7 @@ void sub_44e460(effect_t *e)
     e->velocity.vy = (e->velocity.vy << 12) / 0x11f8;
     e->velocity.vz = (e->velocity.vz << 12) / 0x11f8;
     e->velocity.vz = -500;
-    e->u.s.sprite->unk_60.vy += 500;
+    e->u.s.sprite->rotation.vy += 500;
     if ((u16)e->u.s.life < 15)
     {
         c = (u16)e->u.s.life << 4;
@@ -1419,14 +1419,14 @@ void sub_44e630(effect_t *e)
 {
     sprite_t *spr = e->u.drop.sprite;
 
-    if (spr->unk_6e != 0)
+    if (spr->visible != 0)
     {
         e->x += e->velocity.vx;
         e->y += e->velocity.vy;
         e->z += e->velocity.vz;
         if (e->z / 256 > e->u.drop.floor)
         {
-            spr->unk_6e = 0;
+            spr->visible = 0;
         }
     }
     e->world.vx = e->x / 256;
@@ -1511,7 +1511,7 @@ void sub_44e840(effect_t *e)
     rot.vx = 0;
     rot.vy = 0;
     rot.vz = e->u.flyer.unk_7e;
-    sub_4495b0(&rot, &e->u.flyer.matrix);
+    RotMatrix(&rot, &e->u.flyer.matrix);
     e->u.flyer.unk_7e = sub_429670(-dy, dx);
     a = (sub_429670(-dy, dx) + 0xfff) % 0xfff;
     e->u.flyer.rotation.vz = a - e->u.flyer.model->rotation.vz;
@@ -1654,7 +1654,7 @@ void sub_44ebd0(effect_t *e)
     rot.vx = 0;
     rot.vy = 0;
     rot.vz = sub_429670(-dy, dx);
-    sub_4495b0(&rot, &e->u.swimmer.matrix);
+    RotMatrix(&rot, &e->u.swimmer.matrix);
     e->u.swimmer.unk_74 = 0;
     e->velocity.vx = dx * 256 / 64;
     e->velocity.vy = dy * 256 / 64;
@@ -1780,7 +1780,7 @@ effect_t *sub_44eff0(object_t *model, s16 a, s16 b)
             rot.vx = model->rotation.vx;
             rot.vy = model->rotation.vy;
             rot.vz = model->rotation.vz;
-            sub_4495b0(&rot, &e->u.prop.matrix);
+            RotMatrix(&rot, &e->u.prop.matrix);
             e->world.vx = model->position.vx;
             e->world.vy = model->position.vy;
             e->world.vz = model->position.vz;

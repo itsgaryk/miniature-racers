@@ -3,23 +3,13 @@
 #ifndef CARANIM_H
 #define CARANIM_H
 
+#include "trackmap.h"
 #include "game.h"
 
-typedef struct
-{
-    s32 unk_0;
-    s32 unk_4;
-    u8 unk_8[0x1c];
-    s16 unk_24;
-    u8 unk_26[0x12];
-    s32 unk_38;
-    u8 unk_3c[0xa];
-    s16 unk_46;
-    u8 unk_48[4];
-} carAnim_t; /* 0x4c */
+extern mapCar_t g_4d12a0[];
 
-extern carAnim_t g_4d12a0[];
+s32 sub_420f50(mapCar_t *anim, s16 number);
 
-s32 sub_420f50(carAnim_t *anim, u16 car);
+void sub_420f00(void);
 
 #endif

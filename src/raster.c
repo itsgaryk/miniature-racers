@@ -497,7 +497,7 @@ void sub_40adb0(model_t *model, s32 depth, s32 *colours)
     g_46cd74 = depth * 4 + 1000;
     for (i = 0; i < model->vertexCount; i++)
     {
-        sub_449250(&model->vertices[i], &g_5445a0, &g_7ad8c0[i].pos, &g_7ad8c0[i].z);
+        RotTransPers(&model->vertices[i], &g_5445a0, &g_7ad8c0[i].pos, &g_7ad8c0[i].z);
     }
     poly = model->polygons;
     if (g_4734c8)
@@ -543,7 +543,7 @@ void sub_40ae80(model_t *model, s32 depth, s32 *colours)
     g_46cd74 = depth * 4 + 1000;
     for (i = 0; i < model->vertexCount; i++)
     {
-        sub_449250(&model->vertices[i], &g_5445a0, &g_7ad8c0[i].pos, &g_7ad8c0[i].z);
+        RotTransPers(&model->vertices[i], &g_5445a0, &g_7ad8c0[i].pos, &g_7ad8c0[i].z);
     }
     poly = model->polygons;
     if (g_4734c8)
@@ -597,10 +597,10 @@ void sub_40afa0(sprite_t *sprite)
     s32 depth;
 
     depth = sprite->unk_96 * 4;
-    sub_449250(&sprite->vertices[0], &g_5445a0, &g_7ad8c0[0].pos, &g_7ad8c0[0].z);
-    sub_449250(&sprite->vertices[1], &g_5445a0, &g_7ad8c0[1].pos, &g_7ad8c0[1].z);
-    sub_449250(&sprite->vertices[2], &g_5445a0, &g_7ad8c0[2].pos, &g_7ad8c0[2].z);
-    sub_449250(&sprite->vertices[3], &g_5445a0, &g_7ad8c0[3].pos, &g_7ad8c0[3].z);
+    RotTransPers(&sprite->vertices[0], &g_5445a0, &g_7ad8c0[0].pos, &g_7ad8c0[0].z);
+    RotTransPers(&sprite->vertices[1], &g_5445a0, &g_7ad8c0[1].pos, &g_7ad8c0[1].z);
+    RotTransPers(&sprite->vertices[2], &g_5445a0, &g_7ad8c0[2].pos, &g_7ad8c0[2].z);
+    RotTransPers(&sprite->vertices[3], &g_5445a0, &g_7ad8c0[3].pos, &g_7ad8c0[3].z);
     g_7ad8c0[0].z += depth;
     g_7ad8c0[1].z += depth;
     g_7ad8c0[2].z += depth;
@@ -626,10 +626,10 @@ void sub_40afa0(sprite_t *sprite)
 void sub_40b0a0(placedQuad_t *quad)
 {
     g_46cd74 = quad->depthBias * 4 + 1000;
-    sub_449250(&quad->vertices[0], &g_5445a0, &g_7ad8c0[0].pos, &g_7ad8c0[0].z);
-    sub_449250(&quad->vertices[1], &g_5445a0, &g_7ad8c0[1].pos, &g_7ad8c0[1].z);
-    sub_449250(&quad->vertices[2], &g_5445a0, &g_7ad8c0[2].pos, &g_7ad8c0[2].z);
-    sub_449250(&quad->vertices[3], &g_5445a0, &g_7ad8c0[3].pos, &g_7ad8c0[3].z);
+    RotTransPers(&quad->vertices[0], &g_5445a0, &g_7ad8c0[0].pos, &g_7ad8c0[0].z);
+    RotTransPers(&quad->vertices[1], &g_5445a0, &g_7ad8c0[1].pos, &g_7ad8c0[1].z);
+    RotTransPers(&quad->vertices[2], &g_5445a0, &g_7ad8c0[2].pos, &g_7ad8c0[2].z);
+    RotTransPers(&quad->vertices[3], &g_5445a0, &g_7ad8c0[3].pos, &g_7ad8c0[3].z);
     if (g_4734c8)
     {
         sub_443590(&quad->poly, g_7ad8c0, 0);
@@ -1880,7 +1880,7 @@ void sub_40c9c0(s32 width, s32 height)
 {
     g_46cdbc = width;
     g_46cdc0 = height;
-    sub_448f80(width >> 1, height >> 1);
+    SetGeomOffset(width >> 1, height >> 1);
     if (!g_4734c8)
     {
         sub_40b2b0();

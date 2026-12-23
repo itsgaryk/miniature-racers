@@ -244,10 +244,10 @@ void sub_420250(void)
         {
             a = g_race.unk_61c[i];
             b = g_race.unk_61c[i + 1];
-            if (!g_cars[a].unk_158 && !g_cars[b].unk_158 &&
-                (g_cars[a].unk_16e > g_cars[b].unk_16e ||
-                 (g_cars[a].unk_16e == g_cars[b].unk_16e &&
-                  g_cars[a].unk_172 > g_cars[b].unk_172)))
+            if (!g_cars[a].finished && !g_cars[b].finished &&
+                (g_cars[a].lap > g_cars[b].lap ||
+                 (g_cars[a].lap == g_cars[b].lap &&
+                  g_cars[a].progress > g_cars[b].progress)))
             {
                 swapped = 1;
                 g_race.unk_61c[i] = b;
@@ -676,7 +676,7 @@ void sub_420c90(void)
 
 /* Allocate an icon showing graphic number frame. */
 // FUNCTION: 0x00420cd0
-icon_t *sub_420cd0(s32 frame, iconPos_t *pos, s16 flags)
+icon_t *sub_420cd0(u16 frame, iconPos_t *pos, s16 flags)
 {
     icon_t *icon;
 
@@ -690,7 +690,7 @@ icon_t *sub_420cd0(s32 frame, iconPos_t *pos, s16 flags)
         icon->x = pos->x;
         icon->y = pos->y;
         icon->flags = flags;
-        icon->u.gfx = &g_5934e4[(u16)frame];
+        icon->u.gfx = &g_5934e4[frame];
     }
     return icon;
 }

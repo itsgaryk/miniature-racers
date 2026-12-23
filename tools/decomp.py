@@ -346,7 +346,7 @@ class Source:
 # unit with 0, 1, 2... unused declarations in front, and a function is exact if one of these
 # contexts reproduces it. Most effects repeat about every 17 declarations; sub_40e270 needs far more.
 CONTEXTS = 40
-MORE_CONTEXTS = 128      # tried only when a finished function still differs
+MORE_CONTEXTS = 160      # tried only when a finished function still differs
 
 
 def compile_unit(source, unit, contexts):

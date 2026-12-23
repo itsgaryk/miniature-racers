@@ -3,6 +3,9 @@
 #ifndef STATS_H
 #define STATS_H
 
+#include "powerup.h"
+#include "car.h"
+#include "types.h"
 #include "game.h"
 #include "menu.h"
 
@@ -30,5 +33,10 @@ s32 sub_42c230(void);
 void sub_42c620(void);
 void sub_42ca20(s32 time, u8 track, u8 laps, s32 testDrive, u8 value, char *out);
 void sub_42cb40(record_t *record, char *out);
+
+void sub_42cc50(car_t *car);
+void sub_42cce0(car_t *car);
+void sub_42ce30(car_t *car);
+void sub_42cf10(car_t *car);
 
 #endif

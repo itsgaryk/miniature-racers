@@ -12,4 +12,7 @@ s32 sub_45ccd0(void);
 void sub_45cce0(void);
 void sub_45ce60(s32 character);
 
+void sub_45c200(u8 track);
+void sub_45c800(void);
+
 #endif

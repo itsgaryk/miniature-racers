@@ -5,6 +5,11 @@
 #ifndef HUD_H
 #define HUD_H
 
+#include "menumodel.h"
+#include "option.h"
+#include "types.h"
+#include "sheet.h"
+#include "carupdate.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -93,14 +98,12 @@ extern trail_t g_4cdcb0[];
 extern char g_4d3700[];
 extern pickup_t g_543180[50];
 
-
 /* other units */
 void sub_409500(void);
 char sub_409870(s32 car);
 s32 sub_409b00(void);
 void sub_41b800(s32 handle);
 void sub_41c670(s32 slot, s32 on);
-void sub_41c850(s32 slot, void *depth, void *pos);
 void sub_420e30(void *sprite, screenPoint_t *at);
 void sub_425690(void);
 void sub_4270c0(void);
@@ -121,10 +124,6 @@ void sub_42ef00(car_t *car);
 void sub_42f060(car_t *car);
 void sub_42f380(car_t *car);
 void sub_42f6b0(void);
-void sub_4456c0(car_t *car, SVECTOR *at, s32 a, s32 b);
-s32 sub_448f40(s32 value);
-void sub_4494f0(MATRIX *m, VECTOR *v);                  /* set the translation */
-void sub_4495b0(SVECTOR *angle, MATRIX *m);             /* rotation matrix */
 void sub_4576c0(camera_t *camera, viewpoint_t *out);
 
 /* this unit */
@@ -145,7 +144,6 @@ void sub_40da10(car_t *car);
 void sub_40da20(car_t *car);
 void sub_40da40(camera_t *camera);
 s32 sub_40ded0(car_t *car);
-s32 sub_449250(SVECTOR *v, MATRIX *m, screenPoint_t *pos, s32 *z);    /* transform and project */
 s32 sub_40dfe0(s32 x, s32 y, s32 z);
 s32 sub_40e000(car_t *car);
 void sub_40e0d0(car_t *car);
@@ -154,5 +152,7 @@ void sub_40e430(void);
 void sub_40e470(car_t *car);
 void sub_40e610(car_t *car, s32 scale);
 s32 sub_40e760(car_t *car, s32 scale);
+
+void sub_40cfa0(u16 kind, SVECTOR *position, sheet_t *sheet);
 
 #endif

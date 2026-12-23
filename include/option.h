@@ -3,6 +3,7 @@
 #ifndef OPTION_H
 #define OPTION_H
 
+#include "types.h"
 #include "game.h"
 #include "geometry.h"
 #include "sprite.h"
@@ -28,5 +29,8 @@ int sub_409b00(void);                                   // 0x00409b00 random, 0 
 
 void sub_408f90(void);
 u16 sub_409bb0(u16 buttons, s32 delay);
+
+void sub_4098f0(void);
+s32 sub_409b40(void);
 
 #endif
