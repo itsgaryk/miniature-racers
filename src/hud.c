@@ -8,7 +8,9 @@ void sub_40cff0(void)
     int i;
 
     for (i = 0; i < 49; i++)
+    {
         g_543180[i].next = &g_543180[i + 1];
+    }
     g_543180[49].next = 0;
     g_50db54 = 0;
     g_50db50 = g_543180;
@@ -35,9 +37,13 @@ void sub_40cff0(void)
                 }
             }
             if (type == 15)
+            {
                 type = -1;
+            }
             if (type >= 0)
+            {
                 sub_40d140(type, &pos, g_4cd990[i].unk_0c, i);
+            }
         }
     }
     g_50db44 = 0;
@@ -84,12 +90,18 @@ void sub_40d190(car_t *car)
     int reach;
 
     if (car->unk_158 != 0 || car->unk_190 != 0 || car->unk_150 != 0)
+    {
         return;
+    }
     p = g_50db54;
     if (car->unk_1c > 15000)
+    {
         reach = 64000;
+    }
     else
+    {
         reach = 0x3200;
+    }
     while (p)
     {
         next = p->next;
@@ -99,7 +111,9 @@ void sub_40d190(car_t *car)
                     && abs(car->at.vy - p->obj->y) < 0x3200
                     && abs(car->at.vz - p->obj->z) < reach
                     && ((car->index != p->lastCar && p->type < 12) || p->obj->unk_5e == 0))
+            {
                 sub_40d280(car, p);
+            }
         }
         p = next;
     }
@@ -111,7 +125,9 @@ void sub_40d260(void)
     pickup_t *p;
 
     for (p = g_50db54; p; p = p->next)
+    {
         sub_44dce0(p->obj);
+    }
 }
 
 /* apply a collected pickup to a car that holds none */
@@ -125,10 +141,14 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     for (p = g_50db54; p != NULL; p = p->next)
     {
         if (car->index == p->car)
+        {
             holding = 1;
+        }
     }
     if (holding)
+    {
         return;
+    }
     switch (pickup->type)
     {
     case 1: sub_42d4e0(car); break;
@@ -153,9 +173,13 @@ void sub_40d280(car_t *car, pickup_t *pickup)
         pickup->obj->unk_58->unk_6c = 0;
         pickup->obj->unk_40 = -1;
         if (pickup->type >= 12)
+        {
             pickup->obj->unk_5e = 600;
+        }
         else
+        {
             pickup->obj->unk_5e = 300;
+        }
     }
     sub_41d070(30, car->index, 0, 0x80, &car->pos);
     if (g_473580->unk_6d == 4 && g_46e658 != 0)
@@ -175,7 +199,9 @@ void sub_40d430(car_t *car)
     pickupObj_t *obj;
 
     if (car->unk_158 != 0)
+    {
         return;
+    }
     n = 0;
     for (p = g_50db54; p; p = p->next)
     {
@@ -223,7 +249,9 @@ void sub_40d5b0(car_t *car)
     for (p = g_50db54; p; p = p->next)
     {
         if (car->index == p->car)
+        {
             p->car += 100;
+        }
     }
 }
 
@@ -237,7 +265,9 @@ void sub_40d5e0(car_t *car)
     for (p = g_50db54; p; p = p->next)
     {
         if (p->car == held)
+        {
             p->car -= 100;
+        }
     }
 }
 
@@ -253,10 +283,14 @@ void sub_40d610(MATRIX *camera)
     {
         car = &g_522b60[i];
         if (car->unk_94 != 0)
+        {
             g_50d53c++;
+        }
     }
     for (i = 0; i < g_50d2b4; i++)
+    {
         sub_40d670(i, camera);
+    }
 }
 
 static __inline int InRange(int v, int lo, int hi)
@@ -294,7 +328,9 @@ void sub_40d670(int index, MATRIX *camera)
     rel.vz = car->pos.vz - car->unk_28 / 256;
     depth = sub_449250(&rel, &g_5445a0, &u.screen, &z);
     if (depth == 0)
+    {
         depth = 1;
+    }
     margin = g_4734e8 / 4 * 50 / depth;
     if (depth >= 0 && depth <= g_50d3dc / 4
             && InRange(u.screen.x, -margin, margin + g_4734d8)
@@ -332,7 +368,9 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
             height += 100;
             surface = car->unk_12c->unk_06;
             if (surface >= 15 && surface <= 16)
+            {
                 car->unk_92 = 0;
+            }
         }
         else
         {
@@ -354,10 +392,14 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
         height -= g_50d578;
     }
     if (car->unk_190 == 3 || car->unk_190 == 9)
+    {
         height -= 100;
+    }
     car->unk_104->unk_96 = height + 15;
     if (car->unk_92 != 0)
+    {
         height = car->unk_92;
+    }
     if (car->unk_284 == 0)
     {
         if (g_4734c8 == 0 && g_50d52c * 130 / 4096 < depth && g_50d53c > 1)
@@ -383,9 +425,13 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
         sub_41c670(car->unk_8e, 0);
     }
     if (car->unk_28c != 0)
+    {
         sub_42d0e0(car);
+    }
     if (car->unk_280 != 0)
+    {
         sub_42cbf0(car);
+    }
 }
 
 // FUNCTION: 0x0040d9e0
@@ -425,7 +471,9 @@ int sub_40ded0(car_t *car)
         {
             speed = abs(car->unk_84);
             if (speed > 6000)
+            {
                 speed = 6000;
+            }
             target = sub_409b00() * speed / 30000;
             car->unk_34 = (sub_409b00() - 0x4000) * speed / 30000;
             car->unk_38 = (sub_409b00() - 0x4000) * speed / 30000;
@@ -466,17 +514,23 @@ int sub_40e000(car_t *car)
     for (i = g_50d2b0; i < g_50d2b4; i++)
     {
         if (g_46ce70[sub_409870(i)] <= score)
+        {
             position++;
+        }
     }
     position--;
     if (g_50d410 != 0)
+    {
         position = g_50d410 - 1;
+    }
     if (g_50d2f4 == 0)
     {
         row = g_473580->unk_2974;
         col = g_473580->unk_2975;
         if (g_50d2a8 == 1)
+        {
             return g_46cf70[row][col];
+        }
         return g_46ce80[position][row][col];
     }
     return (position * 4 + 0x90) * 25;
@@ -494,7 +548,9 @@ void sub_40e0d0(car_t *car)
         car->unk_13e = sub_40e000(car);
         sub_40e470(car);
         if (car->unk_13c != 0)
+        {
             sub_40e610(car, car->unk_13e);
+        }
         car->unk_22c = car->unk_1fe;
         return;
     }
@@ -541,7 +597,9 @@ void sub_40e270(void)
     {
         g_46cfac++;
         if (g_46cfac >= g_50d2b4 * 10)
+        {
             g_46cfac = 0;
+        }
         n = g_46cfac / 10;
         car = &g_522b60[n];
         if (g_46cfac % 10 == 0 && car->unk_13c != 0)
@@ -556,22 +614,34 @@ void sub_40e270(void)
             {
                 gap = lead - own;
                 if (gap > g_50d544)
+                {
                     factor = slow;
+                }
                 else
+                {
                     factor = base + (slow - base) * gap / g_50d544;
+                }
                 if (factor > 0x1000)
+                {
                     car->unk_140 -= g_50d550;
+                }
                 sub_40e610(car, car->unk_13e * factor / 4096);
             }
             else
             {
                 gap = own - lead;
                 if (gap > g_50d540)
+                {
                     factor = fast;
+                }
                 else
+                {
                     factor = base + (fast - base) * gap / g_50d540;
+                }
                 if (factor < 0x1000)
+                {
                     car->unk_140 += g_50d550;
+                }
                 sub_40e610(car, car->unk_13e * factor / 4096);
             }
         }
@@ -588,7 +658,9 @@ void sub_40e430(void)
     {
         car = &g_522b60[i];
         if (car->unk_13c != 0)
+        {
             sub_40e610(car, car->unk_13e);
+        }
     }
 }
 
@@ -600,11 +672,17 @@ void sub_40e470(car_t *car)
     int speed;
 
     if (g_50d2f8 != 0 && car->unk_280 != 12)
+    {
         s = &g_474270[g_522b60[0].unk_138];
+    }
     else if (g_50d2cc != 0)
+    {
         s = &g_4741a8[g_50d2b8];
+    }
     else
+    {
         s = &g_474270[car->unk_138];
+    }
     speed = g_50d52c * 60 / 50;
     if (car->unk_280 == 12 || (car->unk_13a != 0 && g_50d2f8 == 0)
             || !sub_40e760(car, speed))
@@ -630,13 +708,17 @@ void sub_40e470(car_t *car)
 void sub_40e610(car_t *car, int scale)
 {
     if (g_50d328 != 0)
+    {
         scale = scale * 3 / 4;
+    }
     car->unk_208 = car->unk_208 * scale / 4096;
     car->unk_204 = car->unk_204 * scale / 4096;
     car->unk_1fc = car->unk_1fc * scale / 4096;
     car->unk_214 = car->unk_214 * scale / 4096;
     if (scale > 0x1000)
+    {
         car->unk_20c = car->unk_20c * scale / 4096;
+    }
     if (scale < 2800)
     {
         car->unk_1fe = car->unk_1fe * 2800 / 4096;
@@ -663,10 +745,14 @@ int sub_40e760(car_t *car, int scale)
 
     i = g_50d2b8;
     if (i <= 0)
+    {
         i = g_50d414;
+    }
     u = &g_4745d8[g_474580[i]];
     if (u->unk_00 == 0)
+    {
         return 0;
+    }
     car->unk_214 = u->unk_00 * scale / 4096;
     car->unk_204 = u->unk_01 * scale * 100 / 4096;
     car->unk_1fc = u->unk_02 * scale * 10 / 4096;
