@@ -1,0 +1,744 @@
+/* racehud.c - in-race overlay (the unit starts before 0x41fe20; only the
+   functions from there on are here). */
+#include <stdlib.h>
+#include "racehud.h"
+
+/* Add ticks to the race clock and the countdown, with beeps near the end. */
+/* NOT MATCHING: the original reloads the digit base from g_473560 and keeps a pointer
+   to it; this code caches it in a register. */
+// STUB: 0x0041fe20
+void sub_41fe20(s32 ticks)
+{
+    s32 i;
+    s32 n;
+    s32 left;
+
+    if (g_50d61c)
+    {
+        g_50d63c[0][7] += ticks;
+        i = 7;
+        while (g_50d63c[0][i] > g_473560[i] + 0x2f)
+        {
+            n = g_50d63c[0][i] - '0';
+            g_50d63c[0][i] = n % g_473560[i] + '0';
+            if (!g_50d63c[0][i - 1])
+            {
+                g_50d63c[0][i - 1] = '0';
+            }
+            g_50d63c[0][i - 1] += n / g_473560[i];
+            i--;
+        }
+    }
+    if (g_50d620)
+    {
+        g_50d628 += ticks;
+        if (g_50d61c && g_50d2ac && g_50d630 != 0x7fffffff)
+        {
+            left = g_50d630 - g_50d628;
+            if (left >= 0 && left <= 1000)
+            {
+                left &= ~1;
+                if (left % 100u == 0)
+                {
+                    n = 9 - left / 100u;
+                    n = n > 5 ? n - 5 : 0;
+                    if (left == 0)
+                    {
+                        sub_41d070(1, 0, 15, 0x80, 0);
+                    }
+                    else
+                    {
+                        sub_41d070(0, 0, n + 12, 0x80, 0);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Split time: clock minus the previous split, digit by digit. */
+/* NOT MATCHING: the original reloads counts after array stores; see globals.h. */
+// STUB: 0x0041ff50
+void sub_41ff50(void)
+{
+    s16 i;
+    s16 borrow;
+    s16 digit;
+
+    borrow = 0;
+    i = 7;
+    while (g_50d63c[0][i])
+    {
+        if (!g_50d63c[2][i])
+        {
+            g_50d63c[2][i] = '0';
+        }
+        digit = g_50d63c[0][i] - g_50d63c[2][i] - borrow + '0';
+        if (digit < '0')
+        {
+            borrow = 1;
+            digit += g_473560[i];
+        }
+        else
+        {
+            borrow = 0;
+        }
+        g_50d63c[1][i] = digit;
+        g_50d63c[2][i] = g_50d63c[0][i];
+        i--;
+    }
+    for (i = 0; i < 3; i++)
+    {
+        if (g_50d63c[1][i] && g_50d63c[1][i] != '0')
+        {
+            break;
+        }
+        g_50d63c[1][i] = 0;
+    }
+}
+
+// FUNCTION: 0x00420000
+void sub_420000(void)
+{
+    sub_41fe20(2);
+}
+
+/* Award points to a side and animate its pips; returns its score. */
+// FUNCTION: 0x00420010
+s32 sub_420010(s32 side, s32 points)
+{
+    s32 a;
+    s32 b;
+    s32 i;
+    s32 max;
+
+    if (g_50d2f8)
+    {
+        side >>= 1;
+    }
+    if (g_50d608 == 2)
+    {
+        if (g_game->mode == 4 && !g_netActive)
+        {
+            if (points < 0)
+            {
+                return 0;
+            }
+            g_50d7c0[side] += points;
+            g_50d7c0[side ^ 1] -= points;
+        }
+        else
+        {
+            g_50d7c0[side]++;
+            g_50d7c0[side ^ 1]--;
+        }
+        a = g_game->players[0].controller;
+        if (g_50d2f8)
+        {
+            b = g_game->players[2].controller;
+        }
+        else
+        {
+            b = g_game->players[1].controller;
+        }
+        if (side == 0)
+        {
+            sub_4269c0(a, b, g_50d6bc[g_50d7c0[0] - 1], 0);
+        }
+        else
+        {
+            sub_4269c0(b, a, g_50d6bc[8 - g_50d7c0[1]], 0);
+        }
+    }
+    else
+    {
+        if (g_50d608 / 2 != points)
+        {
+            max = g_50d7d0 - 1;
+        }
+        else
+        {
+            max = g_50d7d0;
+        }
+        for (i = 0; i < abs(points); i++)
+        {
+            if (points > 0)
+            {
+                if (g_50d7c0[side] < max)
+                {
+                    sub_420410(g_50d7c0[side], side, 0);
+                    sub_426a60(g_50d7c0[side], side, 0);
+                    g_50d7c0[side]++;
+                }
+            }
+            else
+            {
+                if (g_50d7c0[side] > 0)
+                {
+                    g_50d7c0[side]--;
+                    sub_420410(g_50d7c0[side], side, 1);
+                    sub_426a60(g_50d7c0[side], side, 1);
+                }
+            }
+        }
+    }
+    return g_50d7c0[side];
+}
+
+/* Set up the pip scores: everyone starts half way to winning. */
+/* NOT MATCHING: the original reloads counts after array stores; see globals.h. */
+// STUB: 0x00420190
+void sub_420190(void)
+{
+    s32 i;
+
+    if (g_50d608 > 1)
+    {
+        g_50d7d0 = ((g_50d608 - 2) & 0x7f) * 2 + 8;
+    }
+    else
+    {
+        g_50d7d0 = 8;
+    }
+    if (g_50d7d0 > 24)
+    {
+        sub_462a20(1);
+    }
+    for (i = 0; i < g_50d608; i++)
+        g_50d7c0[i] = g_50d7d0 / 2;
+    if (g_50d2f8)
+    {
+        g_50d7d4 = -(g_50d31c / 4);
+    }
+    else
+    {
+        g_50d7d4 = -(g_50d31c / 2);
+    }
+}
+
+/* NOT MATCHING: the original reloads counts after array stores; see globals.h. */
+// STUB: 0x00420230
+void sub_420230(void)
+{
+    s32 i;
+
+    for (i = 0; g_carCount > i; i++)
+        g_50d7e0[i] = i;
+}
+
+/* Sort the cars into ranking order and update the ranking icons. */
+/* NOT MATCHING: register assignment in the sort, and the ranking loop keeps the
+   local car number and an icon pointer elsewhere. */
+// STUB: 0x00420250
+void sub_420250(void)
+{
+    s32 swapped;
+    s32 i;
+    s32 j;
+    s16 a;
+    s16 b;
+    s32 me;
+    s32 y;
+
+    do
+    {
+        swapped = 0;
+        for (i = 0; i < g_carCount - 1; i++)
+        {
+            a = g_50d7e0[i];
+            b = g_50d7e0[i + 1];
+            if (!g_cars[a].unk_158 && !g_cars[b].unk_158 &&
+                (g_cars[a].unk_16e > g_cars[b].unk_16e ||
+                 (g_cars[a].unk_16e == g_cars[b].unk_16e &&
+                  g_cars[a].unk_172 > g_cars[b].unk_172)))
+            {
+                swapped = 1;
+                g_50d7e0[i] = b;
+                g_50d7e0[i + 1] = a;
+            }
+        }
+    } while (swapped);
+    if (!g_50d2ac && !g_50d2cc)
+    {
+        if (g_game->mode == 4)
+        {
+            me = g_592df8;
+        }
+        else
+        {
+            me = 0;
+        }
+        y = 32;
+        for (i = 0; i < g_carCount; i++)
+        {
+            j = g_carCount - i - 1;
+            if (g_50d7e0[j] == me)
+            {
+                g_50d7bc->u.gfx = &g_5934e4[g_5940f8->unk_20 + 25];
+                sub_420e40(g_50d7bc, 18, y);
+            }
+            g_50d6bc[i]->u.gfx = &g_5934e4[g_game->players[g_50d7e0[j]].controller + g_5940f8->unk_54];
+            sub_420e40(g_50d6bc[i], 20, y + 2);
+            y += 14;
+        }
+    }
+}
+
+// FUNCTION: 0x00420410
+void sub_420410(s32 pip, s32 side, s32 state)
+{
+    g_50d7f0[side][pip] = state;
+}
+
+/* Lay out the pip-score HUD: pips, energy bars and player icons. */
+/* NOT MATCHING: register assignment, and the original does not hoist the two stores
+   of 8. */
+// STUB: 0x00420430
+void sub_420430(void)
+{
+    s32 i;
+    s32 j;
+    s32 frame;
+    iconPos_t pos;
+
+    if (g_50d608 < 4)
+    {
+        for (i = 0; i < g_50d608; i++)
+            g_50daf0[i] = 0;
+    }
+    else
+    {
+        for (i = 0; i < g_50d608; i++)
+        {
+            g_50daf0[i] = 0;
+            if (i & 1)
+            {
+                g_50daf0[i] = 1;
+            }
+        }
+    }
+    if (g_4734cc)
+    {
+        g_50d7d8 = 8;
+    }
+    else
+    {
+        g_50d7d8 = 8;
+        if (g_50d7d0 > 14)
+        {
+            g_50d7d8 = 4;
+        }
+    }
+    for (i = 0; i < g_50d608; i++)
+        for (j = 0; j < g_50d7d0; j++)
+       
+        {
+            if (j < g_50d7d0 / 2)
+            {
+                sub_420410(j, i, 0);
+            }
+            else
+            {
+                sub_420410(j, i, 1);
+            }
+        }
+    for (i = 0; i < g_50d608; i++)
+        sub_420a40(i, 0, 0, 0);
+    pos.y = g_4734dc - 32;
+    for (i = 0; i < g_50d608; i++)
+    {
+        if (g_50daf0[i])
+        {
+            pos.x = g_4734d8 - 25;
+        }
+        else
+        {
+            pos.x = 10;
+        }
+        frame = g_5940f8->unk_24;
+        if (g_50d2f8)
+        {
+            frame += 11;
+        }
+        if (g_game->mode == 4 && !g_netActive)
+        {
+            g_543ae0[i].icon = sub_420cd0(frame, &pos, ICON_VISIBLE);
+        }
+        else
+        {
+            g_cars[i].unk_27c = sub_420cd0(frame, &pos, ICON_VISIBLE);
+        }
+        if (g_50d608 < 4 || (i & 1))
+        {
+            pos.y -= 13;
+        }
+    }
+}
+
+/* The two-sided version of the HUD. */
+/* NOT MATCHING: register assignment of the loop pointers and load order. */
+// STUB: 0x00420600
+void sub_420600(void)
+{
+    s32 i;
+    s32 frame;
+    iconPos_t pos;
+
+    pos.x = 14;
+    pos.y = 20;
+    sub_420cd0(g_5940f8->unk_20 + 23, &pos, ICON_VISIBLE);
+    pos.x = 14;
+    pos.y = 121;
+    sub_420cd0(g_5940f8->unk_20 + 24, &pos, ICON_VISIBLE);
+    for (i = 0; i < 2; i++)
+    {
+        sub_420a40(i, 0, 0, 0);
+        if (i == 0)
+        {
+            pos.x = 18;
+            pos.y = 20;
+        }
+        else
+        {
+            pos.x = 20;
+            pos.y = 125;
+        }
+        frame = g_5940f8->unk_24;
+        if (g_50d2f8)
+        {
+            frame += 11;
+        }
+        if (g_game->mode == 4 && !g_netActive)
+        {
+            g_543ae0[i].icon = sub_420cd0(frame, &pos, ICON_VISIBLE);
+        }
+        else
+        {
+            g_cars[i].unk_27c = sub_420cd0(frame, &pos, ICON_VISIBLE);
+        }
+    }
+}
+
+/* The single-player panel. */
+/* NOT MATCHING: the original has an 8-byte frame and zeroes a counter before the
+   first call. */
+// STUB: 0x00420710
+void sub_420710(void)
+{
+    s32 i;
+    s32 k;
+    s32 frame;
+    iconPos_t pos;
+
+    pos.x = 14;
+    pos.y = 20;
+    sub_420cd0(g_5940f8->unk_20 + 23, &pos, ICON_VISIBLE);
+    if (g_game->mode == 4)
+    {
+        i = g_592df8;
+        for (k = 0; k < 8; k++)
+            sub_420a40(k, 0, 0, 0);
+    }
+    else
+    {
+        i = 0;
+        sub_420a40(i, 0, 0, 0);
+    }
+    pos.x = 18;
+    pos.y = 20;
+    frame = g_5940f8->unk_24;
+    if (g_game->mode == 4 && !g_netActive)
+    {
+        g_543ae0[i].icon = sub_420cd0(frame, &pos, ICON_VISIBLE);
+    }
+    else
+    {
+        g_cars[i].unk_27c = sub_420cd0(frame, &pos, ICON_VISIBLE);
+    }
+}
+
+/* Set up a player's energy bar. */
+// FUNCTION: 0x00420a40
+void sub_420a40(s32 player, s32 length, s32 value, s32 style)
+{
+    if (length > 15)
+    {
+        length = 15;
+    }
+    g_50db20[player] = length;
+    if (value > length)
+    {
+        value = length;
+    }
+    g_50db10[player] = value;
+    g_50db30[player] = style;
+}
+
+/* Change the value shown on a car's energy bar. */
+// FUNCTION: 0x00420a80
+void sub_420a80(car_t *car, s32 value)
+{
+    s16 player;
+    s16 shown;
+
+    player = car->index;
+    if (value > 14)
+    {
+        value = 14;
+    }
+    if (value < 0)
+    {
+        value = 0;
+    }
+    shown = g_50db10[player];
+    if (value > g_50db20[player])
+    {
+        value = g_50db20[player];
+    }
+    if (value < 0)
+    {
+        value = 0;
+    }
+    if (shown != value)
+    {
+        g_50db10[player] = value;
+    }
+}
+
+/* Put a string on screen as one icon per glyph. */
+/* NOT MATCHING: 6 bytes; the original frame is 8 bytes with pos in the upper half. */
+// STUB: 0x00420ad0
+void sub_420ad0(char *text, s32 x, s32 y, s32 unk)
+{
+    s32 c;
+    s32 space;
+    iconPos_t pos;
+
+    while ((c = *text++) != 0)
+    {
+        if (g_50db40 >= 60)
+        {
+            break;
+        }
+        space = 0;
+        if (c == '.')
+        {
+            c = g_5940f8->unk_40 + 36;
+        }
+        else if (c == '!')
+        {
+            c = g_5940f8->unk_40 + 37;
+        }
+        else if (c == '?')
+        {
+            c = g_5940f8->unk_40 + 38;
+        }
+        else if (c == ' ')
+        {
+            space = 1;
+            c = g_5940f8->unk_40;
+        }
+        else
+        {
+            if (c < ':')
+            {
+                c += g_5940f8->unk_40 - 22;
+            }
+            else if (c > '@')
+            {
+                c += g_5940f8->unk_40 - 'A';
+            }
+        }
+        if (!space)
+        {
+            pos.x = x;
+            pos.y = y;
+            g_543970[g_50db40++] = sub_420cd0(c, &pos, ICON_VISIBLE);
+        }
+        x += g_46e4d0[c - g_5940f8->unk_40];
+    }
+}
+
+/* Measure a string and draw it centred. The glyph numbers here differ from
+   those in sub_420ad0, as shipped. */
+// FUNCTION: 0x00420bd0
+void sub_420bd0(char *text, s32 y, s32 unk)
+{
+    s32 c;
+    s32 width;
+    char *p;
+
+    width = 0;
+    p = text;
+    while ((c = *p++) != 0)
+    {
+        if (c == '.')
+        {
+            c = g_5940f8->unk_40 + 26;
+        }
+        else if (c == '!')
+        {
+            c = g_5940f8->unk_40 + 27;
+        }
+        else if (c == '?')
+        {
+            c = g_5940f8->unk_40 + 28;
+        }
+        else
+        {
+            if (c < ':')
+            {
+                c += g_5940f8->unk_40 - 20;
+            }
+            else if (c > '@')
+            {
+                c += g_5940f8->unk_40 - 'A';
+            }
+        }
+        width += g_46e4d0[c - g_5940f8->unk_40];
+    }
+    sub_420ad0(text, (g_4734d8 - width) / 2, y, unk);
+}
+
+/* Remove all the glyph icons. */
+/* NOT MATCHING: the original reloads counts after array stores; see globals.h. */
+// STUB: 0x00420c50
+void sub_420c50(void)
+{
+    s32 i;
+
+    for (i = 0; i < g_50db40; i++)
+        sub_420eb0(g_543970[i]);
+    g_50db40 = 0;
+}
+
+/* Put every icon on the free list. */
+// FUNCTION: 0x00420c90
+void sub_420c90(void)
+{
+    s32 i;
+
+    for (i = 0; i < ICON_COUNT - 1; i++)
+        g_4d0a00[i].next = &g_4d0a00[i + 1];
+    g_50d60c = g_4d0a00;
+    g_50d614 = ICON_COUNT;
+    g_4d0a00[ICON_COUNT - 1].next = 0;
+    g_50d610 = 0;
+}
+
+/* Allocate an icon showing graphic number frame. */
+// FUNCTION: 0x00420cd0
+icon_t *sub_420cd0(s32 frame, iconPos_t *pos, s16 flags)
+{
+    icon_t *icon;
+
+    icon = g_50d60c;
+    if (icon)
+    {
+        g_50d60c = icon->next;
+        icon->next = g_50d610;
+        g_50d610 = icon;
+        g_50d614--;
+        icon->x = pos->x;
+        icon->y = pos->y;
+        icon->flags = flags;
+        icon->u.gfx = &g_5934e4[(u16)frame];
+    }
+    return icon;
+}
+
+/* Allocate a box icon. */
+// FUNCTION: 0x00420d40
+icon_t *sub_420d40(u16 attr, iconPos_t *pos, s16 flags,
+                 u8 w, u8 h)
+{
+    icon_t *icon;
+
+    icon = g_50d60c;
+    if (icon)
+    {
+        g_50d60c = icon->next;
+        icon->next = g_50d610;
+        g_50d610 = icon;
+        g_50d614--;
+        icon->x = pos->x;
+        icon->y = pos->y;
+        icon->flags = flags | ICON_BOX;
+        icon->u.box.attr = attr;
+        icon->u.box.size.w = w;
+        icon->u.box.size.h = h;
+    }
+    return icon;
+}
+
+// FUNCTION: 0x00420e30
+void sub_420e30(icon_t *icon, iconPos_t *pos)
+{
+    icon->x = pos->x;
+    icon->y = pos->y;
+}
+
+// FUNCTION: 0x00420e40
+void sub_420e40(icon_t *icon, s32 x, s32 y)
+{
+    icon->x = x;
+    icon->y = y;
+}
+
+/* Move the icons to match a change between the 320x240 and 640x480 modes. */
+// FUNCTION: 0x00420e50
+void sub_420e50(void)
+{
+    icon_t *icon;
+
+    for (icon = g_50d610; icon; icon = icon->next)
+    {
+        if (g_4734cc)
+        {
+            if (icon->x >= 160)
+            {
+                icon->x += 320;
+            }
+            if (icon->y >= 140)
+            {
+                icon->y += 240;
+            }
+        }
+        else
+        {
+            if (icon->x >= 320)
+            {
+                icon->x -= 320;
+            }
+            if (icon->y >= 280)
+            {
+                icon->y -= 240;
+            }
+        }
+    }
+}
+
+/* Move an icon from the used list back to the free list. */
+// FUNCTION: 0x00420eb0
+void sub_420eb0(icon_t *icon)
+{
+    icon_t *p;
+
+    p = g_50d610;
+    if (icon == p)
+    {
+        g_50d610 = p->next;
+    }
+    else
+    {
+        while (p->next != icon && p)
+            p = p->next;
+        if (p)
+        {
+            p->next = icon->next;
+        }
+    }
+    icon->next = g_50d60c;
+    g_50d60c = icon;
+    g_50d614++;
+}

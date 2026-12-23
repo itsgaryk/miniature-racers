@@ -1,5 +1,5 @@
 {
-  "summary": "Foundation work. The game has been analysed and its functions listed. No game code has been rebuilt in this repository yet.",
+  "summary": "The build with the original compiler works, and functions are being rebuilt and checked against the original. The importer can take the game's data files from the player's own copy.",
   "approach": "Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.",
   "milestones": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "name": "M2 Asset importer",
-      "goal": "Convert the player's own copy into formats the rebuilt game can load",
-      "status": "not-started"
+      "goal": "Take the data files that the rebuilt game needs from the player's own copy, and check them",
+      "status": "done"
     },
     {
       "name": "M3 Engine decomp",

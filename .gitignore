@@ -13,6 +13,8 @@ disc/
 *.cue
 *.iso
 *.bin
+*.ENG
+*.obj
 *.exe
 *.dll
 *.zip
@@ -23,3 +25,17 @@ disc/
 *.gzf
 *.idb
 *.i64
+
+# Output of the importer
+out/
+
+# Folder that the importer fills, music included
+music/
+*.wav
+*.smk
+*.SMK
+*.tbs
+*.TBS
+*.mid
+*.MID
+*.reg

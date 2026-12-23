@@ -12,7 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Test the progress script
+      - name: Run the tests
         run: python3 -m unittest discover -s tests
       - name: Check that the README matches the progress data
         run: python3 tools/progress.py --check
+      - name: Check the source rules
+        run: python3 tools/decomp.py rules
