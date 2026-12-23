@@ -952,10 +952,8 @@ void sub_40fd00(car_t *car)
 }
 
 /* Place the car's picture on the ground.
- * Exact when no prototype of sub_408e80 is in sight, so that its sizes are passed as ints: the
- * original carphys.c did not include the header that the other callers did. Ours gets it from
- * option.h through effect.h, hud.h and others. */
-// STUB: 0x00410040
+ * The original called sub_408e80 without a prototype, so its sizes are passed as ints. */
+// FUNCTION: 0x00410040
 void sub_410040(car_t *car, groundHit_t *contact)
 {
     sheet_t *sheet;

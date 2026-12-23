@@ -16,6 +16,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "weapon.h"
+#include "spritesize.h"
 
 // FUNCTION: 0x0045d970
 void sub_45d970(void)

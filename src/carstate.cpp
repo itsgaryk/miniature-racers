@@ -22,6 +22,7 @@
 #include "sndevent.h"
 #include "sound.h"
 #include "carupdate.h"
+#include "spritesize.h"
 
 /* tells the other players about a car's sound effect (name is a guess) */
 static __inline void SendCarSound(car_t *car, int sound)

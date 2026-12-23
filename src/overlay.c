@@ -14,6 +14,7 @@
 #include "draw2d.h"
 #include "racecars.h"
 #include "racesetup.h"
+#include "spritesize.h"
 
 static __inline int ClampDigit(int value)
 {

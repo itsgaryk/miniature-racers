@@ -15,6 +15,7 @@
 #include "trackobj.h"
 #include "tween.h"
 #include "video.h"
+#include "spritesize.h"
 
 // FUNCTION: 0x004088b0
 sprite_t *sub_4088b0(u16 index, s16 width, s16 height)

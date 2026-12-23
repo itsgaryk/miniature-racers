@@ -62,7 +62,6 @@ void sub_408ca0(sprite_t *sprite, VECTOR *pos);
 void sub_408cc0(sprite_t *sprite, int mode);            // 0x00408cc0
 void sub_408cd0(sprite_t *sprite, s16 id);              // 0x00408cd0
 void sub_408e40(sprite_t *sprite, color_t *color);      // 0x00408e40
-void sub_408e80(sprite_t *sprite, s16 width, s16 height);   // 0x00408e80
 void sub_408f00(sprite_t *sprite);
 void sub_408f10(sprite_t *sprite);
 void sub_408f90(void);
