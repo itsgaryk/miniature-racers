@@ -9,7 +9,7 @@
 #include "tween.h"
 
 // FUNCTION: 0x00455180
-void sub_455180(void)
+void sub_455180(s16 offset)
 {
 }
 

@@ -72,4 +72,6 @@ void sub_448e50(s32 arg);
 void sub_449940(MATRIX *matrix, MATRIX *out);
 void sub_44a7c0(MATRIX *in, MATRIX *out);
 
+void sub_448df0(s32 r, s32 g, s32 b);
+
 #endif

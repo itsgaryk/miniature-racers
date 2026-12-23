@@ -21,4 +21,6 @@ void sub_41c800(void);
 void sub_41ce00(void);
 void sub_41d380(s32 arg);
 
+void sub_41c930(void);
+
 #endif

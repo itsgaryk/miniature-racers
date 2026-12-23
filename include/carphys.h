@@ -9,4 +9,6 @@ void sub_4118e0(VECTOR *pos, groundHit_t *ground);
 void sub_412300(car_t *car, s32 a);
 void sub_412340(car_t *car);
 
+void sub_410ba0(s32 speed, car_t *car);
+
 #endif

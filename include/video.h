@@ -20,4 +20,7 @@ char *sub_45c990(s32 index);
 s32 sub_45c9c0(character_t *player, s32 course, s32 race);
 s32 sub_45ccb0(s32 course);
 
+u8 sub_45cbe0(character_t *player);
+void sub_45cc50(void);
+
 #endif

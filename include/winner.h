@@ -56,10 +56,6 @@ extern SVECTOR g_winner_51af3c; /* trophy angle */
 extern s32 g_winner_51af44;
 extern textBox_t g_winner_51af48;
 extern textBox_t g_winner_51af6c;
-extern s8 g_592638[8]; /* drivers in finishing order */
-extern s8 g_592640[8];
-extern s8 g_592648[8]; /* drivers in order of wins */
-extern s8 g_592650[8];
 extern standing_t g_592a50[];
 extern standings_t g_592b3e;
 

@@ -17,8 +17,8 @@ void sub_414de0(void);
 s32 sub_414e60(s32 *result);
 void sub_414f70(void);
 void sub_4151b0(s32 a);
-void sub_415230(image_t *sprites, s32 a);
-void sub_415280(char *title, s32 arg);
+void sub_415230(image_t *sprites, s16 a);
+void sub_415280(char *title, char *subtitle);
 void sub_415400(void);
 void sub_415420(void);
 void sub_415460(void);
@@ -30,5 +30,13 @@ void sub_415af0(s32 a);
 void sub_415ef0(void);
 s32 sub_416030(s32 *time, s32 *target);
 void sub_4160b0(void);
+
+void sub_414c20(void);
+void sub_414cc0(void);
+s32 sub_414d90(s32 arg);
+void sub_415440(void);
+void sub_415480(void);
+
+void sub_414f50(void);
 
 #endif

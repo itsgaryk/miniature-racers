@@ -9,7 +9,8 @@
 typedef struct trackInfo_t
 {
     char *name;
-    s32 unk_4[4];
+    char *subtitle;
+    s32 unk_8[3];
 } trackInfo_t; /* 0x14 */
 
 extern trackInfo_t g_46c5e0[];

@@ -31,4 +31,8 @@ u16 sub_409bb0(u16 buttons, s32 delay);
 
 char *sub_4097e0(s32 slot); /* player name */
 
+void sub_4098f0(void);
+
+char *sub_409af0(s32 car);
+
 #endif

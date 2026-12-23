@@ -13,6 +13,7 @@
 #include "loader.h"
 #include "menu.h"
 #include "menumodel.h"
+#include "netmsg.h"
 #include "option.h"
 #include "panel.h"
 #include "race.h"
@@ -77,11 +78,11 @@ void sub_41e5c0(s16 x)
             sub_40cca0(&g_winner_51a234.order[0][i], x, offset);
             sub_40cca0(&g_winner_51a234.order[1][i], x, offset);
         }
-        if (i > 0 && g_592640[i - 1] == g_592640[i])
+        if (i > 0 && g_592630.results.places[i - 1] == g_592630.results.places[i])
             sub_40cda0(" = ", &g_winner_51a234.order[0][i], 0xf4);
         else
             sub_40cda0(g_473a28[i], &g_winner_51a234.order[0][i], 0xf4);
-        sub_40cda0(sub_4097e0(g_592638[i]), &g_winner_51a234.order[1][i], 0xf4);
+        sub_40cda0(sub_4097e0(g_592630.results.finished[i]), &g_winner_51a234.order[1][i], 0xf4);
     }
 }
 
@@ -96,12 +97,12 @@ void sub_41e6c0(s16 x)
         sub_40cca0(&g_winner_51a234.wins[0][i], x, 0);
         sub_40cca0(&g_winner_51a234.wins[1][i], x, 0);
         sub_40cca0(&g_winner_51a234.wins[2][i], x, 0);
-        if (i > 0 && g_592650[i - 1] == g_592650[i])
+        if (i > 0 && g_592630.results.wins[i - 1] == g_592630.results.wins[i])
             sub_40cda0(" = ", &g_winner_51a234.wins[0][i], 0xf4);
         else
             sub_40cda0(g_473a28[i], &g_winner_51a234.wins[0][i], 0xf4);
-        sub_40cda0(sub_4097e0(g_592648[i]), &g_winner_51a234.wins[1][i], 0xf4);
-        sprintf(g_519bd2, "WINS %d ", g_592650[i]);
+        sub_40cda0(sub_4097e0(g_592630.results.order[i]), &g_winner_51a234.wins[1][i], 0xf4);
+        sprintf(g_519bd2, "WINS %d ", g_592630.results.wins[i]);
         sub_40cda0(g_519bd2, &g_winner_51a234.wins[2][i], 0xf4);
     }
 }
@@ -140,7 +141,7 @@ void sub_41e820(void)
     case 1:
     case 2:
     case 3:
-        sub_41e7b0(head, g_592638[0]);
+        sub_41e7b0(head, g_592630.results.finished[0]);
         sub_41e5c0(in);
         sub_40cda0("RACE RESULTS", &g_winner_51a234.topBox, 0xf4);
         if (sub_414ca0())
@@ -159,12 +160,12 @@ void sub_41e820(void)
         sprintf(g_519bd2, "1ST TO %d WINS", sub_45ccb0(g_game->unk_2974));
         sub_40cda0(g_519bd2, &g_winner_51a234.topBox, 0xf4);
         sub_41e6c0(in);
-        sub_41e7b0(head, g_592648[0]);
+        sub_41e7b0(head, g_592630.results.order[0]);
         break;
     case 11:
     case 12:
     case 13:
-        sub_41e7b0(head, g_592648[0]);
+        sub_41e7b0(head, g_592630.results.order[0]);
         g_winner_51af3c.vy += 0x2d;
         g_winner_51af34.vy = sub_458060(g_winner_51a234.modelTween) + 0x4b;
         sub_41c850(g_winner_51af44, &g_winner_51af34, &g_winner_51af3c);
@@ -225,7 +226,7 @@ void sub_41eaa0(s32 page)
         sub_458210(&g_winner_51a234.winsTween, 3, 0xc, 0, 0, 0x140, 1);
         g_winner_51a234.nextPage = 7;
         if (g_netActive)
-            g_592a50[g_592638[0]].wins++;
+            g_592a50[g_592630.results.finished[0]].wins++;
         break;
     case 7:
         sub_458210(&g_winner_51a234.headTween, 2, 0xc, 0, -0x140, 0, 1);
@@ -295,7 +296,7 @@ s32 sub_41ee90(void)
             for (i = 0; i < g_592b3e.count; i++)
             {
                 g_592b3e.entry[i].wins++;
-                g_592b3e.entry[i].points += g_46e3ac[g_592b3e.count][g_592640[i]];
+                g_592b3e.entry[i].points += g_46e3ac[g_592b3e.count][g_592630.results.places[i]];
             }
             sub_41eaa0(3);
         }
@@ -323,7 +324,7 @@ s32 sub_41ee90(void)
     case 8:
         if (g_netActive && (buttons & 0x140))
         {
-            if (sub_45ccb0(g_game->unk_2974) <= g_592a50[g_592648[0]].wins)
+            if (sub_45ccb0(g_game->unk_2974) <= g_592a50[g_592630.results.order[0]].wins)
                 sub_41eaa0(10);
             else
                 sub_41eaa0(9);

@@ -142,4 +142,6 @@ void sub_40e470(car_t *car);
 void sub_40e610(car_t *car, s32 scale);
 s32 sub_40e760(car_t *car, s32 scale);
 
+void sub_40cf90(void);
+
 #endif
