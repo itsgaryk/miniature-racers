@@ -12,15 +12,21 @@
 #include "object.h"
 #include "option.h"
 
-/* A flat model's origin is not always in its middle, so its radius is made larger. */
-#define MODEL_RADIUS()                                                                             \
-    (g_race.unk_410 != 0 && g_race.unk_414 * ONE / g_race.unk_410 < 2900 ? g_race.unk_410 * 4700 / ONE : g_race.unk_410)
+/* The radius of the vertices that sub_404bb0 has seen. A flat model's origin is not always in its
+   middle, so its radius is made larger. The name is a guess: this is code inlined twice. */
+static __inline s32 ModelRadius(void)
+{
+    if (g_race.unk_410)
+    {
+        return g_race.unk_414 * ONE / g_race.unk_410 < 2900 ? g_race.unk_410 * 4700 / ONE
+                                                             : g_race.unk_410;
+    }
+    return g_race.unk_410;
+}
 
 /* Measure the models of the objects and place the shadows of those that cast one. The shadow
    models are used from the last to the first, in the order of the list of objects. */
-/* NOT MATCHING: one load of g_race.unk_410, in the second MODEL_RADIUS, comes before the jump in
-   the original and after it here. */
-// STUB: 0x00404880
+// FUNCTION: 0x00404880
 void sub_404880(void)
 {
     SVECTOR light = {0, ONE, 0, 0}, rotation;
@@ -33,7 +39,6 @@ void sub_404880(void)
     char text[100];
     object_t *object;
     s32 height;
-    s32 radius;
     s32 shadow;
     s32 i;
 
@@ -63,7 +68,7 @@ void sub_404880(void)
             {
                 sub_404bb0(&g_levelData.models[object->model]->vertices[i]);
             }
-            object->radius = MODEL_RADIUS();
+            object->radius = ModelRadius();
             if (object->castsShadow)
             {
                 if (shadow < 0)
@@ -101,8 +106,7 @@ void sub_404880(void)
                     {
                         sub_404bb0(&g_levelData.shadows[shadow].model->vertices[i]);
                     }
-                    radius = MODEL_RADIUS();
-                    g_levelData.shadows[shadow].radius = radius;
+                    g_levelData.shadows[shadow].radius = ModelRadius();
                     if (g_levelData.number == 3 && object->model == 21)
                     {
                         g_levelData.shadows[shadow].depthBias = 50;
