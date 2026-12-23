@@ -1,0 +1,778 @@
+/* sound.c -- objects placed in the scene, playing samples, collision maps */
+
+#include <stdlib.h>
+#include <string.h>
+#include "sound.h"
+
+// FUNCTION: 0x0041c470
+void sub_41c470(void)
+{
+    SVECTOR rot;
+    vec3_t dir;
+    SVECTOR forward;
+    MATRIX m;
+
+    forward.vx = 0;
+    forward.vy = 0x1000;
+    forward.vz = 0;
+    forward.pad = 0;
+
+    rot.vx = -g_50d598;
+    rot.vy = 0;
+    rot.vz = 0;
+    sub_4495b0(&rot, &m);
+    sub_449760(g_50d594, &m);
+    SetTransMatrix(&g_4734f8);
+    SetRotMatrix(&m);
+    sub_4491c0(&forward, &g_5445a0, (VECTOR *)&dir);
+    sub_41c630(&g_50d4bc, g_46de40);
+    g_50d4bc.m[0][0] = dir.vx;
+    g_50d4bc.m[0][1] = dir.vy;
+    g_50d4bc.m[0][2] = dir.vz;
+
+    rot.vx = -g_50d5a0;
+    rot.vy = 0;
+    rot.vz = 0;
+    sub_4495b0(&rot, &m);
+    sub_449760(g_50d59c, &m);
+    SetTransMatrix(&g_4734f8);
+    SetRotMatrix(&m);
+    sub_4491c0(&forward, &g_5445a0, (VECTOR *)&dir);
+    g_50d4bc.m[1][0] = dir.vx;
+    g_50d4bc.m[1][1] = dir.vy;
+    g_50d4bc.m[1][2] = dir.vz;
+
+    rot.vx = -g_50d5a8;
+    rot.vy = 0;
+    rot.vz = 0;
+    sub_4495b0(&rot, &m);
+    sub_449760(g_50d5a4, &m);
+    SetTransMatrix(&g_4734f8);
+    SetRotMatrix(&m);
+    sub_4491c0(&forward, &g_5445a0, (VECTOR *)&dir);
+    g_50d4bc.m[2][0] = dir.vx;
+    g_50d4bc.m[2][1] = dir.vy;
+    g_50d4bc.m[2][2] = dir.vz;
+
+    sub_41c630(&g_50d47c, g_50d5ac);
+    sub_41c630(&g_50d49c, g_46de40);
+}
+
+// FUNCTION: 0x0041c630
+void sub_41c630(MATRIX *m, s16 *src)
+{
+    s32 col;
+    s32 row;
+
+    for (col = 0; col < 3; col++)
+    {
+        for (row = 0; row < 3; row++)
+        {
+            m->m[row][col] = *src++;
+        }
+    }
+    m->t[2] = m->t[1] = m->t[0] = 0;
+}
+
+// FUNCTION: 0x0041c670
+void sub_41c670(s32 object, s16 value)
+{
+    g_4cdcb0[object].unk_58 = value;
+}
+
+// FUNCTION: 0x0041c690
+void sub_41c690(MATRIX *view)
+{
+    s32 i;
+
+    for (i = g_50d460; i >= 0; i = g_4cdcb0[i].next)
+    {
+        if (g_4cdcb0[i].owner != NULL)
+        {
+            if (g_4cdcb0[i].unk_58 != 0 && (g_4cdcb0[i].owner->unk_b0 != 0 || g_50d2dc == 0))
+            {
+                sub_41c710(&g_4cdcb0[i], view);
+            }
+        }
+        else if (g_4cdcb0[i].unk_58 != 0)
+        {
+            sub_41c710(&g_4cdcb0[i], view);
+        }
+    }
+    sub_41b8b0();
+}
+
+// FUNCTION: 0x0041c710
+void sub_41c710(worldObject_t *object, MATRIX *view)
+{
+    SVECTOR pos;
+
+    sub_449cd0(view, &object->local, &object->world);
+    SetTransMatrix(view);
+    SetRotMatrix(&g_4734f8);
+    if (object->unk_60 != 0)
+    {
+        sub_4491c0(&object->pos, &g_5445a0, (VECTOR *)object->world.t);
+    }
+    else
+    {
+        object->pos.vz += g_50d430.offset.vz;
+        sub_4491c0(&object->pos, &g_5445a0, (VECTOR *)object->world.t);
+        object->pos.vz -= g_50d430.offset.vz;
+    }
+    SetTransMatrix(&g_4734f8);
+    SetRotMatrix(view);
+    pos.vx = object->world.t[0];
+    pos.vy = object->world.t[1];
+    pos.vz = object->world.t[2];
+    sub_4491c0(&pos, &g_5445a0, (VECTOR *)object->world.t);
+    PushMatrix();
+    if (g_4734c8 != 0)
+    {
+        sub_41bce0(object->model, object->colours, &object->world, 1);
+    }
+    SetRotMatrix(&object->world);
+    SetTransMatrix(&object->world);
+    sub_40adb0(g_5934e8[object->model], object->unk_54, object->colours);
+    PopMatrix();
+}
+
+// FUNCTION: 0x0041c800
+void sub_41c800(void)
+{
+    s32 i;
+
+    for (i = g_50d460; i >= 0; i = g_4cdcb0[i].next)
+    {
+        if (g_4cdcb0[i].colours != NULL)
+        {
+            free(g_4cdcb0[i].colours);
+        }
+        g_4cdcb0[i].colours = NULL;
+    }
+    sub_41b8b0();
+}
+
+// FUNCTION: 0x0041c850
+void sub_41c850(s32 index, SVECTOR *pos, SVECTOR *rot)
+{
+    worldObject_t *object = &g_4cdcb0[index];
+
+    object->rot.vx = rot->vx;
+    object->rot.vy = rot->vy;
+    object->rot.vz = rot->vz;
+    sub_4495b0(&object->rot, &object->local);
+    object->pos.vx = pos->vx;
+    object->pos.vy = pos->vy;
+    object->pos.vz = pos->vz;
+}
+
+// FUNCTION: 0x0041c8b0
+void sub_41c8b0(s32 index, SVECTOR *rot)
+{
+    worldObject_t *object = &g_4cdcb0[index];
+    MATRIX m;
+
+    sub_4495b0(rot, &m);
+    sub_449940(&object->local, &m);
+}
+
+// FUNCTION: 0x0041c8f0
+void sub_41c8f0(s32 object, MATRIX *m)
+{
+    sub_449940(&g_4cdcb0[object].local, m);
+}
+
+// FUNCTION: 0x0041c910
+void sub_41c910(s32 object, sheet_t *owner)
+{
+    g_4cdcb0[object].owner = owner;
+}
+
+// FUNCTION: 0x0041c930
+void sub_41c930(void)
+{
+    s32 i;
+
+    for (i = 0; i < MAX_OBJECTS; i++)
+    {
+        g_objectPool[i].next = &g_objectPool[i + 1];
+        g_objectPool[i].unk_14 = -1;
+        g_objectPool[i].castsShadow = 0;
+        g_objectPool[i].radius = 300;
+    }
+    g_50d470 = g_objects = g_objectPool[MAX_OBJECTS - 1].next = NULL;
+    g_freeObjects = g_objectPool;
+}
+
+// FUNCTION: 0x0041c980
+object_t *sub_41c980(void)
+{
+    object_t *object = g_freeObjects;
+
+    if (object == NULL)
+    {
+        exit(1);
+    }
+    g_freeObjects = object->next;
+    object->next = g_objects;
+    g_objects = object;
+    return object;
+}
+
+// FUNCTION: 0x0041c9b0
+void sub_41c9b0(object_t *object)
+{
+    object_t *prev;
+
+    prev = g_objects;
+    if (object == prev)
+    {
+        g_objects = object->next;
+    }
+    else
+    {
+        while (prev->next != object)
+        {
+            prev = prev->next;
+        }
+        prev->next = object->next;
+    }
+    if (object->unk_78 != NULL)
+    {
+        free(object->unk_78);
+        object->unk_78 = NULL;
+    }
+    object->next = g_freeObjects;
+    g_freeObjects = object;
+}
+
+// FUNCTION: 0x0041ca10
+void sub_41ca10(void)
+{
+    object_t *object;
+    sheet_t *sheet;
+
+    for (object = g_objects; object->model != 30; object = object->next)
+        ;
+    for (sheet = g_sheets; sheet->id != 220; sheet = sheet->next)
+        ;
+    object->sheet = sheet;
+}
+
+// FUNCTION: 0x0041ca60
+void sub_41ca60(object_t *object)
+{
+    model_t *model = g_5934e8[object->model];
+    face_t *face;
+    s32 count;
+    s32 i;
+
+    if (model != NULL)
+    {
+        if (object->unk_78 != NULL)
+        {
+            free(object->unk_78);
+            object->unk_78 = NULL;
+        }
+        face = model->faces;
+        count = 0;
+        for (i = 0; i < model->faceCount; i++)
+        {
+            count += face->vertices;
+            if (face->flags & FACE_DOUBLE)
+            {
+                count += face->vertices;
+            }
+            face = (face_t *)((u8 *)face + face->size);
+        }
+        object->unk_78 = malloc(count * sizeof(u32));
+        memset(object->unk_78, 0, count * sizeof(u32));
+        if (g_4734c8 != 0)
+        {
+            sub_41bce0(object->model, object->unk_78, &object->unk_44, 0);
+        }
+    }
+}
+
+// FUNCTION: 0x0041cb00
+object_t *sub_41cb00(s32 model, SVECTOR *rot, SVECTOR *pos, sheet_t *sheet)
+{
+    SVECTOR angle;
+    s32 scale;
+    s32 depthBias;
+    object_t *object;
+    vec3_t inverse;
+
+    object = sub_41c980();
+    object->rotation.vx = rot->vx;
+    object->rotation.vy = rot->vy;
+    object->rotation.vz = rot->vz;
+    object->position.vx = pos->vx;
+    object->position.vy = pos->vy;
+    object->position.vz = pos->vz;
+    object->model = model;
+    if (g_50ca30[model].counts != NULL)
+    {
+        scale = g_50ca30[model].unk_c;
+    }
+    else
+    {
+        scale = 0x1000;
+    }
+    scale = scale * 4300 / 4096;
+    object->unk_1c = scale;
+    angle.vx = 0;
+    angle.vy = 0;
+    angle.vz = -object->rotation.vz;
+    sub_4495b0(&angle, &object->unk_24);
+    inverse.vz = inverse.vy = inverse.vx = 0x1000000 / scale;
+    sub_449870(&object->unk_24, &inverse);
+    angle.vx = 0;
+    angle.vy = 0;
+    angle.vz = object->rotation.vz;
+    sub_4495b0(&angle, &object->unk_44);
+    g_50ca30[model].scale = scale;
+    depthBias = sheet->depthBias;
+    if (sheet->unk_c0 != 0)
+    {
+        depthBias -= 30;
+    }
+    object->depthBias = depthBias;
+    object->sheet = sheet;
+    object->unk_6c = 1;
+    object->unk_78 = NULL;
+    if (g_4734c8 != 0)
+    {
+        sub_41ca60(object);
+    }
+    return object;
+}
+
+// FUNCTION: 0x0041cc40
+void sub_41cc40(object_t *object, SVECTOR *pos, SVECTOR *rot)
+{
+    SVECTOR angle;
+
+    object->position.vx = pos->vx;
+    object->position.vy = pos->vy;
+    object->position.vz = pos->vz;
+    object->rotation.vx = rot->vx;
+    object->rotation.vy = rot->vy;
+    object->rotation.vz = rot->vz;
+    angle.vx = 0;
+    angle.vy = 0;
+    angle.vz = object->rotation.vz;
+    sub_4495b0(&angle, &object->unk_44);
+    if (g_4734c8 != 0)
+    {
+        sub_41bce0(object->model, object->unk_78, &object->unk_44, 0);
+    }
+}
+
+// FUNCTION: 0x0041ccc0
+void sub_41ccc0(void)
+{
+    if (g_50d320 != 0)
+    {
+        g_50d430.pos.vz = sub_429550(g_50d430.time << 5) - 32000;
+    }
+    else
+    {
+        g_50d430.pos.vz += g_50d430.speed;
+        if (g_50d430.pos.vz > 0)
+        {
+            g_50d430.pos.vz = -g_50d430.pos.vz;
+            g_50d430.speed = -(g_50d430.speed / 2);
+            if (g_50d430.speed > -256)
+            {
+                g_50d430.active = 0;
+                g_50d430.offset.vx = 0;
+                g_50d430.offset.vy = 0;
+                g_50d430.offset.vz = 0;
+                return;
+            }
+        }
+    }
+    g_50d430.offset.vx = g_50d430.dirX * g_50d430.pos.vz / 0x100000;
+    g_50d430.offset.vy = g_50d430.dirY * g_50d430.pos.vz / 0x100000;
+    g_50d430.offset.vz = g_50d430.pos.vz / 256;
+    g_50d430.speed += 220;
+    g_50d430.time++;
+}
+
+// FUNCTION: 0x0041cdc0
+void sub_41cdc0(s32 strength)
+{
+    g_50d430.active = 1;
+    g_50d430.pos.vz = 0;
+    g_50d430.pos.vx = 0;
+    g_50d430.pos.vy = 0;
+    g_50d430.offset.vx = 0;
+    g_50d430.offset.vy = 0;
+    g_50d430.offset.vz = 0;
+    g_50d430.speed = -strength;
+    g_50d430.time = 0;
+}
+
+// FUNCTION: 0x0041ce00
+void sub_41ce00(void)
+{
+    s32 y;
+    s32 x;
+    s32 slope;
+
+    slope = sub_429610(0x400 - g_50d598);
+    x = sub_429550(g_50d594) * slope;
+    y = sub_4295b0(g_50d594);
+    g_50d430.dirX = -(x / 4096);
+    g_50d430.dirY = slope * y / 4096;
+    g_50d430.active = 0;
+}
+
+// FUNCTION: 0x0041ce70
+void sub_41ce70(MATRIX *view)
+{
+    object_t *object;
+    s32 depth;
+
+    g_47b890.vx = view->t[0];
+    g_47b890.vy = view->t[1];
+    g_47b890.vz = view->t[2];
+    SetTransMatrix(&g_4734f8);
+    SetRotMatrix(view);
+    sub_4491c0(&g_47b890, &g_5445a0, (VECTOR *)g_47b850.t);
+    SetTransMatrix(&g_47b850);
+    for (object = g_objects; object != NULL; object = object->next)
+    {
+        if (object->unk_6c != 0)
+        {
+            depth = sub_449410(&object->position, &g_5445a0, object->radius);
+            if (depth >= 0x40 && depth <= g_50d3dc / 4)
+            {
+                PushMatrix();
+                sub_41cf20(object, view);
+                PopMatrix();
+            }
+        }
+    }
+}
+
+// FUNCTION: 0x0041cf20
+void sub_41cf20(object_t *object, MATRIX *view)
+{
+    SVECTOR pos;
+
+    if (g_5934e8[object->model] != NULL)
+    {
+        sub_4495b0(&object->rotation, &g_47b830);
+        sub_449cd0(view, &g_47b830, &g_47b810);
+        SetTransMatrix(view);
+        SetRotMatrix(&g_4734f8);
+        object->position.vz += g_50d430.offset.vz;
+        sub_4491c0(&object->position, &g_5445a0, (VECTOR *)g_47b810.t);
+        object->position.vz -= g_50d430.offset.vz;
+        SetTransMatrix(&g_4734f8);
+        SetRotMatrix(view);
+        pos.vx = g_47b810.t[0];
+        pos.vy = g_47b810.t[1];
+        pos.vz = g_47b810.t[2];
+        sub_4491c0(&pos, &g_5445a0, (VECTOR *)g_47b810.t);
+        PushMatrix();
+        SetRotMatrix(&g_47b810);
+        SetTransMatrix(&g_47b810);
+        sub_40adb0(g_5934e8[object->model], object->depthBias, object->unk_78);
+        PopMatrix();
+    }
+}
+
+// FUNCTION: 0x0041d010
+void sub_41d010(void)
+{
+    object_t *object;
+
+    for (object = g_objects; object != NULL; object = object->next)
+    {
+        if (object->unk_78 != NULL)
+        {
+            free(object->unk_78);
+        }
+        object->unk_78 = NULL;
+    }
+}
+
+// FUNCTION: 0x0041d040
+void sub_41d040(void)
+{
+}
+
+// FUNCTION: 0x0041d050
+s32 sub_41d050(s32 dx, s32 dy, s32 dz)
+{
+    return dx * dx + dy * dy + dz * dz;
+}
+
+// FUNCTION: 0x0041d070
+void sub_41d070(s16 sample, s32 handle, s16 pitch, s16 volume, vec3_t *pos)
+{
+    s32 level;
+    s32 distance;
+    s16 base;
+    s32 tone;
+
+    tone = pitch + g_46ded8[sample].pitch;
+    if (sample != -1)
+    {
+        if (volume > 127)
+        {
+            volume = 127;
+        }
+        base = g_46ded8[sample].volume * volume / 128;
+        if (pos == NULL)
+        {
+            level = base;
+        }
+        else
+        {
+            distance = sub_41d050((pos->vx + g_50d27c.vx) >> 6, (pos->vy + g_50d27c.vy) >> 6,
+                                  (pos->vz + g_50d27c.vz) >> 6);
+            level = base * 350 / (distance + 1);
+            if (level > base)
+            {
+                level = base;
+            }
+        }
+        if (level > 1)
+        {
+            sub_444320(sample, handle, tone, level, 0);
+        }
+    }
+}
+
+// FUNCTION: 0x0041d140
+s16 sub_41d140(s16 looped, s16 sample, s32 handle, s16 pitch, s16 volume, vec3_t *pos)
+{
+    s32 distance;
+    s32 level;
+
+    if (volume > 127)
+    {
+        volume = 127;
+    }
+    if (sample != -1)
+    {
+        if (pos == NULL)
+        {
+            level = volume;
+        }
+        else
+        {
+            distance = sub_41d050((pos->vx + g_50d27c.vx) >> 6, (pos->vy + g_50d27c.vy) >> 6,
+                                  (pos->vz + g_50d27c.vz) >> 6);
+            level = volume * 350 / (distance + 1);
+            if (level > volume)
+            {
+                level = volume;
+            }
+        }
+        sub_444320(sample, handle, looped ? pitch + 42 : g_46ded8[sample].pitch + pitch, level,
+                   (looped ? 2 : 0) | 1);
+        if (looped)
+        {
+            return (handle + 100) * 5 + sample;
+        }
+        return sample;
+    }
+    /* BUG: no value is returned for sample -1. */
+}
+
+// FUNCTION: 0x0041d230
+void sub_41d230(s16 sample, s32 handle, s16 pitch)
+{
+    if (sample != -1)
+    {
+        sub_4444f0(sample, handle, pitch);
+    }
+}
+
+// FUNCTION: 0x0041d250
+void sub_41d250(s16 sample, s32 handle, vec3_t *pos, s16 volume)
+{
+    s32 distance;
+    s32 level;
+
+    if (sample != -1)
+    {
+        if (pos == NULL)
+        {
+            level = volume;
+        }
+        else
+        {
+            distance = sub_41d050((pos->vx + g_50d27c.vx) >> 6, (pos->vy + g_50d27c.vy) >> 6,
+                                  (pos->vz + g_50d27c.vz) >> 6);
+            level = volume * 350 / (distance + 1);
+            if (level > volume)
+            {
+                level = volume;
+            }
+        }
+        sub_444490(sample, handle, level);
+    }
+}
+
+// FUNCTION: 0x0041d2d0
+void sub_41d2d0(vec3_t *pos, s16 volume, s16 minimum)
+{
+    s32 distance;
+    s32 level;
+
+    if (pos == NULL)
+    {
+        distance = 0;
+    }
+    else
+    {
+        distance = sub_41d050((pos->vx + g_50d27c.vx) >> 6, (pos->vy + g_50d27c.vy) >> 6,
+                              (pos->vz + g_50d27c.vz) >> 6);
+    }
+    level = volume * 1750 / (distance + 1);
+    if (level > volume)
+    {
+        level = volume;
+    }
+    if (level < minimum)
+    {
+        level = minimum;
+    }
+    sub_45f300(level);
+}
+
+// FUNCTION: 0x0041d350
+void sub_41d350(s16 sample, s32 handle)
+{
+    sub_444450(sample, handle);
+}
+
+// FUNCTION: 0x0041d360
+void sub_41d360(void)
+{
+}
+
+// FUNCTION: 0x0041d370
+void sub_41d370(s32 arg1)
+{
+}
+
+// FUNCTION: 0x0041d380
+void sub_41d380(s32 arg1)
+{
+}
+
+// FUNCTION: 0x0041d390
+void sub_41d390(void)
+{
+}
+
+// FUNCTION: 0x0041d3a0
+void sub_41d3a0(void)
+{
+}
+
+// FUNCTION: 0x0041d3b0
+void sub_41d3b0(s16 sample, s32 handle)
+{
+    sub_444320(g_46e170[sample].id, handle, g_46e170[sample].pitch,
+               g_46e170[sample].volume - 10, 0);
+}
+
+// FUNCTION: 0x0041d3f0
+void sub_41d3f0(void)
+{
+    s32 i;
+
+    for (i = 0; i < MAX_COLLISION_MAPS; i++)
+    {
+        g_50ca30[i].counts = NULL;
+    }
+    g_50db5c.cells = g_50db5c.lines = g_50db5c.maps = 0;
+    while (g_593ce8[g_50db5c.maps] != NULL)
+    {
+        sub_41d4b0(g_593ce8[g_50db5c.maps], &g_50ca30[g_50db5c.maps]);
+        g_50db5c.maps++;
+    }
+    if (g_5930e0.unk_0 == 15)
+    {
+        g_50ca30[10].counts = NULL;
+    }
+    if (g_5930e0.unk_0 == 11)
+    {
+        g_50ca30[10].counts = NULL;
+    }
+}
+
+// FUNCTION: 0x0041d480
+s32 sub_41d480(u8 *data, u16 size)
+{
+    s32 value = 0;
+    s32 i;
+
+    for (i = 0; i < size; i++)
+    {
+        value += *data++ << ((size - i - 1) * 8);
+    }
+    return value;
+}
+
+// FUNCTION: 0x0041d4b0
+void sub_41d4b0(u8 *data, collisionMap_t *map)
+{
+    s32 width;
+    s32 height;
+    s32 cells;
+    s32 x;
+    s32 y;
+    s32 n;
+    collisionLine_t *line;
+
+    width = sub_41d480(data++, 1);
+    height = sub_41d480(data++, 1);
+    map->width = width;
+    map->height = height;
+    map->counts = &g_542b40[g_50db5c.cells];
+    map->cells = &g_4d1e00[g_50db5c.cells];
+    cells = width * height;
+    g_50db5c.cells += cells;
+    if (g_50db5c.cells > MAX_COLLISION_CELLS)
+    {
+        exit(1);
+    }
+    map->unk_4 = sub_41d480(data, 2);
+    map->unk_6 = sub_41d480(data + 2, 2);
+    map->unk_c = sub_41d480(data + 4, 2) << 2;
+    data += 6 + cells * 2;
+    for (y = 0; y < height; y++)
+    {
+        for (x = 0; x < width; x++)
+        {
+            map->counts[y * width + x] = sub_41d480(data++, 1);
+            n = map->counts[y * width + x];
+            map->cells[y * width + x] = &g_53b610[g_50db5c.lines];
+            for (; n > 0; n--)
+            {
+                if (g_50db5c.lines >= MAX_COLLISION_LINES)
+                {
+                    exit(1);
+                }
+                line = &g_53b610[g_50db5c.lines];
+                line->bounds = *(bounds_t *)data;
+                line->unk_4 = data[4];
+                data += 5;
+                line->unk_6 = sub_41d480(data, 2);
+                line->unk_8 = sub_41d480(data + 2, 2);
+                data += 4;
+                g_50db5c.lines++;
+            }
+        }
+    }
+}
