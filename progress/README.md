@@ -37,7 +37,7 @@ Names must be our own descriptions or names found in the binary. Do not put code
 |---|---|
 | `todo` | Not started |
 | `in-progress` | Being worked on |
-| `done` | Rebuilt, and passed the check that the project's approach requires |
+| `done` | Rebuilt, and compiles to the same bytes as the original, apart from relocated addresses |
 | `library` | Compiler runtime or third-party code, not rebuilt by hand |
 | `excluded` | Left out on purpose |
 

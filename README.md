@@ -16,7 +16,7 @@ Work is tracked in the Linear project
 
 **Status:** Foundation work. The game has been analysed and its functions listed. No game code has been rebuilt in this repository yet.
 
-**Approach:** Not decided. The game was built with Visual C++ 4.1, and in a small trial some rewritten functions compiled to the same bytes as the original. The choice is between requiring that for all code and requiring only the same behaviour.
+**Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
 **Functions rebuilt: 0 of 1,418 (0.0%), or 0.0% of the code by size.**
 
