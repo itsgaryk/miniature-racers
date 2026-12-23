@@ -24,50 +24,6 @@ void sub_45cce0(void)
     g_475474 = -1;
 }
 
-/* FUNCTION: 0x0045cd10 */
-int sub_45cd10(void)
-{
-    int paletteChanged = 0;
-    char message[0x34];
-
-    SmackSoundCheck();
-    if (g_4cd878)
-        return 0;
-    if (SmackWait(g_475468))
-        return 0;
-    if (g_475470 && g_475468->NewPalette) {
-        u8 *rgb;
-        PALETTEENTRY *entry;
-        int i;
-
-        g_47563c++;
-        rgb = g_475468->Palette;
-        entry = (PALETTEENTRY *)g_5940e8;
-        for (i = 0; i < 0xff; i++, rgb += 3) {
-            entry[i].peRed = rgb[2];
-            entry[i].peGreen = rgb[1];
-            entry[i].peBlue = rgb[0];
-        }
-        paletteChanged = 1;
-    }
-    SmackDoFrame(g_475468);
-    if (g_4734c8 && g_475474 != -1)
-        sub_443170(g_475474);
-    if (g_475468->Frames - g_475468->FrameNum == 1) {
-        g_475474 = -1;
-        g_47546c = 0;
-        sprintf(message, "finished stream changed palettes %d\n", g_47563c);
-        SmackClose(g_475468);
-        return paletteChanged;
-    }
-    if (!g_4cd878) {
-        SmackNextFrame(g_475468);
-        if (g_475468->FrameNum == g_4cd87c)
-            g_4cd878 = 1;
-    }
-    return paletteChanged;
-}
-
 /* FUNCTION: 0x0045d000 */
 void sub_45d000(s32 *phrase)
 {

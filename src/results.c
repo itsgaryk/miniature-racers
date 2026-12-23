@@ -81,27 +81,6 @@ int sub_45c9c0(Player *player, int group, int track)
     }
 }
 
-/* FUNCTION: 0x0045ca40 */
-void sub_45ca40(Player *player, int group, int track, u8 result)
-{
-    u8 race = sub_45c870(group, track);
-
-    switch (g_473580->gameMode) {
-    case 0:
-        player->results[race] &= ~3;
-        player->results[race] |= result;
-        break;
-    case 1:
-        player->results[race] &= ~0x30;
-        player->results[race] |= result << 4;
-        break;
-    case 2:
-        player->results[race] &= ~0xc;
-        player->results[race] |= result << 2;
-        break;
-    }
-}
-
 /* FUNCTION: 0x0045cad0 */
 void sub_45cad0(Player *player)
 {

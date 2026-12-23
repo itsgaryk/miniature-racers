@@ -15,104 +15,6 @@ void sub_45bee0(u32 *out)
         out[1] = (g_4cdcb0[g_516840].y << 16) | g_521132;
 }
 
-/* FUNCTION: 0x0045bf30 */
-void sub_45bf30(FaceAnim *anim, int frame)
-{
-    Sprite *sprite;
-    u8 *src;
-    u8 *dst;
-    int row;
-
-    sprite = &g_5934e4[anim->sprite];
-    src = (u8 *)anim->offsets + (anim->offsets[frame] & ~3) + 8;
-    dst = g_5930e4[sprite->page & 0xff] + (sprite->y << 8) + sprite->x;
-    g_4cd880[sprite->page & 0xff] = 1;
-    for (row = 0; row < sprite->h; row++) {
-        memcpy(dst, src, sprite->w);
-        dst += 0x100;
-        src += sprite->w;
-    }
-}
-
-static __inline int RandomPause(u16 min, u16 max)
-{
-    return min + sub_409b00() % (max - min);
-}
-
-/* Advance one frame of a portrait cycle; at its end, wait a random pause. */
-static __inline void StepCycle(FaceAnim *anim, int which, s16 pauseState)
-{
-    FaceCycle *cycle = &anim->cycle[which];
-
-    anim->frame++;
-    if (anim->frame >= cycle->frames) {
-        if (cycle->minPause == cycle->maxPause) {
-            anim->timer = cycle->delay;
-            anim->frame = 0;
-        } else {
-            anim->timer = RandomPause(cycle->minPause, cycle->maxPause);
-            anim->state = pauseState;
-            anim->frame = 0;
-        }
-    } else {
-        anim->timer = cycle->delay;
-    }
-}
-
-/* Index of a frame of the second cycle: its frames follow the first cycle's. */
-static __inline int FrameIndex(int first, int frame)
-{
-    return first + frame;
-}
-
-/* FUNCTION: 0x0045bfd0 */
-void sub_45bfd0(FaceAnim *anim)
-{
-    if (anim->timer > 1) {
-        anim->timer--;
-        return;
-    }
-    switch (anim->state) {
-    case 1:
-        anim->timer = anim->cycle[0].delay;
-        anim->frame = 0;
-        anim->state = 2;
-        sub_45bf30(anim, 0);
-        break;
-    case 2:
-        StepCycle(anim, 0, 3);
-        sub_45bf30(anim, anim->frame);
-        break;
-    case 3:
-        anim->timer = anim->cycle[0].delay;
-        anim->state = 2;
-        anim->frame = 0;
-        sub_45bf30(anim, 0);
-        break;
-    case 4:
-        anim->frame = 0;
-        anim->state = 5;
-        anim->timer = anim->cycle[1].delay;
-        sub_45bf30(anim, anim->cycle[0].frames);
-        break;
-    case 5:
-        StepCycle(anim, 1, 6);
-        sub_45bf30(anim, FrameIndex(anim->cycle[0].frames, anim->frame));
-        break;
-    case 6:
-        anim->state = 5;
-        anim->frame = 0;
-        anim->timer = anim->cycle[1].delay;
-        sub_45bf30(anim, anim->cycle[0].frames);
-        break;
-    case 7:
-        anim->frame = 0;
-        anim->state = 0;
-        sub_45bf30(anim, anim->cycle[0].frames);
-        break;
-    }
-}
-
 /* FUNCTION: 0x0045c1b0 */
 void sub_45c1b0(u8 character)
 {
@@ -141,16 +43,6 @@ void sub_45c200(u8 character)
         anim->state = 4;
         anim->timer = 0;
     }
-}
-
-/* FUNCTION: 0x0045c250 */
-void sub_45c250(u16 current)
-{
-    sub_45c200(g_519258[g_519234].character);
-    g_4d5340[sub_445cc0(g_519258[g_519234].character)].activeStep = 0;
-    sub_45c1b0(g_519258[current].character);
-    g_4d5340[sub_445cc0(g_519258[current].character)].activeStep = 0;
-    g_519234 = current;
 }
 
 /* FUNCTION: 0x0045c300 */
@@ -237,19 +129,6 @@ void sub_45c3b0(void)
     }
 }
 
-/* FUNCTION: 0x0045c520 */
-void sub_45c520(void)
-{
-    u16 i;
-    u16 face;
-
-    for (i = 0; i < g_519b08; i++) {
-        face = sub_445cc0(g_519258[i].character);
-        if (face >= 1 && face <= 0x15)
-            sub_45bfd0(g_519238[face - 1]);
-    }
-}
-
 /* FUNCTION: 0x0045c580 */
 void sub_45c580(void)
 {
@@ -301,41 +180,6 @@ void sub_45c630(void)
                 sub_443170(i);
         }
     }
-}
-
-/* FUNCTION: 0x0045c660 */
-void sub_45c660(u16 face, u16 slot, int active)
-{
-    Face *f;
-
-    if (face >= 1 && face <= 0x1b) {
-        f = &g_4d5340[face];
-        if (f->slide == 0) {
-            f->slide = 1;
-            f->slideOffset = (slot * 4 + 16) * 25;
-        }
-        f->bobStep = slot;
-        f->activeStep = 0;
-        f->visible = 1;
-        f->unkC = 1;
-        f->mood = active ? 2 : 3;
-        if (face >= 1 && face <= 0x15) {
-            FaceAnim *anim = g_519238[face - 1];
-
-            anim->state = active ? 1 : 4;
-            anim->timer = 0;
-        }
-    }
-}
-
-/* FUNCTION: 0x0045c720 */
-void sub_45c720(u16 current)
-{
-    u16 i;
-
-    g_519234 = current;
-    for (i = 0; i < g_519b08; i++)
-        sub_45c660(sub_445cc0(g_519258[i].character), i, i == current);
 }
 
 /* FUNCTION: 0x0045c780 */
