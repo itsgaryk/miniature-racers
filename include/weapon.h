@@ -65,6 +65,7 @@ void sub_42e090(car_t *car);
 void sub_42e130(car_t *car);
 void sub_42e1e0(car_t *car);
 void sub_42e2a0(car_t *car);
+void sub_42e2d0(car_t *car);          /* empty; called for the cloak */
 void sub_42e2e0(car_t *car);
 void sub_42e370(car_t *car);
 void sub_42e3e0(car_t *car);

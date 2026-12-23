@@ -692,7 +692,8 @@ address,size,name,area,status,notes
 0x0042e090,152,sub_42e090,weapons,todo,
 0x0042e130,172,sub_42e130,weapons,todo,
 0x0042e1e0,179,sub_42e1e0,weapons,todo,
-0x0042e2a0,49,sub_42e2a0,weapons,todo,
+0x0042e2a0,48,sub_42e2a0,weapons,todo,
+0x0042e2d0,1,sub_42e2d0,weapons,todo,
 0x0042e2e0,141,sub_42e2e0,weapons,todo,
 0x0042e370,110,sub_42e370,weapons,todo,
 0x0042e3e0,20,sub_42e3e0,weapons,todo,
@@ -1444,7 +1445,7 @@ address,size,name,area,status,notes
 0x00463730,611,__read,c-runtime,library,Visual C++ 4.1 LIBC
 0x004639a0,188,__lseek,c-runtime,library,Visual C++ 4.1 LIBC
 0x00463a60,555,__write,c-runtime,library,Visual C++ 4.1 LIBC
-0x00463c90,61,FID_conflict:_wprintf,c-runtime,library,Visual C++ 4.1 LIBC
+0x00463c90,61,_printf,c-runtime,library,Visual C++ 4.1 LIBC
 0x00463cd0,128,_strstr,c-runtime,library,Visual C++ 4.1 LIBC
 0x00463d50,254,_strncpy,c-runtime,library,Visual C++ 4.1 LIBC
 0x00463e50,352,_WinMainCRTStartup,c-runtime,library,Visual C++ 4.1 LIBC

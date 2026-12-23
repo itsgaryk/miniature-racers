@@ -215,9 +215,7 @@ void sub_42e1e0(car_t *car)
     car->unk_288 = 0x3f80;
 }
 
-/* Exact, but listed with a size of 49: the last byte is the empty function at 0x0042e2d0, which
- * sub_42cbf0 calls for WEAPON_CLOAK. */
-// STUB: 0x0042e2a0
+// FUNCTION: 0x0042e2a0
 void sub_42e2a0(car_t *car)
 {
     car->unk_284 = 0;
@@ -225,6 +223,11 @@ void sub_42e2a0(car_t *car)
     car->weapon = WEAPON_NONE;
     sub_408f00(car->weaponState.shield.sprite);
     sub_42d2c0(car);
+}
+
+// FUNCTION: 0x0042e2d0
+void sub_42e2d0(car_t *car)
+{
 }
 
 // FUNCTION: 0x0042e2e0

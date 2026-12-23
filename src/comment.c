@@ -440,8 +440,7 @@ u8 sub_458820(s16 rule, carReport_t *report)
     return fired;
 }
 
-/* Exact, once progress/functions.csv calls the function at 0x00463c90 _printf. */
-// STUB: 0x00459020
+// FUNCTION: 0x00459020
 void sub_459020(carReport_t *report)
 {
     s16 i;
