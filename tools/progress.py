@@ -100,15 +100,30 @@ def totals(rows):
     }
 
 
-def render_functions(rows):
+def render_total(rows):
     if rows is None:
         return ["**Functions rebuilt:** no figures yet. They appear here once the analysis "
                 "has produced the list of functions in the original game."]
     total = totals(rows)
-    lines = [
+    library = sum(r["status"] == "library" for r in rows)
+    excluded = sum(r["status"] == "excluded" for r in rows)
+    return [
         f"**Functions rebuilt: {total['done']:,} of {total['needed']:,} "
         f"({percent(total['done'], total['needed'])}), "
         f"or {percent(total['done_bytes'], total['needed_bytes'])} of the code by size.**",
+        "",
+        f"The original has {len(rows):,} functions. Not counted above: {library:,} from "
+        f"libraries and {excluded:,} left out on purpose.",
+    ]
+
+
+def render_areas(rows):
+    if rows is None:
+        return []
+    lines = [
+        "",
+        "<details>",
+        "<summary>Progress by area of the game</summary>",
         "",
         "| Area | Rebuilt | In progress | Needed | Rebuilt, by count | Rebuilt, by size |",
         "|---|---:|---:|---:|---:|---:|",
@@ -124,11 +139,7 @@ def render_functions(rows):
                 f"| {cell(area) or 'Not assigned yet'} | {t['done']:,} | {t['active']:,} "
                 f"| {t['needed']:,} | {percent(t['done'], t['needed'])} "
                 f"| {percent(t['done_bytes'], t['needed_bytes'])} |")
-    library = sum(r["status"] == "library" for r in rows)
-    excluded = sum(r["status"] == "excluded" for r in rows)
-    lines += ["", f"The original has {len(rows):,} functions. Not counted above: {library:,} from "
-                  f"libraries and {excluded:,} left out on purpose."]
-    return lines
+    return lines + ["", "</details>"]
 
 
 def render(status, rows, updated):
@@ -139,13 +150,14 @@ def render(status, rows, updated):
         "",
         f"**Approach:** {status['approach']}",
         "",
-        *render_functions(rows),
+        *render_total(rows),
         "",
         "| Milestone | Status | Goal |",
         "|---|---|---|",
     ]
     for m in status["milestones"]:
         lines.append(f"| {cell(m['name'])} | {MILESTONE_STATUS[m['status']]} | {cell(m['goal'])} |")
+    lines += render_areas(rows)
     return "\n".join(lines)
 
 

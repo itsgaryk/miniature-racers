@@ -18,8 +18,10 @@ If two branches conflict there, merge the data files and run the script again.
 
 ## functions.csv
 
-One row per function in the original executable. The file does not exist until the
-analysis delivers a real function list; until then the README says so and shows no totals.
+One row per function in the reference executable, `MICRO.ENG` (557,568 bytes, SHA-1
+`b39761fbc5233431f106de219f843233657dbe82`). `size` runs to the next function, without padding,
+and includes jump tables. The areas and function boundaries are a first pass; correct them as
+the code is understood. Names such as `sub_401000` are placeholders.
 Names must be our own descriptions or names found in the binary. Do not put code here.
 
 | Column | Meaning |
@@ -35,7 +37,7 @@ Names must be our own descriptions or names found in the binary. Do not put code
 |---|---|
 | `todo` | Not started |
 | `in-progress` | Being worked on |
-| `done` | Rebuilt, and passed the check that the project's approach requires |
+| `done` | Rebuilt, and compiles to the same bytes as the original, apart from relocated addresses |
 | `library` | Compiler runtime or third-party code, not rebuilt by hand |
 | `excluded` | Left out on purpose |
 
