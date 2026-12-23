@@ -363,7 +363,6 @@ void sub_4179b0(void)
     }
 }
 
-/* Not matched yet: how the address of the new model is computed (13 bytes). */
 // FUNCTION: 0x00417c30
 void sub_417c30(void)
 {

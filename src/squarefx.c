@@ -119,7 +119,6 @@ void sub_43f8c0(placedQuad_t *square)
     square->vertices[3].vz = 0;
 }
 
-/* Not matched yet: the original copies the first two members of the position as one value. */
 // FUNCTION: 0x0043fa70
 void sub_43fa70(MATRIX *matrix)
 {

@@ -213,7 +213,6 @@ s32 sub_437f60(void)
     return 0;
 }
 
-/* Not matched yet: the copy of the first index and the clearing of the text are scheduled differently; registers differ in the team branch */
 // FUNCTION: 0x004386f0
 void sub_4386f0(char *text, s32 i)
 {

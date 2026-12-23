@@ -22,7 +22,6 @@ void sub_41db30(void)
     dst->track = -1;
 }
 
-/* Not matched yet: operand order of two compares, one load scheduled later */
 // FUNCTION: 0x0041db70
 void sub_41db70(void)
 {
