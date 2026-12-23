@@ -88,7 +88,8 @@ extern font_t g_517678;
 extern image_t *g_51768c;           /* title bar pieces, icons and buttons */
 extern image_t *g_58fd20;           /* pieces of the panel frame, eight images each */
 
-/* Shared by all menus: they reuse the same memory, so what follows it differs per screen. */
+/* Shared by all menus. The screens also reuse the memory from 0x005176b8 to 0x005179ff, each with
+   its own layout; those variables are named g_<unit>_<address> in the header of the unit. */
 extern s32 g_517690;                /* the next screen */
 extern textBox_t g_517694;
 extern s32 g_51919c;

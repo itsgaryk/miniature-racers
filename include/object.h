@@ -30,8 +30,6 @@ typedef struct object_s
     void        *unk_78;            /* 0x78 freed with the object */
 } object_t;                         /* 0x7c */
 
-extern object_t *g_freeObjects;                 // 0x0050d468
-extern object_t *g_objects;                     // 0x0050d46c
 extern object_t g_objectPool[MAX_OBJECTS];      // 0x00504f80
 
 #endif

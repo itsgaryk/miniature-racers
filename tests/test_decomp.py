@@ -52,6 +52,20 @@ class NamesTest(Tree):
                               "sprintf": 0x403000, "mystery": None}.items():
             self.assertEqual(source.address_of(name), address, name)
 
+    def test_addresses_inside_struct_variables(self):
+        self.write("include/one.h", "#define MAX_CARS 2\ntypedef struct\n{\n    int x;\n    int y;\n"
+                                    "} car_t;  /* 0x8 */\n"
+                                    "extern car_t g_cars[MAX_CARS];  // 0x00500000\n"
+                                    "extern car_t g_500100;\n"
+                                    "extern car_t *g_car;  // 0x00500200\n")
+        source = self.source()
+        self.assertEqual(source.name_at(0x500000), "g_cars")
+        self.assertEqual(source.name_at(0x50000C), "g_cars+0xc")
+        self.assertEqual(source.name_at(0x500104), "g_500100+0x4")
+        self.assertIsNone(source.name_at(0x500010))
+        self.assertIsNone(source.name_at(0x500204))
+        self.assertIsNone(source.inside(0x500000))
+
     def test_conflicting_addresses_are_reported(self):
         self.write("include/one.h", "void Start(void);  // 0x00402000\nextern int g_500000;  // 0x00500004\n")
         self.write("src/one.c", "// FUNCTION: 0x00401000\nvoid Start(void)\n{\n}\n")

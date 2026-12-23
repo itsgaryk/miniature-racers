@@ -16,13 +16,13 @@ extern trackInfo_t g_46c5e0[];
 extern textBox_t g_stats_5176b8;
 extern textBox_t g_stats_5176dc;
 extern textBox_t g_stats_517700[4][3];
-extern panel_t g_5178b0;
+extern panel_t g_stats_5178b0;
 extern panel_t g_stats_5178f0;
-extern panel_t g_517930;
-extern u8 g_517970;    /* stats screen state */
-extern s8 g_517971;    /* first track shown */
-extern u8 g_517972;    /* heading tween */
-extern u8 g_517973[4]; /* row tweens */
+extern panel_t g_stats_517930;
+extern u8 g_stats_517970;    /* stats screen state */
+extern s8 g_stats_517971;    /* first track shown */
+extern u8 g_stats_517972;    /* heading tween */
+extern u8 g_stats_517973[4]; /* row tweens */
 extern u8 g_520084;    /* which table is shown */
 
 void sub_42c070(void);

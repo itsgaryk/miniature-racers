@@ -13,7 +13,7 @@ void sub_453ef0(MATRIX *camera)
     int depth;
     int slot;
 
-    for (i = 0; i < g_carCount; i++)
+    for (i = 0; i < g_race.carCount; i++)
     {
         overlay = &g_543ae0[i];
         if (g_game->unk_6e == 1)
@@ -46,7 +46,8 @@ void sub_453ef0(MATRIX *camera)
                 g_4cdcb0[slot].unk_64 = 0;
             }
             sub_41c850(slot, &position, &overlay->state.rotation);
-            sub_449cd0(&g_4cdcb0[slot].matrix, (MATRIX *)overlay->state.matrix, &g_4cdcb0[slot].matrix);
+            sub_449cd0(&g_4cdcb0[slot].matrix, (MATRIX *)overlay->state.matrix,
+                    &g_4cdcb0[slot].matrix);
             g_4cdcb0[slot].unk_54 = depth;
             sub_4545e0(overlay);
         }
@@ -75,7 +76,7 @@ void sub_454090(overlayState_t *states)
     int row;
     s16 surface;
 
-    for (i = 0; g_carCount > i; i++)
+    for (i = 0; g_race.carCount > i; i++)
     {
         overlay = &g_543ae0[i];
         overlay->state = states[i];
@@ -155,23 +156,23 @@ void sub_454360(camera_t *view)
         sub_457f40(view);
         return;
     }
-    if (g_50d2a4 != -1)
+    if (g_race.unk_e0 != -1)
     {
-        x = g_543ae0[g_50d2a4].state.position.x;
-        y = g_543ae0[g_50d2a4].state.position.y;
+        x = g_543ae0[g_race.unk_e0].state.position.x;
+        y = g_543ae0[g_race.unk_e0].state.position.y;
         if (view->started != 0)
         {
-            z = (g_543ae0[g_50d2a4].state.position.z - view->targetZ) / 10 + view->targetZ;
+            z = (g_543ae0[g_race.unk_e0].state.position.z - view->targetZ) / 10 + view->targetZ;
         }
         else
         {
-            z = g_543ae0[g_50d2a4].state.position.z;
+            z = g_543ae0[g_race.unk_e0].state.position.z;
             view->started = 1;
         }
         sub_457be0(view, x, y, z);
-        if (g_543ae0[g_50d2a4].ground.road != 0)
+        if (g_543ae0[g_race.unk_e0].ground.road != 0)
         {
-            sub_4577a0(view, g_543ae0[g_50d2a4].ground.road->unk_7);
+            sub_4577a0(view, g_543ae0[g_race.unk_e0].ground.road->unk_7);
         }
     }
 }
@@ -209,11 +210,11 @@ void sub_454400(overlay_t *overlay, MATRIX *camera)
             depth = 1;
         }
         margin = g_4734e8 / 4 * 50 / depth;
-        if (depth >= 0 && depth <= g_50d3dc / 4
+        if (depth >= 0 && depth <= g_race.unk_218 / 4
                 && u.screen.x >= -margin && u.screen.x <= margin + g_4734d8
                 && u.screen.y >= -margin && u.screen.y <= margin + g_4734d8)
         {
-            if (g_50d52c * 130 / 4096 < depth)
+            if (g_race.unk_368 * 130 / 4096 < depth)
             {
                 overlay->state.flags |= OVERLAY_FRONT;
             }
@@ -261,7 +262,7 @@ int sub_454540(overlay_t *overlay)
     }
     else if (overlay->ground.sheet->unk_c0 != 0 || (overlay->state.flags & OVERLAY_NO_FALL))
     {
-        depth -= g_50d578;
+        depth -= g_race.unk_3b4;
     }
     overlay->sprite->unk_96 = depth + 15;
     if (overlay->state.depth != 0)
@@ -290,8 +291,8 @@ void sub_4545e0(overlay_t *overlay)
         SetTransMatrix(&sheet->matrix);
         SetRotMatrix(&sheet->matrix);
         sub_4491c0(&g_4cd328, &g_5445a0, &g_4cd308);
-        g_4cd308.vx += g_50d514;
-        g_4cd308.vy += g_50d518;
+        g_4cd308.vx += g_race.unk_350;
+        g_4cd308.vy += g_race.unk_354;
         overlay->sprite->unk_58.vx = g_4cd308.vx;
         overlay->sprite->unk_58.vy = g_4cd308.vy;
         overlay->sprite->unk_58.vz = g_4cd308.vz;

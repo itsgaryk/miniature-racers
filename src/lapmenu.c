@@ -7,7 +7,6 @@
 #include "lapmenu.h"
 #include "menu.h"
 #include "panel.h"
-#include "powerups.h"
 #include "raster.h"
 #include "sound.h"
 #include "titlebar.h"
@@ -22,8 +21,8 @@ void sub_457170(void)
     sub_40cd30(&g_517694, &g_517650, 1, 1, -160, -32, 320, 64);
     sub_4323f0(&g_lapmenu_5176b8, &g_51763c, -40, 48, 64, 24);
     sub_4323f0(&g_lapmenu_5176f8, &g_51763c, 40, 48, 64, 24);
-    g_517738 = 0;
-    sub_458210(&g_517739, 2, 12, 0, 320, 0, 1);
+    g_lapmenu_517738 = 0;
+    sub_458210(&g_lapmenu_517739, 2, 12, 0, 320, 0, 1);
     sub_41d3b0(9, 0);
     switch (g_game->gameType)
     {
@@ -53,11 +52,11 @@ s32 sub_4572a0(void)
     else
         buttons = sub_450eb0();
     titleShown = sub_457420();
-    switch (g_517738)
+    switch (g_lapmenu_517738)
     {
     case 0:
-        if (!sub_458010(g_517739) && titleShown)
-            g_517738 = 1;
+        if (!sub_458010(g_lapmenu_517739) && titleShown)
+            g_lapmenu_517738 = 1;
         break;
     case 1:
         if ((buttons & 2) && g_game->unk_6b == 1)
@@ -73,22 +72,22 @@ s32 sub_4572a0(void)
         if (buttons & 0x140)
         {
             sub_41d3b0(6, 0);
-            g_517738 = 2;
-            sub_458210(&g_517739, 3, 12, 0, 0, 320, 1);
+            g_lapmenu_517738 = 2;
+            sub_458210(&g_lapmenu_517739, 3, 12, 0, 0, 320, 1);
             sub_4557c0(6, 3);
             sub_41d3b0(10, 0);
         }
         if (buttons & 0x80)
         {
             sub_44ffb0();
-            g_517738 = 2;
-            sub_458210(&g_517739, 3, 12, 0, 0, 320, 1);
+            g_lapmenu_517738 = 2;
+            sub_458210(&g_lapmenu_517739, 3, 12, 0, 0, 320, 1);
             sub_4557c0(6, 3);
             sub_41d3b0(10, 0);
         }
         break;
     case 2:
-        if (!sub_458010(g_517739) && titleShown)
+        if (!sub_458010(g_lapmenu_517739) && titleShown)
             return 1;
         break;
     }
@@ -98,7 +97,7 @@ s32 sub_4572a0(void)
 // FUNCTION: 0x00457420
 s32 sub_457420(void)
 {
-    s16 slide = sub_458060(g_517739);
+    s16 slide = sub_458060(g_lapmenu_517739);
 
     sub_4323c0(&g_lapmenu_5176b8, 0, slide);
     sub_4323c0(&g_lapmenu_5176f8, 0, slide);
