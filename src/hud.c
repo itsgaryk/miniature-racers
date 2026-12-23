@@ -19,12 +19,12 @@ void sub_40cff0(void)
     {
         for (i = 0; i < g_50db58; i++)
         {
-            vec3_t pos;
+            VECTOR pos;
             int type;
 
-            pos.vx = g_4cd990[i].x;
-            pos.vy = g_4cd990[i].y;
-            pos.vz = g_4cd990[i].z;
+            pos.vx = g_4cd990[i].position.vx;
+            pos.vy = g_4cd990[i].position.vy;
+            pos.vz = g_4cd990[i].position.vz;
             type = g_4cd990[i].type;
             sprintf(g_4d3700, "    %d pt\n", type);
             if (g_50d2a8 != 1 && type >= 12)
@@ -43,7 +43,7 @@ void sub_40cff0(void)
             }
             if (type >= 0)
             {
-                sub_40d140(type, &pos, g_4cd990[i].unk_0c, i);
+                sub_40d140(type, &pos, g_4cd990[i].unk_c, i);
             }
         }
     }
@@ -68,14 +68,14 @@ pickup_t *sub_40d110(void)
 }
 
 // FUNCTION: 0x0040d140
-void sub_40d140(unsigned short type, vec3_t *pos, int a, int index)
+void sub_40d140(unsigned short type, VECTOR *pos, sheet_t *sheet, int index)
 {
     pickup_t *p;
 
     p = sub_40d110();
     if (p)
     {
-        p->obj = sub_44da00(pos, type, a, index);
+        p->obj = sub_44da00(pos, type, sheet, index);
         p->type = type;
         p->car = -1;
         p->lastCar = -1;
@@ -111,7 +111,7 @@ void sub_40d190(car_t *car)
             if (abs(car->x - p->obj->x) < 0x3200
                     && abs(car->y - p->obj->y) < 0x3200
                     && abs(car->z - p->obj->z) < reach
-                    && ((car->index != p->lastCar && p->type < 12) || p->obj->unk_5e == 0))
+                    && ((car->index != p->lastCar && p->type < 12) || p->obj->u.pickup.unk_5e == 0))
             {
                 sub_40d280(car, p);
             }
@@ -172,21 +172,21 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     if (pickup->obj)
     {
         pickup->car = car->index;
-        pickup->obj->object->unk_6c = 0;
-        pickup->obj->unk_40 = -1;
+        pickup->obj->u.pickup.shadow->unk_6c = 0;
+        pickup->obj->type = -1;
         if (pickup->type >= 12)
         {
-            pickup->obj->unk_5e = 600;
+            pickup->obj->u.pickup.unk_5e = 600;
         }
         else
         {
-            pickup->obj->unk_5e = 300;
+            pickup->obj->u.pickup.unk_5e = 300;
         }
     }
     sub_41d070(30, car->index, 0, 0x80, &car->world);
     if (g_game->mode == 4 && g_netActive != 0)
     {
-        g_58fcd4->car = pickup->obj->unk_6a | (car->index << 8);
+        g_58fcd4->car = pickup->obj->u.pickup.unk_6a | (car->index << 8);
         sub_43a3f0(12);
     }
 }
@@ -197,7 +197,7 @@ void sub_40d430(car_t *car)
 {
     int n;
     pickup_t *p;
-    pickupObj_t *obj;
+    effect_t *obj;
 
     if (car->unk_158 != 0)
     {
@@ -209,26 +209,26 @@ void sub_40d430(car_t *car)
         if (car->index == p->car)
         {
             obj = p->obj;
-            obj->unk_40 = 9;
-            p->obj->object->unk_6c = 1;
-            obj->object->depthBias = car->sprite->unk_96;
-            obj->object->sheet = car->sheet;
-            if (obj->object->unk_14 >= 0)
+            obj->type = 9;
+            p->obj->u.pickup.shadow->unk_6c = 1;
+            obj->u.pickup.shadow->depthBias = car->sprite->unk_96;
+            obj->u.pickup.shadow->sheet = car->sheet;
+            if (obj->u.pickup.shadow->unk_14 >= 0)
             {
-                sub_41b800(obj->object->unk_14);
-                obj->object->unk_14 = -1;
+                sub_41b800(obj->u.pickup.shadow->unk_14);
+                obj->u.pickup.shadow->unk_14 = -1;
             }
             p->lastCar = p->car;
             p->car = -1;
             obj->x = car->world.vx << 8;
             obj->y = car->world.vy << 8;
             obj->z = (car->world.vz - 10) << 8;
-            obj->unk_0c = obj->x / 256;
-            obj->unk_10 = obj->y / 256;
-            obj->unk_14 = obj->z / 256;
-            obj->unk_24 = g_46ce08[n] * 2;
-            obj->unk_26 = g_46ce30[n] * 2;
-            obj->unk_28 = -4000;
+            obj->world.vx = obj->x / 256;
+            obj->world.vy = obj->y / 256;
+            obj->world.vz = obj->z / 256;
+            obj->velocity.vx = g_46ce08[n] * 2;
+            obj->velocity.vy = g_46ce30[n] * 2;
+            obj->velocity.vz = -4000;
             obj->unk_38 = 1;
             n++;
             sub_41d070(31, car->index, 0, 0x80, &car->world);
@@ -417,7 +417,7 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
         }
         g_4cdcb0[slot].unk_64 = car->sheet;
         sub_41c850(slot, pos, &car->rotation);
-        sub_449cd0(&g_4cdcb0[slot], &car->matrix, &g_4cdcb0[slot]);
+        sub_449cd0(&g_4cdcb0[slot].matrix, &car->matrix, &g_4cdcb0[slot].matrix);
         g_4cdcb0[slot].unk_54 = height;
     }
     else
@@ -465,7 +465,7 @@ void sub_40da40(camera_t *camera)
 {
     SVECTOR shift;
     int tries;
-    vec3_t offset;
+    VECTOR offset;
     viewpoint_t view;
     SVECTOR v;
     SVECTOR p;
@@ -534,22 +534,22 @@ void sub_40da40(camera_t *camera)
                     p.vx = car->world.vx;
                     p.vy = car->world.vy;
                     p.vz = nearest;
-                    depth = sub_449250(&p, &g_5445a0, (screenXY_t *)&car->world.pad, &z);
-                    if (((screenXY_t *)&car->world.pad)->x < minX)
+                    depth = sub_449250(&p, &g_5445a0, (screenXY_t *)&car->screenX, &z);
+                    if (car->screenX < minX)
                     {
-                        minX = ((screenXY_t *)&car->world.pad)->x;
+                        minX = car->screenX;
                     }
-                    if (((screenXY_t *)&car->world.pad)->y < minY)
+                    if (car->screenY < minY)
                     {
-                        minY = ((screenXY_t *)&car->world.pad)->y;
+                        minY = car->screenY;
                     }
-                    if (((screenXY_t *)&car->world.pad)->x > maxX)
+                    if (car->screenX > maxX)
                     {
-                        maxX = ((screenXY_t *)&car->world.pad)->x;
+                        maxX = car->screenX;
                     }
-                    if (((screenXY_t *)&car->world.pad)->y > maxY)
+                    if (car->screenY > maxY)
                     {
-                        maxY = ((screenXY_t *)&car->world.pad)->y;
+                        maxY = car->screenY;
                     }
                     if (car->onGround && car->world.vz < low)
                     {

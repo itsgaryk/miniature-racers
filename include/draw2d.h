@@ -34,12 +34,21 @@ typedef struct
 {
     s32 unk_0;                  /* 0x00 */
     s32 unk_4;                  /* 0x04 the sinking effect */
-    u8 unk_8[0x18];             /* 0x08 */
+    s32 unk_8;                  /* 0x08 */
+    s32 unk_c;                  /* 0x0c */
+    u8 unk_10[0x10];            /* 0x10 */
     s32 unk_20;                 /* 0x20 HUD panels */
     s32 unk_24;                 /* 0x24 the player's HUD icon */
-    u8 unk_28[0x18];            /* 0x28 */
+    u8 unk_28[8];               /* 0x28 */
+    s32 unk_30;                 /* 0x30 */
+    s32 unk_34;                 /* 0x34 */
+    s32 unk_38;                 /* 0x38 */
+    u8 unk_3c[4];               /* 0x3c */
     s32 unk_40;                 /* 0x40 font */
-    u8 unk_44[0x10];            /* 0x44 */
+    u8 unk_44[4];               /* 0x44 */
+    s32 unk_48;                 /* 0x48 */
+    s32 unk_4c;                 /* 0x4c */
+    u8 unk_50[4];               /* 0x50 */
     s32 unk_54;                 /* 0x54 score and ranking pips */
 } imageBases_t;
 

@@ -46,7 +46,7 @@ void sub_453ef0(MATRIX *camera)
                 g_4cdcb0[slot].unk_64 = 0;
             }
             sub_41c850(slot, &position, &overlay->state.rotation);
-            sub_449cd0(&g_4cdcb0[slot], (MATRIX *)overlay->state.matrix, &g_4cdcb0[slot]);
+            sub_449cd0(&g_4cdcb0[slot].matrix, (MATRIX *)overlay->state.matrix, &g_4cdcb0[slot].matrix);
             g_4cdcb0[slot].unk_54 = depth;
             sub_4545e0(overlay);
         }

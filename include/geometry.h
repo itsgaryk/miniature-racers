@@ -21,7 +21,6 @@ typedef struct
 typedef struct
 {
     s32 vx, vy, vz;
-    s32 pad;                /* pad: libgte's name */
 } VECTOR;
 
 typedef struct
@@ -40,7 +39,10 @@ void PushMatrix(void);                                      // 0x00449060
 void ApplyMatrix(SVECTOR *v, MATRIX *m, VECTOR *out);       // 0x004490a0
 void ApplyMatrixSV(SVECTOR *v, MATRIX *m, SVECTOR *out);    // 0x00449130
 void sub_4491c0(SVECTOR *v, MATRIX *m, VECTOR *out);        /* rotate and translate */
+void sub_4495b0(SVECTOR *rotation, MATRIX *m);              // 0x004495b0
+void sub_449cd0(MATRIX *a, MATRIX *b, MATRIX *out);         // 0x00449cd0
 
+extern MATRIX g_4734f8;             /* view matrix */
 extern MATRIX g_5445a0;             /* current matrix */
 extern MATRIX g_5445d0[20];         /* saved by PushMatrix */
 extern s32 g_471fd8;                /* number of saved matrices */
