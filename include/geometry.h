@@ -1,0 +1,46 @@
+/* geometry.h -- vectors, matrices, projection */
+
+#ifndef GEOMETRY_H
+#define GEOMETRY_H
+
+#include "types.h"
+
+#define ONE     4096        /* 1.0 in the 20.12 fixed-point format */
+
+/*
+ * These follow the PlayStation SDK's libgte: same members, same layout, and the functions below
+ * do what the libgte functions of the same name do. The source is a PlayStation port, so the
+ * names are very likely the original ones, but the executable does not contain them.
+ */
+typedef struct
+{
+    s16 vx, vy, vz;
+    s16 pad;                /* pad: libgte's name */
+} SVECTOR;
+
+typedef struct
+{
+    s32 vx, vy, vz;
+    s32 pad;                /* pad: libgte's name */
+} VECTOR;
+
+typedef struct
+{
+    s16 m[3][3];            /* rotation, 4096 = 1.0 */
+    s32 t[3];               /* translation */
+} MATRIX;
+
+void sub_448da0(SVECTOR *v, u8 r, u8 g, u8 b);
+void SetRotMatrix(MATRIX *m);                               // 0x00448fa0
+void SetTransMatrix(MATRIX *m);                             // 0x00448fe0
+void PopMatrix(void);                                       // 0x00449020
+void PushMatrix(void);                                      // 0x00449060
+void ApplyMatrix(SVECTOR *v, MATRIX *m, VECTOR *out);       // 0x004490a0
+void ApplyMatrixSV(SVECTOR *v, MATRIX *m, SVECTOR *out);    // 0x00449130
+void sub_4491c0(SVECTOR *v, MATRIX *m, VECTOR *out);        /* rotate and translate */
+
+extern MATRIX g_5445a0;             /* current matrix */
+extern MATRIX g_5445d0[20];         /* saved by PushMatrix */
+extern s32 g_471fd8;                /* number of saved matrices */
+
+#endif

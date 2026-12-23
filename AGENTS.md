@@ -1,0 +1,92 @@
+# Rebuilding functions
+
+The goal is C and C++ source that Visual C++ 4.1 compiles to the same bytes as the original
+`MICRO.ENG`, and that a programmer on the original team could have written. General working rules
+(branches, pull requests, what must never be committed) are in [docs/WORKFLOW.md](docs/WORKFLOW.md).
+
+## Setup
+
+```sh
+tools/setup.sh <folder>        # once per machine; the script's header lists what the folder holds
+python3 tools/decomp.py gate   # must print "GATE: green"
+```
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `decomp.py match [unit ...]` | Compile and compare. The inner loop. |
+| `decomp.py diff <function>` | Original and compiled code side by side |
+| `decomp.py disasm <function>` | The original code, with known names |
+| `decomp.py xref <name or address>` | Where the original uses a function or variable |
+| `decomp.py rules [unit ...]` | Check the source rules (also runs in CI) |
+| `decomp.py gate` | Everything. Must be green before a merge. |
+| `decomp.py progress` | Run the gate, then update `progress/functions.csv` and the README |
+
+A function is **matched** when every byte is identical, with every address filled in: each call must
+reach the right function, each variable must be the right one, and strings and constants must have
+the right contents. It must also pass `rules`.
+
+## Files and markers
+
+- `config/units.csv` divides the code into units and gives each a lane. Unit `hud` is `src/hud.c`
+  (or `.cpp`). Unit boundaries are a guess from link order: move one if the evidence says so.
+- Functions in a file are in address order. Each has a marker on the line directly above it:
+  - `// FUNCTION: 0x00449020` for a finished function. The gate fails if it does not match.
+  - `// STUB: 0x00449020` for one that does not match yet. It is compared and reported only.
+- A global's definition in `src/` has `// GLOBAL: 0x0050d2b4` directly above it. An initialised
+  one is compared with the original. Uninitialised globals only need the header declaration.
+- `include/<unit>.h` holds the unit's prototypes, `extern` globals and types. There is one
+  declaration of each, in the header of the unit that owns it, and no `extern` in `src/`. Add what
+  you need to another lane's header, in address order, but tell that lane before changing what is
+  already there.
+
+## Names
+
+- Unknown things carry their address: `sub_41f1e0`, `g_50d2b4`, and `unk_1c` for a struct member at
+  offset 0x1c. The tool reads the address from a name that ends in `_` and six hex digits.
+- Anything else needs its address on the last line of its header declaration:
+  `extern s32 g_carCount;   // 0x0050d2b4`. A function marked in `src/` needs nothing more.
+- Rename when there is evidence: a string, an API call, or what the code plainly does. Say so in a
+  comment if the name is a guess.
+
+| Kind | Style |
+|---|---|
+| Function | `Verb` or `VerbNoun`: `PushMatrix`, `DrawHud` |
+| Global | `g_lowerCamel` |
+| Struct type | `lowerCamel_t`; PlayStation SDK types keep their names (`SVECTOR`) |
+| Member, local, parameter | `lowerCamel` |
+| Constant, enum value | `UPPER_SNAKE` |
+
+Layout: four spaces, braces on their own line, C89 declarations at the top of a block, lines of at
+most 100 columns, and `/* */` comments except for markers. No original source survives to copy a
+style from, so this is our choice.
+
+## Compiler facts
+
+- `cl` 10.10.6038 with `/O2 /G5 /Gr`: functions are `__fastcall` unless declared otherwise. Extra
+  flags for one unit go in the last column of `config/units.csv`.
+- `/O2` includes `/Gy`, so the linker placed every function separately, and `/Gf`, so identical
+  strings are shared.
+- **Declarations above a function change its code.** The number of symbols the compiler has seen
+  affects operand order and register choice. The same source of `ApplyMatrix` is exact or up to 51
+  bytes off, depending only on how many prototypes or externs come first, and the pattern repeats
+  about every 17. The tool therefore compiles each unit with 0 to 39 extra declarations in front
+  and accepts a function that one of these contexts makes exact (`context 4` in the output). So
+  adding to a header does not break finished functions, and you should never add or reorder
+  declarations to fix a mismatch.
+- `D:\prog\micro_sdk\directx.cpp` and `comm.c` pass `__FILE__` and `__LINE__` to error handlers.
+  Use `#line <n> "D:\\prog\\micro_sdk\\directx.cpp"` where the numbers matter.
+
+## Rules
+
+`decomp.py rules` checks these. A function that breaks one is not matched, whatever its bytes.
+
+- One definition per type and one declaration per global, in a header.
+- Typed members, never an offset added to a byte pointer.
+- No tricks to steer the compiler: `volatile`, empty blocks, `do { } while (0)` outside macros,
+  dummy variables, `+ 0`. A trick that works is a hint about the real source.
+- No inline assembly, unless the evidence shows the original function was assembly.
+- Keep the original's bugs and label them: `/* BUG: ... */`.
+
+Local variables have one meaning each and a name that says it. The checker cannot see that.

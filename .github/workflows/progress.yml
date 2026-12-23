@@ -16,3 +16,5 @@ jobs:
         run: python3 -m unittest discover -s tests
       - name: Check that the README matches the progress data
         run: python3 tools/progress.py --check
+      - name: Check the source rules
+        run: python3 tools/decomp.py rules
