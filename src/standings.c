@@ -37,7 +37,7 @@ s32 sub_414ca0(void)
 { return g_standings.frame < 12; }
 
 /* saves the sound settings (guess) and sets the race's own */
-/* NON-MATCHING: compiler block-copies the word loop */
+/* NON-MATCHING: the original steps a pointer through the 9-word copy */
 // STUB: 0x00414cc0
 void sub_414cc0(void)
 {
@@ -80,7 +80,7 @@ void sub_414d90(s32 sound)
 }
 
 /* puts the saved settings back */
-/* NON-MATCHING: compiler block-copies the word loop */
+/* NON-MATCHING: the original steps a pointer through the 9-word copy */
 // STUB: 0x00414de0
 void sub_414de0(void)
 {
@@ -352,7 +352,7 @@ void sub_415630(s32 sound)
 { g_519b70 = sound; }
 
 /* starts the queued music if it changed */
-/* NON-MATCHING: registers of the reload */
+/* NON-MATCHING: operands of one compare reversed */
 // STUB: 0x00415640
 void sub_415640(void)
 {
@@ -384,8 +384,7 @@ void sub_415690(void)
 }
 
 /* decides what follows a finished race */
-/* NON-MATCHING: block layout differs */
-// STUB: 0x004156c0
+// FUNCTION: 0x004156c0
 s32 sub_4156c0(void)
 {
     s32 i;
@@ -462,7 +461,7 @@ s32 sub_4156c0(void)
 }
 
 /* sets up the results screen */
-/* NON-MATCHING: store scheduling */
+/* NON-MATCHING: stores scheduled differently */
 // STUB: 0x00415980
 s32 sub_415980(void)
 {
@@ -517,8 +516,7 @@ void sub_415aa0(s32 state)
 }
 
 /* updates the drivers' records and awards points */
-/* NON-MATCHING: duplicate switch arms not merged */
-// STUB: 0x00415af0
+// FUNCTION: 0x00415af0
 void sub_415af0(s32 advance)
 {
     s32 place;
@@ -544,6 +542,7 @@ void sub_415af0(s32 advance)
         case 2:
         case 3:
         case 4:
+        case 11:
             g_race.carCount = g_game->playerCount;
             sub_43c9e0();
             if (advance)
@@ -560,34 +559,24 @@ void sub_415af0(s32 advance)
             break;
         case 5:
         case 6:
-        case 7: sub_43caa0(); break;
+        case 7:
         case 9: sub_43caa0(); break;
-        case 11:
-            g_race.carCount = g_game->playerCount;
-            sub_43c9e0();
-            if (advance)
-            {
-                for (i = 0; i < g_race.carCount; i++)
-                    g_game->players[i].unk_8 = i + 1;
-            }
-            if (g_game->gameType == 2)
-            {
-                racer = &g_game->characters[g_game->unk_2977];
-                if (sub_414e60(&place))
-                    sub_45ca40(racer, g_game->unk_2974, g_game->unk_2975, place);
-            }
-            break;
         }
     }
     if (!advance)
         return;
     if (!g_race.unk_134)
     {
-        if (!g_game->mode && g_race.unk_e8
-                ? sub_43cc70() > (g_game->unk_6b == 1 ? g_game->players[0].unk_0
-                                                        : g_game->players[0].unk_4)
-                : g_game->playerCount > g_game->players[0].unk_9)
+        if (!g_game->mode && g_race.unk_e8)
+        {
+            if (sub_43cc70() > (g_game->unk_6b == 1 ? g_game->players[0].unk_0
+                                                    : g_game->players[0].unk_4))
+                g_game->characters[g_game->players[0].character].unk_36a++;
+        }
+        else if (g_game->playerCount > g_game->players[0].unk_9)
+        {
             g_game->characters[g_game->players[0].character].unk_36a++;
+        }
         for (i = 0; i < g_race.carCount; i++)
         {
             if (g_game->playerCount > g_game->players[i].unk_9)
@@ -812,7 +801,7 @@ void sub_416100(void)
 }
 
 /* places the 64 markers of a ring */
-/* NON-MATCHING: induction setup order */
+/* NON-MATCHING: the original keeps the store to rotation.vz that the loop overwrites */
 // STUB: 0x00416240
 void sub_416240(void)
 {
@@ -839,7 +828,7 @@ void sub_416240(void)
 }
 
 /* the standings columns */
-/* NON-MATCHING: sprite pointer strength reduction */
+/* NON-MATCHING: a sign extension of y is missing */
 // STUB: 0x004162e0
 void sub_4162e0(void)
 {
