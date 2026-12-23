@@ -9,9 +9,7 @@
 #define LEVEL_FILE_COUNT    80  /* levels below this are copied to the hard disc before loading */
 #define LEVEL_CARS          83  /* index of cars.bin in g_levelNames */
 #define LESSON_COUNT        5
-#define CAR_SLOTS           8
 #define CAR_PAGES           3
-#define CAR_SAMPLES         5
 #define CAR_MODELS          128 /* first car model in g_levelData.models */
 #define CAR_FIRST_PAGE      128 /* first car page in g_levelData.pages */
 

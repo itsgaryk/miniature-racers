@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 1,206 of 1,417 (85.1%), or 71.5% of the code by size.**
+**Functions rebuilt: 1,213 of 1,417 (85.6%), or 71.8% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
@@ -28,7 +28,7 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | M1 Foundation | ✅ Done | Disc extracted, compiler identified, approach chosen, functions mapped |
 | M2 Asset formats and importer | ✅ Done | Take the data files that the rebuilt game needs from the player's own copy, and check them |
 | M3 Byte-matching | 🟡 In progress | Every function rebuilt as readable source that compiles to the original bytes |
-| M4 Playable on Windows | ⚪ Not started | A full race plays from start to finish, using the player's own copy |
+| M4 Playable on Windows | 🟡 In progress | A full race plays from start to finish, using the player's own copy |
 | M5 Other platforms | ⚪ Not started | Later stage, after the Windows build |
 
 <details>
@@ -58,7 +58,7 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | net-comms | 37 | 0 | 37 | 100.0% | 100.0% |
 | net-game | 44 | 1 | 45 | 97.7% | 94.5% |
 | net-menus | 10 | 2 | 58 | 17.2% | 10.3% |
-| platform-directx | 44 | 1 | 52 | 84.6% | 92.1% |
+| platform-directx | 51 | 1 | 52 | 98.0% | 97.3% |
 | platform-saves | 8 | 0 | 8 | 100.0% | 100.0% |
 | platform-window | 9 | 0 | 9 | 100.0% | 100.0% |
 | race-flow | 20 | 3 | 23 | 86.9% | 71.4% |
@@ -81,14 +81,22 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 
 ## Building
 
-There is no playable build yet. Rebuilt functions are compiled one source file at a time with the
-original compiler, Visual C++ 4.1 under Wine, and compared with the original executable. You need
-your own copies of the compiler and of `MICRO.ENG` from the game disc:
+The program links and plays, but only together with your own copy of the game. The build takes the
+functions that are not finished here, and most of the initial data, from the original executable
+each time it runs. You need your own copies of the compiler (Visual C++ 4.1, run under Wine), the
+DirectX 6 SDK and the game disc:
 
 ```sh
-tools/setup.sh <folder holding MICRO.ENG and msvc-4.10-6038>
-python3 tools/decomp.py gate
+tools/setup.sh <folder holding MICRO.ENG, msvc-4.10-6038 and dxsdk-6.0>
+python3 tools/decomp.py gate                      # compare every function with the original
+python3 -m importer install <disc image> <game folder> --windows-folder 'C:\mm3'
+python3 tools/link.py build --output <game folder>/micro.exe
 ```
+
+On Windows, copy the game folder to `C:\mm3`, open `mm3.reg` there and start `micro.exe`. The
+result contains parts of the original game, so do not share it. So far it has been tried under
+Wine 9 only, not on Windows itself. Under Wine it needs a virtual desktop:
+`wine explorer /desktop=mm3,640x480 'C:\mm3\micro.exe'`.
 
 [`AGENTS.md`](AGENTS.md) explains how to rebuild a function.
 
@@ -97,6 +105,7 @@ python3 tools/decomp.py gate
 | Path | Contents |
 |---|---|
 | [`progress/`](progress/README.md) | The data behind the progress section above |
+| `tools/link.py` | Links the program |
 | `tools/progress.py` | Writes that section from the data |
 | [`importer/`](docs/ASSET_FORMATS.md) | Takes the data files from your own copy of the game |
 | [`AGENTS.md`](AGENTS.md) | How functions are rebuilt and checked |

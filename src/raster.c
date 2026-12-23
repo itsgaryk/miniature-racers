@@ -1108,6 +1108,7 @@ void sub_40bb70(u8 *dst, span_t *span)
     __asm   // asm: adc on al and ah, as a compiler never uses them
     {
         mov esi, dst
+        mov edi, span
         mov edi, [edi]span_t.texture
         push ebp
          /* al = u, ah = v, high halves of ebx and edx = their fractions */
@@ -1242,6 +1243,7 @@ void sub_40bdb0(u8 *dst, span_t *span)
     __asm   // asm: adc on al and ah, as a compiler never uses them
     {
         mov esi, dst
+        mov edi, span
         mov edi, [edi]span_t.texture
          /* al = u, ah = v, bx and dx = their fractions */
         mov eax, u

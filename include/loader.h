@@ -8,6 +8,9 @@
 #include "raster.h"
 #include "draw2d.h"
 
+#define CAR_SLOTS           8
+#define CAR_SAMPLES         5
+
 #define MAX_PAGES           256
 #define LEVEL_MODELS        256
 #define MAX_SHADOWS         100

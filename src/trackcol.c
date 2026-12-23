@@ -9,6 +9,7 @@
 #include "game.h"
 #include "raster.h"
 #include "carupdate.h"
+#include "directx.h"
 #include "hud.h"
 #include "players.h"
 #include "sound.h"
@@ -802,7 +803,7 @@ s32 sub_404300(s32 player)
 void sub_4043a0(void)
 {
     s32 count, i;
-    s32 textures[40];
+    s32 *textures[40];
     s32 unk[40];
 
     count = 2;

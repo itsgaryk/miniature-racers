@@ -2821,17 +2821,17 @@ void sub_444110(void) {
 #define SOUND_CHUNK_DUPLICATE 'LPUD' /* "DUPL": how many can play at once, for the samples after it */
 #define SOUND_CHUNK_SAMPLE    'PMAS' /* "SAMP" */
 
-/* what follows the id of a sample chunk */
-typedef struct {
-    int size; /* from unk_4 on; 0 if there is no sound */
-    int unk_4;
-    int bits;
-    int blockAlign;
-    int stereo;
-    char samples[1];
-} sampleChunk_t;
 
-#define SAMPLE_HEADER_SIZE 20
+
+
+
+
+
+
+
+
+
+
 /* Makes the sound buffers from the loaded sound file. */
 // FUNCTION: 0x00444190
 void sub_444190(int arg) {
@@ -2855,7 +2855,7 @@ void sub_444190(int arg) {
         for (i = 1; i < VOLUME_LEVELS + 1; i++)
             g_volumes[i - 1] = (int)(log10(i) * scale) - 10000;
 
-        for (i = 0; i < 500; i++) {
+        for (i = 0; i < FIRST_CAR_BUFFER; i++) {
             if (g_soundBuffers[i]) {
                 g_soundBuffers[i]->Release();
                 g_soundBuffers[i] = NULL;
@@ -2894,4 +2894,158 @@ void sub_444190(int arg) {
             }
         }
     }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Starts a sample. Flag 1 repeats it; flag 2 means one of a player's car samples. */
+// FUNCTION: 0x00444320
+void sub_444320(s32 sample, s32 handle, s32 pitch, s32 volume, s32 flags) {
+    DWORD status;
+    int slot;
+
+    if (g_soundAvailable) {
+        if (flags & 2)
+            slot = FIRST_CAR_BUFFER + handle * CAR_SAMPLES + sample;
+        else {
+            if (g_soundGroups[sample].count <= handle) handle = 0;
+            slot = g_soundGroups[sample].first + handle;
+        }
+        if (g_soundBuffers[slot]) {
+            if (pitch > 80) pitch = 80;
+            g_soundBuffers[slot]->SetFrequency(g_470b30[pitch]);
+            if (volume < 0) volume = 0; else if (volume > 127) volume = 127;
+            DS_CHECK(g_soundBuffers[slot]->GetStatus(&status));
+            DS_CHECK(g_soundBuffers[slot]->SetCurrentPosition(0));
+            g_soundBuffers[slot]->SetVolume(g_volumes[volume] >> 1);
+
+            if (status != DSBSTATUS_LOOPING && status != DSBSTATUS_PLAYING)
+                DS_CHECK(g_soundBuffers[slot]->Play(0, 0, flags & 1));
+        }
+    }
+}
+
+/* Stops a sample */
+// FUNCTION: 0x00444450
+void sub_444450(s32 sample, s32 handle) {
+    if (g_soundAvailable) {
+        if (sample < FIRST_CAR_BUFFER) {
+            if (g_soundGroups[sample].count < handle)
+                handle = 0;
+            sample = g_soundGroups[sample].first + handle;
+        }
+        if (g_soundBuffers[sample])
+            g_soundBuffers[sample]->Stop();
+    }
+}
+
+/* Changes the volume of a sample; volume has 7 fraction bits */
+// FUNCTION: 0x00444490
+void sub_444490(s32 sample, s32 handle, s32 volume) {
+    if (g_soundAvailable) {
+        if (sample < FIRST_CAR_BUFFER) {
+            if (g_soundGroups[sample].count <= handle)
+                handle = 0;
+            sample = g_soundGroups[sample].first + handle;
+        }
+        if (g_soundBuffers[sample]) {
+            volume >>= 7;
+            if (volume < 0)
+                volume = 0;
+            else if (volume > 127)
+                volume = 127;
+            g_soundBuffers[sample]->SetVolume(g_volumes[volume] >> 1);
+        }
+    }
+}
+
+/* Changes the pitch of a sample; pitch has 7 fraction bits */
+// FUNCTION: 0x004444f0
+void sub_4444f0(s32 sample, s32 handle, s32 pitch) {
+    int rate;
+
+    if (g_soundAvailable) {
+        if (sample < FIRST_CAR_BUFFER) {
+            if (g_soundGroups[sample].count <= handle)
+                handle = 0;
+            sample = g_soundGroups[sample].first + handle;
+        } else
+            pitch -= 12 << 7;
+        if (g_soundBuffers[sample]) {
+            rate = g_470b30[pitch / 128];
+            g_soundBuffers[sample]->SetFrequency(rate + (g_470b30[pitch / 128 + 1] - rate) * (pitch & 127) / 128);
+        }
+    }
+}
+
+/* Releases the car sounds and keeps a copy of the new samples */
+// FUNCTION: 0x00444570
+void sub_444570(s32 **samples, s32 *sizes) {
+    char *data;
+    int total;
+    int i;
+
+    total = 0;
+    if (g_soundAvailable) {
+        for (i = 0; i < CAR_SLOTS * CAR_SAMPLES; i++)
+            RELEASE(g_soundBuffers[FIRST_CAR_BUFFER + i]);
+        memset(g_4c7190, 0, sizeof(g_4c7190));
+        if (g_4ca5b8) {
+            free(g_4ca5b8);
+            g_4ca5b8 = NULL;
+        }
+
+        for (i = 0; i < CAR_SLOTS * CAR_SAMPLES; i++)
+            total += sizes[i];
+        g_4ca5b8 = (char *)malloc(total);
+        data = g_4ca5b8;
+        for (i = 0; i < CAR_SLOTS * CAR_SAMPLES; i++) {
+            if (samples[i]) {
+                memcpy(data, samples[i], sizes[i]);
+                g_4cc710[i] = (sampleChunk_t *)data;
+                data += sizes[i];
+            }
+        }
+    }
+}
+
+/* Makes the sound buffers of a player's car, sharing those of another player with the same car.
+   Player 0 is stored as 0, which also means nobody, so that player's buffers are never shared. */
+// FUNCTION: 0x00444640
+void sub_444640(s32 player, s32 car) {
+    sampleChunk_t *sample;
+    int i;
+
+    if (g_soundAvailable) {
+        if (g_4c7190[car] == 0) {
+            for (i = 0; i < CAR_SAMPLES; i++) {
+                sample = g_4cc710[car * CAR_SAMPLES + i];
+                if (sample->size != SAMPLE_HEADER_SIZE)
+                    sub_443fb0(FIRST_CAR_BUFFER + player * CAR_SAMPLES + i, sample->samples, sample->size - SAMPLE_HEADER_SIZE, 22050, sample->bits, sample->blockAlign, sample->stereo, 0);
+            }
+            g_4c7190[car] = player;
+            g_4ca388[player] = car;
+        } else {
+            for (i = 0; i < CAR_SAMPLES; i++)
+                g_directSound->DuplicateSoundBuffer(g_soundBuffers[FIRST_CAR_BUFFER + g_4c7190[car] * CAR_SAMPLES + i], &g_soundBuffers[FIRST_CAR_BUFFER + player * CAR_SAMPLES + i]);
+            g_4ca388[player] = car & 0x8000;
+        }
+    }
+}
+
+/* Whether the textures have a palette */
+// FUNCTION: 0x00444710
+int sub_444710(void) {
+    return g_textureFormat.pixelFlags == DDPF_PALETTEINDEXED8;
 }
