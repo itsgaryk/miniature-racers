@@ -27,14 +27,13 @@ void sub_45e3e0(void)
     g_race.unk_43c = 0;
 }
 
-// STUB: 0x0045e3f0
+// FUNCTION: 0x0045e3f0
 void sub_45e3f0(void)
 {
     scriptCommand_t *command;
     SVECTOR point;
     VECTOR out;
     s32 heading;
-    s32 placed;
     int i;
 
     if (g_race.unk_41c > 0)
@@ -70,7 +69,9 @@ void sub_45e3f0(void)
                    command->c + g_race.camera.targetZ, 0, command->d);
         break;
     case 2:
-        placed = 0;
+    {
+        s32 placed = 0;
+
         for (i = 0; i < MAX_CARS; i++)
         {
             if (g_4f7210[i].active && g_race.unk_e4 == 1)
@@ -112,6 +113,7 @@ void sub_45e3f0(void)
             }
         }
         break;
+    }
     case 3:
         for (i = 0; i < MAX_CARS; i++)
         {
@@ -131,7 +133,9 @@ void sub_45e3f0(void)
         g_race.unk_41c = command->d;
         break;
     case 5:
-        placed = 0;
+    {
+        s32 placed = 0;
+
         for (i = 0; i < MAX_CARS; i++)
         {
             car_t *car = &g_cars[i];
@@ -174,6 +178,7 @@ void sub_45e3f0(void)
         g_race.unk_1b4 = 0;
         sub_457e20(out.vx, out.vy, out.vz, 1, command->d);
         break;
+    }
     case 6:
         for (i = 0; i < MAX_CARS; i++)
         {
