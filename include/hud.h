@@ -88,7 +88,6 @@ extern pickup_t g_543180[50];
 
 /* other units */
 void sub_409500(void);
-void sub_4270c0(void);
 void __cdecl sub_462a20(s32 status);      /* CRT _exit */
 void sub_42cbf0(car_t *car);
 void sub_42d020(car_t *car);

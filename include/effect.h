@@ -187,7 +187,7 @@ void sub_44e0f0(VECTOR *pos, car_t *car);               // 0x0044e0f0
 void sub_44e220(effect_t *e);                           // 0x0044e220
 void sub_44e320(VECTOR *pos, car_t *car);               // 0x0044e320
 void sub_44e460(effect_t *e);                           // 0x0044e460
-effect_t *sub_44e540(VECTOR *pos);                      // 0x0044e540
+effect_t *sub_44e540(VECTOR *pos, int car);             // 0x0044e540
 void sub_44e630(effect_t *e);                           // 0x0044e630
 void sub_44e710(VECTOR *pos);                           // 0x0044e710
 void sub_44e7c0(effect_t *e);                           // 0x0044e7c0

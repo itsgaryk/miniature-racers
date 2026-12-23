@@ -657,7 +657,7 @@ void sub_41d350(s16 sample, s32 handle)
 }
 
 // FUNCTION: 0x0041d360
-void sub_41d360(void)
+void sub_41d360(s32 left, s32 right)
 {
 }
 
