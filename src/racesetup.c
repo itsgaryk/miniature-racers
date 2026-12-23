@@ -8,6 +8,21 @@
 #include "overlay.h"
 #include "trackcol.h"
 
+// GLOBAL: 0x0046eb50
+SVECTOR g_46eb50 = { 0, 0, 0, 0 };
+// GLOBAL: 0x0046eb58
+color_t g_46eb58 = { 200, 200, 200, 0 };
+// GLOBAL: 0x0046eb60
+SVECTOR g_46eb60 = { 0, 0, 0, 0 };
+// GLOBAL: 0x0046eb68
+color_t g_46eb68 = { 200, 200, 200, 0 };
+// GLOBAL: 0x0046eb80
+SVECTOR g_46eb80 = { 0, 0, 0, 0 };
+// GLOBAL: 0x0046eb88
+color_t g_46eb88 = { 200, 200, 200, 0 };
+// GLOBAL: 0x0046eb8c
+s8 g_46eb8c = 0;
+
 // FUNCTION: 0x00426f30
 void sub_426f30(car_t *car)
 {

@@ -9,14 +9,6 @@
 #include "raster.h"
 #include "text.h"
 
-typedef struct courseTimes_t
-{
-    s32 unk_0;
-    s32 unk_4;
-    s32 unk_8[3];
-} courseTimes_t; /* 0x14 */
-
-extern courseTimes_t g_46c5e8[];
 extern s8 g_46dae8[6];
 extern s32 g_46daf0[6]; /* percentages of the course time */
 extern s8 g_46db08[8];  /* level unlocked on each course, by kind of award */

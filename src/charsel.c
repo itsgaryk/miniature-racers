@@ -20,6 +20,11 @@
 #include "video.h"
 #include "weapon.h"
 
+// GLOBAL: 0x0047a640
+char *g_47a640[8] = { "SPIDER", "JETHRO", "WALTER", "CHERRY", "DWAYNE", "JADE", "CHEN", "BONNIE" };
+// GLOBAL: 0x0047a660
+s32 g_47a660 = 0;
+
 // FUNCTION: 0x0045f6b0
 s32 sub_45f6b0(s32 character)
 {

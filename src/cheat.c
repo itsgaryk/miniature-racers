@@ -8,6 +8,15 @@
 #include "game.h"
 #include "option.h"
 
+// GLOBAL: 0x0046e610
+u16 g_46e610 = 0;
+// GLOBAL: 0x0046e614
+u16 g_46e614 = 0;
+// GLOBAL: 0x0046e618
+u16 g_46e618 = 0;
+// GLOBAL: 0x0046e61c
+u16 g_46e61c = 0;
+
 // FUNCTION: 0x00422590
 void sub_422590(void)
 {

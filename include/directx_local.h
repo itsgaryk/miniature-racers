@@ -183,7 +183,7 @@ extern DWORD g_4c6eb0;                          // drivers enumerated so far
 extern int g_4c6eb8[MAX_JOYSTICKS];             // x below this is left
 extern int g_4c6ef8[MAX_JOYSTICKS];             // x above this is right
 extern driverList_t g_drivers;                  // 0x004c6f38
-extern int g_470b30[82];                        // playing rate of each note
+extern int g_470b30[90];                        // playing rate of each note; BUG: note 79 has a digit too many
 extern int g_4c7110[MAX_JOYSTICKS];             // y below this is up
 extern int g_4c7150[MAX_JOYSTICKS];             // y above this is down
 extern int g_4c7190[CAR_SLOTS];                 // player whose car sounds are loaded

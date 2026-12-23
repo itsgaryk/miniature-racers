@@ -29,6 +29,17 @@
 #include "comment.h"
 #include "carstate.h"
 
+// GLOBAL: 0x0046cfb0
+SVECTOR g_46cfb0 = { 0, 0, 0, 0 };
+// GLOBAL: 0x0046cfc8
+s8 g_46cfc8[8] = { 3, 0, 4, 1, 2, 6, 5, 7 };
+// GLOBAL: 0x0046cfd0
+s32 g_46cfd0[32] =
+{
+    -12, -14, -14, -14, -16, -10, -12, -14, -16,  -6, -10, -17, -14, -12, -10,  -6,
+    -12,  -6, -12, -12, -12,  -6, -14, -14, -14, -16,   0, -14, -14, -12, -12,   0
+};
+
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 
 /* Set up the cars for a race. */

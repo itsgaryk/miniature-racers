@@ -73,7 +73,7 @@ extern s32 g_47a578;                /* wave device with a volume control, -1 for
 extern MCIDEVICEID g_47a57c;
 extern s32 g_47a580;                /* the CD is playing */
 extern char *g_47a588[];            /* tune file names */
-extern DWORD g_47a5e4[];            /* per CD track, where to stop */
-extern s32 g_47a604[];              /* per CD track, its length */
+extern DWORD g_47a5e4[9];           /* per CD track, where to stop */
+extern s32 g_47a608[];              /* length of each CD track, from track 1 */
 
 #endif

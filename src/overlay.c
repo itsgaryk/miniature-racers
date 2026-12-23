@@ -16,6 +16,9 @@
 #include "racesetup.h"
 #include "spritesize.h"
 
+// GLOBAL: 0x00473190
+SVECTOR g_473190 = { 0, 0, 0, 0 };
+
 static __inline int ClampDigit(int value)
 {
     if (value < 0)

@@ -17,6 +17,41 @@
 #include "video.h"
 #include "spritesize.h"
 
+// GLOBAL: 0x0046cb10
+SVECTOR g_46cb10 = { 0, 0, 0, 0 };
+// GLOBAL: 0x0046cb18
+VECTOR g_46cb18 = { 0, 0, -5 };
+// GLOBAL: 0x0046cb24
+color_t g_46cb24 = { 96, 96, 96, 0 };
+// GLOBAL: 0x0046cc50
+u8 g_46cc50[8] = { 1, 1, 1, 0, 0, 2, 1, 0 };
+// GLOBAL: 0x0046cc58
+char *g_46cc58[31] =
+{
+    "DUNE BUGGY", "LOCUST", "FLYING WEDGE", "SURF WAGON",
+    "60S F1", "HOVERCRAFT", "SPEEDBOAT", "TESTER ROADSTER",
+    "COR!", "RIG", "NIGHT BOAT", "F1",
+    "EMERGENCY", "SUPER SNAIL", "TANK", "APC",
+    "WILLYS", "DUCK", "MICRO", "PEACE WAGON",
+    "DUMPER", "BARBARIAN", "JAM JAR", "HOT ROD",
+    "CONEMASTERS", "GT RACER", "BEAMER", "RATTLER",
+    "ULTRA", "ADV", "EXTREME"
+};
+// GLOBAL: 0x0046ccd4
+u8 g_46ccd4 = 0;
+// GLOBAL: 0x0046ccd8
+u16 g_46ccd8 = 0;
+// GLOBAL: 0x0046ccdc
+s32 g_46ccdc = 0;
+// GLOBAL: 0x00473580
+gameState_t *g_game = &g_gameState;
+// GLOBAL: 0x00473584
+s8 g_473584[4] = { 3, 4, 1, 5 };
+// GLOBAL: 0x00473588
+char *g_473588[4] = { "REDS", "BLUES", "YELLOWS", "GREENS" };
+// GLOBAL: 0x00473598
+char *g_473598[8] = { "SPIDER", "JETHRO", "WALTER", "CHERRY", "DWAYNE", "JADE", "CHEN", "BONNIE" };
+
 // FUNCTION: 0x004088b0
 sprite_t *sub_4088b0(u16 index, s16 width, s16 height)
 {
@@ -744,7 +779,7 @@ void sub_4098f0(void)
 // FUNCTION: 0x00409af0
 s32 sub_409af0(s32 index)
 {
-    return g_46cc58[index];
+    return (s32)g_46cc58[index];
 }
 
 // FUNCTION: 0x00409b00

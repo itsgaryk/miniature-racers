@@ -32,7 +32,7 @@ extern SVECTOR g_46cb10;                /* rotation of a new sprite */
 extern VECTOR g_46cb18;                 /* position of a new sprite */
 extern color_t g_46cb24;
 extern u8 g_46cc50[8];
-extern s32 g_46cc58[];
+extern char *g_46cc58[];
 extern u8 g_46ccd4;                     /* calls of sub_409b00; it wraps, to seed rand again */
 extern u16 g_46ccd8;                    /* buttons that sub_409bb0 returned last */
 extern s32 g_46ccdc;                    /* and when */

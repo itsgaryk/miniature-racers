@@ -18,6 +18,13 @@
 #include "weapon.h"
 #include "spritesize.h"
 
+// GLOBAL: 0x00470010
+SVECTOR g_470010 = { 0, 0, 0, 0 };
+// GLOBAL: 0x00470018
+color_t g_470018 = { 50, 50, 50, 0 };
+// GLOBAL: 0x0047001c
+color_t g_47001c = { 120, 120, 120, 0 };
+
 // FUNCTION: 0x0042cbf0
 void sub_42cbf0(car_t *car)
 {

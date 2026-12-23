@@ -22,6 +22,42 @@
 #include "trackobj.h"
 #include "winmain.h"
 
+// GLOBAL: 0x00470b00
+int g_470b00 = 0;
+// GLOBAL: 0x00470b04
+int g_linearFiltering = 0;
+// GLOBAL: 0x00470b08
+int g_spriteDepthForced = 0;
+// GLOBAL: 0x00470b0c
+int g_470b0c = 0;
+// GLOBAL: 0x00470b10
+int g_spriteDepth = 1;
+// GLOBAL: 0x00470b14
+int g_470b14 = 50;
+// GLOBAL: 0x00470b18
+int g_inScene = 0;
+// GLOBAL: 0x00470b1c
+int g_colorKeyOn = 0;
+// GLOBAL: 0x00470b20
+int g_blendOn = 0;
+// GLOBAL: 0x00470b28
+D3DTEXTUREHANDLE g_currentTexture = -1;
+// GLOBAL: 0x00470b30
+int g_470b30[90] =
+{
+       974,   1032,   1093,   1158,   1127,   1300,   1378,   1459,   1546,   1638,
+      1736,   1839,   1948,   2064,   2187,   2317,   2455,   2601,   2756,   2919,
+      3093,   3277,   3472,   3678,   3897,   4129,   4374,   4635,   4910,   5202,
+      5512,   5839,   6187,   6554,   6944,   7357,   7795,   8258,   8749,   9270,
+      9821,  10405,  11025,  11680,  12375,  13111,  13890,  14716,  15591,  16518,
+     17501,  18541,  19644,  20812,  22050,  23361,  24750,  26222,  27781,  29433,
+     31183,  33037,  35002,  37083,  39288,  41624,  44100,  46722,  49500,  52444,
+     55562,  58866,  62366,  66075,  70004,  74167,  78577,  83249,  88200, 934444,
+     99001,  99001,  99001,  99001,  99001,  99001,  99001,  99001,  99001,  99001
+};
+// GLOBAL: 0x004734c8
+s32 g_4734c8 = 0;
+
 #line 1 "D:\\prog\\micro_sdk\\directx.cpp"
 /* Reports a failed DirectDraw call, then leaves the program */
 // FUNCTION: 0x0043fb60

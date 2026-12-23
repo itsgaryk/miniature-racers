@@ -47,7 +47,7 @@ typedef struct standings_t
     standing_t entry[8]; /* 592B50 */
 } standings_t;
 
-extern s32 g_46e3ac[][8];
+extern s32 g_46e3f0[7][8];           /* points, by players (from 2) and place (from 1) */
 extern lightSetup_t g_46e3c8[];
 extern spriteDef_t g_46e3e0;
 extern image_t *g_winner_519c4c;
