@@ -1127,11 +1127,14 @@ void sub_4102e0(camera_t *view)
 }
 
 /* Find the player who is furthest ahead, counting a car in trouble a thousand laps back. */
-// STUB: 0x004104e0
+// FUNCTION: 0x004104e0
 car_t *sub_4104e0(void)
 {
-    s32 bestLap = -10000; s32 bestProgress = -10000; s32 leader = -1;
-    s32 i, lap; car_t *car;
+    s32 bestLap = -10000;
+    s32 bestProgress = -10000;
+    s32 leader = -1;
+    s32 lap, progress, i;
+    car_t *car;
 
     for (i = 0; i < g_race.unk_158; i++)
     {
@@ -1147,17 +1150,21 @@ car_t *sub_4104e0(void)
             {
                 lap = car->lap - 1000;
             }
-            if (bestLap < lap)
+            if (lap > bestLap)
             {
                 bestProgress = car->progress;
                 bestLap = lap;
                 leader = i;
             }
-            else if (lap == bestLap && car->progress > bestProgress)
+            else if (lap == bestLap)
             {
-                bestLap = lap;
-                bestProgress = car->progress;
-                leader = i;
+                progress = car->progress;
+                if (progress > bestProgress)
+                {
+                    bestLap = lap;
+                    bestProgress = progress;
+                    leader = i;
+                }
             }
         }
     }
