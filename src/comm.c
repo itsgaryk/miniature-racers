@@ -20,6 +20,51 @@ short g_46e65c = 0;
 // GLOBAL: 0x0046e660
 int g_46e660 = 0;
 
+// GLOBAL: 0x0058f864
+s32 g_58f864;
+// GLOBAL: 0x00590e30
+MessageBuffer g_590e30;
+// GLOBAL: 0x00591240
+SessionDescBuffer g_591240;
+// GLOBAL: 0x00591650
+Session g_591650[MAX_SESSIONS];
+// GLOBAL: 0x00591e30
+MessageHandler *g_591e30;
+// GLOBAL: 0x00591e34
+s32 g_591e34;
+// GLOBAL: 0x00591e38
+s32 g_591e38;
+// GLOBAL: 0x00591e3c
+s32 g_591e3c;
+// GLOBAL: 0x00591e40
+Session g_591e40[MAX_SESSIONS];
+// GLOBAL: 0x00592620
+s16 g_592620;
+// GLOBAL: 0x00592a30
+void (*g_592a30)(void);
+// GLOBAL: 0x00592a40
+playerSync_t g_592a40[MAX_NET_PLAYERS];
+// GLOBAL: 0x00592b08
+s32 g_592b08;
+// GLOBAL: 0x00592bf0
+BYTE g_592bf0[0x200];
+// GLOBAL: 0x00592df0
+DPID g_592df0;
+// GLOBAL: 0x00592df4
+s32 g_592df4;
+// GLOBAL: 0x00592df8
+s32 g_592df8;
+// GLOBAL: 0x00592dfc
+s32 g_592dfc;
+// GLOBAL: 0x00592e00
+s16 g_592e00;
+// GLOBAL: 0x00592e04
+s32 g_592e04;
+// GLOBAL: 0x00592e08
+LPDIRECTPLAY3A g_592e08;
+// GLOBAL: 0x00592e10
+void *g_592e10[2];
+
 /* the error calls record the original source path and line */
 #line 16 "D:\\prog\\micro_sdk\\comm.c"
 #define COMM_ERROR(hr) sub_4241b0(hr, __FILE__, __LINE__)

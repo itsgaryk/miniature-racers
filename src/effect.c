@@ -124,6 +124,23 @@ s16 g_472278 = 12;
 // GLOBAL: 0x0047227c
 s16 g_47227c = 0;
 
+// GLOBAL: 0x004cd200
+MATRIX g_4cd200;
+// GLOBAL: 0x004cd22c
+color_t g_4cd22c;
+// GLOBAL: 0x004cd230
+MATRIX g_4cd230;
+// GLOBAL: 0x004cd250
+color_t g_4cd250;
+// GLOBAL: 0x004cd990
+pickupSpawn_t g_4cd990[50];
+// GLOBAL: 0x00515c68
+SVECTOR g_515c68[124];
+// GLOBAL: 0x00544858
+s32 g_544858;
+// GLOBAL: 0x0058f8c2
+s16 g_58f8c2;
+
 /* a sprite with a ground shadow, thrown with the given velocity */
 // FUNCTION: 0x0044c090
 effect_t *sub_44c090(VECTOR *pos, SVECTOR *velocity)

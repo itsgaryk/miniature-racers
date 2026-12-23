@@ -30,6 +30,9 @@ SVECTOR g_47b5f0 = { 0, 0, 0, 0 };
 // GLOBAL: 0x0047b5f8
 MATRIX g_47b5f8 = { { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }, { 0, 0, 0 } };
 
+// GLOBAL: 0x0058f868
+s32 g_58f868;
+
 /* The radius of the vertices that sub_404bb0 has seen. A flat model's origin is not always in its
    middle, so its radius is made larger. The name is a guess: this is code inlined twice. */
 static __inline s32 ModelRadius(void)

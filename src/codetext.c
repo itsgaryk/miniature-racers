@@ -5,6 +5,11 @@
 #include "codetext.h"
 #include "vehicle.h"
 
+// GLOBAL: 0x004cd2b8
+char g_4cd2b8[50];
+// GLOBAL: 0x004cd2f0
+u8 g_4cd2f0[16];
+
 #define CODE_END 99
 
 /* Turn a block of data into letters that a player can write down. */

@@ -610,6 +610,9 @@ def compare_unit(image, source, unit):
     messages = attempt([0])
     if not best and messages and not (source.root / "build" / unit / "c0.obj").exists():
         return None, messages
+    remembered = source.root / "build" / unit / "contexts.txt"     # what worked last time
+    if remembered.exists() and not all(result.exact for result in best.values()):
+        attempt([int(n) for n in remembered.read_text().split()])
     if not all(result.exact for result in best.values()):
         attempt(range(1, CONTEXTS))
     step = LATE_CONTEXTS // 4
@@ -625,6 +628,8 @@ def compare_unit(image, source, unit):
             compiled = list(pool.map(lambda n: compile_unit(source, unit, contexts[n::workers]), range(workers)))
         for objects, _ in compiled:
             consider(objects)
+    worked = {result.context for result in best.values() if result.exact and result.context}
+    remembered.write_text(" ".join(map(str, sorted(worked))))
     return list(best.values()), messages
 
 

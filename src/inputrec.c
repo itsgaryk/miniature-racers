@@ -6,6 +6,13 @@
 #include "inputrec.h"
 #include "race.h"
 
+// GLOBAL: 0x005169a8
+inputRepeat_t g_5169a8;
+// GLOBAL: 0x0053a650
+inputRecord_t g_53a650;
+// GLOBAL: 0x0053ae2c
+inputRecord_t g_53ae2c;
+
 // FUNCTION: 0x0041db30
 void sub_41db30(void)
 {

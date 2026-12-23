@@ -47,6 +47,9 @@ s8 g_46db28[8] = { 2, 3, 4, 5, 6, 9, 0, 0 };
 // GLOBAL: 0x0046db30
 s8 g_46db30[8] = { 3, 4, 5, 6, 9, 10, 0, 0 };
 
+// GLOBAL: 0x004cd881
+u8 g_4cd881;
+
 // FUNCTION: 0x00418950
 void sub_418950(s32 screen, s16 x, s16 y)
 {

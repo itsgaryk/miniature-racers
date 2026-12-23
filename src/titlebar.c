@@ -54,6 +54,9 @@ u8 g_474188[136] =
      7,  3,  8,  6,  6,  6,  0,  0
 };
 
+// GLOBAL: 0x0051b7a8
+titleBar_t g_51b7a8;
+
 // FUNCTION: 0x00455180
 void sub_455180(s16 offset)
 {

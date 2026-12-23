@@ -2,6 +2,9 @@
 
 #include "text.h"
 
+// GLOBAL: 0x0051b7a4
+font_t *g_51b7a4;
+
 /* Width in pixels of the first line of a string. */
 // FUNCTION: 0x0040cb40
 s16 sub_40cb40(font_t *font, char *text)

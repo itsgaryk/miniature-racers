@@ -7,6 +7,17 @@
 #include "race.h"
 #include "view.h"
 
+// GLOBAL: 0x004d5d50
+tile_t g_sheetTiles[SHEET_TILES];
+// GLOBAL: 0x004f7310
+sprite_t g_spritePool[MAX_SPRITES];
+// GLOBAL: 0x00509830
+s8 g_directionMaps[200][8][8];
+// GLOBAL: 0x005240a0
+roadTile_t g_roadTiles[SHEET_TILES];
+// GLOBAL: 0x00532b00
+s8 g_surfaceMaps[220][8][8];
+
 // FUNCTION: 0x004558d0
 void sub_4558d0(void)
 {

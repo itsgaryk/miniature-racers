@@ -38,6 +38,23 @@ u8 g_4732dc = 0;
 // GLOBAL: 0x004732e0
 s32 g_4732e0 = 0;
 
+// GLOBAL: 0x00543a10
+s16 g_543a10[32];
+// GLOBAL: 0x00543a50
+s16 g_543a50[32];
+// GLOBAL: 0x00543a90
+s16 g_543a90[30];
+// GLOBAL: 0x00543acc
+s16 g_543acc;
+// GLOBAL: 0x00543ace
+u8 g_543ace;
+// GLOBAL: 0x00543acf
+u8 g_543acf;
+// GLOBAL: 0x00543ad0
+s32 g_543ad0;
+// GLOBAL: 0x00543ad4
+phrase_t *g_543ad4;
+
 // FUNCTION: 0x00458430
 void sub_458430(s32 phrase)
 {

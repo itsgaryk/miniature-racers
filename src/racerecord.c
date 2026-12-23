@@ -8,6 +8,11 @@
 #include "sndevent.h"
 #include "winner.h"
 
+// GLOBAL: 0x0058f8c8
+u8 *g_58f8c8;
+// GLOBAL: 0x0058fcd0
+u8 *g_58fcd0;
+
 // FUNCTION: 0x0043a350
 void sub_43a350(void)
 {

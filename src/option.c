@@ -52,6 +52,17 @@ char *g_473588[4] = { "REDS", "BLUES", "YELLOWS", "GREENS" };
 // GLOBAL: 0x00473598
 char *g_473598[8] = { "SPIDER", "JETHRO", "WALTER", "CHERRY", "DWAYNE", "JADE", "CHEN", "BONNIE" };
 
+// GLOBAL: 0x00516840
+s32 g_516840;
+// GLOBAL: 0x005367a0
+gameState_t g_gameState;
+// GLOBAL: 0x008bf100
+sortedSprite_t *g_8bf100[DEPTH_BUCKETS];
+// GLOBAL: 0x008bf500
+sortedSprite_t g_8bf500[MAX_SORTED_SPRITES];
+// GLOBAL: 0x008c04a0
+sortedSprite_t *g_8c04a0[DEPTH_BUCKETS];
+
 // FUNCTION: 0x004088b0
 sprite_t *sub_4088b0(u16 index, s16 width, s16 height)
 {

@@ -140,6 +140,25 @@ uiSampleInfo_t g_46e170[12] =
     { 21, 55, 127 }
 };
 
+// GLOBAL: 0x0047b810
+MATRIX g_47b810;
+// GLOBAL: 0x0047b830
+MATRIX g_47b830;
+// GLOBAL: 0x0047b890
+SVECTOR g_47b890;
+// GLOBAL: 0x004cdcb0
+worldObject_t g_4cdcb0[100];
+// GLOBAL: 0x004d1e00
+collisionLine_t *g_4d1e00[1600];
+// GLOBAL: 0x00504f80
+object_t g_objectPool[MAX_OBJECTS];
+// GLOBAL: 0x0050ca30
+collisionMap_t g_50ca30[MAX_COLLISION_MAPS];
+// GLOBAL: 0x0053b610
+collisionLine_t g_53b610[3000];
+// GLOBAL: 0x00542b40
+u8 g_542b40[1600];
+
 // FUNCTION: 0x0041c470
 void sub_41c470(void)
 {

@@ -46,6 +46,9 @@ u8 g_470618 = 0;
 // GLOBAL: 0x004706b8
 s32 g_4706b8 = 1;
 
+// GLOBAL: 0x00592b0c
+char g_592b0c[50];
+
 #define MENU_STATE_SIZE 0x1a98
 /* Slides in and draws the pre-race screen; returns nonzero once it has settled.
  */

@@ -19,6 +19,17 @@
 // GLOBAL: 0x00473190
 SVECTOR g_473190 = { 0, 0, 0, 0 };
 
+// GLOBAL: 0x004cd300
+SVECTOR g_4cd300;
+// GLOBAL: 0x004cd308
+VECTOR g_4cd308;
+// GLOBAL: 0x004cd318
+VECTOR g_4cd318;
+// GLOBAL: 0x004cd338
+SVECTOR g_4cd338;
+// GLOBAL: 0x00543ae0
+overlay_t g_543ae0[MAX_CARS];
+
 static __inline int ClampDigit(int value)
 {
     if (value < 0)

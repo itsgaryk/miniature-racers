@@ -103,6 +103,13 @@ carPageRect_t g_carRects[CAR_SLOTS] =
 carRect_t g_carSmallRects[CAR_SLOTS] =
 { { 0, 64 }, { 64, 64 }, { 128, 64 }, { 0, 0 }, { 128, 0 }, { 64, 0 }, { 192, 0 }, { 192, 64 } };
 
+// GLOBAL: 0x00539d80
+s16 g_539d80[8];
+// GLOBAL: 0x00592e30
+carSlot_t g_carSlots[CAR_SLOTS];
+// GLOBAL: 0x005930d0
+image_t g_5930d0;
+
 /* returns the loaded tile file */
 // FUNCTION: 0x004133e0
 void sub_4133e0(char **data, int *size)
