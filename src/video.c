@@ -54,7 +54,7 @@ static __inline void StepCycle(faceAnim_t *anim, int which, s16 pauseState)
 /* Index of a frame of the second cycle: its frames follow the first cycle's. */
 static __inline int FrameIndex(int first, int frame) { return first + frame; }
 
-// FUNCTION: 0x0045bf30
+// STUB: 0x0045bf30
 void sub_45bf30(faceAnim_t *anim, int frame)
 {
     image_t *image = &g_levelData.images[anim->sprite];
@@ -157,10 +157,14 @@ void sub_45c200(u8 character)
 // FUNCTION: 0x0045c250
 void sub_45c250(u16 current)
 {
+    portrait_t *face;
+
     sub_45c200(g_519248[g_519234].track);
-    g_4d5340[sub_445cc0(g_519248[g_519234].track)].activeStep = 0;
+    face = &g_4d5340[sub_445cc0(g_519248[g_519234].track)];
+    face->activeStep = 0;
     sub_45c1b0(g_519248[current].track);
-    g_4d5340[sub_445cc0(g_519248[current].track)].activeStep = 0;
+    face = &g_4d5340[sub_445cc0(g_519248[current].track)];
+    face->activeStep = 0;
     g_519234 = current;
 }
 
@@ -387,11 +391,13 @@ void sub_45c660(u16 face, u16 slot, int active)
 void sub_45c720(u16 current)
 {
     u16 i;
+    mapRace_t *entrants;
 
     g_519234 = current;
+    entrants = g_519248;
     for (i = 0; i < g_519b08; i++)
     {
-        sub_45c660(sub_445cc0(g_519248[i].track), i, i == current);
+        sub_45c660(sub_445cc0(entrants[i].track), i, i == current);
     }
 }
 
@@ -518,7 +524,7 @@ int sub_45c9c0(character_t *player, int group, int track)
     }
 }
 
-// FUNCTION: 0x0045ca40
+// STUB: 0x0045ca40
 void sub_45ca40(character_t *player, int group, int track, u8 result)
 {
     u8 race = sub_45c870(group, track);
