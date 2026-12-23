@@ -54,15 +54,21 @@ static __inline void StepCycle(faceAnim_t *anim, int which, s16 pauseState)
 /* Index of a frame of the second cycle: its frames follow the first cycle's. */
 static __inline int FrameIndex(int first, int frame) { return first + frame; }
 
-// STUB: 0x0045bf30
+// FUNCTION: 0x0045bf30
 void sub_45bf30(faceAnim_t *anim, int frame)
 {
-    image_t *image = &g_levelData.images[anim->sprite];
-    u8 *src = (u8 *)anim->offsets + (anim->offsets[frame] & ~3) + 8;
-    u8 *dst;
+    u32 *offsets;
+    u32 offset;
+    image_t *image;
     int row;
+    u8 *src;
+    u8 *dst;
 
+    offsets = anim->offsets;
+    offset = offsets[frame];
+    image = &g_levelData.images[anim->sprite];
     g_4cd880[image->flags.all & 0xff] = 1;
+    src = (u8 *)&offsets[(offset >> 2) + 2];
     dst = g_levelData.pages[image->flags.all & 0xff] + (image->v << 8) + image->u;
     for (row = 0; row < image->size.h; row++)
     {
