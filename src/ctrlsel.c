@@ -276,13 +276,11 @@ void sub_433e50(void)
 
             if (mode == 7)
             {
-                s8 players = g_game->playerCount;
-
                 matching = 0;
-                for (j = 0; j < players; j++)
+                for (j = 0; j < g_game->playerCount; j++)
                     if (g_game->unk_76[j] == 5 || g_game->unk_76[j] == 17)
                         matching++;
-                if (players > matching)
+                if (g_game->playerCount > matching)
                     mask[1] &= 0xfb;
             }
             if (g_game->unk_65[1] && g_race.unk_e8 == 0 && g_game->mode != 0 && mode != 7)

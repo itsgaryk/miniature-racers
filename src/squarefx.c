@@ -70,9 +70,10 @@ void sub_43f8a0(void)
         sub_43f8c0(square);
 }
 
-// STUB: 0x0043f8c0
+// FUNCTION: 0x0043f8c0
 void sub_43f8c0(placedQuad_t *square)
 {
+    SVECTOR unused = {0, 0, 0}; /* the original keeps its 8 bytes of stack */
     image_t *image = &g_levelData.images[square->texture];
 
     square->poly.corners[0].u = image->u << 16;
@@ -89,14 +90,14 @@ void sub_43f8c0(placedQuad_t *square)
     {
         square->poly.corners[0].u += 0x8000;
         square->poly.corners[0].v += 0x8000;
+        square->poly.corners[4].u += 0x8000;
+        square->poly.corners[4].v += 0x8000;
         square->poly.corners[1].u -= 0x8000;
         square->poly.corners[1].v += 0x8000;
         square->poly.corners[2].u -= 0x8000;
         square->poly.corners[2].v -= 0x8000;
         square->poly.corners[3].u += 0x8000;
         square->poly.corners[3].v -= 0x8000;
-        square->poly.corners[4].u += 0x8000;
-        square->poly.corners[4].v += 0x8000;
     }
     square->poly.cornerCount = 4;
     square->poly.corners[0].texture = image->flags.all;

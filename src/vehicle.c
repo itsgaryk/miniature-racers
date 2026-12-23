@@ -416,9 +416,10 @@ s32 sub_4522f0(void)
     return 1;
 }
 
-// STUB: 0x00452370
+// FUNCTION: 0x00452370
 s32 sub_452370(void)
 {
+    menuModel_t *models = g_vehicle_517694.models;
     s32 a = sub_458060(g_vehicle_517fcc);
     s32 slide = sub_458060(g_vehicle_517fce);
     s32 c = sub_458060(g_vehicle_517fcf);
@@ -456,27 +457,23 @@ s32 sub_452370(void)
             sub_442a20();
             for (i = 0; i < g_vehicle_517694.count; i++)
             {
-                if (g_vehicle_517694.models[i].model)
+                if (models[i].model)
                 {
-                    g_vehicle_517694.models[i].pos.vx = (i - g_vehicle_517fc9) * 0x340 + c + a;
+                    models[i].pos.vx = (i - g_vehicle_517fc9) * 0x340 + c + a;
                     if (g_vehicle_517fc8 == 7 || g_vehicle_517fc8 == 8 || g_vehicle_517fc8 == 6 ||
                         g_vehicle_517fc8 == 4 || g_vehicle_517fc8 == 5 || g_vehicle_517fc8 == 3)
                     {
-                        g_vehicle_517694.models[i].pos.vz = e;
-                        if (g_vehicle_517fc9 != i)
-                            g_vehicle_517694.models[i].pos.vz = 3500;
-                        g_vehicle_517694.models[i].pos.vy = f;
-                        if (g_vehicle_517fc9 != i)
-                            g_vehicle_517694.models[i].pos.vy = 400;
+                        models[i].pos.vz = g_vehicle_517fc9 == i ? e : 3500;
+                        models[i].pos.vy = g_vehicle_517fc9 == i ? f : 400;
                     }
                     else
                     {
-                        g_vehicle_517694.models[i].pos.vz = g_vehicle_517fc9 == i ? 1000 : 3500;
-                        g_vehicle_517694.models[i].pos.vy = g_vehicle_517fc9 == i ? 50 : 400;
+                        models[i].pos.vz = g_vehicle_517fc9 == i ? 1000 : 3500;
+                        models[i].pos.vy = g_vehicle_517fc9 == i ? 50 : 400;
                     }
-                    g_vehicle_517694.models[i].angle.vz += 0x22;
-                    g_vehicle_517694.models[i].pos.vz -= 300;
-                    sub_4512f0(&g_vehicle_517694.models[i]);
+                    models[i].angle.vz += 0x22;
+                    models[i].pos.vz -= 300;
+                    sub_4512f0(&models[i]);
                 }
             }
         }

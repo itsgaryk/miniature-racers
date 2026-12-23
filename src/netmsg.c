@@ -103,25 +103,25 @@ void sub_407a20(void)
     }
 }
 
-// STUB: 0x00407ae0
+// FUNCTION: 0x00407ae0
 void sub_407ae0(void)
 {
     msgRace_t *msg = &g_592630.race;
-    s32 i;
-    s32 j;
+    race_t *race = &g_race;
     s32 flags;
+    s32 j;
+    s32 i;
     s32 speed;
-    s32 revs;
 
     msg->header.type = 5;
     msg->header.unk_2 = g_46e65c;
     msg->eventCount = g_58f8c4;
     g_46e660 = (u8 *)g_58fcd4 - (u8 *)&g_592630;
-    msg->view = g_race.unk_c4;
-    msg->offsetX = g_race.unk_1e4;
-    msg->offsetY = g_race.unk_1e6;
+    msg->view = race->unk_c4;
+    msg->offsetX = race->unk_1e4;
+    msg->offsetY = race->unk_1e6;
     sub_45bee0(msg->unk_24);
-    for (i = 0; i < g_race.carCount; i++)
+    for (i = 0; i < race->carCount; i++)
     {
         flags = g_cars[i].surface & 0xf;
         msg->cars[i].position.x = g_cars[i].world.vx;
@@ -151,17 +151,16 @@ void sub_407ae0(void)
         else
             msg->cars[i].rotation.pad = ArcTan(g_cars[i].velocity.vx, g_cars[i].velocity.vy);
         speed = g_cars[i].engineVolume * g_cars[i].scale / 4096;
-        revs = abs(g_cars[i].speed);
-        if (g_cars[i].topSpeed / 2 > revs)
-            speed = speed * revs / g_cars[i].topSpeed + speed / 2;
+        if (g_cars[i].topSpeed / 2 > abs(g_cars[i].speed))
+            speed = speed * abs(g_cars[i].speed) / g_cars[i].topSpeed + speed / 2;
         msg->cars[i].engineVolume = speed;
         if (g_game->unk_6e == 1)
-            msg->cars[i].rank = g_race.unk_61c[i];
+            msg->cars[i].rank = race->unk_61c[i];
         else
-            msg->cars[i].rank = g_race.unk_5fc[i];
-        msg->cars[i].energy = (g_race.unk_96c[i] << 7) | (g_race.unk_94c[i] & 0x7f);
+            msg->cars[i].rank = race->unk_5fc[i];
+        msg->cars[i].energy = (race->unk_96c[i] << 7) | (race->unk_94c[i] & 0x7f);
         msg->cars[i].unk_41 = g_cars[i].weapon;
-        msg->cars[i].lapsLeft = g_race.unk_100 - g_cars[i].lap;
+        msg->cars[i].lapsLeft = race->unk_100 - g_cars[i].lap;
         switch (g_cars[i].state)
         {
         case 1:
@@ -303,7 +302,7 @@ void sub_408020(s32 message)
     }
 }
 
-// STUB: 0x004080e0
+// FUNCTION: 0x004080e0
 void sub_4080e0(void)
 {
     if (g_51a6e8 == 4)
@@ -313,8 +312,9 @@ void sub_4080e0(void)
     sub_458210(&g_netlobby_51a27c, 3, 12, 0, 0, 0x140, 1);
     sub_4557c0(6, 3);
     g_race.unk_e8 = 0;
-    g_race.unk_e4 = 1;
-    if (g_game->unk_6e)
+    if (!g_game->unk_6e)
+        g_race.unk_e4 = 1;
+    else
         g_race.unk_e4 = 0;
     g_game->unk_2975 = 0;
     sub_450cc0();

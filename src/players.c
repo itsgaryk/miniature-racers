@@ -12,7 +12,7 @@
 #include "tween.h"
 
 /* Not matched yet: register choice and the order of the sprite index sum (208 bytes). */
-// STUB: 0x00454f80
+// FUNCTION: 0x00454f80
 s32 sub_454f80(void)
 {
     s16 slide = sub_458060(g_players_5177cd);
@@ -32,7 +32,8 @@ s32 sub_454f80(void)
     sub_432560("<", &g_players_5176b8, 0xfb);
     sub_432560("OK", &g_players_5176f8, 0xfb);
     sub_432560(">", (panel_t *)&g_players_517738, 0xfb);
-    sub_43c1b0(&g_levelData.images[g_levelData.groups->first[19] + (g_players_5177dc != 4)], 0xf0, drop - 112,
+    i = g_players_5177dc != 4;
+    sub_43c1b0(&g_levelData.images[g_levelData.groups->first[19] + i], 0xf0, drop - 112,
                -52 - (s16)(drop / 2));
     for (i = 0; i < 8; i++)
     {

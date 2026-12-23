@@ -33,56 +33,45 @@ void sub_4323e0(image_t *frame)
     g_58fd20 = frame;
 }
 
-/* Not matched yet: same size; the original keeps three stack locals (ours two) and reloads
-   them in a different order while rounding width and height up to whole tiles. */
-// STUB: 0x004323f0
+// FUNCTION: 0x004323f0
 void sub_4323f0(panel_t *panel, void *font, s16 x, s16 y, s16 width, s16 height)
 {
-    u16 step;
-    s16 first, last;
-
     panel->x = x;
+    panel->y = y;
     panel->fill.unk_b = 0;
     panel->fill.flags = 0x12;
-    panel->y = y;
-    panel->offsetX = 0;
-    panel->offsetY = 0;
-    panel->pulse = 0;
+    panel->pulse = panel->offsetY = panel->offsetX = 0;
     panel->fill.w = width - g_58fd20[0].size.w - g_58fd20[16].size.w;
     panel->fill.h = height - g_58fd20[0].size.h - g_58fd20[56].size.h;
     panel->brightness = 0x80;
 
-    first = g_58fd20[0].size.w;
-    last = g_58fd20[16].size.w;
-    step = g_58fd20[8].size.w;
-    width -= first + last;
-    width = (width + step - 1) / step * step;
-    width += first + last;
+    width = width - (g_58fd20[16].size.w + g_58fd20[0].size.w);
+    width = (g_58fd20[8].size.w + width - 1) / g_58fd20[8].size.w * g_58fd20[8].size.w;
+    width = width + g_58fd20[16].size.w + g_58fd20[0].size.w;
 
-    first = g_58fd20[0].size.h;
-    last = g_58fd20[56].size.h;
-    step = g_58fd20[24].size.h;
-    height -= first + last;
-    height = (height + step - 1) / step * step;
-    height += first + last;
+    height = height - (g_58fd20[56].size.h + g_58fd20[0].size.h);
+    height = (g_58fd20[24].size.h + height - 1) / g_58fd20[24].size.h * g_58fd20[24].size.h;
+    height = height + g_58fd20[56].size.h + g_58fd20[0].size.h;
 
     sub_40cd30(&panel->text, font, 1, 1, x - width / 2, y - height / 2 - 1, width, height);
 }
 
-/* Not matched yet: the original uses a larger stack frame (0x30) and keeps the corner
-   sizes and the text box dimensions in separate stack locals. */
 // STUB: 0x00432560
 void sub_432560(char *text, panel_t *panel, u16 depth)
 {
-    s32 x, y, left, top, right, bottom, i, dim;
+    s32 width, height, x, y, left, top, right, bottom, i, dim;
 
     y = panel->offsetY + panel->text.y + 1;
     x = panel->offsetX + panel->text.x;
     top = y + g_58fd20[0].size.h;
     left = x + g_58fd20[0].size.w;
-    bottom = y + (panel->text.height - g_58fd20[56].size.h);
-    right = x + (panel->text.width - g_58fd20[56].size.w);
-    dim = panel->brightness < 0x80 ? 0x60 : 0;
+    height = panel->text.height;
+    width = panel->text.width;
+    bottom = y + height - g_58fd20[56].size.h;
+    right = x + width - g_58fd20[56].size.w;
+    dim = 0;
+    if (panel->brightness < 0x80)
+        dim = 0x60;
 
     switch (*text)
     {

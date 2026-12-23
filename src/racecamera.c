@@ -8,13 +8,17 @@
 #include "race.h"
 #include "racecamera.h"
 
-// STUB: 0x004574d0
+// FUNCTION: 0x004574d0
 void sub_4574d0(camera_t *camera)
 {
-    camera->angle.vx = camera->x = camera->y = 0;
+    camera->x = 0;
+    camera->y = 0;
     camera->z = 1000;
-    camera->angle.vy = camera->targetX = 0;
-    camera->angle.vz = camera->targetY = 0;
+    camera->targetX = 0;
+    camera->targetY = 0;
+    camera->angle.vx = 0;
+    camera->angle.vy = 0;
+    camera->angle.vz = 0;
     camera->targetZ = -1000;
     camera->heading = camera->distance = 0;
     camera->moving = 0;
@@ -27,8 +31,9 @@ void sub_4574d0(camera_t *camera)
     sub_457bc0(&camera->headingEase, 0);
     g_race.unk_1b4 = 0;
     g_race.unk_1b8 = 0;
-    g_race.unk_1c0 = 1;
-    if (g_race.unk_e4 != 1)
+    if (g_race.unk_e4 == 1)
+        g_race.unk_1c0 = 1;
+    else
         g_race.unk_1c0 = 0;
     g_race.unk_1c4 = 0;
     g_race.unk_1cc = 0;
