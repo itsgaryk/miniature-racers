@@ -4,8 +4,8 @@
    there to put each call on the line it had in the original file.
 
    sub_440ea0 does not match: the original reads g_592e00 as an int there, although comm.c defines
-   it as a short, so this file must have had its own wrong declaration of it. sub_443170 differs in
-   registers only; it was exact with another set of declarations above it. */
+   it as a short, so this file must have had its own wrong declaration of it. Every other file reads
+   it as a short. */
 
 #define INITGUID                    /* the GUIDs used here are defined in this file */
 #include <math.h>
@@ -2093,7 +2093,7 @@ int sub_442fa0(int page) {
     return 1;
 }
 /* Copies one page of the game's textures to its texture. */
-// STUB: 0x00443170
+// FUNCTION: 0x00443170
 int sub_443170(int page) {
     int y, x;
     unsigned char *src;
