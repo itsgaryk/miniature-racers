@@ -743,6 +743,232 @@ s32 sub_449fa0(SVECTOR *v0, SVECTOR *v1, SVECTOR *v2, SVECTOR *v3, EVECTOR **cor
     return sub_44a070(4, corners);
 }
 
+/* Clip a polygon against the six sides of the view, one side at a time. corners points to the
+ * corners in order and has room for 20: each pass reads one half and writes the other, so the
+ * result ends up where it started. New corners go to g_544850, after the first count. */
+/* NOT MATCHING: same code, but the compiler gives the variables other registers. */
+// STUB: 0x0044a070
+s32 sub_44a070(s32 count, EVECTOR **corners)
+{
+    EVECTOR **other = corners + 10;
+    EVECTOR *corner, *next;
+    s32 i, n, kept, used;
+
+    used = n = count;
+
+    /* The far plane */
+    kept = 0;
+    for (i = 0; i < n; i++)
+    {
+        corner = corners[i];
+        if (i == n - 1)
+        {
+            next = corners[0];
+        }
+        else
+        {
+            next = corners[i + 1];
+        }
+        if (g_544588 > corner->sxyz.vz)
+        {
+            other[kept++] = corner;
+            if (g_544588 <= next->sxyz.vz)
+            {
+                sub_44a6e0(next, corner, &g_544850[used],
+                           g_544588 - next->sxyz.vz,
+                           corner->sxyz.vz - next->sxyz.vz);
+                other[kept++] = &g_544850[used++];
+            }
+        }
+        else if (g_544588 > next->sxyz.vz)
+        {
+            sub_44a6e0(corner, next, &g_544850[used],
+                       g_544588 - corner->sxyz.vz,
+                       next->sxyz.vz - corner->sxyz.vz);
+            other[kept++] = &g_544850[used++];
+        }
+    }
+    n = kept;
+
+    /* The near plane */
+    kept = 0;
+    for (i = 0; i < n; i++)
+    {
+        corner = other[i];
+        if (i == n - 1)
+        {
+            next = other[0];
+        }
+        else
+        {
+            next = other[i + 1];
+        }
+        if (g_544854 <= corner->sxyz.vz)
+        {
+            corners[kept++] = corner;
+            if (g_544854 > next->sxyz.vz)
+            {
+                sub_44a6e0(next, corner, &g_544850[used],
+                           g_544854 - next->sxyz.vz,
+                           corner->sxyz.vz - next->sxyz.vz);
+                corners[kept++] = &g_544850[used++];
+            }
+        }
+        else if (g_544854 <= next->sxyz.vz)
+        {
+            sub_44a6e0(corner, next, &g_544850[used],
+                       g_544854 - corner->sxyz.vz,
+                       next->sxyz.vz - corner->sxyz.vz);
+            corners[kept++] = &g_544850[used++];
+        }
+    }
+    n = kept;
+
+    /* The top of the view */
+    kept = 0;
+    for (i = 0; i < n; i++)
+    {
+        corner = corners[i];
+        if (i == n - 1)
+        {
+            next = corners[0];
+        }
+        else
+        {
+            next = corners[i + 1];
+        }
+        if (-corner->chy <= corner->sxyz.vy)
+        {
+            other[kept++] = corner;
+            if (-next->chy > next->sxyz.vy)
+            {
+                sub_44a6e0(next, corner, &g_544850[used],
+                           (next->sxyz.vy * g_544590 >> 12) + next->sxyz.vz,
+                           next->sxyz.vz - corner->sxyz.vz
+                               + ((next->sxyz.vy - corner->sxyz.vy) * g_544590 >> 12));
+                other[kept++] = &g_544850[used++];
+            }
+        }
+        else if (-next->chy <= next->sxyz.vy)
+        {
+            sub_44a6e0(corner, next, &g_544850[used],
+                       (corner->sxyz.vy * g_544590 >> 12) + corner->sxyz.vz,
+                       corner->sxyz.vz - next->sxyz.vz
+                           + ((corner->sxyz.vy - next->sxyz.vy) * g_544590 >> 12));
+            other[kept++] = &g_544850[used++];
+        }
+    }
+    n = kept;
+
+    /* The bottom of the view */
+    kept = 0;
+    for (i = 0; i < n; i++)
+    {
+        corner = other[i];
+        if (i == n - 1)
+        {
+            next = other[0];
+        }
+        else
+        {
+            next = other[i + 1];
+        }
+        if (corner->chy > corner->sxyz.vy)
+        {
+            corners[kept++] = corner;
+            if (next->chy <= next->sxyz.vy)
+            {
+                sub_44a6e0(next, corner, &g_544850[used],
+                           next->sxyz.vz - (next->sxyz.vy * g_544590 >> 12),
+                           next->sxyz.vz
+                               - ((next->sxyz.vy - corner->sxyz.vy) * g_544590 >> 12) - corner->sxyz.vz);
+                corners[kept++] = &g_544850[used++];
+            }
+        }
+        else if (next->chy > next->sxyz.vy)
+        {
+            sub_44a6e0(corner, next, &g_544850[used],
+                       corner->sxyz.vz - (corner->sxyz.vy * g_544590 >> 12),
+                       corner->sxyz.vz
+                           - ((corner->sxyz.vy - next->sxyz.vy) * g_544590 >> 12) - next->sxyz.vz);
+            corners[kept++] = &g_544850[used++];
+        }
+    }
+    n = kept;
+
+    /* The left of the view */
+    kept = 0;
+    for (i = 0; i < n; i++)
+    {
+        corner = corners[i];
+        if (i == n - 1)
+        {
+            next = corners[0];
+        }
+        else
+        {
+            next = corners[i + 1];
+        }
+        if (-corner->chx <= corner->sxyz.vx)
+        {
+            other[kept++] = corner;
+            if (-next->chx > next->sxyz.vx)
+            {
+                sub_44a6e0(next, corner, &g_544850[used],
+                           (next->sxyz.vx * g_54458c >> 12) + next->sxyz.vz,
+                           next->sxyz.vz - corner->sxyz.vz
+                               + ((next->sxyz.vx - corner->sxyz.vx) * g_54458c >> 12));
+                other[kept++] = &g_544850[used++];
+            }
+        }
+        else if (-next->chx <= next->sxyz.vx)
+        {
+            sub_44a6e0(corner, next, &g_544850[used],
+                       (corner->sxyz.vx * g_54458c >> 12) + corner->sxyz.vz,
+                       corner->sxyz.vz - next->sxyz.vz
+                           + ((corner->sxyz.vx - next->sxyz.vx) * g_54458c >> 12));
+            other[kept++] = &g_544850[used++];
+        }
+    }
+    n = kept;
+
+    /* The right of the view */
+    kept = 0;
+    for (i = 0; i < n; i++)
+    {
+        corner = other[i];
+        if (i == n - 1)
+        {
+            next = other[0];
+        }
+        else
+        {
+            next = other[i + 1];
+        }
+        if (corner->chx > corner->sxyz.vx)
+        {
+            corners[kept++] = corner;
+            if (next->chx <= next->sxyz.vx)
+            {
+                sub_44a6e0(next, corner, &g_544850[used],
+                           next->sxyz.vz - (next->sxyz.vx * g_54458c >> 12),
+                           next->sxyz.vz
+                               - ((next->sxyz.vx - corner->sxyz.vx) * g_54458c >> 12) - corner->sxyz.vz);
+                corners[kept++] = &g_544850[used++];
+            }
+        }
+        else if (next->chx > next->sxyz.vx)
+        {
+            sub_44a6e0(corner, next, &g_544850[used],
+                       corner->sxyz.vz - (corner->sxyz.vx * g_54458c >> 12),
+                       corner->sxyz.vz
+                           - ((corner->sxyz.vx - next->sxyz.vx) * g_54458c >> 12) - next->sxyz.vz);
+            corners[kept++] = &g_544850[used++];
+        }
+    }
+    return kept;
+}
+
 // FUNCTION: 0x0044a6e0
 void sub_44a6e0(EVECTOR *a, EVECTOR *b, EVECTOR *out, s32 part, s32 whole)
 {

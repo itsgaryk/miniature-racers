@@ -1073,7 +1073,7 @@ address,size,name,area,status,notes
 0x00449eb0,123,InitClip,maths-and-geometry,done,
 0x00449f30,108,Clip4F,maths-and-geometry,done,
 0x00449fa0,207,sub_449fa0,maths-and-geometry,done,
-0x0044a070,1636,sub_44a070,maths-and-geometry,todo,
+0x0044a070,1636,sub_44a070,maths-and-geometry,in-progress,
 0x0044a6e0,99,sub_44a6e0,maths-and-geometry,done,
 0x0044a750,111,LoadAverageShort12,maths-and-geometry,done,
 0x0044a7c0,41,sub_44a7c0,maths-and-geometry,done,
