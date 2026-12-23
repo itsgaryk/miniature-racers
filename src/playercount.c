@@ -14,7 +14,7 @@
 
 /* set the screen up */
 // FUNCTION: 0x004547b0
-void sub_4547b0(void)
+void sub_4547b0(s32 unused1, s32 unused2)
 {
     s32 controllers;
     s32 i;

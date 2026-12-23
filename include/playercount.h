@@ -45,7 +45,7 @@ extern s8 *g_playercount_5177d8;    /* the number being chosen */
 s32 sub_450ed0(s32 shared);         /* number of controllers, or of those that can be shared */
 
 /* this unit */
-void sub_4547b0(void);
+void sub_4547b0(s32 unused1, s32 unused2);      /* sub_41d750 passes two zeros */
 s32 sub_454a70(void);
 
 #endif

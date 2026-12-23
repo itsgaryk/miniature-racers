@@ -502,9 +502,9 @@ void sub_454090(overlayState_t *states)
             road = &sheet->road[sheet->rows * column + row];
             g_4cd338.vx = g_4cd318.vx - (s16)column * (s16)sheet->tileWidth;
             g_4cd338.vy = g_4cd318.vy - (s16)ground->sheet->tileHeight * (s16)row;
-            surface = (s8)g_surfaceMaps[road->surfaceMap]
-                [(g_4cd338.vx << 3) / ground->sheet->tileWidth * 8
-                 + (g_4cd338.vy << 3) / ground->sheet->tileHeight];
+            surface = g_surfaceMaps[road->surfaceMap]
+                [(g_4cd338.vx << 3) / ground->sheet->tileWidth]
+                [(g_4cd338.vy << 3) / ground->sheet->tileHeight];
             if (surface != 8)
             {
                 ground->x = g_4cd318.vx;
