@@ -16,7 +16,7 @@
 
 /* a sprite with a ground shadow, thrown with the given velocity */
 // FUNCTION: 0x0044c090
-effect_t *sub_44c090(VECTOR *pos, SVECTOR *velocity)
+effect_t *sub_44c090(VECTOR *pos, shortVec_t *velocity)
 {
     effect_t *e;
     s16 id;
@@ -35,9 +35,9 @@ effect_t *sub_44c090(VECTOR *pos, SVECTOR *velocity)
             e->world.vx = e->x >> 8;
             e->world.vy = e->y >> 8;
             e->world.vz = e->z >> 8;
-            e->velocity.vx = velocity->vx;
-            e->velocity.vy = velocity->vy;
-            e->velocity.vz = velocity->vz;
+            e->velocity.vx = velocity->x;
+            e->velocity.vy = velocity->y;
+            e->velocity.vz = velocity->z;
             e->unk_30 = 0;
             e->unk_3c = 1;
             id = g_5940f8->unk_c + 0x17;

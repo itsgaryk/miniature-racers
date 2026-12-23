@@ -23,6 +23,18 @@ typedef struct
     s32 vx, vy, vz;
 } VECTOR;
 
+/* libgte macros */
+#define setVector(v, x, y, z) \
+    ((v)->vx = (x), (v)->vy = (y), (v)->vz = (z))
+#define copyVector(v0, v1) \
+    ((v0)->vx = (v1)->vx, (v0)->vy = (v1)->vy, (v0)->vz = (v1)->vz)
+
+/* Three coordinates without the padding of SVECTOR, as in network messages */
+typedef struct
+{
+    s16 x, y, z;
+} shortVec_t;                       /* 0x6 */
+
 typedef struct
 {
     s16 m[3][3];            /* rotation, 4096 = 1.0 */

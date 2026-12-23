@@ -21,12 +21,6 @@
 #define OVERLAY_RAISED      0x2000
 #define OVERLAY_KEEP_11C    0x4000
 
-/* a position without SVECTOR's padding word */
-typedef struct
-{
-    s16 x, y, z;
-} shortVec_t;                       /* 0x6 */
-
 /* one car's state as it is handed to sub_454090 */
 typedef struct
 {

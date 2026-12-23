@@ -72,7 +72,6 @@ void sub_423c20(void);
 s32 sub_423cb0(s32 timeout);
 void sub_427930(void);
 void sub_42d000(car_t *car);
-void sub_42f720(car_t *car);
 void sub_43e270(car_t *car);
 void sub_442340(s32 x, s32 y, s32 angle);
 void sub_457bc0(s32 *a1, s32 a2);

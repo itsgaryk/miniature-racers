@@ -95,17 +95,6 @@ void sub_42d020(car_t *car);
 void sub_42d0e0(car_t *car);
 void sub_42d4e0(car_t *car);
 void sub_42d590(void);
-void sub_42dcd0(car_t *car);
-void sub_42ddf0(void);
-void sub_42e1e0(car_t *car);
-void sub_42e370(car_t *car);
-void sub_42e5b0(car_t *car);
-void sub_42e630(void);
-void sub_42ea00(car_t *car);
-void sub_42ef00(car_t *car);
-void sub_42f060(car_t *car);
-void sub_42f380(car_t *car);
-void sub_42f6b0(void);
 void sub_4456c0(car_t *car, SVECTOR *at, s32 a, s32 b);
 s32 sub_448f40(s32 value);
 void sub_4494f0(MATRIX *m, VECTOR *v);                  /* set the translation */

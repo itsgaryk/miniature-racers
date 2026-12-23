@@ -156,7 +156,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     case 1: sub_42d4e0(car); break;
     case 2: sub_42dcd0(car); break;
     case 3: sub_42ea00(car); break;
-    case 5: sub_42e1e0(car); car->unk_298 = 1; break;
+    case 5: sub_42e1e0(car); car->weaponState.shield.unk_8 = 1; break;
     case 6: sub_42e370(car); break;
     case 7: sub_42e5b0(car); break;
     case 8: sub_42ea00(car); break;
