@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 1,372 of 1,417 (96.8%), or 91.6% of the code by size.**
+**Functions rebuilt: 1,376 of 1,417 (97.1%), or 92.1% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
@@ -36,7 +36,7 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 
 | Area | Rebuilt | In progress | Needed | Rebuilt, by count | Rebuilt, by size |
 |---|---:|---:|---:|---:|---:|
-| animation | 22 | 4 | 26 | 84.6% | 67.5% |
+| animation | 23 | 3 | 26 | 88.4% | 73.4% |
 | camera | 31 | 1 | 32 | 96.8% | 73.0% |
 | car-control | 16 | 0 | 16 | 100.0% | 100.0% |
 | car-ground-collision | 34 | 0 | 34 | 100.0% | 100.0% |
@@ -65,16 +65,16 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | render-scene | 5 | 1 | 6 | 83.3% | 87.3% |
 | render-software | 38 | 3 | 41 | 92.6% | 83.9% |
 | results-flow | 6 | 0 | 6 | 100.0% | 100.0% |
-| results-screens | 61 | 6 | 67 | 91.0% | 78.6% |
+| results-screens | 62 | 5 | 67 | 92.5% | 82.1% |
 | save-games | 32 | 0 | 32 | 100.0% | 100.0% |
 | sound | 50 | 0 | 50 | 100.0% | 100.0% |
 | stats-screens | 5 | 0 | 5 | 100.0% | 100.0% |
 | track-collision | 15 | 1 | 16 | 93.7% | 54.9% |
 | track-map | 12 | 0 | 12 | 100.0% | 100.0% |
-| track-objects | 46 | 1 | 47 | 97.8% | 95.6% |
+| track-objects | 47 | 0 | 47 | 100.0% | 100.0% |
 | vehicle-screens | 13 | 0 | 13 | 100.0% | 100.0% |
 | video | 40 | 0 | 40 | 100.0% | 100.0% |
-| weapons | 90 | 1 | 91 | 98.9% | 97.5% |
+| weapons | 91 | 0 | 91 | 100.0% | 100.0% |
 
 </details>
 <!-- progress:end -->
