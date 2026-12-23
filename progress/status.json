@@ -19,12 +19,12 @@
     },
     {
       "name": "M4 Playable on desktop",
-      "goal": "A full local race plays from start to finish",
+      "goal": "A full local race plays from start to finish on Windows",
       "status": "not-started"
     },
     {
       "name": "M5 Mobile and Web",
-      "goal": "iOS, Android and Web builds; still to be confirmed",
+      "goal": "Other platforms, to be looked at after the Windows build",
       "status": "not-started"
     }
   ]

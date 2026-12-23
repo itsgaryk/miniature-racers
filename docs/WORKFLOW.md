@@ -19,6 +19,11 @@ workflow of [Squabble](https://github.com/itsgaryk/squabble), the Quarrel decomp
 6. Squash merge once the checks are green. Then move the ticket to *Done* and comment with the
    pull request link and a summary.
 
+## Platforms
+
+Windows is the only platform to build and test for now. Don't spend time on other platforms
+until the project owner asks for them.
+
 ## Asset rule
 
 This repository is public. It must never contain any of the following, not even in tests or in

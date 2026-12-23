@@ -1,7 +1,8 @@
 # Miniature Racers
 
 A decompilation of the PC version of **Micro Machines V3**, with the aim of a
-source port that runs on modern systems.
+source port that runs on modern systems. Windows is the only target for now; other platforms
+will be looked at later.
 
 > **No game data is included.** This repository holds no original files, art, sound or
 > code from the game. You will need your own copy of Micro Machines V3 for Windows.
@@ -27,8 +28,8 @@ The original has 1,608 functions. Not counted above: 190 from libraries and 0 le
 | M1 Foundation | 🟡 In progress | Disc extracted, compiler identified, approach chosen, functions mapped |
 | M2 Asset importer | ⚪ Not started | Convert the player's own copy into formats the rebuilt game can load |
 | M3 Engine decomp | ⚪ Not started | Engine and game logic rebuilt |
-| M4 Playable on desktop | ⚪ Not started | A full local race plays from start to finish |
-| M5 Mobile and Web | ⚪ Not started | iOS, Android and Web builds; still to be confirmed |
+| M4 Playable on desktop | ⚪ Not started | A full local race plays from start to finish on Windows |
+| M5 Mobile and Web | ⚪ Not started | Other platforms, to be looked at after the Windows build |
 
 <details>
 <summary>Progress by area of the game</summary>
