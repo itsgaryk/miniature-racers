@@ -27,14 +27,13 @@ void sub_45e3e0(void)
     g_race.unk_43c = 0;
 }
 
-// STUB: 0x0045e3f0
+// FUNCTION: 0x0045e3f0
 void sub_45e3f0(void)
 {
     scriptCommand_t *command;
     SVECTOR point;
     VECTOR out;
     s32 heading;
-    s32 placed;
     int i;
 
     if (g_race.unk_41c > 0)
@@ -70,21 +69,26 @@ void sub_45e3f0(void)
                    command->c + g_race.camera.targetZ, 0, command->d);
         break;
     case 2:
-        placed = 0;
+    {
+        s32 placed = 0;
+
         for (i = 0; i < MAX_CARS; i++)
         {
-            car_t *car = &g_cars[i];
-
             if (g_4f7210[i].active && g_race.unk_e4 == 1)
             {
+                car_t *car = &g_cars[i];
+
                 car->rotation.vz = command->d;
                 car->x = command->a << 8;
                 car->y = command->b << 8;
                 car->z = command->c << 8;
                 if (g_race.unk_42c > 4)
                 {
-                    heading = 3072;
-                    if (g_race.track != 34)
+                    if (g_race.track == 34)
+                    {
+                        heading = 3072;
+                    }
+                    else
                     {
                         heading = car->rotation.vz;
                     }
@@ -99,23 +103,24 @@ void sub_45e3f0(void)
                         car->y -= Sin(heading);
                     }
                 }
-                placed++;
                 car->lastX = car->x;
                 car->lastY = car->y;
                 car->lastZ = car->z;
                 car->world.vx = car->x >> 8;
                 car->world.vy = car->y >> 8;
                 car->world.vz = car->z >> 8;
+                placed++;
             }
         }
         break;
+    }
     case 3:
         for (i = 0; i < MAX_CARS; i++)
         {
-            car_t *car = &g_cars[i];
-
             if (g_4f7210[i].active && g_race.unk_e4 == 1)
             {
+                car_t *car = &g_cars[i];
+
                 car->velocity.vx = command->a;
                 car->velocity.vy = command->b;
                 car->velocity.vz = command->c;
@@ -128,7 +133,9 @@ void sub_45e3f0(void)
         g_race.unk_41c = command->d;
         break;
     case 5:
-        placed = 0;
+    {
+        s32 placed = 0;
+
         for (i = 0; i < MAX_CARS; i++)
         {
             car_t *car = &g_cars[i];
@@ -158,26 +165,27 @@ void sub_45e3f0(void)
                             car->y -= Sin(3072);
                         }
                     }
-                    placed++;
                     car->lastX = car->x;
                     car->lastY = car->y;
                     car->lastZ = car->z;
                     car->world.vx = car->x >> 8;
                     car->world.vy = car->y >> 8;
                     car->world.vz = car->z >> 8;
+                    placed++;
                 }
             }
         }
         g_race.unk_1b4 = 0;
         sub_457e20(out.vx, out.vy, out.vz, 1, command->d);
         break;
+    }
     case 6:
         for (i = 0; i < MAX_CARS; i++)
         {
-            car_t *car = &g_cars[i];
-
             if (g_4f7210[i].active && g_race.unk_e4 == 1)
             {
+                car_t *car = &g_cars[i];
+
                 car->velocity.vx = ((command->a - car->world.vx) << 8) / command->d;
                 car->velocity.vy = ((command->b - car->world.vy) << 8) / command->d;
                 car->velocity.vz = ((command->c - car->world.vz) << 8) / command->d
@@ -250,23 +258,29 @@ void sub_45e3f0(void)
     }
 }
 
-// STUB: 0x0045e9e0
+// FUNCTION: 0x0045e9e0
 void sub_45e9e0(s16 slot, s16 type)
 {
-    scriptCommand_t *next;
     scriptCommand_t *command;
     SVECTOR point;
     VECTOR out;
     car_t *car;
     int time = 0;
     int i;
+    int script;
 
-    next = &g_4746e8[g_474d00[type]];
+    script = g_474d00[type];
     do
     {
-        command = next++;
+        command = &g_4746e8[script++];
         switch (command->op)
         {
+        case 0:
+            time += command->d;
+            break;
+        case 1:
+            time += command->d;
+            break;
         case 2:
             car = &g_cars[slot];
             car->x = command->a << 8;
@@ -284,6 +298,9 @@ void sub_45e9e0(s16 slot, s16 type)
             g_4f7210[slot].velocity.vx = command->a;
             g_4f7210[slot].velocity.vy = command->b;
             g_4f7210[slot].velocity.vz = command->c;
+            break;
+        case 4:
+            time += command->d;
             break;
         case 5:
             car = &g_cars[slot];
@@ -310,9 +327,6 @@ void sub_45e9e0(s16 slot, s16 type)
             g_4f7210[slot].velocity.vz = ((command->c - car->world.vz) << 8) / command->d
                                          - command->d * GRAVITY / 2;
             break;
-        case 0:
-        case 1:
-        case 4:
         case 7:
             time += command->d;
             break;
@@ -358,8 +372,8 @@ void sub_45ece0(int type)
     {
         if (g_4f7210[i].active && g_4f7210[i].type == type)
         {
-            index[count] = count; /* BUG: the slot number i was probably meant */
             time[count] = g_4f7210[i].time;
+            index[count] = count; /* BUG: the slot number i was probably meant */
             count++;
         }
     }
@@ -371,11 +385,12 @@ void sub_45ece0(int type)
             if (time[i + 1] < time[i])
             {
                 s16 oldTime = time[i];
-                s16 oldIndex = index[i];
+                s16 oldIndex;
 
                 time[i] = time[i + 1];
-                index[i] = index[i + 1];
                 time[i + 1] = oldTime;
+                oldIndex = index[i];
+                index[i] = index[i + 1];
                 index[i + 1] = oldIndex;
                 sorted = 0;
             }
@@ -738,9 +753,9 @@ void sub_45f420(void)
     }
     else
     {
-        frames = overlay->unk_11c - overlay->state.rotation.pad;
+        frames = overlay->unk_11c - overlay->state.unk_12;
     }
-    overlay->unk_11c = overlay->state.rotation.pad;
+    overlay->unk_11c = overlay->state.unk_12;
     for (i = 0; i < frames; i++)
     {
         if (g_race.unk_41c > 0)
