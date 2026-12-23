@@ -524,8 +524,8 @@ int sub_45c9c0(character_t *player, int group, int track)
     }
 }
 
-// STUB: 0x0045ca40
-void sub_45ca40(character_t *player, int group, int track, u8 result)
+// FUNCTION: 0x0045ca40
+void sub_45ca40(character_t *player, int group, int track, int result)
 {
     u8 race = sub_45c870(group, track);
 

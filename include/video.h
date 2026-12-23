@@ -110,7 +110,7 @@ int sub_45c870(int group, int track);
 int sub_45c8b0(void);
 char *sub_45c990(int group);
 int sub_45c9c0(character_t *player, int group, int track);
-void sub_45ca40(character_t *player, int group, int track, u8 result);
+void sub_45ca40(character_t *player, int group, int track, int result);
 void sub_45cad0(character_t *player);
 int sub_45cbe0(character_t *player);
 s32 sub_45cc20(int group, int track);
