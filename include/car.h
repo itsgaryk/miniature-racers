@@ -21,9 +21,65 @@ typedef struct
     s16         size;               /* 0x8 */
 } sinkEffect_t;                     /* 0xc */
 
+/* State 6: the car shrinks away inside an animated sprite */
+typedef struct
+{
+    sprite_t    *sprite;            /* 0x0 */
+    s16         spin;               /* 0x4 */
+    s16         spriteSize;         /* 0x6 */
+    u8          unk_8[2];           /* 0x8 */
+    s16         timer;              /* 0xa */
+    s16         scale;              /* 0xc */
+    s16         sound;              /* 0xe */
+    s16         frameDelay;         /* 0x10 */
+    s16         frame;              /* 0x12 */
+} spinEffect_t;                     /* 0x14 */
+
+/* States 7 and 8: fly to a point */
+typedef struct
+{
+    s16         phase;              /* 0x0 */
+    s16         angle;              /* 0x2 */
+    s16         speed;              /* 0x4 */
+    s16         timer;              /* 0x6 */
+    s32         targetZ;            /* 0x8 */
+    s16         velocity[3];        /* 0xc */
+} flyEffect_t;                      /* 0x14 */
+
+/* State 3: the car bounces and sinks */
+typedef struct
+{
+    u8          unk_0[2];           /* 0x0 */
+    s16         time;               /* 0x2 */
+    s16         step;               /* 0x4 */
+    s16         count;              /* 0x6 */
+    s16         accel;              /* 0x8 */
+    s16         velocity;           /* 0xa */
+    s16         height;             /* 0xc */
+    u8          unk_e[2];           /* 0xe */
+    s32         z;                  /* 0x10 */
+    s32         sinkSpeed;          /* 0x14 */
+} bounceEffect_t;                   /* 0x18 */
+
+/* State 9: the car falls and bounces until it comes to rest */
+typedef struct
+{
+    s16         time;               /* 0x0 */
+    s16         impact;             /* 0x2 */
+    s16         speed;              /* 0x4 */
+    u8          unk_6[2];           /* 0x6 */
+    s32         height;             /* 0x8 */
+    s32         z;                  /* 0xc */
+    s32         unk_10;             /* 0x10 */
+} dropEffect_t;                     /* 0x14 */
+
 typedef union
 {
     sinkEffect_t sink;
+    spinEffect_t spin;
+    flyEffect_t fly;
+    bounceEffect_t bounce;
+    dropEffect_t drop;
     struct effect_s *parts[EFFECT_PARTS];
 } carEffect_t;                      /* 0x50 */
 

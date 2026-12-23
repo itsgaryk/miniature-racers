@@ -1953,7 +1953,7 @@ void sub_40ca80(u8 *frame, s32 pitch)
 }
 
 // FUNCTION: 0x0040cb20
-s32 sub_40cb20(void)
+s32 sub_40cb20(u8 *frame, s32 pitch)
 {
     g_46cd74 = 1000;
     if (!(g_810b50 & 0x20))
