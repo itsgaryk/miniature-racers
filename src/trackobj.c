@@ -98,8 +98,7 @@ void sub_44f220(s16 visible)
     g_516050->rotation.vz &= ONE - 1;
 }
 
-/* The original writes cup->world.vz with a 16-bit store here and a 32-bit one in sub_44f0a0. */
-// STUB: 0x0044f280
+// FUNCTION: 0x0044f280
 void sub_44f280(effect_t *cup)
 {
     SVECTOR offset;
@@ -165,8 +164,10 @@ void sub_44f280(effect_t *cup)
             g_47228c += g_47228c / 64 - cup->u.cup.speed;
             cup->u.cup.unk_76 = cup->u.cup.unk_74 = pos.vx >> 11;
         }
-        cup->world.vz = ((cup->z >> 8) - abs(Sin(g_47228c))) >> 8;
-        cup->u.cup.lid->position.vz = cup->world.vz;
+        /* BUG: this stores 16 bits of a 32-bit member, so the upper half keeps its old value.
+           sub_44f0a0 stores all of it. */
+        cup->u.cup.lid->position.vz = *(s16 *)&cup->world.vz =
+            ((cup->z >> 8) - abs(Sin(g_47228c))) >> 8;
     }
     if (g_47228c < -5000 && g_472290 != 0)
     {
@@ -759,16 +760,17 @@ void sub_450230(void)
     sub_43c1b0(&g_5171a0[96], 2, 0x1a4, 0x20);
 }
 
-/* Stack slots and registers of the two tile loops differ. */
+/* The second pass sets sy and i through eax, not straight into their registers. sub_41d3a0 needs
+   the parameters (s32 channel, s16 volume); its header still says void. */
 // STUB: 0x004505a0
 void sub_4505a0(s32 cameraX, s32 cameraY)
 {
-    s32 x, y;
-    s32 screenX, screenY;
-    s32 col, row;
-    s32 across, down;
-    s32 sx, sy;
     s32 i, j;
+    s32 sx, sy;
+    s32 startCol, startRow, startY;
+    s32 col;
+    s32 screenX, screenY;
+    s32 x, y;
     image_t *tile;
     s16 volume;
 
@@ -776,49 +778,56 @@ void sub_4505a0(s32 cameraX, s32 cameraY)
     y = (cameraY >> 8) + 0x190000;
     g_5171a4 = 100000;
     screenX = y % 80 - x % 80 + 280;
-    screenY = (-0x190000 - y % 80 - x % 80) / 2 + 0xc80c8;
-    col = x / 80 - 0x5000;
-    row = y / 80 - 0x5000;
+    screenY = startY = sy = (-0x190000 - y % 80 - x % 80) / 2 + 0xc80c8;
+    col = startCol = i = x / 80 - 0x5000;
+    startRow = j = y / 80 - 0x5000;
     sx = screenX;
-    sy = screenY;
-    across = col;
     while (sx > -80)
     {
-        for (down = sy, i = across, j = row; down > -80; down -= 80, i--, j--)
+        for (; sy > -80; sy -= 80, i--, j--)
         {
             tile = sub_450810(i, j);
             tile->flags.all |= 0x8000;
-            sub_43c1b0(tile, 100, sx, down);
+            sub_43c1b0(tile, 100, sx, sy);
         }
-        for (down = sy + 80, i = across + 1, j = row + 1; down < 480; down += 80, i++, j++)
+        i = startCol + 1;
+        j = startRow + 1;
+        sy = startY + 80;
+        for (; sy < 480; sy += 80, i++, j++)
         {
             tile = sub_450810(i, j);
             tile->flags.all |= 0x8000;
-            sub_43c1b0(tile, 100, sx, down);
+            sub_43c1b0(tile, 100, sx, sy);
         }
-        across--;
-        sy -= 40;
+        i = --startCol;
+        j = startRow;
+        sy = startY -= 40;
         sx -= 80;
     }
     sx = screenX + 80;
-    sy = screenY + 40;
-    across = col + 1;
+    sy = startY = screenY + 40;
+    i = startCol = col + 1;
+    startRow = j;
     while (sx < 640)
     {
-        for (down = sy, i = across, j = row; down > -80; down -= 80, i--, j--)
+        for (; sy > -80; sy -= 80, i--, j--)
         {
             tile = sub_450810(i, j);
             tile->flags.all |= 0x8000;
-            sub_43c1b0(tile, 100, sx, down);
+            sub_43c1b0(tile, 100, sx, sy);
         }
-        for (down = sy + 80, i = across + 1, j = row + 1; down < 480; down += 80, i++, j++)
+        i = startCol + 1;
+        j = startRow + 1;
+        sy = startY + 80;
+        for (; sy < 480; sy += 80, i++, j++)
         {
             tile = sub_450810(i, j);
             tile->flags.all |= 0x8000;
-            sub_43c1b0(tile, 100, sx, down);
+            sub_43c1b0(tile, 100, sx, sy);
         }
-        across++;
-        sy += 40;
+        i = ++startCol;
+        j = startRow;
+        sy = startY += 40;
         sx += 80;
     }
     if (g_5171a4 > 400)
