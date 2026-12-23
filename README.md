@@ -93,10 +93,29 @@ python3 -m importer install <disc image> <game folder> --windows-folder 'C:\mm3'
 python3 tools/link.py build --output <game folder>/micro.exe
 ```
 
-On Windows, copy the game folder to `C:\mm3`, open `mm3.reg` there and start `micro.exe`. The
-result contains parts of the original game, so do not share it. So far it has been tried under
-Wine 9 only, not on Windows itself. Under Wine it needs a virtual desktop:
-`wine explorer /desktop=mm3,640x480 'C:\mm3\micro.exe'`.
+The result contains parts of the original game, so do not share it. On its own it draws the way the
+original did, which current Windows may show as a black window. The package below solves that.
+
+### Windows package and launcher
+
+```sh
+python3 tools/release.py                          # writes build/miniature-racers.zip
+```
+
+This also needs MinGW-w64 for 32-bit Windows with its zlib (`g++-mingw-w64-i686` and
+`libz-mingw-w64-dev` on Debian and Ubuntu). The package holds no data of the original: the parts
+that come from it are blank, and the launcher fills them in from the player's own disc.
+
+- `Miniature Racers.exe` takes the game's files from a disc, a disc image or a zip of one, checks
+  them, and starts the game in a window, full screen or borderless full screen at the chosen
+  resolution. The files go to `%LOCALAPPDATA%\Miniature Racers`.
+- `ddraw.dll` sits beside the game and takes the place of Windows' DirectDraw. It draws the races
+  with Direct3D 9 at the full resolution and enlarges the 640 x 480 menus. It reads `display.ini`
+  and writes `mm3.log`, which says how the picture is drawn and where the game stopped if it
+  crashed.
+
+The display layer runs on Windows 11. The launcher has been tried under Wine 9 only, where the game
+needs `WINEDLLOVERRIDES=ddraw=n,b`.
 
 [`AGENTS.md`](AGENTS.md) explains how to rebuild a function.
 
@@ -111,6 +130,9 @@ Wine 9 only, not on Windows itself. Under Wine it needs a virtual desktop:
 | [`AGENTS.md`](AGENTS.md) | How functions are rebuilt and checked |
 | `src/`, `include/` | Rebuilt source and its headers |
 | `platform/` | New code that replaces what today's Windows no longer has; so far DirectPlay, so there is no network play yet |
+| `windows/launcher/` | The Windows launcher |
+| `windows/display/` | The replacement for DirectDraw: window modes, resolutions and `mm3.log` |
+| `tools/release.py` | Builds the Windows package |
 | `config/units.csv` | Which addresses each source file covers |
 | `tools/decomp.py` | Compiles the source and compares it with the original |
 | `tests/` | Tests |
