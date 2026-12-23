@@ -6,9 +6,10 @@
 #include "geometry.h"
 #include "types.h"
 
-extern s32 g_4734d0;
 extern s32 g_4734d4;
 extern s32 g_4734dc;                            /* screen height */
-extern s32 g_4734f0;
+
+s32 sub_447c50(void);
+void sub_4488f0(void);
 
 #endif

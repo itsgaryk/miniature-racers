@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 295 of 1,414 (20.8%), or 15.5% of the code by size.**
+**Functions rebuilt: 332 of 1,414 (23.4%), or 17.5% of the code by size.**
 
 The original has 1,605 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
@@ -36,7 +36,7 @@ The original has 1,605 functions. Not counted above: 191 from libraries and 0 le
 
 | Area | Rebuilt | In progress | Needed | Rebuilt, by count | Rebuilt, by size |
 |---|---:|---:|---:|---:|---:|
-| animation | 18 | 6 | 26 | 69.2% | 37.7% |
+| animation | 20 | 6 | 26 | 76.9% | 54.2% |
 | camera | 0 | 0 | 32 | 0.0% | 0.0% |
 | car-control | 0 | 0 | 16 | 0.0% | 0.0% |
 | car-ground-collision | 0 | 0 | 34 | 0.0% | 0.0% |
@@ -62,8 +62,8 @@ The original has 1,605 functions. Not counted above: 191 from libraries and 0 le
 | platform-saves | 0 | 0 | 22 | 0.0% | 0.0% |
 | platform-window | 0 | 0 | 29 | 0.0% | 0.0% |
 | race-flow | 0 | 0 | 9 | 0.0% | 0.0% |
-| render-scene | 0 | 0 | 6 | 0.0% | 0.0% |
-| render-software | 0 | 0 | 41 | 0.0% | 0.0% |
+| render-scene | 3 | 3 | 6 | 50.0% | 12.5% |
+| render-software | 32 | 7 | 41 | 78.0% | 56.8% |
 | results-flow | 0 | 0 | 6 | 0.0% | 0.0% |
 | results-screens | 2 | 0 | 26 | 7.6% | 0.6% |
 | save-games | 0 | 0 | 32 | 0.0% | 0.0% |

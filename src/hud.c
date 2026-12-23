@@ -308,11 +308,11 @@ static __inline int InRange(int v, int lo, int hi)
 void sub_40d670(int index, MATRIX *camera)
 {
     car_t *car;
-    screenXY_t mark;
+    screenPoint_t mark;
     union
     {
         SVECTOR eye;            /* camera position */
-        screenXY_t screen;      /* then the car's screen position */
+        screenPoint_t screen;      /* then the car's screen position */
     } u;
     SVECTOR rel;
     MATRIX m;
@@ -538,7 +538,7 @@ void sub_40da40(camera_t *camera)
                     p.vx = car->world.vx;
                     p.vy = car->world.vy;
                     p.vz = nearest;
-                    depth = sub_449250(&p, &g_5445a0, (screenXY_t *)&car->screenX, &z);
+                    depth = sub_449250(&p, &g_5445a0, (screenPoint_t *)&car->screenX, &z);
                     if (car->screenX < minX)
                     {
                         minX = car->screenX;

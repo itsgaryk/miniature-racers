@@ -18,6 +18,7 @@
 #include "loader.h"
 #include "hud.h"
 #include "savefile.h"
+#include "scene.h"
 #include "trackobj.h"
 #include "winmain.h"
 
@@ -2346,29 +2347,29 @@ void sub_443530(void) {
     }
 }
 
-struct screenPoint_t {
-    short x;
-    short y;
-    int z;
-};
-
-struct polyVertex_t {
-    unsigned short point; /* index into the points passed with the polygon */
-    unsigned short flags; /* POLY_ flags, only used in the first vertex */
-    unsigned int u;       /* 8.16 fixed point */
-    unsigned int v;
-};
-
-struct poly_t {
-    short unk_0;
-    unsigned short numVerts;
-    polyVertex_t verts[7];
-};
-
 #define POLY_PAGE_MASK 0x00ff /* texture page, or palette index when not textured */
 #define POLY_BLEND     0x0600
-#define POLY_COLORKEY  0x4000
-#define POLY_TEXTURED  0x8000
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2389,65 +2390,65 @@ struct poly_t {
 
 
 /*
- * Draws a triangle or a quad. colors holds a colour and a specular colour for each vertex if the
+ * Draws a triangle or a quad. colours holds a colour and a specular colour for each vertex if the
  * polygon is textured, else only a colour. It may be NULL.
  */
 // FUNCTION: 0x00443590
-void sub_443590(poly_t *poly, screenPoint_t *points, s32 *colours) {
-    if (poly->numVerts == 4) {
-        if (points[poly->verts[0].point].z > 500 && points[poly->verts[1].point].z > 500 && points[poly->verts[2].point].z > 500 && points[poly->verts[3].point].z > 500) {
-            g_polyVerts[0].rhw = (float)(1.0 / ((float)points[poly->verts[0].point].z + (float)g_depthBias));
-            g_polyVerts[1].rhw = (float)(1.0 / ((float)points[poly->verts[1].point].z + (float)g_depthBias));
-            g_polyVerts[2].rhw = (float)(1.0 / ((float)points[poly->verts[2].point].z + (float)g_depthBias));
-            g_polyVerts[3].rhw = (float)(1.0 / ((float)points[poly->verts[3].point].z + (float)g_depthBias));
+void sub_443590(poly_t *poly, screenVertex_t *points, s32 *colours) {
+    if (poly->cornerCount == 4) {
+        if (points[poly->corners[0].vertex].z > 500 && points[poly->corners[1].vertex].z > 500 && points[poly->corners[2].vertex].z > 500 && points[poly->corners[3].vertex].z > 500) {
+            g_polyVerts[0].rhw = (float)(1.0 / ((float)points[poly->corners[0].vertex].z + (float)g_depthBias));
+            g_polyVerts[1].rhw = (float)(1.0 / ((float)points[poly->corners[1].vertex].z + (float)g_depthBias));
+            g_polyVerts[2].rhw = (float)(1.0 / ((float)points[poly->corners[2].vertex].z + (float)g_depthBias));
+            g_polyVerts[3].rhw = (float)(1.0 / ((float)points[poly->corners[3].vertex].z + (float)g_depthBias));
         } else {
-            g_polyVerts[0].rhw = (float)(1.0 / ((float)points[poly->verts[0].point].z + 500.0));
-            g_polyVerts[1].rhw = (float)(1.0 / ((float)points[poly->verts[1].point].z + 500.0));
-            g_polyVerts[2].rhw = (float)(1.0 / ((float)points[poly->verts[2].point].z + 500.0));
-            g_polyVerts[3].rhw = (float)(1.0 / ((float)points[poly->verts[3].point].z + 500.0));
+            g_polyVerts[0].rhw = (float)(1.0 / ((float)points[poly->corners[0].vertex].z + 500.0));
+            g_polyVerts[1].rhw = (float)(1.0 / ((float)points[poly->corners[1].vertex].z + 500.0));
+            g_polyVerts[2].rhw = (float)(1.0 / ((float)points[poly->corners[2].vertex].z + 500.0));
+            g_polyVerts[3].rhw = (float)(1.0 / ((float)points[poly->corners[3].vertex].z + 500.0));
         }
     } else {
-        if (points[poly->verts[0].point].z > 500 && points[poly->verts[1].point].z > 500 && points[poly->verts[2].point].z > 500) {
-            g_polyVerts[0].rhw = (float)(1.0 / ((float)points[poly->verts[0].point].z + (float)g_depthBias));
-            g_polyVerts[1].rhw = (float)(1.0 / ((float)points[poly->verts[1].point].z + (float)g_depthBias));
-            g_polyVerts[2].rhw = (float)(1.0 / ((float)points[poly->verts[2].point].z + (float)g_depthBias));
+        if (points[poly->corners[0].vertex].z > 500 && points[poly->corners[1].vertex].z > 500 && points[poly->corners[2].vertex].z > 500) {
+            g_polyVerts[0].rhw = (float)(1.0 / ((float)points[poly->corners[0].vertex].z + (float)g_depthBias));
+            g_polyVerts[1].rhw = (float)(1.0 / ((float)points[poly->corners[1].vertex].z + (float)g_depthBias));
+            g_polyVerts[2].rhw = (float)(1.0 / ((float)points[poly->corners[2].vertex].z + (float)g_depthBias));
         } else {
-            g_polyVerts[0].rhw = (float)(1.0 / ((float)points[poly->verts[0].point].z + 500.0));
-            g_polyVerts[1].rhw = (float)(1.0 / ((float)points[poly->verts[1].point].z + 500.0));
-            g_polyVerts[2].rhw = (float)(1.0 / ((float)points[poly->verts[2].point].z + 500.0));
+            g_polyVerts[0].rhw = (float)(1.0 / ((float)points[poly->corners[0].vertex].z + 500.0));
+            g_polyVerts[1].rhw = (float)(1.0 / ((float)points[poly->corners[1].vertex].z + 500.0));
+            g_polyVerts[2].rhw = (float)(1.0 / ((float)points[poly->corners[2].vertex].z + 500.0));
         }
     }
 
-    g_polyVerts[0].sx = (float)points[poly->verts[0].point].x;
-    g_polyVerts[0].sy = (float)points[poly->verts[0].point].y;
-    g_polyVerts[0].sz = (points[poly->verts[0].point].z + g_depthBias) * (1.0f / 65536.0f);
-    g_polyVerts[0].tu = poly->verts[0].u * (1.0f / 16777216.0f);
-    g_polyVerts[0].tv = poly->verts[0].v * (1.0f / 16777216.0f);
+    g_polyVerts[0].sx = (float)points[poly->corners[0].vertex].pos.x;
+    g_polyVerts[0].sy = (float)points[poly->corners[0].vertex].pos.y;
+    g_polyVerts[0].sz = (points[poly->corners[0].vertex].z + g_depthBias) * (1.0f / 65536.0f);
+    g_polyVerts[0].tu = (u32)poly->corners[0].u * (1.0f / 16777216.0f);
+    g_polyVerts[0].tv = (u32)poly->corners[0].v * (1.0f / 16777216.0f);
 
-    g_polyVerts[1].sx = (float)points[poly->verts[1].point].x;
-    g_polyVerts[1].sy = (float)points[poly->verts[1].point].y;
-    g_polyVerts[1].sz = (points[poly->verts[1].point].z + g_depthBias) * (1.0f / 65536.0f);
-    g_polyVerts[1].tu = poly->verts[1].u * (1.0f / 16777216.0f);
-    g_polyVerts[1].tv = poly->verts[1].v * (1.0f / 16777216.0f);
+    g_polyVerts[1].sx = (float)points[poly->corners[1].vertex].pos.x;
+    g_polyVerts[1].sy = (float)points[poly->corners[1].vertex].pos.y;
+    g_polyVerts[1].sz = (points[poly->corners[1].vertex].z + g_depthBias) * (1.0f / 65536.0f);
+    g_polyVerts[1].tu = (u32)poly->corners[1].u * (1.0f / 16777216.0f);
+    g_polyVerts[1].tv = (u32)poly->corners[1].v * (1.0f / 16777216.0f);
 
-    g_polyVerts[2].sx = (float)points[poly->verts[2].point].x;
-    g_polyVerts[2].sy = (float)points[poly->verts[2].point].y;
-    g_polyVerts[2].sz = (points[poly->verts[2].point].z + g_depthBias) * (1.0f / 65536.0f);
-    g_polyVerts[2].tu = poly->verts[2].u * (1.0f / 16777216.0f);
-    g_polyVerts[2].tv = poly->verts[2].v * (1.0f / 16777216.0f);
+    g_polyVerts[2].sx = (float)points[poly->corners[2].vertex].pos.x;
+    g_polyVerts[2].sy = (float)points[poly->corners[2].vertex].pos.y;
+    g_polyVerts[2].sz = (points[poly->corners[2].vertex].z + g_depthBias) * (1.0f / 65536.0f);
+    g_polyVerts[2].tu = (u32)poly->corners[2].u * (1.0f / 16777216.0f);
+    g_polyVerts[2].tv = (u32)poly->corners[2].v * (1.0f / 16777216.0f);
 
-    if (poly->numVerts == 4) {
-        g_polyVerts[3].sx = (float)points[poly->verts[3].point].x;
-        g_polyVerts[3].sy = (float)points[poly->verts[3].point].y;
-        g_polyVerts[3].sz = (points[poly->verts[3].point].z + g_depthBias) * (1.0f / 65536.0f);
-        g_polyVerts[3].tu = poly->verts[3].u * (1.0f / 16777216.0f);
-        g_polyVerts[3].tv = poly->verts[3].v * (1.0f / 16777216.0f);
+    if (poly->cornerCount == 4) {
+        g_polyVerts[3].sx = (float)points[poly->corners[3].vertex].pos.x;
+        g_polyVerts[3].sy = (float)points[poly->corners[3].vertex].pos.y;
+        g_polyVerts[3].sz = (points[poly->corners[3].vertex].z + g_depthBias) * (1.0f / 65536.0f);
+        g_polyVerts[3].tu = (u32)poly->corners[3].u * (1.0f / 16777216.0f);
+        g_polyVerts[3].tv = (u32)poly->corners[3].v * (1.0f / 16777216.0f);
     }
 
-    if (poly->verts[0].flags & POLY_TEXTURED) {
-        if (g_currentTexture != g_textureCache.handles[poly->verts[0].flags & POLY_PAGE_MASK]) {
-            g_currentTexture = g_textureCache.handles[poly->verts[0].flags & POLY_PAGE_MASK];
-            DD_CHECK(g_device->SetRenderState(D3DRENDERSTATE_TEXTUREHANDLE, g_textureCache.handles[poly->verts[0].flags & POLY_PAGE_MASK]));
+    if (poly->corners[0].texture & POLY_TEXTURED) {
+        if (g_currentTexture != g_textureCache.handles[poly->corners[0].texture & POLY_PAGE_MASK]) {
+            g_currentTexture = g_textureCache.handles[poly->corners[0].texture & POLY_PAGE_MASK];
+            DD_CHECK(g_device->SetRenderState(D3DRENDERSTATE_TEXTUREHANDLE, g_textureCache.handles[poly->corners[0].texture & POLY_PAGE_MASK]));
         }
 
         /* a colour and a specular colour for each vertex */
@@ -2492,7 +2493,7 @@ void sub_443590(poly_t *poly, screenPoint_t *points, s32 *colours) {
             g_polyVerts[3].specular = 0;
         } else {
             g_polyVerts[3].color = g_polyVerts[2].color = g_polyVerts[1].color = g_polyVerts[0].color =
-                *(DWORD *)&g_level->palette[poly->verts[0].flags & POLY_PAGE_MASK] | 0xff000000;
+                *(DWORD *)&g_level->palette[poly->corners[0].texture & POLY_PAGE_MASK] | 0xff000000;
         }
     }
 
@@ -2500,7 +2501,7 @@ void sub_443590(poly_t *poly, screenPoint_t *points, s32 *colours) {
 	 * With 8-bit textures colour 0 is keyed out, the other formats need blending for that.
 	 */
     if (g_textureFormat.pixelFlags == DDPF_PALETTEINDEXED8) {
-        if (poly->verts[0].flags & POLY_COLORKEY) {
+        if (poly->corners[0].texture & POLY_MASKED) {
             if (!g_colorKeyOn) {
                 D3D_CHECK(g_device->SetRenderState(D3DRENDERSTATE_COLORKEYENABLE, TRUE));
                 g_colorKeyOn = 1;
@@ -2513,7 +2514,7 @@ void sub_443590(poly_t *poly, screenPoint_t *points, s32 *colours) {
             }
         }
 
-        if (poly->verts[0].flags & POLY_BLEND) {
+        if (poly->corners[0].texture & POLY_BLEND) {
             if (!g_blendOn) {
                 g_device->SetRenderState(D3DRENDERSTATE_ALPHABLENDENABLE, TRUE);
                 if (!g_470b00)
@@ -2529,7 +2530,7 @@ void sub_443590(poly_t *poly, screenPoint_t *points, s32 *colours) {
             }
         }
     } else {
-        if (poly->verts[0].flags & (POLY_COLORKEY | POLY_BLEND)) {
+        if (poly->corners[0].texture & (POLY_MASKED | POLY_BLEND)) {
             if (!g_colorKeyOn) {
                 g_device->SetRenderState(D3DRENDERSTATE_ALPHABLENDENABLE, TRUE);
                 if (!g_470b00)
@@ -2546,7 +2547,7 @@ void sub_443590(poly_t *poly, screenPoint_t *points, s32 *colours) {
         }
     }
 
-    g_device->DrawPrimitive(D3DPT_TRIANGLEFAN, D3DVT_TLVERTEX, g_polyVerts, poly->numVerts, 0);
+    g_device->DrawPrimitive(D3DPT_TRIANGLEFAN, D3DVT_TLVERTEX, g_polyVerts, poly->cornerCount, 0);
 }
 
 
@@ -2588,7 +2589,7 @@ void sub_443590(poly_t *poly, screenPoint_t *points, s32 *colours) {
 /* Draws a sprite as a quad. doubled is set when the screen has twice the resolution of the coordinates. */
 // FUNCTION: 0x00443cf0
 void sub_443cf0(image_t *image, s16 x, s16 y, s32 doubled, s32 z, s32 *colours) {
-    screenPoint_t points[4];
+    screenVertex_t points[4];
     poly_t poly;
     int depth;
 
@@ -2598,69 +2599,69 @@ void sub_443cf0(image_t *image, s16 x, s16 y, s32 doubled, s32 z, s32 *colours) 
         depth = z + 700;
 
     if (!doubled) {
-        points[0].x = x;
-        points[0].y = y;
+        points[0].pos.x = x;
+        points[0].pos.y = y;
         points[0].z = depth;
-        points[1].x = x + image->size.w;
-        points[1].y = y;
+        points[1].pos.x = x + image->size.w;
+        points[1].pos.y = y;
         points[1].z = depth;
-        points[2].x = x + image->size.w;
-        points[2].y = y + image->size.h;
+        points[2].pos.x = x + image->size.w;
+        points[2].pos.y = y + image->size.h;
         points[2].z = depth;
-        points[3].x = x;
-        points[3].y = y + image->size.h;
+        points[3].pos.x = x;
+        points[3].pos.y = y + image->size.h;
         points[3].z = depth;
     } else {
-        points[0].x = x * 2;
-        points[0].y = y * 2;
+        points[0].pos.x = x * 2;
+        points[0].pos.y = y * 2;
         points[0].z = depth;
-        points[1].x = (x + image->size.w) * 2;
-        points[1].y = y * 2;
+        points[1].pos.x = (x + image->size.w) * 2;
+        points[1].pos.y = y * 2;
         points[1].z = depth;
-        points[2].x = (x + image->size.w) * 2;
-        points[2].y = (y + image->size.h) * 2;
+        points[2].pos.x = (x + image->size.w) * 2;
+        points[2].pos.y = (y + image->size.h) * 2;
         points[2].z = depth;
-        points[3].x = x * 2;
-        points[3].y = (y + image->size.h) * 2;
+        points[3].pos.x = x * 2;
+        points[3].pos.y = (y + image->size.h) * 2;
         points[3].z = depth;
     }
 
-    poly.numVerts = 4;
-    poly.verts[0].flags = ((image->flags.all >> 2) & POLY_COLORKEY) | image->flags.all;
-    poly.verts[0].point = 0;
-    poly.verts[1].point = 1;
-    poly.verts[2].point = 2;
-    poly.verts[3].point = 3;
-    poly.verts[4].point = 0;
+    poly.cornerCount = 4;
+    poly.corners[0].texture = ((image->flags.all >> 2) & POLY_MASKED) | image->flags.all;
+    poly.corners[0].vertex = 0;
+    poly.corners[1].vertex = 1;
+    poly.corners[2].vertex = 2;
+    poly.corners[3].vertex = 3;
+    poly.corners[4].vertex = 0;
 
     if (g_linearFiltering == 1) {
-        poly.verts[0].u = (image->u << 16) + 0x8000;
-        poly.verts[0].v = (image->v << 16) + 0x8000;
-        poly.verts[1].u = ((image->u + image->size.w) << 16) - 0x18000;
-        poly.verts[1].v = (image->v << 16) + 0x8000;
-        poly.verts[2].u = ((image->u + image->size.w) << 16) - 0x18000;
-        poly.verts[2].v = ((image->v + image->size.h) << 16) - 0x18000;
-        poly.verts[3].u = (image->u + 1) << 16;
-        poly.verts[3].v = ((image->v + image->size.h) << 16) - 0x18000;
-        poly.verts[4].u = (image->u << 16) + 0x8000;
-        poly.verts[4].v = (image->v << 16) + 0x8000;
+        poly.corners[0].u = (image->u << 16) + 0x8000;
+        poly.corners[0].v = (image->v << 16) + 0x8000;
+        poly.corners[1].u = ((image->u + image->size.w) << 16) - 0x18000;
+        poly.corners[1].v = (image->v << 16) + 0x8000;
+        poly.corners[2].u = ((image->u + image->size.w) << 16) - 0x18000;
+        poly.corners[2].v = ((image->v + image->size.h) << 16) - 0x18000;
+        poly.corners[3].u = (image->u + 1) << 16;
+        poly.corners[3].v = ((image->v + image->size.h) << 16) - 0x18000;
+        poly.corners[4].u = (image->u << 16) + 0x8000;
+        poly.corners[4].v = (image->v << 16) + 0x8000;
     } else {
-        poly.verts[0].u = image->u << 16;
-        poly.verts[0].v = image->v << 16;
-        poly.verts[1].u = (image->u + image->size.w - 1) << 16;
-        poly.verts[1].v = image->v << 16;
-        poly.verts[2].u = (image->u + image->size.w - 1) << 16;
-        poly.verts[2].v = (image->v + image->size.h - 1) << 16;
-        poly.verts[3].u = (image->u << 16) + 0x8000;
-        poly.verts[3].v = (image->v + image->size.h - 1) << 16;
-        poly.verts[4].u = image->u << 16;
-        poly.verts[4].v = image->v << 16;
+        poly.corners[0].u = image->u << 16;
+        poly.corners[0].v = image->v << 16;
+        poly.corners[1].u = (image->u + image->size.w - 1) << 16;
+        poly.corners[1].v = image->v << 16;
+        poly.corners[2].u = (image->u + image->size.w - 1) << 16;
+        poly.corners[2].v = (image->v + image->size.h - 1) << 16;
+        poly.corners[3].u = (image->u << 16) + 0x8000;
+        poly.corners[3].v = (image->v + image->size.h - 1) << 16;
+        poly.corners[4].u = image->u << 16;
+        poly.corners[4].v = image->v << 16;
     }
 
-    poly.verts[1].u += 0x10000;
-    poly.verts[2].u += 0x10000;
-    poly.verts[2].v += 0x10000;
-    poly.verts[3].v += 0x10000;
+    poly.corners[1].u += 0x10000;
+    poly.corners[2].u += 0x10000;
+    poly.corners[2].v += 0x10000;
+    poly.corners[3].v += 0x10000;
 
     sub_443590(&poly, points, colours);
 }

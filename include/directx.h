@@ -4,7 +4,9 @@
 #define DIRECTX_H
 
 #include "draw2d.h"
-#include "types.h"
+#include "raster.h"
+
+extern s32 g_4734c8;                    /* not 0: Direct3D draws, not the software renderer */
 
 s32 sub_440a70(void);
 s32 sub_440ea0(void);
@@ -33,6 +35,7 @@ void sub_443370(void);
 s32 sub_443440(void);
 s32 sub_443490(void);
 void sub_443530(void);
+void sub_443590(poly_t *poly, screenVertex_t *vertices, s32 *colours);
 void sub_443cf0(image_t *image, s16 x, s16 y, s32 doubled, s32 z, s32 *colours);
 s32 sub_443f40(void);
 void sub_444110(void);

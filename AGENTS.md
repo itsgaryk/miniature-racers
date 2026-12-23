@@ -113,7 +113,8 @@ style from, so this is our choice.
 - Typed members, never an offset added to a byte pointer.
 - No tricks to steer the compiler: `volatile`, empty blocks, `do { } while (0)` outside macros,
   dummy variables, `+ 0`. A trick that works is a hint about the real source.
-- No inline assembly, unless the evidence shows the original function was assembly.
+- No inline assembly, unless the evidence shows that the original was assembly. Say what the
+  evidence is on the line of the `__asm`: `__asm   // asm: <evidence>`.
 - Keep the original's bugs and label them: `/* BUG: ... */`.
 
 Local variables have one meaning each and a name that says it. The checker cannot see that.
