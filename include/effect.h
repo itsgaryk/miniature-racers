@@ -237,7 +237,7 @@ extern SVECTOR g_4721c8;
 extern u8 g_4721d0[];
 extern u8 g_4721d4[];
 extern s16 g_4721d8;
-extern u8 g_4721e0[];
+extern SVECTOR g_4721e0;
 extern u8 g_4721f0[];
 extern u8 g_4721f8[];
 extern SVECTOR g_472200;

@@ -46,8 +46,10 @@ void PushMatrix(void);                                      // 0x00449060
 void ApplyMatrix(SVECTOR *v, MATRIX *m, VECTOR *out);       // 0x004490a0
 void ApplyMatrixSV(SVECTOR *v, MATRIX *m, SVECTOR *out);    // 0x00449130
 void sub_4491c0(SVECTOR *v, MATRIX *m, VECTOR *out);        /* rotate and translate */
+s32 sub_449250(SVECTOR *in, MATRIX *m, screenPoint_t *out, s32 *z);
 s32 sub_449410(SVECTOR *v, MATRIX *m, s32 radius);          /* depth, or less than 0 if not in view */
 void sub_4495b0(SVECTOR *rotation, MATRIX *m);              // 0x004495b0
+void sub_449870(MATRIX *m, VECTOR *scale);                   // 0x00449870
 void sub_449cd0(MATRIX *a, MATRIX *b, MATRIX *out);         // 0x00449cd0
 
 extern MATRIX g_4734f8;             /* view matrix */

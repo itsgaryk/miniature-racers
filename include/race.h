@@ -41,7 +41,9 @@ typedef struct camera_t
     s32         unk_54;                 /* 0x54 */
     s32         started;                /* 0x58 */
     s32         unk_5c;                 /* 0x5c */
-    u8          unk_60[0xc];            /* 0x60 */
+    s32         unk_60;                 /* 0x60 */
+    s32         unk_64;                 /* 0x64 */
+    s32         unk_68;                 /* 0x68 */
     s16         unk_6c;                 /* 0x6c */
     u8          unk_6e[2];              /* 0x6e */
 } camera_t;                             /* 0x70 the end is not proven */
@@ -64,16 +66,34 @@ typedef struct
     struct car_s *car;                  /* 0x34 */
 } carReport_t;                          /* 0x38 */
 
+/* The jolt that shakes the view. sub_41ccc0 bounces it once a frame until it has died down. */
+typedef struct
+{
+    SVECTOR     offset;             /* 0x00 */
+    VECTOR      pos;                /* 0x08 vz only */
+    s32         speed;              /* 0x14 */
+    s32         time;               /* 0x18 frames */
+    s32         dirX;               /* 0x1c */
+    s32         dirY;               /* 0x20 */
+    s32         active;             /* 0x24 */
+} shake_t;
+
+/* How much of the shared collision tables is in use */
+typedef struct
+{
+    s32         lines;              /* 0x0 */
+    s32         cells;              /* 0x4 */
+    s32         maps;               /* 0x8 */
+} collisionTotals_t;
+
 typedef struct
 {
     camera_t    unk_0;                  /* 0x000 */
     u8          unk_70[0x8];            /* 0x070 */
-    u8          unk_78[0x14];           /* 0x078 sub_457bc0 takes this and the next two */
-    u8          unk_8c[0x14];           /* 0x08c */
-    u8          unk_a0[0x18];           /* 0x0a0 */
-    s32         unk_b8;                 /* 0x0b8 */
-    s32         unk_bc;                 /* 0x0bc */
-    s32         unk_c0;                 /* 0x0c0 */
+    s32         unk_78[5];              /* 0x078 sub_457bc0 takes this and the next two */
+    s32         unk_8c[5];              /* 0x08c */
+    s32         unk_a0[6];              /* 0x0a0 */
+    VECTOR      unk_b8;                 /* 0x0b8 a position, negated; the ears of sub_41d070 */
     viewPoint_t unk_c4;                 /* 0x0c4 */
     u8          unk_d8[4];              /* 0x0d8 */
     s32         unk_dc;                 /* 0x0dc */
@@ -173,17 +193,7 @@ typedef struct
     s32         unk_260;                /* 0x260 */
     s32         unk_264;                /* 0x264 */
     s32         unk_268;                /* 0x268 */
-    s16         unk_26c;                /* 0x26c */
-    s16         unk_26e;                /* 0x26e */
-    s16         unk_270;                /* 0x270 */
-    s32         unk_274;                /* 0x274 */
-    s32         unk_278;                /* 0x278 */
-    s32         unk_27c;                /* 0x27c */
-    s32         unk_280;                /* 0x280 */
-    s32         unk_284;                /* 0x284 */
-    s32         unk_288;                /* 0x288 */
-    s32         unk_28c;                /* 0x28c */
-    s32         unk_290;                /* 0x290 */
+    shake_t     shake;                  /* 0x26c */
     s32         unk_294;                /* 0x294 */
     s32         unk_298;                /* 0x298 */
     s32         unk_29c;                /* 0x29c */
@@ -248,27 +258,20 @@ typedef struct
     struct icon_s *unk_448;             /* 0x448 free icons */
     struct icon_s *unk_44c;             /* 0x44c icons in use */
     s32         unk_450;                /* 0x450 number of free icons */
-    s32         unk_454;                /* 0x454 */
+    struct icon_s *unk_454;             /* 0x454 */
     s32         unk_458;                /* 0x458 clock is running */
     s32         unk_45c;                /* 0x45c countdown is running */
     s32         unk_460;                /* 0x460 */
     s32         unk_464;                /* 0x464 countdown elapsed time */
     s32         unk_468;                /* 0x468 */
     s32         unk_46c;                /* 0x46c countdown limit, 0x7fffffff if none */
-    s32         unk_470;                /* 0x470 */
-    u8          unk_474;                /* 0x474 */
-    u8          unk_475;                /* 0x475 */
-    u8          unk_476;                /* 0x476 */
-    u8          unk_477;                /* 0x477 */
+    u8          unk_470[8];             /* 0x470 digits of the best time; 0 hides one */
     u8          unk_478[8];             /* 0x478 clock digits, as ASCII */
     u8          unk_480[8];             /* 0x480 split time digits */
     u8          unk_488[8];             /* 0x488 clock digits at the previous split */
-    u8          unk_490[0x20];          /* 0x490 */
-    s32         unk_4b0;                /* 0x4b0 */
-    u8          unk_4b4[0x20];          /* 0x4b4 */
-    u8          unk_4d4[0x1c];          /* 0x4d4 */
-    s32         unk_4f0;                /* 0x4f0 */
-    s32         unk_4f4;                /* 0x4f4 */
+    struct icon_s *unk_490[9];          /* 0x490 */
+    struct icon_s *unk_4b4[8];          /* 0x4b4 */
+    struct icon_s *unk_4d4[9];          /* 0x4d4 */
     struct icon_s *unk_4f8[8];          /* 0x4f8 score pips / ranking icons */
     u8          unk_518[0xe0];          /* 0x518 */
     struct icon_s *unk_5f8;             /* 0x5f8 "this is you" ranking marker */
@@ -291,9 +294,7 @@ typedef struct
     struct pickup_t *unk_98c;           /* 0x98c free pickups */
     struct pickup_t *unk_990;           /* 0x990 live pickups */
     s32         unk_994;                /* 0x994 number of placement records */
-    s32         unk_998;                /* 0x998 */
-    s32         unk_99c;                /* 0x99c */
-    s32         unk_9a0;                /* 0x9a0 */
+    collisionTotals_t collision;        /* 0x998 */
     s32         unk_9a4;                /* 0x9a4 */
     struct sprite_s *freeSprites;       /* 0x9a8 */
     struct sprite_s *sprites;           /* 0x9ac */

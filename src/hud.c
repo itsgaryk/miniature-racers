@@ -419,9 +419,9 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
             sub_41c670(car->unk_8e, 1);
             slot = car->unk_8e;
         }
-        g_4cdcb0[slot].unk_64 = car->sheet;
+        g_4cdcb0[slot].owner = car->sheet;
         sub_41c850(slot, pos, &car->rotation);
-        sub_449cd0(&g_4cdcb0[slot].matrix, &car->matrix, &g_4cdcb0[slot].matrix);
+        sub_449cd0(&g_4cdcb0[slot].local, &car->matrix, &g_4cdcb0[slot].local);
         g_4cdcb0[slot].unk_54 = height;
     }
     else

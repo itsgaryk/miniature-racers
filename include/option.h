@@ -24,6 +24,7 @@ void sub_408e40(sprite_t *sprite, color_t *color);      // 0x00408e40
 void sub_408e80(sprite_t *sprite, s16 width, s16 height);   // 0x00408e80
 void sub_408f00(sprite_t *sprite);
 void sub_409340(character_t *character);
+s8 sub_409870(s32 player);
 int sub_409b00(void);                                   // 0x00409b00 random, 0 to 0x7fff
 
 void sub_408f90(void);

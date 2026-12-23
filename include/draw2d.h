@@ -35,8 +35,9 @@ typedef struct
     s32 unk_0;                  /* 0x00 */
     s32 unk_4;                  /* 0x04 the sinking effect */
     s32 unk_8;                  /* 0x08 */
-    s32 unk_c;                  /* 0x0c */
-    u8 unk_10[0x10];            /* 0x10 */
+    s32 unk_c;                  /* 0x0c the digits of the lap times */
+    u8 unk_10[0xc];             /* 0x10 */
+    s32 unk_1c;                 /* 0x1c banners */
     s32 unk_20;                 /* 0x20 HUD panels */
     s32 unk_24;                 /* 0x24 the player's HUD icon */
     u8 unk_28[8];               /* 0x28 */
