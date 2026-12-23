@@ -81,8 +81,8 @@ int sub_420010(int side, int points)
 {
     int a;
     int b;
-    int max;
     int i;
+    int max;
 
     if (g_50d2ac.unk_04c)
         side >>= 1;
@@ -106,9 +106,10 @@ int sub_420010(int side, int points)
         else
             sub_4269c0(b, a, g_50d2ac.unk_410[8 - g_50d2ac.unk_514[1]], 0);
     } else {
-        max = g_50d2ac.unk_524;
         if (g_50d2ac.unk_35c / 2 != points)
-            max--;
+            max = g_50d2ac.unk_524 - 1;
+        else
+            max = g_50d2ac.unk_524;
         for (i = 0; i < abs(points); i++) {
             if (points > 0) {
                 if (g_50d2ac.unk_514[side] < max) {
@@ -232,7 +233,12 @@ void sub_420430(void)
     }
     for (i = 0; i < g_50d2ac.unk_35c; i++)
         for (j = 0; j < g_50d2ac.unk_524; j++)
-            sub_420410(j, i, j < g_50d2ac.unk_524 / 2 ? 0 : 1);
+        {
+            if (j < g_50d2ac.unk_524 / 2)
+                sub_420410(j, i, 0);
+            else
+                sub_420410(j, i, 1);
+        }
     for (i = 0; i < g_50d2ac.unk_35c; i++)
         sub_420a40(i, 0, 0, 0);
     pos.y = g_4734dc - 32;
@@ -393,7 +399,7 @@ void sub_420a80(Car *car, int value)
 }
 
 /* Put a string on screen as one icon per glyph. */
-void sub_420ad0(char *text, short x, short y, int unk)
+void sub_420ad0(char *text, int x, int y, int unk)
 {
     int c;
     int space;
@@ -479,7 +485,7 @@ void sub_420c90(void)
 }
 
 /* Allocate an icon showing graphic number frame. */
-Icon *sub_420cd0(unsigned short frame, Pos *pos, unsigned short flags)
+Icon *sub_420cd0(int frame, Pos *pos, short flags)
 {
     Icon *icon;
 
@@ -492,13 +498,13 @@ Icon *sub_420cd0(unsigned short frame, Pos *pos, unsigned short flags)
         icon->x = pos->x;
         icon->y = pos->y;
         icon->flags = flags;
-        icon->u.gfx = &g_5934e4[frame];
+        icon->u.gfx = &g_5934e4[(unsigned short)frame];
     }
     return icon;
 }
 
 /* Allocate a box icon. */
-Icon *sub_420d40(unsigned short attr, Pos *pos, unsigned short flags,
+Icon *sub_420d40(unsigned short attr, Pos *pos, short flags,
                  unsigned char w, unsigned char h)
 {
     Icon *icon;
