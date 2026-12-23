@@ -32,7 +32,9 @@ extern camera_t g_50d1c4;
 extern s32 g_50d2a4;                /* a car index, -1 for none */
 extern s32 g_50d2a8;
 extern s32 g_50d2ac;
+extern s32 g_50d2c8;
 extern s32 g_50d2cc;
+extern s32 g_50d2d8;
 extern s32 g_50d2f4;
 extern s32 g_50d2f8;                /* non-zero for team play */
 extern s32 g_50d31c;                /* number of players */

@@ -10,22 +10,17 @@
 
 #include "car.h"
 #include "game.h"
+#include "effect.h"
 #include "globals.h"
 #include "object.h"
 #include "sound.h"
 #include "sndevent.h"
 
-/* three whole or 24.8 coordinates, without libgte's padding word */
-typedef struct vec3_t
-{
-    s32 vx, vy, vz;
-} vec3_t;
-
 /* where sub_4576c0 says a camera is */
 typedef struct viewpoint_t
 {
     SVECTOR angle;
-    vec3_t pos;
+    VECTOR pos;
 } viewpoint_t;
 
 typedef struct screenXY_t
@@ -33,46 +28,15 @@ typedef struct screenXY_t
     s16 x, y;
 } screenXY_t;
 
-/* scene object of a pickup */
-typedef struct pickupObj_t
-{
-    s32 x, y, z;                /* 24.8 fixed point */
-    s32 unk_0c, unk_10, unk_14; /* whole units of x, y, z */
-    u8 pad_18[0x24 - 0x18];
-    s16 unk_24;
-    s16 unk_26;
-    s16 unk_28;
-    u8 pad_2a[0x38 - 0x2a];
-    s32 unk_38;
-    u8 pad_3c[0x40 - 0x3c];
-    s16 unk_40;
-    u8 pad_42[0x58 - 0x42];
-    object_t *object;
-    u8 pad_5c[0x5e - 0x5c];
-    s16 unk_5e;               /* countdown */
-    u8 pad_60[0x6a - 0x60];
-    u8 unk_6a;
-} pickupObj_t;
-
 typedef struct pickup_t
 {
     u16 type;
     u8 pad_02[8 - 2];
-    pickupObj_t *obj;                   /* 0x08 */
+    effect_t *obj;                   /* 0x08 */
     s16 car;                  /* 0x0c: holder, -1 when free */
     s16 lastCar;              /* 0x0e */
     struct pickup_t *next;        /* 0x10 */
 } pickup_t;
-
-/* 16-byte pickup placement record */
-typedef struct pickupSpawn_t
-{
-    u16 type;
-    s16 unk_02;
-    s16 x, y, z;
-    s16 unk_0a;
-    s32 unk_0c;
-} pickupSpawn_t;
 
 /* handling values, 4.12 scaled by the game speed */
 typedef struct handling_t
@@ -102,7 +66,8 @@ typedef struct upgrade_t
 /* 0x74-byte record updated from a car */
 typedef struct trail_t
 {
-    u8 pad_00[0x54];
+    MATRIX matrix;
+    u8 pad_20[0x54 - 0x20];
     s32 unk_54;
     u8 pad_58[0x64 - 0x58];
     sheet_t *unk_64;
@@ -117,7 +82,6 @@ extern s16 g_46ce80[4][6][5];
 extern s16 g_46cf70[6][5];
 extern s32 g_46cfac;
 extern s32 g_4734c8;
-extern MATRIX g_4734f8;
 extern s32 g_4734d8;
 extern s32 g_4734e0;
 extern s32 g_4734e4;
@@ -130,7 +94,6 @@ extern upgrade_t g_4745d8[];
 extern MATRIX g_47b688;
 extern MATRIX g_47b6f0;
 extern MATRIX g_47b778;          /* the camera's view */
-extern pickupSpawn_t g_4cd990[];
 extern trail_t g_4cdcb0[];
 extern char g_4d3700[];
 extern pickup_t *g_50db50;        /* free pickups */
@@ -167,18 +130,15 @@ void sub_42f380(car_t *car);
 void sub_42f6b0(void);
 void sub_4456c0(car_t *car, SVECTOR *at, s32 a, s32 b);
 s32 sub_448f40(s32 value);
-void sub_4494f0(MATRIX *m, vec3_t *v);                  /* set the translation */
+void sub_4494f0(MATRIX *m, VECTOR *v);                  /* set the translation */
 void sub_4495b0(SVECTOR *angle, MATRIX *m);             /* rotation matrix */
 void sub_4576c0(camera_t *camera, viewpoint_t *out);
 s32 sub_449250(SVECTOR *in, MATRIX *m, screenXY_t *out, s32 *z);
-void sub_449cd0(trail_t *a, MATRIX *b, trail_t *out);
-pickupObj_t *sub_44da00(vec3_t *pos, s32 type, s32 a, s32 index);
-void sub_44dce0(pickupObj_t *obj);
 
 /* this unit */
 void sub_40cff0(void);
 pickup_t *sub_40d110(void);
-void sub_40d140(u16 type, vec3_t *pos, s32 a, s32 index);
+void sub_40d140(u16 type, VECTOR *pos, sheet_t *sheet, s32 index);
 void sub_40d190(car_t *car);
 void sub_40d260(void);
 void sub_40d280(car_t *car, pickup_t *pickup);

@@ -14,7 +14,6 @@
 #include "hud.h"
 #include "lapmenu.h"
 #include "netgame.h"
-#include "netlobby.h"
 #include "option.h"
 #include "sndevent.h"
 #include "sound.h"
@@ -401,10 +400,10 @@ void sub_43d4e0(car_t *car)
         }
         for (i = 0; i < car->unk_1ec; i++)
         {
-            effectPart_t *part = car->effect.parts[i];
+            effect_t *part = car->effect.parts[i];
             if (part)
             {
-                part->unk_54 = size;
+                part->u.debris.unk_54 = size;
             }
         }
     }
