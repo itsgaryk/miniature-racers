@@ -17,7 +17,7 @@ void sub_45bee0(u32 *out)
 }
 
 /* FUNCTION: 0x0045bf30 */
-void sub_45bf30(FaceAnim *anim, u16 frame)
+void sub_45bf30(FaceAnim *anim, int frame)
 {
     Sprite *sprite;
     u8 *src;
@@ -190,16 +190,17 @@ void sub_45c3b0(void)
     u16 i;
     u16 current;
     Face *face;
+    Face *bob;
 
     if (g_474d4c > 1) {
         g_474d4c--;
     } else {
         g_474d4c = 2;
         for (i = 1; i <= 0x1b; i++) {
-            face = &g_4d5340[i];
-            if (face->slide != 0) {
-                if (++face->bobStep == 14)
-                    face->bobStep = 0;
+            bob = &g_4d5340[i];
+            if (bob->slide != 0) {
+                if (++bob->bobStep == 14)
+                    bob->bobStep = 0;
             }
         }
         current = sub_445cc0(g_519258[g_519234].character);

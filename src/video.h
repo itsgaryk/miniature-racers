@@ -188,7 +188,7 @@ void sub_443170(s32 page);
 int sub_444710(void);
 int sub_409b00(void);
 
-void sub_45bf30(FaceAnim *anim, u16 frame);
+void sub_45bf30(FaceAnim *anim, int frame);
 void sub_45bfd0(FaceAnim *anim);
 void sub_45c1b0(u8 character);
 void sub_45c200(u8 character);
