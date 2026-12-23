@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 1,352 of 1,417 (95.4%), or 88.1% of the code by size.**
+**Functions rebuilt: 1,359 of 1,417 (95.9%), or 89.5% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
@@ -41,7 +41,7 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | car-control | 16 | 0 | 16 | 100.0% | 100.0% |
 | car-ground-collision | 34 | 0 | 34 | 100.0% | 100.0% |
 | car-physics | 85 | 1 | 86 | 98.8% | 97.1% |
-| challenge-screens | 29 | 4 | 33 | 87.8% | 78.1% |
+| challenge-screens | 30 | 3 | 33 | 90.9% | 80.3% |
 | cheats | 7 | 0 | 7 | 100.0% | 100.0% |
 | commentary | 21 | 0 | 21 | 100.0% | 100.0% |
 | controllers | 12 | 1 | 13 | 92.3% | 72.6% |
@@ -53,11 +53,11 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | hud | 34 | 0 | 34 | 100.0% | 100.0% |
 | maths-and-geometry | 37 | 6 | 43 | 86.0% | 54.0% |
 | maths-and-race-state | 47 | 1 | 48 | 97.9% | 97.0% |
-| menus | 133 | 12 | 145 | 91.7% | 84.9% |
+| menus | 135 | 10 | 145 | 93.1% | 87.8% |
 | music | 26 | 0 | 26 | 100.0% | 100.0% |
 | net-comms | 37 | 0 | 37 | 100.0% | 100.0% |
 | net-game | 45 | 0 | 45 | 100.0% | 100.0% |
-| net-menus | 49 | 9 | 58 | 84.4% | 63.6% |
+| net-menus | 50 | 8 | 58 | 86.2% | 70.4% |
 | platform-directx | 51 | 1 | 52 | 98.0% | 97.3% |
 | platform-saves | 8 | 0 | 8 | 100.0% | 100.0% |
 | platform-window | 9 | 0 | 9 | 100.0% | 100.0% |
@@ -68,13 +68,13 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | results-screens | 61 | 6 | 67 | 91.0% | 78.6% |
 | save-games | 32 | 0 | 32 | 100.0% | 100.0% |
 | sound | 50 | 0 | 50 | 100.0% | 100.0% |
-| stats-screens | 4 | 1 | 5 | 80.0% | 65.6% |
+| stats-screens | 5 | 0 | 5 | 100.0% | 100.0% |
 | track-collision | 15 | 1 | 16 | 93.7% | 54.9% |
 | track-map | 12 | 0 | 12 | 100.0% | 100.0% |
 | track-objects | 46 | 1 | 47 | 97.8% | 95.6% |
-| vehicle-screens | 11 | 2 | 13 | 84.6% | 78.8% |
+| vehicle-screens | 12 | 1 | 13 | 92.3% | 89.1% |
 | video | 40 | 0 | 40 | 100.0% | 100.0% |
-| weapons | 89 | 2 | 91 | 97.8% | 94.5% |
+| weapons | 90 | 1 | 91 | 98.9% | 97.5% |
 
 </details>
 <!-- progress:end -->
