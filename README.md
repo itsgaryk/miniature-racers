@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 1,365 of 1,417 (96.3%), or 90.7% of the code by size.**
+**Functions rebuilt: 1,372 of 1,417 (96.8%), or 91.6% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
@@ -37,7 +37,7 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | Area | Rebuilt | In progress | Needed | Rebuilt, by count | Rebuilt, by size |
 |---|---:|---:|---:|---:|---:|
 | animation | 22 | 4 | 26 | 84.6% | 67.5% |
-| camera | 30 | 2 | 32 | 93.7% | 70.5% |
+| camera | 31 | 1 | 32 | 96.8% | 73.0% |
 | car-control | 16 | 0 | 16 | 100.0% | 100.0% |
 | car-ground-collision | 34 | 0 | 34 | 100.0% | 100.0% |
 | car-physics | 85 | 1 | 86 | 98.8% | 97.1% |
@@ -46,18 +46,18 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | commentary | 21 | 0 | 21 | 100.0% | 100.0% |
 | controllers | 12 | 1 | 13 | 92.3% | 72.6% |
 | draw-2d | 41 | 0 | 41 | 100.0% | 100.0% |
-| effects | 52 | 3 | 55 | 94.5% | 93.4% |
+| effects | 53 | 2 | 55 | 96.3% | 96.7% |
 | file-loading | 21 | 0 | 21 | 100.0% | 100.0% |
 | game-options | 32 | 0 | 32 | 100.0% | 100.0% |
 | game-setup | 46 | 0 | 46 | 100.0% | 100.0% |
 | hud | 34 | 0 | 34 | 100.0% | 100.0% |
 | maths-and-geometry | 37 | 6 | 43 | 86.0% | 54.0% |
 | maths-and-race-state | 47 | 1 | 48 | 97.9% | 97.0% |
-| menus | 138 | 7 | 145 | 95.1% | 89.7% |
+| menus | 140 | 5 | 145 | 96.5% | 91.7% |
 | music | 26 | 0 | 26 | 100.0% | 100.0% |
 | net-comms | 37 | 0 | 37 | 100.0% | 100.0% |
 | net-game | 45 | 0 | 45 | 100.0% | 100.0% |
-| net-menus | 52 | 6 | 58 | 89.6% | 79.7% |
+| net-menus | 54 | 4 | 58 | 93.1% | 85.1% |
 | platform-directx | 51 | 1 | 52 | 98.0% | 97.3% |
 | platform-saves | 8 | 0 | 8 | 100.0% | 100.0% |
 | platform-window | 9 | 0 | 9 | 100.0% | 100.0% |
@@ -72,7 +72,7 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | track-collision | 15 | 1 | 16 | 93.7% | 54.9% |
 | track-map | 12 | 0 | 12 | 100.0% | 100.0% |
 | track-objects | 46 | 1 | 47 | 97.8% | 95.6% |
-| vehicle-screens | 12 | 1 | 13 | 92.3% | 89.1% |
+| vehicle-screens | 13 | 0 | 13 | 100.0% | 100.0% |
 | video | 40 | 0 | 40 | 100.0% | 100.0% |
 | weapons | 90 | 1 | 91 | 98.9% | 97.5% |
 
