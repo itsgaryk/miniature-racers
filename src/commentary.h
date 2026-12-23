@@ -8,12 +8,24 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
 
+typedef struct CarObject {
+    char pad000[0x158];
+    int unk158;
+} CarObject;
+
 typedef struct Car {
-    char pad00[0x18];
-    int unk18;
-    char pad1C[0x10];
+    u16 unk0;
+    char pad02[0x12];
+    s16 unk14; /* heading, 4096 to a turn */
+    char pad16[2];
+    int unk18; /* speed */
+    char pad1C[2];
+    s16 unk1E;
+    char pad20[8];
+    int unk28;
     int unk2C; /* flag bits */
     int unk30;
+    CarObject *unk34;
 } Car;
 /* END INTERIM SHARED TYPES */
 
@@ -37,7 +49,10 @@ extern u8 g_4732d0;
 extern u8 g_4732d4;
 extern u8 g_4732d8;
 extern int g_4732e0;
+extern int g_50d61c;
 extern int g_50d620;
+extern int g_50d628;
+extern s16 g_543acc;    /* handle of a looping sound */
 extern Phrase g_473a50[];
 extern Phrase g_473b58[];
 extern Phrase g_473c60[];
@@ -55,6 +70,12 @@ extern Phrase *g_543ad4; /* this commentator's phrases */
 /* other units */
 void sub_4112e0(void);
 int sub_409b00(void);
+void sub_4112c0(void);
+void sub_41d070(int sample, int pan, int pitch, int volume, void *source);
+s16 sub_41d140(int bank, int sample, int pitch, int detune, int volume, void *source);
+void sub_41d350(s16 sound, int unk);
+void sub_41f170(void);
+int sub_4295b0(int angle);
 void sub_45ce60(int video);
 void sub_45d000(Phrase *phrase);
 int sub_45d050(void);
