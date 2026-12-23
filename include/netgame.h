@@ -45,7 +45,6 @@ typedef struct
 } gridEntry_t;                      /* 0x20 */
 
 extern s32 g_58f864;                    /* time of the last network update */
-extern char *g_473588[];
 extern gridEntry_t g_4f7214[];
 extern s32 g_516838;
 extern s32 g_51683c;
@@ -55,7 +54,6 @@ extern u8 g_519b0a;
 extern u8 g_519b0b;
 
 /* Functions of other units */
-char *sub_4097e0(s32 player);
 void sub_410870(car_t *car);
 void sub_4117b0(void);
 s32 sub_412830(car_t *car, car_t *other);
