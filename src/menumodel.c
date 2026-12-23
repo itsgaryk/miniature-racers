@@ -3,11 +3,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "loader.h"
 #include "menumodel.h"
 #include "directx.h"
 #include "geometry.h"
 #include "hud.h"
-#include "loader.h"
 #include "object.h"
 #include "race.h"
 #include "raster.h"
@@ -105,9 +105,9 @@ u32 sub_41b950(SVECTOR *normal, s32 r, s32 g, s32 b)
         light[1] = 0;
     if (light[2] < 0)
         light[2] = 0;
-    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa[0], light);
-    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa[1], light);
-    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa[2], light);
+    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa.vx, light);
+    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa.vy, light);
+    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa.vz, light);
     if (cr > 0x8000)
         cr = 0x8000;
     if (cg > 0x8000)
@@ -159,9 +159,9 @@ void sub_41bae0(SVECTOR *normal, s32 r, s32 g, s32 b, u32 *out)
         light[1] = 0;
     if (light[2] < 0)
         light[2] = 0;
-    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa[0], light);
-    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa[1], light);
-    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa[2], light);
+    cr = lit(g_race.unk_2b8.m[0], g_race.unk_3fa.vx, light);
+    cg = lit(g_race.unk_2b8.m[1], g_race.unk_3fa.vy, light);
+    cb = lit(g_race.unk_2b8.m[2], g_race.unk_3fa.vz, light);
     if (cr > 0x8000)
         cr = 0x8000;
     if (cg > 0x8000)
@@ -222,7 +222,7 @@ static __inline void toSVec(SVECTOR *out, floatVector_t *in)
 // FUNCTION: 0x0041bce0
 void sub_41bce0(s32 mesh, s32 *colours, MATRIX *rotation, s32 draw)
 {
-    model_t *m = g_5934e8[mesh];
+    model_t *m = g_levelData.models[mesh];
     u16 flags;
     MATRIX matrix;
     s32 r;
@@ -239,9 +239,9 @@ void sub_41bce0(s32 mesh, s32 *colours, MATRIX *rotation, s32 draw)
     floatVector_t *vertices;
 
     n = 0;
-    if (colours && g_5938e8[mesh])
+    if (colours && g_levelData.normals[mesh])
     {
-        vertices = g_5938e8[mesh];
+        vertices = g_levelData.normals[mesh];
         sub_44a7c0(&g_race.unk_2f8, &matrix);
         MulMatrix(&matrix, rotation);
         matrix.t[0] = 0;
@@ -302,9 +302,9 @@ void sub_41bce0(s32 mesh, s32 *colours, MATRIX *rotation, s32 draw)
             }
             else
             {
-                b = g_5940e8[(flags & 0xff) * 4];
-                g = g_5940e8[(flags & 0xff) * 4 + 1];
-                r = g_5940e8[(flags & 0xff) * 4 + 2];
+                b = ((u8 *)g_levelData.palette)[(flags & 0xff) * 4];
+                g = ((u8 *)g_levelData.palette)[(flags & 0xff) * 4 + 1];
+                r = ((u8 *)g_levelData.palette)[(flags & 0xff) * 4 + 2];
                 toSVec(&v, &vertices[v0]);
                 colours[n++] = sub_41b950(&v, r, g, b);
                 toSVec(&v, &vertices[v1]);
@@ -325,7 +325,7 @@ void sub_41bce0(s32 mesh, s32 *colours, MATRIX *rotation, s32 draw)
 // FUNCTION: 0x0041c2f0
 void sub_41c2f0(worldObject_t *model)
 {
-    model_t *mesh = g_5934e8[model->model];
+    model_t *mesh = g_levelData.models[model->model];
     poly_t *face;
     s32 count;
     s32 i;

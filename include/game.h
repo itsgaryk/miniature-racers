@@ -36,9 +36,9 @@ typedef struct
     u8          unk_2e7[TRACK_COUNT];   /* 0x2e7 */
     u8          unk_312[TRACK_COUNT];   /* 0x312 */
     u8          unk_33d[TRACK_COUNT];   /* 0x33d */
-    s16         unk_368;            /* 0x368 */
-    s16         unk_36a;            /* 0x36a */
-    s16         unk_36c;            /* 0x36c */
+    u16         unk_368;            /* 0x368 */
+    u16         unk_36a;            /* 0x36a */
+    u16         unk_36c;            /* 0x36c */
     u16         wins;               /* 0x36e shown as "WINS %d" */
     u16         points;             /* 0x370 shown as "PTS %d" */
     u8          unk_372[3];         /* 0x372 */
@@ -67,6 +67,14 @@ typedef struct
     char        name[12];           /* 0x4 */
 } record_t;                         /* 0x10 */
 
+/* The memory-card file of one character. The key and seed make up its name. */
+typedef struct
+{
+    u8          port;               /* 0x0 */
+    u8          key[3];             /* 0x1 */
+    u8          seed;               /* 0x4 */
+} saveId_t;                         /* 0x5 */
+
 typedef struct
 {
     s32         unk_0;              /* 0x000 */
@@ -77,7 +85,7 @@ typedef struct
     u8          unk_f[0x34];        /* 0x00f */
     u8          unk_43;             /* 0x043 */
     u8          unk_44[0x20];       /* 0x044 */
-    u8          unk_64;             /* 0x064 */
+    s8          unk_64;             /* 0x064 */
     u8          unk_65[5];          /* 0x065 cheats, switched on and off by a name in g_470420 */
     s8          playerCount;        /* 0x06a */
     s8          unk_6b;             /* 0x06b */
@@ -94,7 +102,7 @@ typedef struct
     s8          unk_76[4];          /* 0x076 car chosen by each player */
     char        unk_7a[13];         /* 0x07a */
     u8          unk_87[0x2];        /* 0x087 */
-    u8          unk_89;             /* 0x089 */
+    s8          unk_89;             /* 0x089 */
     s8          controllers[18];    /* 0x08a pad of each player, negative if none */
     u8          unk_9c;             /* 0x09c */
     u8          unk_9d;             /* 0x09d */
@@ -106,7 +114,7 @@ typedef struct
     u8          unk_b9[8];          /* 0x0b9 */
     u8          unk_c1[11];         /* 0x0c1 */
     character_t characters[8];      /* 0x0cc */
-    u8          unk_294c[0x28];     /* 0x294c */
+    saveId_t    saveIds[8];         /* 0x294c by character */
     u8          unk_2974;           /* 0x2974 */
     u8          unk_2975;           /* 0x2975 */
     u8          unk_2976;           /* 0x2976 */
@@ -134,7 +142,6 @@ typedef struct
 extern gameState_t *g_game;                     // 0x00473580 always &g_gameState, as far as seen
 extern s32 g_netActive;                         // 0x0046e658
 extern s32 g_516840;
-extern s16 g_592e00;
 extern gameState_t g_gameState;                 // 0x005367a0
 
 #endif

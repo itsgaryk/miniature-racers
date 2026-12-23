@@ -17,7 +17,6 @@ typedef struct floatVector_t
     float z;
 } floatVector_t;
 
-extern floatVector_t *g_5938e8[]; /* vertices of each mesh */
 
 void sub_41b780(void);
 void sub_41b790(void);

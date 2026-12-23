@@ -3,6 +3,7 @@
 #ifndef NETMSG_H
 #define NETMSG_H
 
+#include "race.h"
 #include "types.h"
 
 /* The host's messages; what follows the header depends on the menu or race state in it */
@@ -35,13 +36,26 @@ typedef struct
     s8 wins[8];                     /* 0x20 */
 } msgResults_t;                     /* 0x28 */
 
+/* The view of the host, for a machine that only watches */
+typedef struct
+{
+    msgHeader_t header;             /* 0x00 */
+    viewPoint_t view;               /* 0x08 */
+    s16 offsetX;                    /* 0x1c */
+    s16 offsetY;                    /* 0x1e */
+} msgView_t;                        /* 0x20 */
+
 typedef union
 {
     msgHeader_t header;
     msgSetup_t setup;
     msgResults_t results;
+    msgView_t view;
 } hostMsg_t;
 
 extern hostMsg_t g_592630;          /* the message being built, or the last one received */
+s32 sub_407920(void);
+void sub_407930(void);
+void sub_408020(s32 arg);
 
 #endif

@@ -256,7 +256,7 @@ void sub_45f190(HWND window)
 }
 
 // FUNCTION: 0x0045f290
-void sub_45f290(HWND window, int device)
+void sub_45f290(WPARAM flags, int device)
 {
     if (device != g_47a56c)
     {

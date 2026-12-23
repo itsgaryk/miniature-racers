@@ -106,7 +106,7 @@ void sub_41fc60(void)
         digit = g_race.unk_478[i];
         if (digit)
         {
-            g_race.unk_4b4[7 - i]->u.gfx = &g_5934e4[digit + g_5940f8->unk_c + g_46e5b0[i] - '0'];
+            g_race.unk_4b4[7 - i]->u.gfx = &g_levelData.images[digit + g_levelData.marks->unk_c + g_46e5b0[i] - '0'];
             g_race.unk_4b4[7 - i]->flags = ICON_VISIBLE;
         }
         else
@@ -134,7 +134,7 @@ void sub_41fcd0(s32 used)
     {
         left = 9;
     }
-    g_race.unk_454->u.gfx = &g_5934e4[g_5940f8->unk_c + left + 46];
+    g_race.unk_454->u.gfx = &g_levelData.images[g_levelData.marks->unk_c + left + 46];
 }
 
 // FUNCTION: 0x0041fd20
@@ -151,7 +151,7 @@ void sub_41fd20(void)
         if (g_race.unk_480[i])
         {
             g_race.unk_4d4[7 - i]->u.gfx =
-                &g_5934e4[g_race.unk_480[i] + g_5940f8->unk_c + g_46e5d0[i] - '0'];
+                &g_levelData.images[g_race.unk_480[i] + g_levelData.marks->unk_c + g_46e5d0[i] - '0'];
             g_race.unk_4d4[7 - i]->flags = ICON_VISIBLE;
         }
         else

@@ -50,11 +50,11 @@ s32 sub_432950(void)
     switch (g_game->gameType)
     {
     case 0:
-        icons = &g_5934e4[g_5940fc->first[16] + 10];
+        icons = &g_levelData.images[g_levelData.groups->first[16] + 10];
         break;
     case 1:
     case 2:
-        icons = &g_5934e4[g_5940fc->first[16] + 5];
+        icons = &g_levelData.images[g_levelData.groups->first[16] + 5];
         break;
     }
     result = sub_4551e0();
@@ -98,7 +98,7 @@ s32 sub_432950(void)
                 if (type != 3)
                     sub_43c1b0(&icons[type * 5 + frame], 1, spin - 8 + j * 32, y);
                 else
-                    sub_43c1b0(&g_5934e4[g_5940fc->first[16] + frame], 1, spin - 8 + j * 32, y);
+                    sub_43c1b0(&g_levelData.images[g_levelData.groups->first[16] + frame], 1, spin - 8 + j * 32, y);
             }
         }
         sub_43c3b0(&g_470488, 12, spin - 144, y);

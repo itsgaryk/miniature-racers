@@ -3,12 +3,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "loader.h"
 #include "carfx.h"
 #include "carctrl.h"
 #include "carphys.h"
 #include "carupdate.h"
 #include "draw2d.h"
 #include "effect.h"
+#include "carstate.h"
 #include "game.h"
 #include "hud.h"
 #include "netgame.h"
@@ -306,7 +308,7 @@ void sub_43d250(car_t *car, s16 kind, s16 sound)
             sub_43a3f0(7);
         }
         sub_40da20(car);
-        frame = g_5940f8->unk_4 + 2;
+        frame = g_levelData.marks->unk_4 + 2;
         car->effect.sink.sprite = sub_408630(frame, &car->world, &g_470a60,
                                           car->effect.sink.size, car->effect.sink.size,
                                           &g_470a68, 1, 1, 4);

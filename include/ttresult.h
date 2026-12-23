@@ -25,5 +25,6 @@ void sub_436c50(void);
 void sub_4372f0(textBox_t *box);
 void sub_437d60(void);
 s32 sub_437f50(s32 comment);
+s32 sub_437340(void);
 
 #endif
