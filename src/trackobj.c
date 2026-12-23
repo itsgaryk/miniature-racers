@@ -834,7 +834,7 @@ void sub_4505a0(s32 cameraX, s32 cameraY)
 }
 
 /* The original has one copy of 'return &g_5171a0[166]' for four case groups. */
-// STUB: 0x00450810
+// FUNCTION: 0x00450810
 image_t *sub_450810(s32 col, s32 row)
 {
     s32 u, v;
@@ -856,45 +856,40 @@ image_t *sub_450810(s32 col, s32 row)
     }
     switch (c)
     {
-    default:
-        for (i = 0; g_472b88[i] != 0; i++)
-        {
-            if (g_472b88[i] == c)
-            {
-                tile = i + 160;
-                if (tile >= 185 && tile <= 193)
-                {
-                    s32 distance;
-
-                    distance = SquareRoot12(u * u + v * v);
-                    if (distance < g_5171a4)
-                    {
-                        g_5171a4 = distance;
-                    }
-                }
-                return &g_5171a0[tile];
-            }
-        }
-        return &g_5171a0[163];
     case '*':
-        return &g_5171a0[166];
     case '0': case '1': case '2': case '3': case '4':
     case '5': case '6': case '7': case '8': case '9':
-        return &g_5171a0[166];
     case 'A': case 'B': case 'C': case 'D': case 'E': case 'F': case 'G':
     case 'H': case 'I': case 'J': case 'K': case 'L': case 'M': case 'N':
     case 'O': case 'P': case 'Q': case 'R': case 'S': case 'T': case 'U':
     case 'V': case 'W': case 'X': case 'Y': case 'Z':
+    case 'b': case 'c': case 'd': case 'e': case 'f':
         return &g_5171a0[166];
     case 'a':
         return &g_5171a0[165];
-    case 'b': case 'c': case 'd': case 'e': case 'f':
-        return &g_5171a0[166];
     }
+    for (i = 0; g_472b88[i] != 0; i++)
+    {
+        if (g_472b88[i] == c)
+        {
+            tile = i + 160;
+            if (tile >= 185 && tile <= 193)
+            {
+                s32 distance;
+
+                distance = SquareRoot12(u * u + v * v);
+                if (distance < g_5171a4)
+                {
+                    g_5171a4 = distance;
+                }
+            }
+            return &g_5171a0[tile];
+        }
+    }
+    return &g_5171a0[163];
 }
 
-/* u and v are in each other's registers. */
-// STUB: 0x00450990
+// FUNCTION: 0x00450990
 void sub_450990(image_t *sprite, s32 u, s32 v, s32 dx, s32 dy, u16 z)
 {
     s32 bottom, x, top;
@@ -902,7 +897,9 @@ void sub_450990(image_t *sprite, s32 u, s32 v, s32 dx, s32 dy, u16 z)
     if (sprite != NULL && u < 640 && u >= -640 && v < 480 && v >= -480)
     {
         bottom = 0xc80f0 - (0x190000 + v + u) / 2 - dy;
-        x = v - (sprite->size.w >> 1) - u + dx + 320;
+        v -= sprite->size.w >> 1;
+        v -= u;
+        x = v + dx + 320;
         top = bottom - sprite->size.h;
         if (top < 480 && bottom >= 0)
         {
