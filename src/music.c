@@ -344,7 +344,7 @@ void sub_45e9e0(s16 slot, s16 type)
     }
 }
 
-// FUNCTION: 0x0045ece0
+// STUB: 0x0045ece0
 void sub_45ece0(int type)
 {
     s16 index[8];
@@ -738,9 +738,9 @@ void sub_45f420(void)
     }
     else
     {
-        frames = overlay->unk_11c - overlay->state.rotation.pad;
+        frames = overlay->unk_11c - overlay->state.unk_12;
     }
-    overlay->unk_11c = overlay->state.rotation.pad;
+    overlay->unk_11c = overlay->state.unk_12;
     for (i = 0; i < frames; i++)
     {
         if (g_race.unk_41c > 0)

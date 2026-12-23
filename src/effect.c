@@ -466,7 +466,7 @@ void sub_44cb50(int i)
     if (g_game->mode == 4 && g_netActive == 0)
     {
         speed = abs(g_543ae0[i].state.unk_3c);
-        angle = g_543ae0[i].state.rotation.pad + 0x400;
+        angle = g_543ae0[i].state.unk_12 + 0x400;
         local.vx = g_543ae0[i].state.position.x;
         local.vy = g_543ae0[i].state.position.y;
         local.vz = g_543ae0[i].state.position.z;

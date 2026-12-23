@@ -45,7 +45,7 @@ void sub_453ef0(MATRIX *camera)
             {
                 g_4cdcb0[slot].owner = 0;
             }
-            sub_41c850(slot, &position, &overlay->state.rotation);
+            sub_41c850(slot, &position, (SVECTOR *)&overlay->state.rotation);
             MulMatrix0(&g_4cdcb0[slot].local, (MATRIX *)overlay->state.matrix,
                        &g_4cdcb0[slot].local);
             g_4cdcb0[slot].unk_54 = depth;
