@@ -447,7 +447,7 @@ int sub_45c8b0(void)
 }
 
 // FUNCTION: 0x0045c990
-s32 sub_45c990(int group)
+char *sub_45c990(int group)
 {
     switch (g_game->gameType)
     {

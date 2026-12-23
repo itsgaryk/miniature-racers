@@ -10,6 +10,7 @@
 #include "music.h"
 #include "netgame.h"
 #include "racecamera.h"
+#include "racesetup.h"
 #include "tween.h"
 
 // FUNCTION: 0x00424660

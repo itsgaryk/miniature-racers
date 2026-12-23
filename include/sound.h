@@ -133,7 +133,7 @@ void sub_41d230(s16 sample, s32 handle, s16 pitch);
 void sub_41d250(s16 sample, s32 handle, VECTOR *pos, s16 volume);
 void sub_41d2d0(VECTOR *pos, s16 volume, s16 minimum);
 void sub_41d350(s16 sample, s32 handle);
-void sub_41d360(void);
+void sub_41d360(s32 left, s32 right);
 void sub_41d370(s32 arg1);
 void sub_41d380(s32 arg1);
 void sub_41d390(void);

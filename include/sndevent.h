@@ -51,7 +51,6 @@ extern s16 g_58f8c4;
 extern netMsg_t g_58f8d0[];
 extern netMsg_t *g_58fcd4;
 
-void sub_409400(s32 arg1);
 void sub_450020(void);
 void sub_450ce0(void);
 s32 sub_450ed0(s32 arg1);

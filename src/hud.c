@@ -1,6 +1,7 @@
 /* Track pickups, chase camera and car handling values (0x40cff0-0x40e85e). */
 #include "hud.h"
 #include "netgame.h"
+#include "racesetup.h"
 
 /* reset the pickup lists and spawn the pickups of the track */
 // FUNCTION: 0x0040cff0

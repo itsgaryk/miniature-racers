@@ -69,11 +69,7 @@ typedef struct
 
 typedef struct
 {
-    s32         unk_0;              /* 0x000 */
-    s32         unk_4;              /* 0x004 */
-    s32         unk_8;              /* 0x008 */
-    s16         unk_c;              /* 0x00c */
-    u8          unk_e;              /* 0x00e */
+    char        signature[15];      /* 0x000 set once the rest has been, see sub_409400 */
     u8          unk_f[0x34];        /* 0x00f */
     u8          unk_43;             /* 0x043 */
     u8          unk_44[0x20];       /* 0x044 */
@@ -95,14 +91,7 @@ typedef struct
     char        unk_7a[13];         /* 0x07a */
     u8          unk_87[0x2];        /* 0x087 */
     u8          unk_89;             /* 0x089 */
-    u8          controllers[4];     /* 0x08a pad of each player, from sub_450f80 */
-    s16         unk_8e;             /* 0x08e */
-    s16         unk_90;             /* 0x090 */
-    s16         unk_92;             /* 0x092 */
-    s16         unk_94;             /* 0x094 */
-    s16         unk_96;             /* 0x096 */
-    s16         unk_98;             /* 0x098 */
-    s16         unk_9a;             /* 0x09a */
+    u8          controllers[18];    /* 0x08a pad of each player, from sub_450f80 */
     u8          unk_9c;             /* 0x09c */
     u8          unk_9d;             /* 0x09d */
     u8          unk_9e;             /* 0x09e */
@@ -118,8 +107,7 @@ typedef struct
     u8          unk_2975;           /* 0x2975 */
     u8          unk_2976;           /* 0x2976 */
     u8          unk_2977;           /* 0x2977 */
-    u8          unk_2978[4];        /* 0x2978 */
-    s16         unk_297c;           /* 0x297c */
+    u8          unk_2978[6];        /* 0x2978 */
     u16         teamWins[4];        /* 0x297e */
     u8          unk_2986;           /* 0x2986 */
     u8          unk_2987;           /* 0x2987 */
