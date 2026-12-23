@@ -1020,7 +1020,7 @@ void sub_410040(car_t *car, groundHit_t *contact)
 }
 
 /* Aim the view at one car, or at the middle of the players' cars. */
-// STUB: 0x004102e0
+// FUNCTION: 0x004102e0
 void sub_4102e0(camera_t *view)
 {
     s32 minX = 1000000;
@@ -1028,10 +1028,12 @@ void sub_4102e0(camera_t *view)
     s32 maxX = -1000000;
     s32 maxY = -1000000;
     VECTOR position;
-    s32 i, found, ground;
-    u16 tilt;
+    s32 i;
     car_t *car;
     car_t *leader;
+    s32 found, ground;
+    s32 x, y;
+    u16 tilt;
 
     position.vz = 100000;
 
@@ -1081,9 +1083,9 @@ void sub_4102e0(camera_t *view)
         {
             return;
         }
-        position.vx = (minX + maxX) / 2;
-        position.vy = (minY + maxY) / 2;
-        sub_457be0(view, position.vx, position.vy, position.vz);
+        x = (minX + maxX) / 2;
+        y = (minY + maxY) / 2;
+        sub_457be0(view, x, y, position.vz);
         leader = sub_4104e0();
         if (!leader)
         {
@@ -1108,8 +1110,8 @@ void sub_4102e0(camera_t *view)
     {
         if (!g_cars[g_race.unk_e0].state && !g_cars[g_race.unk_e0].unk_148)
         {
-            position.vx = g_cars[g_race.unk_e0].world.vx;
-            position.vy = g_cars[g_race.unk_e0].world.vy;
+            x = g_cars[g_race.unk_e0].world.vx;
+            y = g_cars[g_race.unk_e0].world.vy;
             if (view->started)
             {
                 position.vz = (g_cars[g_race.unk_e0].world.vz - view->targetZ) / 10 + view->targetZ;
@@ -1119,7 +1121,7 @@ void sub_4102e0(camera_t *view)
                 position.vz = g_cars[g_race.unk_e0].world.vz;
                 view->started = 1;
             }
-            sub_457be0(view, position.vx, position.vy, position.vz);
+            sub_457be0(view, x, y, position.vz);
             sub_4577a0(view, g_cars[g_race.unk_e0].ground.road->unk_7);
         }
         sub_40da40(view);
