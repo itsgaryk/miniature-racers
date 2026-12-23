@@ -37,6 +37,7 @@ extern u8 g_4732d0;
 extern u8 g_4732d4;
 extern u8 g_4732d8;
 extern int g_4732e0;
+extern int g_50d620;
 extern Phrase g_473a50[];
 extern Phrase g_473b58[];
 extern Phrase g_473c60[];
@@ -52,6 +53,14 @@ extern int g_543ad0;     /* length of the phrase being played */
 extern Phrase *g_543ad4; /* this commentator's phrases */
 
 /* other units */
+void sub_4112e0(void);
+int sub_409b00(void);
+void sub_45ce60(int video);
+void sub_45d000(Phrase *phrase);
+int sub_45d050(void);
+int sprintf(char *buf, const char *format, ...);
+int printf(const char *format, ...);
+
 void sub_458430(int phrase);
 void sub_458650(s16 rule);
 void sub_4586a0(u16 rule);
