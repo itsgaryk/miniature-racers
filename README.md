@@ -19,7 +19,7 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 1,376 of 1,417 (97.1%), or 92.1% of the code by size.**
+**Functions rebuilt: 1,379 of 1,417 (97.3%), or 92.5% of the code by size.**
 
 The original has 1,608 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
@@ -41,7 +41,7 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | car-control | 16 | 0 | 16 | 100.0% | 100.0% |
 | car-ground-collision | 34 | 0 | 34 | 100.0% | 100.0% |
 | car-physics | 85 | 1 | 86 | 98.8% | 97.1% |
-| challenge-screens | 30 | 3 | 33 | 90.9% | 80.3% |
+| challenge-screens | 31 | 2 | 33 | 93.9% | 85.6% |
 | cheats | 7 | 0 | 7 | 100.0% | 100.0% |
 | commentary | 21 | 0 | 21 | 100.0% | 100.0% |
 | controllers | 12 | 1 | 13 | 92.3% | 72.6% |
@@ -57,12 +57,12 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | music | 26 | 0 | 26 | 100.0% | 100.0% |
 | net-comms | 37 | 0 | 37 | 100.0% | 100.0% |
 | net-game | 45 | 0 | 45 | 100.0% | 100.0% |
-| net-menus | 54 | 4 | 58 | 93.1% | 85.1% |
+| net-menus | 55 | 3 | 58 | 94.8% | 88.5% |
 | platform-directx | 51 | 1 | 52 | 98.0% | 97.3% |
 | platform-saves | 8 | 0 | 8 | 100.0% | 100.0% |
 | platform-window | 9 | 0 | 9 | 100.0% | 100.0% |
 | race-flow | 20 | 3 | 23 | 86.9% | 71.4% |
-| render-scene | 5 | 1 | 6 | 83.3% | 87.3% |
+| render-scene | 6 | 0 | 6 | 100.0% | 100.0% |
 | render-software | 38 | 3 | 41 | 92.6% | 83.9% |
 | results-flow | 6 | 0 | 6 | 100.0% | 100.0% |
 | results-screens | 62 | 5 | 67 | 92.5% | 82.1% |
