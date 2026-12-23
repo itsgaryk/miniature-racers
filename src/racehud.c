@@ -4,9 +4,7 @@
 #include "racehud.h"
 
 /* Add ticks to the race clock and the countdown, with beeps near the end. */
-/* NOT MATCHING: the original reloads the digit base from g_473560 and keeps a pointer
-   to it; this code caches it in a register. */
-// STUB: 0x0041fe20
+// FUNCTION: 0x0041fe20
 void sub_41fe20(s32 ticks)
 {
     s32 i;
@@ -15,18 +13,18 @@ void sub_41fe20(s32 ticks)
 
     if (g_race.unk_458)
     {
-        g_race.unk_478[7] += ticks;
         i = 7;
+        g_race.unk_478[i] += ticks;
         while (g_race.unk_478[i] > g_473560[i] + 0x2f)
         {
             n = g_race.unk_478[i] - '0';
             g_race.unk_478[i] = n % g_473560[i] + '0';
-            if (!g_race.unk_478[i - 1])
-            {
-                g_race.unk_478[i - 1] = '0';
-            }
-            g_race.unk_478[i - 1] += n / g_473560[i];
             i--;
+            if (!g_race.unk_478[i])
+            {
+                g_race.unk_478[i] = '0';
+            }
+            g_race.unk_478[i] += n / g_473560[i + 1];
         }
     }
     if (g_race.unk_45c)
