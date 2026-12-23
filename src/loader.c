@@ -695,33 +695,35 @@ void sub_414980(void)
 }
 
 /* moves a cached car model's texture coordinates to its place in the cache */
-/* NON-MATCHING: parameter shifts scheduled differently; cornerCount test repeated */
-// STUB: 0x004149d0
+// FUNCTION: 0x004149d0
 void sub_4149d0(model_t *model, int page, int x, int y, image_t *pos)
 {
     poly_t *face;
     int i;
     int j;
+    s32 *uv;    /* a corner's u and v */
 
     page += 128;
+    face = model->polygons;
     x <<= 16;
     y <<= 16;
-    face = model->polygons;
     for (i = 0; i < model->polygonCount; i++)
     {
         face->corners[0].texture = (face->corners[0].texture & 0xff00) | page;
-        for (j = 0; j < face->cornerCount + 1; j++)
+        uv = &face->corners[0].u;
+        for (j = 0; j < face->cornerCount + 1;
+             uv += sizeof(corner_t) / sizeof(s32), j++)
         {
-            if (face->corners[j].u >= 0x800000 && face->corners[j].v >= 0x800000)
+            if (uv[0] >= 0x800000 && uv[1] >= 0x800000)
             {
-                face->corners[j].u += (pos->u - 128) << 16;
-                face->corners[j].v += (pos->v - 128) << 16;
+                uv[0] += (pos->u - 128) << 16;
+                uv[1] += (pos->v - 128) << 16;
                 face->corners[0].texture = (u16)pos->flags.all;
             }
             else
             {
-                face->corners[j].u += x;
-                face->corners[j].v += y;
+                uv[0] += x;
+                uv[1] += y;
             }
         }
         face = (poly_t *)((char *)face + (face->size & ~1));
@@ -729,8 +731,7 @@ void sub_4149d0(model_t *model, int page, int x, int y, image_t *pos)
 }
 
 /* repoints the car models at this level's colour texture */
-/* NON-MATCHING: the vertex loop tests its count at another point, in other registers */
-// STUB: 0x00414ad0
+// FUNCTION: 0x00414ad0
 void sub_414ad0(void)
 {
     image_t *pos;
@@ -740,6 +741,7 @@ void sub_414ad0(void)
     s32 dv;
     int i;
     int f;
+    s32 *uv;    /* a corner's u and v */
     int j;
 
     if (g_levelData.number < LEVEL_FILE_COUNT)
@@ -772,10 +774,12 @@ void sub_414ad0(void)
                 if (face->corners[0].texture == g_5930d0.flags.all)
                 {
                     face->corners[0].texture = (u16)pos->flags.all;
-                    for (j = 0; j < face->cornerCount + 1; j++)
+                    uv = &face->corners[0].u;
+                    for (j = 0; j < face->cornerCount + 1;
+                         uv += sizeof(corner_t) / sizeof(s32), j++)
                     {
-                        face->corners[j].u += du;
-                        face->corners[j].v += dv;
+                        uv[0] += du;
+                        uv[1] += dv;
                     }
                 }
                 face = (poly_t *)((char *)face + (face->size & ~1));
