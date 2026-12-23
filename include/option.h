@@ -24,4 +24,7 @@ void sub_408e80(sprite_t *sprite, s16 width, s16 height);   // 0x00408e80
 void sub_408f00(sprite_t *sprite);
 int sub_409b00(void);                                   // 0x00409b00 random, 0 to 0x7fff
 
+void sub_408f90(void);
+u16 sub_409bb0(u16 buttons, s32 delay);
+
 #endif

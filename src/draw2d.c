@@ -44,7 +44,7 @@ void sub_43c240(s32 depth, s32 x, s32 y, s32 frame)
 {
     image_t *spr;
 
-    spr = g_5934e4 + g_5940fc->unk_3c;
+    spr = g_5934e4 + g_5940fc->first[15];
     if (depth > DEPTH_MAX)
     {
         depth = DEPTH_MAX;

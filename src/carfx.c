@@ -7,17 +7,17 @@
 #include "carctrl.h"
 #include "carphys.h"
 #include "carupdate.h"
-#include "character.h"
 #include "draw2d.h"
 #include "effect.h"
 #include "game.h"
 #include "hud.h"
-#include "lapmenu.h"
 #include "netgame.h"
 #include "option.h"
+#include "powerup.h"
+#include "racecamera.h"
+#include "shot.h"
 #include "sndevent.h"
 #include "sound.h"
-#include "stats.h"
 
 /* Run the current effect for one frame. */
 // FUNCTION: 0x0043cd20
