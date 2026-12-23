@@ -1,8 +1,7 @@
 /* Track pickups, chase camera and car handling values (0x40cf90-0x40e85e). */
-#include "netgame.h"
-/* Track pickups, chase camera and car handling values (0x40cff0-0x40e85e). */
 #include <stdlib.h>
 
+#include "netgame.h"
 #include "hud.h"
 #include "racecamera.h"
 #include "menumodel.h"
