@@ -103,8 +103,8 @@ void sub_40d260(void)
 /* apply a collected pickup to a car that holds none */
 void sub_40d280(Car *car, Pickup *pickup)
 {
-    Pickup *p;
     int holding;
+    Pickup *p;
 
     holding = 0;
     for (p = g_50db54; p != NULL; p = p->next) {
@@ -150,9 +150,9 @@ void sub_40d280(Car *car, Pickup *pickup)
 /* throw the pickups a car holds back onto the track */
 void sub_40d430(Car *car)
 {
+    int n;
     Pickup *p;
     Obj *obj;
-    int n;
 
     if (car->unk_158 != 0)
         return;
@@ -165,7 +165,7 @@ void sub_40d430(Car *car)
             obj->unk_58->unk_68 = car->unk_104->unk_96;
             obj->unk_58->unk_64 = (int)car->unk_168;
             if (obj->unk_58->unk_14 >= 0) {
-                sub_41b800();
+                sub_41b800(obj->unk_58->unk_14);
                 obj->unk_58->unk_14 = -1;
             }
             p->lastCar = p->car;
@@ -432,8 +432,8 @@ void sub_40e0d0(Car *car)
         return;
     }
     if (g_50d2ac != 0 && car->index == 1) {
-        t = &g_473580->unk_466[g_522b60[0].unk_162][g_522b60[0].unk_138];
         kind = g_522b60[0].unk_138;
+        t = &g_473580->unk_466[g_522b60[0].unk_162][kind];
     } else {
         kind = car->unk_138;
         t = &g_473580->unk_466[car->unk_162][kind];
@@ -445,25 +445,25 @@ void sub_40e0d0(Car *car)
     car->unk_20c = t->unk_05;
     car->unk_200 = t->unk_06 << 2;
     car->unk_210 = t->unk_07;
-    car->unk_218 = t->unk_08 * 60;
+    car->unk_218 = t->unk_08 * 30;
     car->unk_208 = g_474270[kind].unk_08 * g_50d52c / 4096;
-    car->unk_230 = t->unk_07;
-    car->unk_234 = t->unk_02 * 100;
-    car->unk_238 = t->unk_01;
+    car->unk_230 = car->unk_210;
+    car->unk_234 = car->unk_204;
+    car->unk_238 = car->unk_214;
     car->unk_22c = car->unk_1fe;
 }
 
 /* rubber-banding: nudge one trailing or leading computer car per frame */
 void sub_40e270(void)
 {
-    int n;
-    Car *car;
     int lead;
-    int own;
-    int base;
+    int gap;
     int slow;
     int fast;
-    int gap;
+    int own;
+    int base;
+    int n;
+    Car *car;
 
     if (g_522b60[0].unk_13c == 0) {
         g_46cfac++;

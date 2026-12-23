@@ -313,7 +313,7 @@ extern int g_50d2b4;            /* number of cars */
 void sub_409500(void);
 char sub_409870(int car);
 int sub_409b00(void);
-void sub_41b800(void);
+void sub_41b800(int handle);
 void sub_41c670(int slot, int on);
 void sub_41c850(int slot, void *depth, void *pos);
 void sub_41d070(int sound, int car, short a, int volume, Vector *pos);
