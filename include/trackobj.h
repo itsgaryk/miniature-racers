@@ -31,5 +31,7 @@ void sub_450f60(void *buttons);
 s32 sub_450f80(s32 buttons);
 u16 sub_450fa0(void *map);
 u16 sub_451180(s32 pad);
+void sub_450bf0(s32 key);                   /* a character typed */
+void sub_450ca0(s32 key);                   /* a key released */
 
 #endif

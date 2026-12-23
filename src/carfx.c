@@ -9,6 +9,7 @@
 #include "carupdate.h"
 #include "draw2d.h"
 #include "effect.h"
+#include "carstate.h"
 #include "game.h"
 #include "hud.h"
 #include "netgame.h"

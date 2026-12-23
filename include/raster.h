@@ -194,6 +194,6 @@ void sub_40c9c0(s32 width, s32 height);
 void sub_40c9f0(void);
 void sub_40ca10(u8 *frame, s32 pitch);
 void sub_40ca80(u8 *frame, s32 pitch);
-s32 sub_40cb20(void);
+s32 sub_40cb20(u8 *frame, s32 pitch);
 
 #endif

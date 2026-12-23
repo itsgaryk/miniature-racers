@@ -15,6 +15,15 @@ typedef struct
     s16 sound;
 } netMsg_t;
 
+/* The same buffer for message 9, a car's sound effect */
+typedef struct
+{
+    u8 unk_0[4];
+    u8 car;
+    u8 sound;
+    u8 volume;
+} netSoundMsg_t;
+
 extern netMsg_t *g_58fcd4;      /* the message being built */
 
 void sub_425420(s16 *a, s16 *b, s32 c);

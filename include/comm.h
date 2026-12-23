@@ -14,6 +14,7 @@ extern s16 g_592620;                            /* message sequence number */
 extern s32 g_592624;                            /* number of entries in g_591e40 */
 extern s32 g_592a34;                            /* non-zero while waiting */
 extern s16 g_592ae0;
+extern s32 g_592b08;                            /* not 0: run the network code */
 extern s32 g_592df4;                            /* time out in ms */
 extern s32 g_592df8;                            /* local player index, -1 if none */
 extern s32 g_592dfc;                            /* when the current wait began, 0 if none */
