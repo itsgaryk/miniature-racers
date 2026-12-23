@@ -18,7 +18,8 @@
 
 /* Measure the models of the objects and place the shadows of those that cast one. The shadow
    models are used from the last to the first, in the order of the list of objects. */
-/* NOT MATCHING: the first assignments to light and rotation are scheduled differently. */
+/* NOT MATCHING: one load of g_race.unk_410, in the second MODEL_RADIUS, comes before the jump in
+   the original and after it here. */
 // STUB: 0x00404880
 void sub_404880(void)
 {
@@ -32,13 +33,14 @@ void sub_404880(void)
     char text[100];
     object_t *object;
     s32 height;
+    s32 radius;
     s32 shadow;
     s32 i;
 
+    shadow = g_594d44 - 1;
     rotation.vx = 0x800 - g_race.unk_3d4;
     rotation.vy = 0;
     rotation.vz = 0;
-    shadow = g_594d44 - 1;
     sub_4495b0(&rotation, &heightMatrix);
     rotation.vx = 0;
     rotation.vy = 0;
@@ -73,7 +75,7 @@ void sub_404880(void)
                     sprintf(text, "%d   %d,%d,%d\n", object->model, object->position.vx,
                             object->position.vy, object->position.vz);
                     height = object->position.vz - object->sheet->position.vz;
-                    g_594574[shadow].position = object->position;
+                    memcpy(&g_594574[shadow].position, &object->position, sizeof(SVECTOR));
                     if (height != 0)
                     {
                         g_594574[shadow].position.vz = object->sheet->position.vz;
@@ -99,7 +101,8 @@ void sub_404880(void)
                     {
                         sub_404bb0(&g_594574[shadow].model->vertices[i]);
                     }
-                    g_594574[shadow].radius = MODEL_RADIUS();
+                    radius = MODEL_RADIUS();
+                    g_594574[shadow].radius = radius;
                     if (g_5930e0 == 3 && object->model == 21)
                     {
                         g_594574[shadow].depthBias = 50;
@@ -192,7 +195,8 @@ s32 sub_404d20(s32 track)
 }
 
 /* Leave a network game. */
-/* NOT MATCHING: the original copies the palette with rep movsb, ours with rep movsd. */
+/* NOT MATCHING: the original copies the palette with rep movsb, ours with rep movsd. The original
+   was not assembly: in sub_418950 a store is scheduled into the same copy. */
 // STUB: 0x00404d40
 void sub_404d40(s32 toMenu)
 {
