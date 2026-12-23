@@ -31,7 +31,8 @@ void sub_45bba0(void)
             pos.vx = g_543ae0[car].state.position.x;
             pos.vy = g_543ae0[car].state.position.y;
             pos.vz = g_543ae0[car].state.position.z;
-            sub_41d230(g_543ae0[car].engineSample, g_cars[car].index, g_543ae0[car].state.enginePitch);
+            sub_41d230(g_543ae0[car].engineSample, g_cars[car].index,
+                       g_543ae0[car].state.enginePitch);
             sub_41d250(g_543ae0[car].engineSample, g_cars[car].index, &pos,
                        g_543ae0[car].state.engineVolume);
         }
