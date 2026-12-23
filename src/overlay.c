@@ -61,10 +61,10 @@ void sub_453ef0(MATRIX *camera)
 }
 
 /* take this frame's state for every car and find the ground under it */
-/* NOT MATCHING: the order of the loop increments and the last compare (10 bytes) */
-// STUB: 0x00454090
+// FUNCTION: 0x00454090
 void sub_454090(overlayState_t *states)
 {
+    overlayState_t *state;
     overlay_t *overlay;
     groundHit_t *ground;
     sheet_t *sheet;
@@ -76,17 +76,18 @@ void sub_454090(overlayState_t *states)
     int row;
     s16 surface;
 
-    for (i = 0; g_race.carCount > i; i++)
+    for (i = 0; i < g_race.carCount; i++)
     {
+        state = &states[i];
         overlay = &g_543ae0[i];
-        overlay->state = states[i];
+        overlay->state = *state;
         if (!(overlay->state.flags & OVERLAY_KEEP_11C))
         {
             overlay->unk_11c = 0;
         }
         ground = &overlay->ground;
         ground->surface = 1;
-        ground->sheet = &g_sheetPool[states[i].sheet];
+        ground->sheet = &g_sheetPool[state->sheet];
         sheet = ground->sheet;
         if (sheet->rotation.vx == 0 && sheet->rotation.vy == 0)
         {

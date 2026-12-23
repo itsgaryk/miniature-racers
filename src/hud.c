@@ -945,11 +945,10 @@ void sub_40e610(car_t *car, int scale)
 }
 
 /* use the bought upgrade's values instead of the class defaults */
-/* NOT MATCHING: esi and edi are swapped between scale and the upgrade pointer */
-// STUB: 0x0040e760
+// FUNCTION: 0x0040e760
 int sub_40e760(car_t *car, int scale)
 {
-    int i;
+    int i;                      /* the track, then the upgrade that belongs to it */
     upgrade_t *u;
 
     i = g_race.track;
@@ -957,7 +956,8 @@ int sub_40e760(car_t *car, int scale)
     {
         i = g_race.unk_250;
     }
-    u = &g_4745d8[g_474580[i]];
+    i = g_474580[i];
+    u = &g_4745d8[i];
     if (u->unk_00 == 0)
     {
         return 0;
