@@ -530,6 +530,9 @@ def compare_unit(image, source, unit):
 # ---------------------------------------------------------------------------------------------
 
 BYTE = r"(?:const\s+)?(?:unsigned\s+|signed\s+)?(?:char|u8|s8|BYTE|UCHAR)"
+# A balanced pair of parentheses, up to three levels deep
+PARENS = r"\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)"
+
 RULES = [
     ("R4", "offset cast; use a typed member", re.compile(
         r"\*\s*\(\s*[\w\s]+\*+\s*\)\s*\(\s*\(\s*" + BYTE + r"\s*\*\s*\)[^;]*?\+")),
@@ -538,9 +541,9 @@ RULES = [
     ("R4", "offset arithmetic on this", re.compile(r"\)\s*this\s*\+")),
     ("R17", "volatile without a '// volatile: <evidence>' note", re.compile(r"\bvolatile\b")),
     ("R17", "do { } while ( 0 ) outside a macro", re.compile(r"\bwhile\s*\(\s*0\s*\)")),
-    ("R17", "empty block", re.compile(r"\b(?:if\s*\([^;{}]*\)|else)\s*(?:\{\s*\}|;)")),
+    ("R17", "empty block", re.compile(r"\b(?:if\s*" + PARENS + r"|else)\s*(?:\{\s*\}|;)")),
     ("R17", "constant condition", re.compile(r"\bif\s*\(\s*[01]\s*\)")),
-    ("R17", "empty statement", re.compile(r"[;{}]\s*;")),
+    ("R17", "empty statement", re.compile(r"[;{]\s*;")),
     ("R17", "self-assignment", re.compile(r"(?<![\w.>\]])(\w+)\s*=\s*\1\s*;")),
     ("R17", "+ 0 or * 1", re.compile(r"\+\s*0\b(?![.x])|\*\s*1\b(?![.x])")),
     ("R18", "assembly", re.compile(r"\b_?_asm\b|\b_?_emit\b")),

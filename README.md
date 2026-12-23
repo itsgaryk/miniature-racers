@@ -19,9 +19,9 @@ Work is tracked in the Linear project
 
 **Approach:** Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.
 
-**Functions rebuilt: 4 of 1,418 (0.2%), or 0.1% of the code by size.**
+**Functions rebuilt: 82 of 1,417 (5.7%), or 5.8% of the code by size.**
 
-The original has 1,608 functions. Not counted above: 190 from libraries and 0 left out on purpose.
+The original has 1,608 functions. Not counted above: 191 from libraries and 0 left out on purpose.
 
 | Milestone | Status | Goal |
 |---|---|---|
@@ -53,12 +53,12 @@ The original has 1,608 functions. Not counted above: 190 from libraries and 0 le
 | hud | 0 | 0 | 33 | 0.0% | 0.0% |
 | maths-and-geometry | 4 | 0 | 43 | 9.3% | 5.2% |
 | maths-and-race-state | 0 | 0 | 47 | 0.0% | 0.0% |
-| menus | 0 | 0 | 172 | 0.0% | 0.0% |
+| menus | 0 | 0 | 171 | 0.0% | 0.0% |
 | music | 0 | 0 | 26 | 0.0% | 0.0% |
-| net-comms | 0 | 0 | 37 | 0.0% | 0.0% |
+| net-comms | 34 | 3 | 37 | 91.8% | 78.0% |
 | net-game | 0 | 0 | 45 | 0.0% | 0.0% |
 | net-menus | 0 | 0 | 60 | 0.0% | 0.0% |
-| platform-directx | 0 | 0 | 45 | 0.0% | 0.0% |
+| platform-directx | 44 | 1 | 45 | 97.7% | 97.2% |
 | platform-saves | 0 | 0 | 22 | 0.0% | 0.0% |
 | platform-window | 0 | 0 | 29 | 0.0% | 0.0% |
 | race-flow | 0 | 0 | 9 | 0.0% | 0.0% |

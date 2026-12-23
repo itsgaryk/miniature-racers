@@ -30,6 +30,7 @@ typedef struct
     s32 t[3];               /* translation */
 } MATRIX;
 
+int sub_448c30(void);
 void sub_448da0(SVECTOR *v, u8 r, u8 g, u8 b);
 void SetRotMatrix(MATRIX *m);                               // 0x00448fa0
 void SetTransMatrix(MATRIX *m);                             // 0x00448fe0
