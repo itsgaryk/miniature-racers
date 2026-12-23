@@ -1294,11 +1294,11 @@ void sub_450fd0(s32 split)
     }
 }
 
-/* The original computes the driving bits and both indexes in another order. */
-// STUB: 0x00451060
+// FUNCTION: 0x00451060
 void sub_451060(s32 split, s32 slot, u16 keys, s32 connected)
 {
     s8 controller;
+    s32 drivingSlot, buttonsSlot;
     u16 driving;
     u16 buttons;
     u16 bit;
@@ -1307,13 +1307,15 @@ void sub_451060(s32 split, s32 slot, u16 keys, s32 connected)
     {
         keys = (keys & 0x8000) | g_5200c8;
     }
-    buttons = 0;
     controller = g_game->controllers[slot];
     if (controller >= 0 && controller < 8)
     {
         if (split)
         {
+            drivingSlot = controller * 2;
+            buttonsSlot = drivingSlot + 1;
             driving = 0;
+            buttons = 0;
             if (keys & 4)
             {
                 driving = 1;
@@ -1354,12 +1356,12 @@ void sub_451060(s32 split, s32 slot, u16 keys, s32 connected)
             {
                 buttons |= 0x10;
             }
-            g_5200b4[controller * 2] = driving;
-            g_5200b4[controller * 2 + 1] = buttons;
+            g_5200b4[drivingSlot] = driving;
+            g_5200b4[buttonsSlot] = buttons;
         }
         else
         {
-            g_5200b4[controller * 2] = keys;
+            g_5200b4[controller] = keys;
         }
     }
     else if (split && (keys & 0x202))
