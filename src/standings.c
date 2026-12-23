@@ -179,8 +179,8 @@ void sub_414fa0(void)
 // STUB: 0x00415040
 void sub_415040(void)
 {
-    u8 *src;
     u8 *dst;
+    u8 *src;
     s32 mode;
     s32 i;
 
