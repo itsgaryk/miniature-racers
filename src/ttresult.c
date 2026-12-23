@@ -44,6 +44,9 @@ char *g_473a18[4] =
 // GLOBAL: 0x0058fce0
 image_t g_58fce0[8];
 
+// GLOBAL: 0x0047bda4
+char *g_47bda4;
+
 // FUNCTION: 0x004363a0
 void sub_4363a0(s32 unused, s32 time, s32 *record)
 {

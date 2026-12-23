@@ -63,6 +63,9 @@ s32 g_50d0c0[8][8];
 // GLOBAL: 0x00522b60
 car_t g_cars[MAX_CARS];
 
+// GLOBAL: 0x0047b798
+SVECTOR g_47b798;
+
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 
 /* Set up the cars for a race. */

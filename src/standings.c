@@ -34,6 +34,11 @@ s32 g_52008c;
 // GLOBAL: 0x00592e24
 u8 g_592e24;
 
+// GLOBAL: 0x0058fd20
+image_t *g_58fd20;
+// GLOBAL: 0x00592e25
+u8 g_592e25;
+
 /* steps a 16-frame animation counter */
 // FUNCTION: 0x00414c80
 void sub_414c80(void)

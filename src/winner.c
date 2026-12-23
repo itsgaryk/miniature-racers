@@ -4,7 +4,7 @@
 
 #include "challenge.h"
 #include "chalresult.h"
-#include "comm.h"
+#include "comm_local.h"
 #include "particles.h"
 #include "draw2d.h"
 #include "game.h"
@@ -45,8 +45,6 @@ s32 g_46e3f0[7][8] =
     { 8, 7, 6, 5, 4, 3, 2, 1 }
 };
 
-// GLOBAL: 0x00592b3e
-standings_t g_592b3e;
 
 // FUNCTION: 0x0041e490
 void sub_41e490(void)
@@ -314,11 +312,11 @@ s32 sub_41ee90(void)
     case 2:
         if (g_netActive && (buttons & 0x140))
         {
-            for (i = 0; i < g_592b3e.count; i++)
+            for (i = 0; i < g_592af0.playerCount; i++)
             {
-                g_592b3e.entry[i].wins++;
-                g_592b3e.entry[i].points +=
-                    g_46e3f0[g_592b3e.count - 2][g_592630.results.places[i] - 1];
+                g_592af0.players[i].races++;
+                g_592af0.players[i].points +=
+                    g_46e3f0[g_592af0.playerCount - 2][g_592630.results.places[i] - 1];
             }
             sub_41eaa0(3);
         }

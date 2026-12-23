@@ -23,6 +23,9 @@
 #include "tween.h"
 #include "video.h"
 
+// GLOBAL: 0x005443e0
+s32 g_5443e0;
+
 // FUNCTION: 0x00451430
 void sub_451430(void)
 {

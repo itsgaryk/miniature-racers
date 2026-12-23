@@ -5,7 +5,7 @@
 
 #include "challenge.h"
 #include "chalresult.h"
-#include "comm.h"
+#include "comm_local.h"
 #include "course.h"
 #include "ctrlsel.h"
 #include "draw2d.h"
@@ -46,8 +46,6 @@ u8 g_470618 = 0;
 // GLOBAL: 0x004706b8
 s32 g_4706b8 = 1;
 
-// GLOBAL: 0x00592b0c
-char g_592b0c[50];
 
 #define MENU_STATE_SIZE 0x1a98
 /* Slides in and draws the pre-race screen; returns nonzero once it has settled.
@@ -143,11 +141,11 @@ s32 sub_437f60(void)
             if (g_game->mode == 4)
             {
                 if (g_game->gameType == 6)
-                    sprintf(g_519bd2, "%s\n%s TOURNAMENT\n%s: 1ST TO %d WINS", g_592b0c,
+                    sprintf(g_519bd2, "%s\n%s TOURNAMENT\n%s: 1ST TO %d WINS", g_592af0.name,
                             g_game->unk_6e ? "SPRINT" : "BATTLE", sub_45c990(g_game->unk_2974),
                             sub_45ccb0(g_game->unk_2974));
                 else
-                    sprintf(g_519bd2, "%s\n%s SINGLE RACE\n", g_592b0c,
+                    sprintf(g_519bd2, "%s\n%s SINGLE RACE\n", g_592af0.name,
                             g_game->unk_6e ? "SPRINT" : "BATTLE");
             }
             else

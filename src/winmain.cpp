@@ -8,7 +8,7 @@
 
 #include "winmain.h"
 #include "carctrl.h"
-#include "comm.h"
+#include "comm_local.h"
 #include "directx.h"
 #include "directx_local.h"
 #include "game.h"
@@ -37,6 +37,9 @@ static BOOL g_470ab4 = FALSE;
 static int g_470ab8 = 640; /* screen width */
 // GLOBAL: 0x00470abc
 static int g_470abc = 480; /* screen height */
+
+// GLOBAL: 0x0047bdcc
+level_t *g_level;
 
 /* registers the window class, creates the window and starts up the subsystems */
 // FUNCTION: 0x0043e650
@@ -162,7 +165,7 @@ void sub_43e940(void)
     if (sub_45ccc0())
         sub_45cd10();
     g_58f864 = timeGetTime();
-    if (g_592b08)
+    if (g_592af0.hostId)
     {
         if (g_netActive)
         {

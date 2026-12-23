@@ -110,6 +110,9 @@ carSlot_t g_carSlots[CAR_SLOTS];
 // GLOBAL: 0x005930d0
 image_t g_5930d0;
 
+// GLOBAL: 0x005930e0
+level_t g_levelData;
+
 /* returns the loaded tile file */
 // FUNCTION: 0x004133e0
 void sub_4133e0(char **data, int *size)

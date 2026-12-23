@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "comm_local.h"
 #include "option.h"
 #include "winner.h"
 #include "directx.h"
@@ -62,6 +63,9 @@ sortedSprite_t *g_8bf100[DEPTH_BUCKETS];
 sortedSprite_t g_8bf500[MAX_SORTED_SPRITES];
 // GLOBAL: 0x008c04a0
 sortedSprite_t *g_8c04a0[DEPTH_BUCKETS];
+
+// GLOBAL: 0x008c08a0
+s32 g_8c08a0;
 
 // FUNCTION: 0x004088b0
 sprite_t *sub_4088b0(u16 index, s16 width, s16 height)
@@ -688,7 +692,7 @@ char *sub_4097e0(s32 player)
     }
     if (g_game->mode == 4)
     {
-        return g_592b3e.entry[player].name;
+        return g_592af0.players[player].name;
     }
     if (g_game->players[player].unk_9 < g_game->playerCount)
     {
@@ -706,7 +710,7 @@ s8 sub_409870(s32 player)
     }
     if (g_game->mode == 4)
     {
-        return g_592b3e.entry[player].character;
+        return g_592af0.players[player].character;
     }
     if (g_game->players[player].unk_9 < g_game->playerCount)
     {
@@ -735,15 +739,15 @@ void sub_4098f0(void)
     }
     else if (g_game->mode == 4)
     {
-        for (i = 0; i < g_592b3e.count; i++)
+        for (i = 0; i < g_592af0.playerCount; i++)
         {
-            if (g_592b3e.entry[i].character == -1)
+            if (g_592af0.players[i].character == -1)
             {
                 g_game->players[i].controller = 8;
             }
             else
             {
-                g_game->players[i].controller = g_592b3e.entry[i].character;
+                g_game->players[i].controller = g_592af0.players[i].character;
             }
             g_game->players[i].character = i;
             g_game->players[0].team = 0;

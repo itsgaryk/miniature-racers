@@ -17,8 +17,6 @@ extern s8 g_46db18[8];
 extern s8 g_46db20[8];
 extern s8 g_46db28[8];
 extern s8 g_46db30[8];
-extern u8 g_4cd881;
-extern u8 g_4cd886;
 extern textBox_t g_collection_51a234;
 extern u8 g_collection_51a258;        /* tween ids */
 extern SVECTOR g_collection_51a25a[]; /* positions of the spinning cars */

@@ -46,6 +46,17 @@ s16 g_8c0ac8;
 // GLOBAL: 0x008c0ad0
 s32 g_8c0ad0;
 
+// GLOBAL: 0x008c08f0
+char g_8c08f0[56];
+// GLOBAL: 0x008c0928
+s8 g_8c0928[CHAT_LINES];
+// GLOBAL: 0x008c0930
+char g_8c0930[CHAT_LINES][50];
+// GLOBAL: 0x008c0acc
+s32 g_8c0acc;
+// GLOBAL: 0x008c0ad4
+s32 g_8c0ad4;
+
 // FUNCTION: 0x00404e50
 void sub_404e50(s32 join)
 {

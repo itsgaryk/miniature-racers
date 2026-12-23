@@ -31,6 +31,9 @@ char g_4ccc90[0x20];
 // GLOBAL: 0x004cccb0
 saveDirectory_t g_4cccb0;
 
+// GLOBAL: 0x004cceb0
+char g_4cceb0[SAVE_SECTOR_SIZE];
+
 /*
  * The original's list of headers is unknown. VC 4.1 breaks ties between
  * registers by how many symbols it has seen, and this list reproduces the

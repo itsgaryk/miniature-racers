@@ -47,8 +47,6 @@ s8 g_46db28[8] = { 2, 3, 4, 5, 6, 9, 0, 0 };
 // GLOBAL: 0x0046db30
 s8 g_46db30[8] = { 3, 4, 5, 6, 9, 10, 0, 0 };
 
-// GLOBAL: 0x004cd881
-u8 g_4cd881;
 
 // FUNCTION: 0x00418950
 void sub_418950(s32 screen, s16 x, s16 y)
@@ -67,8 +65,8 @@ void sub_418950(s32 screen, s16 x, s16 y)
             g_collection_51a2c2 = 1;
             memcpy(g_levelData.palette, g_levelData.epal[10], 0x3d4);
             g_58f868 = 1;
-            g_4cd881 = 1;
-            g_4cd886 = 1;
+            g_4cd880[1] = 1;
+            g_4cd880[6] = 1;
         }
         break;
     case 1:

@@ -9,15 +9,6 @@
 #include "menu.h"
 #include "text.h"
 
-typedef struct standing_t
-{
-    s16 wins;
-    s16 points;
-    u8 unk_4;
-    s8 character; /* -1 for none */
-    char name[14];
-} standing_t; /* 0x14 */
-
 /* The boxes of the screen; like the results screen they are one object. */
 typedef struct winnerScreen_t
 {
@@ -40,13 +31,6 @@ typedef struct winnerScreen_t
     textBox_t wins[3][8];  /* 51A538: position, name, wins */
 } winnerScreen_t;
 
-typedef struct standings_t
-{
-    s16 count; /* entries in use */
-    u8 unk_2[0x10];
-    standing_t entry[8]; /* 592B50 */
-} standings_t;
-
 extern s32 g_46e3f0[7][8];           /* points, by players (from 2) and place (from 1) */
 extern lightSetup_t g_46e3c8[];
 extern spriteDef_t g_46e3e0;
@@ -58,7 +42,6 @@ extern SVECTOR g_winner_51af3c; /* trophy angle */
 extern s32 g_winner_51af44;
 extern textBox_t g_winner_51af48;
 extern textBox_t g_winner_51af6c;
-extern standings_t g_592b3e;
 
 void sub_41e490(void);
 void sub_41e5c0(s16 x);

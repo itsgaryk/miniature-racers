@@ -30,6 +30,9 @@ SVECTOR g_4cd338;
 // GLOBAL: 0x00543ae0
 overlay_t g_543ae0[MAX_CARS];
 
+// GLOBAL: 0x004cd328
+SVECTOR g_4cd328;
+
 static __inline int ClampDigit(int value)
 {
     if (value < 0)
