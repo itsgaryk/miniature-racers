@@ -19,13 +19,11 @@ struct icon_s;
 struct pickup_t;
 
 /* A place to look from */
-typedef struct
+typedef struct viewpoint_t
 {
     SVECTOR     angle;                  /* 0x00 */
-    s32         x;                      /* 0x08 */
-    s32         y;                      /* 0x0c */
-    s32         z;                      /* 0x10 */
-} viewPoint_t;                          /* 0x14 */
+    VECTOR      pos;                    /* 0x08 */
+} viewpoint_t;                          /* 0x14 */
 
 /* a race camera */
 typedef struct camera_t
@@ -71,10 +69,8 @@ typedef struct
     u8          unk_78[0x14];           /* 0x078 sub_457bc0 takes this and the next two */
     u8          unk_8c[0x14];           /* 0x08c */
     u8          unk_a0[0x18];           /* 0x0a0 */
-    s32         unk_b8;                 /* 0x0b8 */
-    s32         unk_bc;                 /* 0x0bc */
-    s32         unk_c0;                 /* 0x0c0 */
-    viewPoint_t unk_c4;                 /* 0x0c4 */
+    VECTOR      unk_b8;                 /* 0x0b8 */
+    viewpoint_t unk_c4;                 /* 0x0c4 */
     u8          unk_d8[4];              /* 0x0d8 */
     s32         unk_dc;                 /* 0x0dc */
     s32         unk_e0;                 /* 0x0e0 a car index, -1 for none */

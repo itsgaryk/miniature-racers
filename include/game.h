@@ -77,10 +77,10 @@ typedef struct
     u8          unk_f[0x34];        /* 0x00f */
     u8          unk_43;             /* 0x043 */
     u8          unk_44[0x20];       /* 0x044 */
-    u8          unk_64;             /* 0x064 */
+    s8          unk_64;             /* 0x064 */
     u8          unk_65[5];          /* 0x065 cheats, switched on and off by a name in g_470420 */
     s8          playerCount;        /* 0x06a */
-    u8          unk_6b;             /* 0x06b */
+    s8          unk_6b;             /* 0x06b */
     s8          gameType;           /* 0x06c 2 to 11; see sub_409b40 */
     u8          mode;               /* 0x06d 4 for a network game */
     u8          unk_6e;             /* 0x06e */
@@ -94,7 +94,7 @@ typedef struct
     u8          unk_76[4];          /* 0x076 car chosen by each player */
     char        unk_7a[13];         /* 0x07a */
     u8          unk_87[0x2];        /* 0x087 */
-    u8          unk_89;             /* 0x089 */
+    s8          unk_89;             /* 0x089 */
     u8          controllers[4];     /* 0x08a pad of each player, from sub_450f80 */
     s16         unk_8e;             /* 0x08e */
     s16         unk_90;             /* 0x090 */

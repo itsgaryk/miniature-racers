@@ -5,6 +5,7 @@
 
 #include "types.h"
 
+void sub_41b780(void);
 void sub_41b800(int handle);
 
 #endif

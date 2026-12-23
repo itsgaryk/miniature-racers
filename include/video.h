@@ -5,6 +5,7 @@
 
 #include "types.h"
 
+void sub_45bba0(void);
 s32 sub_45cc20(s32 a, s32 b);
 
 s32 sub_45ccc0(void);

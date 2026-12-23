@@ -17,13 +17,6 @@
 #include "sound.h"
 #include "sndevent.h"
 
-/* where sub_4576c0 says a camera is */
-typedef struct viewpoint_t
-{
-    SVECTOR angle;
-    VECTOR pos;
-} viewpoint_t;
-
 typedef struct pickup_t
 {
     u16 type;
