@@ -1,6 +1,8 @@
 /* racehud.c - in-race overlay (the unit starts before 0x41fe20; only the
    functions from there on are here). */
 #include <stdlib.h>
+
+#include <stdlib.h>
 #include "loader.h"
 #include "racehud.h"
 #include "netgame.h"
@@ -200,7 +202,7 @@ void sub_420190(void)
     }
     if (g_race.unk_60c > 24)
     {
-        sub_462a20(1);
+        exit(1);
     }
     for (i = 0; i < g_race.unk_444; i++)
         g_race.unk_5fc[i] = g_race.unk_60c / 2;

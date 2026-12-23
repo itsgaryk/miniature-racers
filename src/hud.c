@@ -1,5 +1,8 @@
 /* Track pickups, chase camera and car handling values (0x40cf90-0x40e85e). */
 #include "netgame.h"
+/* Track pickups, chase camera and car handling values (0x40cff0-0x40e85e). */
+#include <stdlib.h>
+
 #include "hud.h"
 #include "racecamera.h"
 #include "menumodel.h"
@@ -193,7 +196,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     case 13: sub_42ddf0(); sub_4270c0(); break;
     case 14: sub_42e630(); sub_4270c0(); break;
     case 15: sub_42f6b0(); sub_4270c0(); break;
-    default: sub_462a20(1); break;     /* CRT _exit */
+    default: exit(1); break;
     }
     if (pickup->obj)
     {

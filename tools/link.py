@@ -1,0 +1,571 @@
+#!/usr/bin/env python3
+"""Link the source into a Windows program, filling the gaps from your own copy of the game.
+
+    link.py build [--output FILE] [--original NAME ...]
+    link.py missing
+
+The program is linked by Visual C++ 4.1's own linker from three parts:
+
+  1. every unit in src/, compiled as it stands
+  2. gap.obj, which this tool makes from ~/.mm3/MICRO.ENG: the functions that have no source yet,
+     the initial values and memory of the variables that src/ does not define, and the icon
+  3. the libraries: the C runtime, DirectX, Smacker and Windows
+
+Part 2 shrinks as the source grows. It holds code and data of the original game, so neither
+gap.obj nor the program may be committed or shared. Both stay in build/, which Git ignores.
+
+`missing` prints what gap.obj has to supply. `--original` also takes the named functions from the
+original, even though they have source ("stubs" means every function marked STUB). If a fault goes
+away with that, the source of one of those functions causes it.
+
+Run tools/setup.sh once first.
+"""
+
+import argparse
+import bisect
+import collections
+import re
+import shutil
+import struct
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import decomp
+from decomp import HOME, ROOT, Error, Object, REL_DIR32, REL_REL32, plain_name
+
+BUILD = ROOT / "build" / "link"
+TOOLS = HOME / "msvc-4.10-6038"
+SDK = HOME / "dxsdk-6.0"
+
+SYSTEM_LIBRARIES = ["libc.lib", "kernel32.lib", "user32.lib", "gdi32.lib", "advapi32.lib",
+                    "ole32.lib", "winmm.lib"]
+SDK_LIBRARIES = ["ddraw.lib", "dsound.lib", "dinput.lib", "dplayx.lib", "dxguid.lib"]
+
+REL_DIR32NB = 7
+EXTERNAL, STATIC, FUNCTION_TYPE = 2, 3, 0x20
+COMDAT = 0x1000
+
+# Section flags: contents, access and alignment
+CODE = 0x60500020           # code, execute and read, 16-byte alignment
+CONSTANTS = 0x40500040      # initialised data, read
+DATA = 0xC0500040           # initialised data, read and write
+MEMORY = 0xC0500080         # uninitialised data, read and write
+
+
+def run_tool(name, *arguments):
+    """Run one of the Visual C++ programs in the build folder. Return its messages."""
+    result = subprocess.run(["wine", str(TOOLS / "BIN" / name), *arguments], cwd=BUILD,
+                            env=decomp.tool_environment(), capture_output=True, timeout=600)
+    return result.returncode, result.stdout.decode("latin1").replace("\r", "")
+
+
+# ---------------------------------------------------------------------------------------------
+# Libraries
+# ---------------------------------------------------------------------------------------------
+
+def library_symbols(path):
+    """Return the names in a library's symbol index."""
+    data = path.read_bytes()
+    if data[:8] != b"!<arch>\n":
+        raise Error(f"{path} is not a library")
+    count, = struct.unpack_from(">I", data, 68)
+    size = int(data[56:66])
+    names = data[72 + count * 4:68 + size].split(b"\0")
+    return [name.decode("latin1") for name in names[:count]]
+
+
+def make_smacker_library(symbols):
+    """Make an import library for smackw32.dll, which the game imports by ordinal."""
+    ordinals = {name: key.split("#")[1] for key, name in decomp.ORDINAL_NAMES.items()}
+    exports = []
+    for symbol in sorted(symbols):
+        name = plain_name(symbol)
+        if name.startswith("__imp_") and name[6:] in ordinals:
+            exports.append(f"    {symbol[7:]} @{ordinals[name[6:]]} NONAME")
+    (BUILD / "smackw32.def").write_text("LIBRARY SMACKW32\nEXPORTS\n" + "\n".join(exports) + "\n")
+    code, output = run_tool("lib.exe", "/nologo", "/machine:ix86", "/def:smackw32.def", "/out:smackw32.lib")
+    if code:
+        raise Error(output)
+
+
+# ---------------------------------------------------------------------------------------------
+# Object files
+# ---------------------------------------------------------------------------------------------
+
+class ObjectWriter:
+    """Builds a COFF object."""
+
+    def __init__(self):
+        self.sections = []      # (name, contents or size, relocations, flags)
+        self.symbols = {}       # name: (value, section number, type)
+        self.order = {}
+
+    def section(self, name, contents, flags):
+        """Add a section and return (its number, its list of relocations)."""
+        relocations = []
+        self.sections.append((name, contents, relocations, flags))
+        return len(self.sections), relocations
+
+    def define(self, name, value, section, kind=0):
+        self.symbols[name] = (value, section, kind)
+
+    def index(self, name):
+        """Return the index of a symbol. One that is never defined becomes an external reference."""
+        return self.order.setdefault(name, len(self.order))
+
+    def bytes(self):
+        for name in self.symbols:
+            self.index(name)
+        strings = bytearray(4)
+
+        def short(name):
+            raw = name.encode("latin1")
+            if len(raw) <= 8:
+                return raw.ljust(8, b"\0")
+            strings.extend(raw + b"\0")
+            return struct.pack("<II", 0, len(strings) - len(raw) - 1)
+
+        headers, body = bytearray(), bytearray()
+        start = 20 + 40 * len(self.sections)
+        for name, contents, relocations, flags in self.sections:
+            uninitialised = isinstance(contents, int)
+            size = contents if uninitialised else len(contents)
+            data_at = 0 if uninitialised else start + len(body)
+            if not uninitialised:
+                body += contents
+            if len(relocations) > 0xFFFF:
+                raise Error(f"section {name} has too many relocations")
+            relocations_at = start + len(body) if relocations else 0
+            for offset, symbol, kind in relocations:
+                body += struct.pack("<IIH", offset, self.index(symbol), kind)
+            headers += struct.pack("<8sIIIIIIHHI", name.encode(), 0, 0, size, data_at, relocations_at,
+                                   0, len(relocations), 0, flags)
+        table = bytearray()
+        for name in self.order:
+            value, section, kind = self.symbols.get(name, (0, 0, 0))
+            table += struct.pack("<8sIhHBB", short(name), value, section, kind, EXTERNAL, 0)
+        struct.pack_into("<I", strings, 0, len(strings))
+        header = struct.pack("<HHIIIHH", 0x14C, len(self.sections), 0, start + len(body),
+                             len(self.order), 0, 0)
+        return bytes(header + headers + body + table + strings)
+
+
+def drop_functions(data, names):
+    """Return an object with these functions' definitions turned into external references."""
+    data = bytearray(data)
+    table, count = struct.unpack_from("<II", data, 8)
+    obj, sections = Object(bytes(data)), set()
+    for index, symbol in obj.symbols.items():
+        if symbol.section > 0 and symbol.storage == EXTERNAL and plain_name(symbol.name) in names:
+            sections.add(symbol.section)
+            struct.pack_into("<Ih", data, table + index * 18 + 8, 0, 0)
+    for section in sections:        # without its symbol the section can no longer be a COMDAT
+        at = 20 + (section - 1) * 40 + 36
+        flags, = struct.unpack_from("<I", data, at)
+        struct.pack_into("<I", data, at, flags & ~COMDAT)
+    return bytes(data)
+
+
+# ---------------------------------------------------------------------------------------------
+# The source
+# ---------------------------------------------------------------------------------------------
+
+def compile_source(source):
+    """Compile every unit. Return {unit: object file contents}."""
+    BUILD.mkdir(parents=True, exist_ok=True)
+
+    def compile_one(unit):
+        path = source.files[unit]
+        text = f'#include "../../{source.rel(path)}"\n'
+        if path.suffix == ".cpp":
+            # The headers do not say extern "C" yet, and most units that call these are C.
+            text = f'extern "C" {{\n{text}}}\n'
+        wrapper = f"{unit}{path.suffix}"
+        (BUILD / wrapper).write_text(text)
+        (BUILD / f"{unit}.obj").unlink(missing_ok=True)
+        extra = next(u["flags"] for u in source.units if u["unit"] == unit).split()
+        _, output = run_tool("cl.exe", *decomp.FLAGS, *extra, "/I..\\..\\include", wrapper)
+        if not (BUILD / f"{unit}.obj").exists():
+            raise Error(f"{unit} does not compile\n{output}")
+        return (BUILD / f"{unit}.obj").read_bytes()
+
+    with ThreadPoolExecutor() as pool:
+        return dict(zip(source.files, pool.map(compile_one, source.files)))
+
+
+class Program:
+    """Everything the objects define and need, by address in the original."""
+
+    def __init__(self, image, source, objects, original):
+        self.image, self.source = image, source
+        self.starts = sorted(source.functions)
+        self.defined = {}       # address: (symbol, size)
+        self.needed = collections.defaultdict(set)      # address: symbols
+        self.unknown = collections.defaultdict(set)     # symbol without an address: units
+        self.private = {}       # address: unit, for variables that a unit keeps to itself
+        self.problems = []
+        needed_by = collections.defaultdict(set)
+        names = set()
+        for unit, data in objects.items():
+            obj = Object(data)
+            for symbol in obj.symbols.values():
+                if symbol.name[:1] in ".$" or symbol.name.startswith("??"):
+                    continue
+                address = source.address_of(plain_name(symbol.name))
+                if symbol.section > 0 and symbol.storage == EXTERNAL:
+                    names.add(symbol.name)
+                    if address is not None:
+                        self.defined[address] = (symbol.name, obj.extent(symbol) - symbol.value)
+                elif symbol.section > 0 and symbol.storage == STATIC and address is not None:
+                    self.private[address] = (unit, plain_name(symbol.name))
+                elif symbol.section == 0 and symbol.storage == EXTERNAL:
+                    needed_by[symbol.name].add(unit)
+        for name, units in sorted(needed_by.items()):
+            if name in names:
+                continue
+            address = source.address_of(plain_name(name))
+            if address is None or name.startswith("__imp_"):
+                self.unknown[name] |= units
+            else:
+                self.needed[address].add(name)
+                if address in self.defined:
+                    self.problems.append(f"{', '.join(sorted(units))}: calls {name}, but it is "
+                                         f"defined as {self.defined[address][0]}")
+        for address, (unit, name) in sorted(self.private.items()):
+            if address in self.needed:
+                self.problems.append(f"{unit}: {name} is static, but other units use it")
+        self.gap = [a for a in self.starts if a not in self.defined and a not in self.private
+                    and source.functions[a]["status"] not in ("library", "excluded")]
+        self.original = original
+
+    def is_library(self, address):
+        return self.source.functions[address]["status"] in ("library", "excluded")
+
+
+# ---------------------------------------------------------------------------------------------
+# The gap object
+# ---------------------------------------------------------------------------------------------
+
+class GapObject:
+    """Takes from the original executable what the source does not define."""
+
+    def __init__(self, program, libraries):
+        import capstone
+        self.engine = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+        self.program, self.image = program, program.image
+        self.relocated = set(self.image.relocations)
+        self.libraries = libraries      # {plain name: symbol}
+        self.writer = ObjectWriter()
+        self.problems = []
+        self.blocks = []                # (start, end, name of the symbol at the start)
+        self.entries = self._entries()
+        self._memory()
+        for address in program.gap:
+            self._function(address)
+        self._resources()
+
+    def _entries(self):
+        """Return {function: places inside it that are called from outside}.
+
+        Such a place is a function of its own that functions.csv does not list yet.
+        """
+        program, image = self.program, self.image
+        gap, entries = set(program.gap), collections.defaultdict(set)
+        sizes = {a: int(program.source.functions[a]["size"]) for a in program.gap}
+
+        def note(at, value):
+            start = program.starts[max(bisect.bisect_right(program.starts, value) - 1, 0)]
+            if start not in gap or value in (start, *entries[start]) or value >= start + sizes[start]:
+                return False
+            if start <= at < start + sizes[start]:
+                return False
+            entries[start].add(value)
+            return True
+
+        for at in image.relocations:
+            note(at, image.u32(at))
+        waiting = list(program.gap)
+        while waiting:
+            address = waiting.pop()
+            for at, value in self.calls(address, sizes[address], entries[address]):
+                if note(at, value):
+                    waiting.append(program.starts[bisect.bisect_right(program.starts, value) - 1])
+        for address, places in sorted(entries.items()):
+            for place in sorted(places):
+                self.problems.append(f"0x{place:08x} is a function of its own inside 0x{address:08x}; "
+                                     "add it to functions.csv")
+        return entries
+
+    # -- addresses to symbols
+
+    def refer(self, address, where):
+        """Return (symbol, offset) for an address in the original."""
+        program, image = self.program, self.image
+        if address in image.imports:
+            return self._library("__imp_" + image.imports[address], where)
+        if address < image.code_end:
+            return self._code(address, where)
+        starts = sorted(program.defined)
+        i = bisect.bisect_right(starts, address) - 1
+        if i >= 0 and address < starts[i] + program.defined[starts[i]][1]:
+            return program.defined[starts[i]][0], address - starts[i]
+        for start, end, name in self.blocks:
+            if start <= address < end:
+                return name, address - start
+        self.problems.append(f"{where}: nothing is known about 0x{address:08x}")
+        return None
+
+    def _code(self, address, where):
+        program = self.program
+        if address in program.defined:
+            return program.defined[address][0], 0
+        if address in program.private:
+            unit, name = program.private[address]
+            self.problems.append(f"{where}: needs {name}, which is static in {unit}")
+            return None
+        start = program.starts[max(bisect.bisect_right(program.starts, address) - 1, 0)]
+        row = program.source.functions[start]
+        if program.is_library(start):
+            if start == address:
+                return self._library(re.sub("^_", "", row["name"]), where)
+            self.problems.append(f"{where}: refers to the inside of {row['name']}")
+            return None
+        if start in program.defined:
+            self.problems.append(f"{where}: refers to the inside of {program.defined[start][0]}")
+            return None
+        return self.name(start), address - start
+
+    def _library(self, name, where):
+        symbol = self.libraries.get(name)
+        if symbol is None:
+            self.problems.append(f"{where}: no library has {name}")
+            return None
+        return symbol, 0
+
+    def name(self, address):
+        """Return the symbol for a function that comes from the original."""
+        return min(self.program.needed.get(address, ()), default=f"original_{address:06x}")
+
+    def _put(self, contents, relocations, offset, kind, target):
+        """Write a reference into a section."""
+        if target is None:
+            struct.pack_into("<I", contents, offset, 0)
+            return
+        symbol, addend = target
+        struct.pack_into("<I", contents, offset, addend & 0xFFFFFFFF)
+        relocations.append((offset, symbol, kind))
+
+    # -- variables
+
+    def _memory(self):
+        """Lay out the constants and variables as the original does, in three blocks."""
+        image, program = self.image, self.program
+        sections = [s for s in image.sections if s[0] in (".rdata", ".data")]
+        spans = []
+        for name, start, size, stored in sections:
+            stored = min(size, stored)
+            flags = CONSTANTS if name == ".rdata" else DATA
+            spans.append((name, start, start + stored, flags))
+            if size > stored:
+                spans.append((".bss", start + stored, start + size, MEMORY))
+        self.blocks = [(start, end, f"original_{start:06x}") for _, start, end, _ in spans]
+        found = []
+        for (name, start, end, flags), (_, _, label) in zip(spans, self.blocks):
+            stored = flags != MEMORY
+            contents = bytearray(image.read(start, end - start)) if stored else end - start
+            number, relocations = self.writer.section(name, contents, flags)
+            self.writer.define(label, 0, number)
+            found.append((start, end, number, contents, relocations))
+        for address, names in program.needed.items():
+            for start, end, number, _, _ in found:
+                if start <= address < end and address not in program.defined:
+                    for name in names:
+                        self.writer.define(name, address - start, number)
+        for start, end, _, contents, relocations in found:
+            if isinstance(contents, int):
+                continue
+            for at in self.image.relocations:
+                if start <= at < end:
+                    self._variable(at, at - start, contents, relocations)
+
+    def _variable(self, at, offset, contents, relocations):
+        """Fill in a variable that holds an address."""
+        value, program = self.image.u32(at), self.program
+        if value < self.image.code_end:
+            start = program.starts[max(bisect.bisect_right(program.starts, value) - 1, 0)]
+            if program.is_library(start):
+                struct.pack_into("<I", contents, offset, 0)     # the C runtime's own variables
+                return
+        self._put(contents, relocations, offset, REL_DIR32, self.refer(value, f"variable 0x{at:08x}"))
+
+    # -- functions
+
+    def _function(self, address):
+        size = int(self.program.source.functions[address]["size"])
+        contents = bytearray(self.image.read(address, size))
+        number, relocations = self.writer.section(".text", contents, CODE)
+        for name in self.program.needed.get(address, ()) or [self.name(address)]:
+            self.writer.define(name, 0, number, FUNCTION_TYPE)
+        own = self.name(address)
+        where = f"original 0x{address:08x}"
+        first = bisect.bisect_left(self.image.relocations, address)
+        for at in self.image.relocations[first:]:
+            if at >= address + size:
+                break
+            value = self.image.u32(at)
+            inside = address <= value < address + size
+            target = (own, value - address) if inside else self.refer(value, f"{where}+0x{at - address:x}")
+            self._put(contents, relocations, at - address, REL_DIR32, target)
+        for at, value in self.calls(address, size, self.entries[address]):
+            target = self.refer(value, f"{where}+0x{at - address:x}")
+            self._put(contents, relocations, at - address, REL_REL32, target)
+
+    def calls(self, address, size, entries):
+        """Return (place, target) for every relative call or jump that leaves the function.
+
+        Follows the code from its entry points, because the tables behind it do not disassemble.
+        """
+        end = address + size
+        found, seen, waiting = {}, set(), [address, *entries]
+        while waiting:
+            at = waiting.pop()
+            while address <= at < end and at not in seen:
+                seen.add(at)
+                step = next(self.engine.disasm(self.image.read(at, 16), at, 1), None)
+                if step is None:
+                    self.problems.append(f"original 0x{address:08x}+0x{at - address:x}: cannot read the code")
+                    break
+                jump = step.mnemonic.startswith("j") or step.mnemonic.startswith("loop")
+                if (jump or step.mnemonic == "call") and re.fullmatch(r"0x[0-9a-f]+", step.op_str):
+                    target = int(step.op_str, 16)
+                    if address <= target < end:
+                        waiting.append(target)
+                    else:
+                        found[at + step.size - 4] = target
+                table = re.search(r"\*4 \+ (0x[0-9a-f]+)\]", step.op_str)
+                if step.mnemonic == "jmp" and table:
+                    entry = int(table[1], 16)
+                    while entry in self.relocated and address <= self.image.u32(entry) < end:
+                        waiting.append(self.image.u32(entry))
+                        entry += 4
+                if step.mnemonic in ("ret", "jmp", "int3"):
+                    break
+                at += step.size
+        return sorted(found.items())
+
+    # -- resources
+
+    def _resources(self):
+        """Copy the icon and the other resources, whose directory holds addresses in the program."""
+        section = next((s for s in self.image.sections if s[0] == ".rsrc"), None)
+        if section is None:
+            return
+        _, start, size, _ = section
+        contents = bytearray(self.image.read(start, size))
+        # Without the $01 the linker fails with "Internal error during ZeroPad".
+        number, relocations = self.writer.section(".rsrc$01", contents, CONSTANTS)
+        self.writer.define("original_resources", 0, number)
+        waiting = [0]
+        while waiting:
+            at = waiting.pop()
+            named, numbered = struct.unpack_from("<HH", contents, at + 12)
+            for i in range(named + numbered):
+                child, = struct.unpack_from("<I", contents, at + 16 + i * 8 + 4)
+                if child >> 31:
+                    waiting.append(child & 0x7FFFFFFF)
+                    continue
+                offset = struct.unpack_from("<I", contents, child)[0] + self.image.base - start
+                self._put(contents, relocations, child, REL_DIR32NB, ("original_resources", offset))
+
+
+# ---------------------------------------------------------------------------------------------
+# Commands
+# ---------------------------------------------------------------------------------------------
+
+def prepare(names):
+    """Compile the source and make gap.obj. Return (the program, the gap object, the units)."""
+    image, source = decomp.load_image(), decomp.Source()
+    if source.problems:
+        raise Error("\n".join(source.problems))
+    original = set(names)
+    if "stubs" in original:
+        original.remove("stubs")
+        original |= {m.name for m in source.marked if m.kind == "STUB"}
+    unknown = original - {m.name for m in source.marked if m.kind != "GLOBAL"}
+    if unknown:
+        raise Error("no source for " + ", ".join(sorted(unknown)))
+    objects = compile_source(source)
+    if original:
+        objects = {unit: drop_functions(data, original) for unit, data in objects.items()}
+        for unit, data in objects.items():
+            (BUILD / f"{unit}.obj").write_bytes(data)
+    program = Program(image, source, objects, original)
+    make_smacker_library(program.unknown)
+    libraries = {}
+    for path in [*(TOOLS / "LIB" / n for n in SYSTEM_LIBRARIES),
+                 *(SDK / "lib" / n for n in SDK_LIBRARIES), BUILD / "smackw32.lib"]:
+        for symbol in library_symbols(path):
+            libraries.setdefault(plain_name(symbol), symbol)
+    return program, GapObject(program, libraries), list(objects)
+
+
+def command_build(args):
+    program, gap, units = prepare(args.original)
+    for problem in program.problems + gap.problems:
+        print(f"problem: {problem}")
+    (BUILD / "gap.obj").write_bytes(gap.writer.bytes())
+    (BUILD / "micro.exe").unlink(missing_ok=True)
+    libraries = [f"Z:{SDK}/lib/{n}".replace("/", "\\") for n in SDK_LIBRARIES]
+    (BUILD / "link.rsp").write_text("\n".join([
+        "/nologo", "/machine:ix86", "/subsystem:windows,4.0", "/map:micro.map", "/out:micro.exe",
+        "/nodefaultlib", *(f"{unit}.obj" for unit in units), "gap.obj",
+        *libraries, "smackw32.lib", *SYSTEM_LIBRARIES]) + "\n")
+    code, messages = run_tool("link.exe", "@link.rsp")
+    print(messages, end="")
+    if code or not (BUILD / "micro.exe").exists():
+        print("The program did not link.")
+        return False
+    if args.output:
+        shutil.copyfile(BUILD / "micro.exe", args.output)
+        shutil.copyfile(BUILD / "micro.map", Path(args.output).with_suffix(".map"))
+    print(f"Linked {args.output or BUILD / 'micro.exe'}: {len(program.gap)} functions "
+          "from the original, the rest from source.")
+    return True
+
+
+def command_missing(_):
+    program, gap, _ = prepare([])
+    source = program.source
+    for address in program.gap:
+        row = source.functions[address]
+        print(f"0x{address:08x}  {row['size']:>5} bytes  {source.unit_at(address)}")
+    size = sum(int(source.functions[a]["size"]) for a in program.gap)
+    print(f"{len(program.gap)} functions without source, {size} bytes")
+    for start, end, _ in gap.blocks:
+        needed = sum(start <= a < end for a in program.needed)
+        print(f"0x{start:08x} to 0x{end:08x}: {needed} variables that src/ uses and does not define")
+    for problem in program.problems + gap.problems:
+        print(f"problem: {problem}")
+    return True
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    build = commands.add_parser("build")
+    build.add_argument("--output")
+    build.add_argument("--original", nargs="+", default=[], metavar="NAME")
+    build.set_defaults(run=command_build)
+    commands.add_parser("missing").set_defaults(run=command_missing)
+    args = parser.parse_args()
+    try:
+        return 0 if args.run(args) else 1
+    except Error as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
