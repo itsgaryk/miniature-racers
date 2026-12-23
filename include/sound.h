@@ -131,7 +131,7 @@ void sub_41d360(s32 left, s32 right);
 void sub_41d370(s32 arg1);
 void sub_41d380(s32 arg1);
 void sub_41d390(void);
-void sub_41d3a0(s32 channel, s16 volume);
+void sub_41d3a0(void);
 void sub_41d3b0(s16 sample, s32 handle);
 void sub_41d3f0(void);
 s32 sub_41d480(u8 *data, u16 size);
