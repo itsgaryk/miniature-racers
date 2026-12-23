@@ -410,6 +410,8 @@ int sub_45c8b0(void)
     }
     switch (g_473580->gameMode) {
     case 0:
+    case 1:
+    case 2:
         return sub_404d20(g_473f90[race]);
     case 4:
         return sub_404d20(g_473fd8[race]);
