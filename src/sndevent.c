@@ -394,7 +394,7 @@ s32 sub_43ae00(void)
     }
     if ((pressed & 0x7fff) == 0 && g_5171b0 == MAP_CHOOSE && g_4709ec == 1)
     {
-        if (g_58f884 < g_58f864)
+        if (g_58f864 > g_58f884)
         {
             g_race.unk_190 = sub_448c40();
             if (g_race.unk_190 != 0)
@@ -575,8 +575,11 @@ s32 sub_43ae00(void)
         }
         if (pressed & 0x140)
         {
+            mapRace_t *race;
+
             sub_41d3b0(6, 0);
-            g_539d90[g_5171b4] = g_519248[g_game->unk_b9[g_4709ec]];
+            race = &g_539d90[g_5171b4];
+            *race = g_519248[g_game->unk_b9[g_4709ec]];
             sub_4220c0(&g_539d90[g_5171b4], g_5171b4, 1);
             g_5171b0 = MAP_TO_RACE;
             for (i = 0; i < g_519b08; i++)
