@@ -1453,24 +1453,22 @@ void sub_40bfe0(u8 *frame, s32 pitch)
 #define DOUBLE_PIXEL(c) (((c) << 8) | (c))
 
 /* Draw an image at twice its size. */
-/* NOT MATCHING: register choice, and one instruction is a byte longer. */
-// STUB: 0x0040c110
+// FUNCTION: 0x0040c110
 void sub_40c110(image_t *image, s16 x, s16 y, s32 depth)
 {
-    u8 *dst;
-    u8 *src;
-    u8 *texel;
-    u8 *below;
-    u16 *line1;
-    u16 *line2;
     u16 flags;
-    u16 c;
-    s32 u;
-    s32 v;
-    s32 width;
+    u8 *below;
     s32 height;
+    u8 *dst;
+    s32 u;
+    s32 width;
+    u8 *texel;
+    u16 *line2;
+    u8 *src;
+    s32 v;
     s32 i;
     s32 j;
+    u16 *line1;
 
     dst = g_59d274;
     if (image->flags.all & IMAGE_DOUBLE)
@@ -1554,19 +1552,17 @@ void sub_40c110(image_t *image, s16 x, s16 y, s32 depth)
         dst += y * g_8b6c24 + x;
         if (flags & POLY_MASKED)
         {
-            for (j = 0; j < height; j++)
+            for (j = height; j > 0; j--)
             {
                 line1 = (u16 *)dst;
                 line2 = line1 + (g_8b6c24 >> 1);
                 texel = src;
-                for (i = 0; i < width; i++)
+                for (i = width; i > 0; i--)
                 {
                     if (*texel)
                     {
-                        c = *texel;
-                        *line1 = DOUBLE_PIXEL(c);
-                        c = *texel;
-                        *line2 = DOUBLE_PIXEL(c);
+                        *line1 = DOUBLE_PIXEL(*texel);
+                        *line2 = DOUBLE_PIXEL(*texel);
                     }
                     texel++;
                     line1++;
@@ -1578,17 +1574,16 @@ void sub_40c110(image_t *image, s16 x, s16 y, s32 depth)
         }
         else
         {
-            for (j = 0; j < height; j++)
+            for (j = height; j > 0; j--)
             {
                 line1 = (u16 *)dst;
                 line2 = line1 + (g_8b6c24 >> 1);
                 texel = src;
-                for (i = 0; i < width; i++)
+                for (i = width; i > 0; i--)
                 {
-                    c = *texel;
-                    *line1++ = DOUBLE_PIXEL(c);
-                    c = *texel++;
-                    *line2++ = DOUBLE_PIXEL(c);
+                    *line1++ = DOUBLE_PIXEL(*texel);
+                    *line2++ = DOUBLE_PIXEL(*texel);
+                    texel++;
                 }
                 dst += g_8b6c24 * 2;
                 src += 256;
