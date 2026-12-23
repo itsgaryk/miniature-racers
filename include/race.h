@@ -51,7 +51,7 @@ typedef struct camera_t
 /* What sub_411140 copies from the first car and hands to sub_4585e0, in the commentary code */
 typedef struct
 {
-    s16         unk_0;                  /* 0x00 car_t.unk_192 */
+    u16         unk_0;                  /* 0x00 car_t.unk_192 */
     s16         unk_2;                  /* 0x02 car_t.unk_196 */
     s32         x;                      /* 0x04 car_t.world */
     s32         y;                      /* 0x08 */
