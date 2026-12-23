@@ -74,21 +74,17 @@ void sub_43f050(void)
     }
 }
 
-/* Not matched yet: the original reserves 8 bytes of frame and sets up its registers before the saves */
-// STUB: 0x0043f2c0
+// FUNCTION: 0x0043f2c0
 void sub_43f2c0(void)
 {
-    SVECTOR rot;
+    SVECTOR rot = {0, 0, 0}; /* never read; the original keeps its 8 bytes of stack */
     s32 i;
 
-    rot.vx = 0;
-    rot.vy = 0;
-    rot.vz = 0;
     for (i = 0; i < MODEL_COUNT; i++)
     {
-        g_tourney_51791c[i].angle.vx = rot.vx;
-        g_tourney_51791c[i].angle.vy = rot.vy;
-        g_tourney_51791c[i].angle.vz = rot.vz;
+        g_tourney_51791c[i].angle.vx = 0;
+        g_tourney_51791c[i].angle.vy = 0;
+        g_tourney_51791c[i].angle.vz = 0;
         g_tourney_51791c[i].scale.vx = 0x2666;
         g_tourney_51791c[i].scale.vy = 0x2666;
         g_tourney_51791c[i].scale.vz = 0x2666;
