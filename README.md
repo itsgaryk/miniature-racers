@@ -51,7 +51,7 @@ The original has 1,608 functions. Not counted above: 191 from libraries and 0 le
 | game-options | 32 | 0 | 32 | 100.0% | 100.0% |
 | game-setup | 43 | 3 | 46 | 93.4% | 34.3% |
 | hud | 33 | 1 | 34 | 97.0% | 91.0% |
-| maths-and-geometry | 36 | 6 | 43 | 83.7% | 49.9% |
+| maths-and-geometry | 36 | 7 | 43 | 83.7% | 49.9% |
 | maths-and-race-state | 47 | 1 | 48 | 97.9% | 97.0% |
 | menus | 119 | 19 | 145 | 82.0% | 69.7% |
 | music | 21 | 1 | 26 | 80.7% | 38.6% |
