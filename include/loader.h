@@ -19,6 +19,7 @@ extern s32 g_5930e0;                    /* number of the loaded track */
 extern u8 *g_5930e4[256];               /* texture pages, 256 x 256 */
 extern model_t *g_5934e8[];             /* by object_t.model; 0 if not loaded */
 extern u8 *g_5940e8;                    /* palette: blue, green, red, unused */
+extern u8 *g_59450c[];                   /* 40-byte palettes of the results screens */
 
 void sub_4133e0(char **data, int *size);
 int sub_4133f0(void *path, int a);
