@@ -559,15 +559,15 @@ void sub_42d7f0(car_t *car)
     }
 }
 
-// STUB: 0x0042d890
+// FUNCTION: 0x0042d890
 void sub_42d890(car_t *car)
 {
     mallet_t *mallet = &car->weaponState.mallet;
     s32 x = mallet->headX;
-    s32 y = mallet->headY;
-    s32 z = mallet->headZ;
     s32 i;
     car_t *cars = g_cars;
+    s32 y = mallet->headY;
+    s32 z = mallet->headZ;
 
     for (i = 0; i < g_race.carCount; i++)
     {

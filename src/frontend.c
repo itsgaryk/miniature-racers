@@ -544,10 +544,10 @@ void sub_4351d0(void)
 }
 
 /* Not matched yet: the source pointer of the copy loop is loaded into a different register. */
-// STUB: 0x00435210
+// FUNCTION: 0x00435210
 void sub_435210(void)
 {
-    u8 *src, *dst;
+    u8 *dst, *src;
     s32 i;
 
     g_519b28 = g_4705b8[g_519b27][0];
@@ -558,7 +558,7 @@ void sub_435210(void)
     for (i = 0; i < 980; i++)
         *dst++ = *src++;
     if (g_4734c8)
-        g_4cd880[(u8)g_frontend_519d2c->flags.all] = 1;
+        g_4cd880[g_frontend_519d2c->flags.all & 0xff] = 1;
 }
 
 // FUNCTION: 0x00435290

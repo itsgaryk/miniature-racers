@@ -175,14 +175,14 @@ s32 sub_42c230(void)
 }
 
 /* Not matched yet: the first loop has the box pointer and the counter in each other's registers (16 bytes). */
-// STUB: 0x0042c620
+// FUNCTION: 0x0042c620
 void sub_42c620(void)
 {
-    s16 offset;
-    s32 i;
-    s32 track;
-    char first[32];
     char second[32];
+    char first[32];
+    s32 track;
+    s32 i;
+    s16 offset;
 
     offset = sub_458060(g_stats_517972);
     sub_4323c0(&g_stats_5178b0, 0, offset);
