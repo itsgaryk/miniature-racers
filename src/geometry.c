@@ -532,11 +532,12 @@ MATRIX *RotMatrix(SVECTOR *r, MATRIX *m)
     sy = -sy;
     sycz = sy * cz >> 12;
     sysz = sy * sz >> 12;
-    out[0] = ((cz * cy >> 12) & 0xffff) | (-(sz * cy >> 12) << 16);
+    out[0] = ((cz * cy >> 12) & 0xffff) | (-(sz * cy) >> 12 << 16);
     out[1] = (-sy & 0xffff) | (((sz * cx >> 12) - (sx * sycz >> 12)) << 16);
-    out[2] = (((cz * cx >> 12) + (sx * sysz >> 12)) & 0xffff) | (-(cy * sx >> 12) << 16);
-    out[3] = (((sz * sx >> 12) + (sycz * cx >> 12)) & 0xffff)
-        | (((cz * sx >> 12) - (sysz * cx >> 12)) << 16);
+    out[2] = (((cz * cx >> 12) + (sx * sysz >> 12)) & 0xffff) | (-(cy * sx) >> 12 << 16);
+    cz = (cz * sx >> 12) - (sysz * cx >> 12);
+    cz <<= 16;
+    out[3] = (((sz * sx >> 12) + (sycz * cx >> 12)) & 0xffff) | cz;
     out[4] = (cy * cx >> 12) & 0xffff;
     return m;
 }
@@ -601,7 +602,7 @@ MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1)
 {
     s32 *p = (s32 *)m0;
     s32 a, b, c, d;
-    s32 a0, a1, a2;
+    s32 a0, a1, a2, b0, b1, b2, c0, c1, c2;
 
     a = p[0];
     b = p[1];
@@ -613,18 +614,18 @@ MATRIX *MulMatrix(MATRIX *m0, MATRIX *m1)
     m0->m[0][0] = ROW(a, m1, 0);
     m0->m[0][1] = ROW(a, m1, 1);
     m0->m[0][2] = ROW(a, m1, 2);
-    a0 = b >> 16;
-    a1 = (s16)c;
-    a2 = c >> 16;
-    m0->m[1][0] = ROW(a, m1, 0);
-    m0->m[1][1] = ROW(a, m1, 1);
-    m0->m[1][2] = ROW(a, m1, 2);
-    a0 = (s16)d;
-    a1 = d >> 16;
-    a2 = m0->m[2][2];
-    m0->m[2][0] = ROW(a, m1, 0);
-    m0->m[2][1] = ROW(a, m1, 1);
-    m0->m[2][2] = ROW(a, m1, 2);
+    b0 = b >> 16;
+    b1 = (s16)c;
+    b2 = c >> 16;
+    m0->m[1][0] = ROW(b, m1, 0);
+    m0->m[1][1] = ROW(b, m1, 1);
+    m0->m[1][2] = ROW(b, m1, 2);
+    c0 = (s16)d;
+    c1 = d >> 16;
+    c2 = m0->m[2][2];
+    m0->m[2][0] = ROW(c, m1, 0);
+    m0->m[2][1] = ROW(c, m1, 1);
+    m0->m[2][2] = ROW(c, m1, 2);
     return m0;
 }
 
