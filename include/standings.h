@@ -75,9 +75,9 @@ typedef struct
     u8          unk_ae9[2];         /* 0x0ae9 */
     u8          unk_aeb;            /* 0x0aeb */
     u16         unk_aec;            /* 0x0aec */
-    u8          unk_aee[0x82a];     /* 0x0aee */
-    u8          unk_1318;           /* 0x1318 passed to sub_45b890 */
-    u8          unk_1319[0x747];    /* 0x1319 */
+    u8          unk_aee[0x92a];     /* 0x0aee */
+    u8          unk_1418;           /* 0x1418 passed to sub_45b890 */
+    u8          unk_1419[0x647];    /* 0x1419 */
     s8          unk_1a60;           /* 0x1a60 passed to sub_45b6c0 */
     u8          unk_1a61[3];        /* 0x1a61 */
     image_t     *faceImage;         /* 0x1a64 */
@@ -95,10 +95,16 @@ typedef struct
     u8          unk_1a97;           /* 0x1a97 */
 } standingsScreen_t;                      /* 0x1a98 */
 
+/* The music of the menus */
+typedef struct
+{
+    s32         playing;            /* 0x0 */
+    s32         wanted;             /* 0x4 */
+    s32         delay;              /* 0x8 frames until the music restarts */
+} menuMusic_t;                      /* 0xc */
+
 extern u8 g_474210[];                           // 0x00474210
-extern s32 g_519b6c;                            // 0x00519b6c music playing
-extern s32 g_519b70;                            // 0x00519b70 music wanted
-extern s32 g_519b74;                            // 0x00519b74 frames until the music restarts
+extern menuMusic_t g_519b6c;                    // 0x00519b6c
 extern standingsScreen_t g_standings_519b78;                 // 0x00519b78
 extern s32 g_51b614;                            // 0x0051b614 the screen's graphics are set up
 extern s32 g_51b61c;                            // 0x0051b61c the announcer is speaking

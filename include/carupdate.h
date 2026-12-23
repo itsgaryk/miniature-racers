@@ -19,8 +19,6 @@ typedef struct
     s16 track;                      /* 0x12 */
 } magnet_t;                         /* 0x14 */
 
-void sub_444570(s32 *textures, s32 *unk);
-void sub_444640(s32 player, s32 car);
 void sub_444720(void);
 roadTile_t *sub_444730(s32 columns, s32 rows);
 void sub_4447d0(car_t *car);

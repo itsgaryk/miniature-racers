@@ -162,14 +162,13 @@ static __inline void scaleModel(model_t *model)
 }
 
 /* loads level g_levelData.number and its tile file and indexes the chunks */
-/* NON-MATCHING: register allocation and a few block placements differ; level-name branch 2 bytes short */
+/* NON-MATCHING: which table pointers of the chunk loop get registers differs */
 // STUB: 0x00413840
 void sub_413840(void)
 {
     char path[512];
     char drive[512];
     u8 *ptr;
-    char *name;
     s32 tag;
     int i;
     int modelCount = 0;
@@ -207,10 +206,9 @@ void sub_413840(void)
         return;
     }
     if (g_levelData.number >= LEVEL_FILE_COUNT)
-        name = g_levelNames[g_levelData.number];
+        strcat(path, g_levelNames[g_levelData.number]);
     else
-        name = "levels\\cached.bin";
-    strcat(path, name);
+        strcat(path, "levels\\cached.bin");
     strcat(drive, g_levelNames[g_levelData.number]);
     if (!sub_413580(path, drive, (void **)&g_levelFile, &g_levelFileSize))
     {
@@ -366,8 +364,7 @@ void sub_413f50(s32 slot)
 { g_carSlots[slot].uses++; }
 
 /* reads the chosen cars from cars.bin and allocates the car cache */
-/* NON-MATCHING: register allocation in the chunk loop; frame 4 bytes smaller */
-// STUB: 0x00413f60
+// FUNCTION: 0x00413f60
 void sub_413f60(void)
 {
     char path[512];
@@ -376,12 +373,11 @@ void sub_413f60(void)
     s32 tag;
     int file;
     carEntry_t *directory;
-    u8 *ptr;
-    s32 length;
     int i;
-    int pageCount;
     int modelCount;
     int sampleCount;
+    int pageCount;
+    u8 *ptr;
 
     if (!sub_4133f0(path, drive))
     {
@@ -404,9 +400,6 @@ void sub_413f60(void)
         _read(file, directory, size);
         for (i = 0; i < CAR_SLOTS; i++)
         {
-            pageCount = 0;
-            modelCount = 0;
-            sampleCount = 0;
             memset(g_carSlots[i].models, 0, sizeof(g_carSlots[i].models));
             memset(g_carSlots[i].modelSizes, 0, sizeof(g_carSlots[i].modelSizes));
             if (g_carSlots[i].uses)
@@ -415,6 +408,9 @@ void sub_413f60(void)
                 g_carSlots[i].buffer = (u8 *)malloc(size);
                 _lseek(file, directory[g_carSlots[i].car].offset, SEEK_SET);
                 _read(file, g_carSlots[i].buffer, size);
+                pageCount = 0;
+                modelCount = 0;
+                sampleCount = 0;
                 ptr = g_carSlots[i].buffer;
                 while (ptr - g_carSlots[i].buffer < size)
                 {
@@ -424,10 +420,9 @@ void sub_413f60(void)
                     {
                     case TAG_PAGE: g_carSlots[i].pages[pageCount++] = ptr + 4; break;
                     case TAG_SAMP:
-                        length = *(s32 *)ptr;
-                        if (length)
+                        if (*(s32 *)ptr)
                         {
-                            g_carSlots[i].sampleSizes[sampleCount] = length + 4;
+                            g_carSlots[i].sampleSizes[sampleCount] = *(s32 *)ptr + 4;
                             g_carSlots[i].samples[sampleCount] = (s32 *)ptr;
                             sampleCount++;
                         }
@@ -439,10 +434,9 @@ void sub_413f60(void)
                         }
                         break;
                     case TAG_OBJT:
-                        length = *(s32 *)ptr;
-                        if (length)
+                        if (*(s32 *)ptr)
                         {
-                            g_carSlots[i].modelSizes[modelCount] = length;
+                            g_carSlots[i].modelSizes[modelCount] = *(s32 *)ptr;
                             g_carSlots[i].models[modelCount++] = (model_t *)(ptr + 4);
                         }
                         else
@@ -651,24 +645,30 @@ void sub_414630(s32 slot, s32 colour)
 }
 
 /* paints a car's silhouette, upside down, in one colour */
-/* NON-MATCHING: inner copy loop spills; original likely used a helper */
-// STUB: 0x004148f0
+// FUNCTION: 0x004148f0
 void sub_4148f0(int slot, u8 colour)
 {
     u8 *src;
     u8 *dst;
     int i;
     int j;
+    int x;
+    int y;
 
     if (!g_carSlots[slot].buffer)
         return;
-    dst = g_carCache.buffer + 0x28000 + ((slot & 3) << 6) + (slot / 4 << 14);
+    x = (slot & 3) << 6;
+    y = (slot / 4) << 6;
+    dst = g_carCache.buffer + 0x28000 + (y << 8) + x;
     src = g_carSlots[slot].pages[2] + 0xbf00;
     for (i = 0; i < 64; i++)
     {
         for (j = 0; j < 64; j++)
         {
-            *dst++ = *src++ ? colour : 0;
+            if (*src++)
+                *dst++ = colour;
+            else
+                *dst++ = 0;
         }
         dst += 256 - 64;
         src -= 256 + 64;
@@ -695,33 +695,35 @@ void sub_414980(void)
 }
 
 /* moves a cached car model's texture coordinates to its place in the cache */
-/* NON-MATCHING: parameter shifts scheduled differently; cornerCount test repeated */
-// STUB: 0x004149d0
+// FUNCTION: 0x004149d0
 void sub_4149d0(model_t *model, int page, int x, int y, image_t *pos)
 {
     poly_t *face;
     int i;
     int j;
+    s32 *uv;    /* a corner's u and v */
 
     page += 128;
+    face = model->polygons;
     x <<= 16;
     y <<= 16;
-    face = model->polygons;
     for (i = 0; i < model->polygonCount; i++)
     {
         face->corners[0].texture = (face->corners[0].texture & 0xff00) | page;
-        for (j = 0; j < face->cornerCount + 1; j++)
+        uv = &face->corners[0].u;
+        for (j = 0; j < face->cornerCount + 1;
+             uv += sizeof(corner_t) / sizeof(s32), j++)
         {
-            if (face->corners[j].u >= 0x800000 && face->corners[j].v >= 0x800000)
+            if (uv[0] >= 0x800000 && uv[1] >= 0x800000)
             {
-                face->corners[j].u += (pos->u - 128) << 16;
-                face->corners[j].v += (pos->v - 128) << 16;
+                uv[0] += (pos->u - 128) << 16;
+                uv[1] += (pos->v - 128) << 16;
                 face->corners[0].texture = (u16)pos->flags.all;
             }
             else
             {
-                face->corners[j].u += x;
-                face->corners[j].v += y;
+                uv[0] += x;
+                uv[1] += y;
             }
         }
         face = (poly_t *)((char *)face + (face->size & ~1));
@@ -729,8 +731,7 @@ void sub_4149d0(model_t *model, int page, int x, int y, image_t *pos)
 }
 
 /* repoints the car models at this level's colour texture */
-/* NON-MATCHING: the vertex loop tests its count at another point, in other registers */
-// STUB: 0x00414ad0
+// FUNCTION: 0x00414ad0
 void sub_414ad0(void)
 {
     image_t *pos;
@@ -740,6 +741,7 @@ void sub_414ad0(void)
     s32 dv;
     int i;
     int f;
+    s32 *uv;    /* a corner's u and v */
     int j;
 
     if (g_levelData.number < LEVEL_FILE_COUNT)
@@ -772,10 +774,12 @@ void sub_414ad0(void)
                 if (face->corners[0].texture == g_5930d0.flags.all)
                 {
                     face->corners[0].texture = (u16)pos->flags.all;
-                    for (j = 0; j < face->cornerCount + 1; j++)
+                    uv = &face->corners[0].u;
+                    for (j = 0; j < face->cornerCount + 1;
+                         uv += sizeof(corner_t) / sizeof(s32), j++)
                     {
-                        face->corners[j].u += du;
-                        face->corners[j].v += dv;
+                        uv[0] += du;
+                        uv[1] += dv;
                     }
                 }
                 face = (poly_t *)((char *)face + (face->size & ~1));

@@ -127,7 +127,6 @@ int sub_45d060(void *directSound);
 void sub_45d090(void);
 
 /* Functions of other units, to move to their owners' headers */
-int sub_444710(void);
 u16 sub_445cc0(u8 character);
 
 extern s32 g_4739e0[];

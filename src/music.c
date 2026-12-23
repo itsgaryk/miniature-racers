@@ -92,7 +92,7 @@ void sub_45ee90(void)
 }
 
 // FUNCTION: 0x0045eed0
-int sub_45eed0(int tune)
+int sub_45eed0(int tune, int loop)
 {
     char path[512];
     MCI_OPEN_PARMSA open;

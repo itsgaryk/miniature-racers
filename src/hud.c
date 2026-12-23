@@ -491,7 +491,9 @@ void sub_40da20(car_t *car)
 }
 
 /* aim the chase camera so that all the cars still racing stay on screen */
-// FUNCTION: 0x0040da40
+/* NOT MATCHING: one compare with its operands swapped (2 bytes). This source was exact with the
+   headers of commit 72ad6e9, so only the declarations before it decide this. */
+// STUB: 0x0040da40
 void sub_40da40(camera_t *camera)
 {
     SVECTOR shift;

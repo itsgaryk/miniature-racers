@@ -38,7 +38,8 @@ s32 sub_414ca0(void)
 { return g_standings_519b78.frame < 12; }
 
 /* saves the sound settings (guess) and sets the race's own */
-/* NON-MATCHING: the original steps a pointer through the 9-word copy */
+/* NON-MATCHING: the copy addresses both arrays from one pointer, with no relocation on the distance:
+   the original has g_race and this memory in one variable. Exact when both are in one struct. */
 // STUB: 0x00414cc0
 void sub_414cc0(void)
 {
@@ -71,7 +72,8 @@ s32 sub_414d90(s32 mesh)
 }
 
 /* puts the saved settings back */
-/* NON-MATCHING: the original steps a pointer through the 9-word copy */
+/* NON-MATCHING: the copy addresses both arrays from one pointer, with no relocation on the distance:
+   the original has g_race and this memory in one variable. Exact when both are in one struct. */
 // STUB: 0x00414de0
 void sub_414de0(void)
 {
@@ -202,20 +204,12 @@ void sub_415040(void)
 }
 
 /* resets the scene's camera */
-/* NON-MATCHING: argument setup scheduled differently */
-// STUB: 0x004151b0
+// FUNCTION: 0x004151b0
 void sub_4151b0(s32 unused)
 {
-    SVECTOR rotation;
-    VECTOR translation;
+    SVECTOR rotation = { 0, 0, 0 };
+    VECTOR translation = { 0, 0, 0 };
 
-    rotation.vx = 0;
-    translation.vx = 0;
-    rotation.vy = 0;
-    rotation.vz = 0;
-    rotation.pad = 0;
-    translation.vy = 0;
-    translation.vz = 0;
     sub_43c700(160, 120);
     SetGeomOffset(g_4734d8 / 2, g_4734dc / 2);
     RotMatrix(&rotation, &g_standings_519b78.matrix);
@@ -237,18 +231,16 @@ void sub_415230(image_t *image, s16 unused)
 }
 
 /* shows the title of the current game mode */
-/* NON-MATCHING: one instruction pair ordered differently */
-// STUB: 0x00415280
+// FUNCTION: 0x00415280
 void sub_415280(char *title, s32 buttons)
 {
     s32 text;
 
     if (g_race.unk_130)
     {
-        sub_455190(title, 39, buttons);
-        return;
+        text = 39;
     }
-    switch (g_game->gameType)
+    else switch (g_game->gameType)
     {
     case 0: text = 17; break;
     case 1: text = 18; break;
@@ -340,37 +332,36 @@ void sub_415480(void)
 
 // FUNCTION: 0x00415630
 void sub_415630(s32 sound)
-{ g_519b70 = sound; }
+{ g_519b6c.wanted = sound; }
 
 /* starts the queued music if it changed */
-/* NON-MATCHING: operands of one compare reversed */
-// STUB: 0x00415640
+// FUNCTION: 0x00415640
 void sub_415640(void)
 {
-    if (g_519b6c == g_519b70)
-        return;
-    g_519b6c = g_519b70;
-    if (g_519b6c)
-        sub_45eed0(g_519b6c, 1);
+    if (g_519b6c.playing != g_519b6c.wanted)
+    {
+        g_519b6c.playing = g_519b6c.wanted;
+        if (g_519b6c.playing)
+            sub_45eed0(g_519b6c.playing, 1);
+    }
 }
 
 /* plays something now and restarts the music after a delay (guess) */
 // FUNCTION: 0x00415670
 void sub_415670(s32 sound, s32 delay)
 {
-    g_519b74 = delay;
+    g_519b6c.delay = delay;
     if (sound)
         sub_45eed0(sound, 0);
 }
 
-/* NON-MATCHING: registers of the reload */
-// STUB: 0x00415690
+// FUNCTION: 0x00415690
 void sub_415690(void)
 {
-    if (g_519b74 > 0)
+    if (g_519b6c.delay > 0 && --g_519b6c.delay == 0)
     {
-        if (--g_519b74 == 0 && g_519b6c)
-            sub_45eed0(g_519b6c, 1);
+        if (g_519b6c.playing)
+            sub_45eed0(g_519b6c.playing, 1);
     }
 }
 
@@ -452,8 +443,7 @@ s32 sub_4156c0(void)
 }
 
 /* sets up the results screen */
-/* NON-MATCHING: stores scheduled differently */
-// STUB: 0x00415980
+// FUNCTION: 0x00415980
 s32 sub_415980(void)
 {
     sub_414cc0();
@@ -466,20 +456,20 @@ s32 sub_415980(void)
         sub_415af0(1);
     g_standings_519b78.unk_1a90 = 0;
     g_standings_519b78.step = 0;
+    g_standings_519b78.nextStep = g_race.unk_dc ? 11 : 3;
     g_standings_519b78.unk_1a60 = 0;
     g_standings_519b78.unk_1a92 = 1;
     g_standings_519b78.frame = 0;
-    g_standings_519b78.unk_aeb = 0;
     g_standings_519b78.unk_aec = 0;
+    g_standings_519b78.unk_aeb = 0;
     g_standings_519b78.unk_ae8 = -1;
-    g_standings_519b78.nextStep = g_race.unk_dc ? 11 : 3;
     sub_415a60(1);
     sub_458210(&g_standings_519b78.tweenLeft, 2, 12, 0, -320, 0, 1);
     sub_458210(&g_standings_519b78.tweenRight, 2, 12, 0, 320, 0, 1);
     sub_41b780();
     sub_416100();
     sub_415ef0();
-    sub_45b890(&g_standings_519b78.unk_1318);
+    sub_45b890(&g_standings_519b78.unk_1418);
     return 0;
 }
 
@@ -792,23 +782,14 @@ void sub_416100(void)
 }
 
 /* places the 64 markers of a ring */
-/* NON-MATCHING: the original keeps the store to rotation.vz that the loop overwrites */
-// STUB: 0x00416240
+// FUNCTION: 0x00416240
 void sub_416240(void)
 {
-    SVECTOR rotation;
-    SVECTOR point;
+    SVECTOR rotation = { 0, 0, 0 };
+    SVECTOR point = { 0, 0, 0 };
     MATRIX matrix;
     s32 i;
 
-    rotation.vx = 0;
-    rotation.vy = 0;
-    rotation.vz = 0;
-    rotation.pad = 0;
-    point.vx = 0;
-    point.vy = 0;
-    point.vz = 0;
-    point.pad = 0;
     for (i = 0; i < 64; i++)
     {
         rotation.vz = i * 4096 / 64;
@@ -819,20 +800,18 @@ void sub_416240(void)
 }
 
 /* the standings columns */
-/* NON-MATCHING: a sign extension of y is missing */
-// STUB: 0x004162e0
+// FUNCTION: 0x004162e0
 void sub_4162e0(void)
 {
-    s16 y;
     s32 i;
+    s16 y;
 
-    y = -48;
     for (i = 0; i < 8; i++)
     {
+        y = i * 14 - 48;
         sub_40cd30(&g_standings_519b78.boxes[i], &g_51763c, 0, 1, 8, y, 32, 12);
         sub_40cd30(&g_standings_519b78.boxes[i + 8], &g_51763c, 0, 1, 40, y, 64, 12);
         sub_40cd30(&g_standings_519b78.boxes[i + 16], &g_51763c, 0, 1, 104, y, 64, 12);
-        y += 14;
     }
 }
 

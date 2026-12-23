@@ -40,5 +40,12 @@ void sub_443cf0(image_t *image, s16 x, s16 y, s32 doubled, s32 z, s32 *colours);
 s32 sub_443f40(void);
 void sub_444110(void);
 void sub_444190(s32 arg);
+void sub_444320(s32 sample, s32 handle, s32 pitch, s32 volume, s32 flags);
+void sub_444450(s32 sample, s32 handle);
+void sub_444490(s32 sample, s32 handle, s32 volume);
+void sub_4444f0(s32 sample, s32 handle, s32 pitch);
+void sub_444570(s32 **samples, s32 *sizes);
+void sub_444640(s32 player, s32 car);
+int sub_444710(void);
 
 #endif
