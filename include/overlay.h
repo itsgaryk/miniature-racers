@@ -46,8 +46,30 @@ typedef struct
     s16         unk_3a;             /* 0x3a speed */
     s16         unk_3c;             /* 0x3c speed */
     s8          sheet;              /* 0x3e index into g_sheetPool, -1 for none */
-    u8          unk_3f[5];          /* 0x3f */
+    u8          unk_3f[3];          /* 0x3f */
+    s8          unk_42;             /* 0x42 a number from 0 to 9 for the player's icon */
+    u8          unk_43;             /* 0x43 */
 } overlayState_t;                   /* 0x44 */
+
+/* the sprite of an effect that has only one */
+typedef struct
+{
+    sprite_t    *sprite;            /* 0x0 */
+    s16         angle;              /* 0x4 */
+    s16         timer;              /* 0x6 also the size in the last effect */
+    s16         size;               /* 0x8 */
+    s16         unk_a;              /* 0xa rising speed, or frames left */
+    s16         unk_c;              /* 0xc */
+    s16         sound;              /* 0xe */
+    s16         tick;               /* 0x10 */
+    s16         frame;              /* 0x12 */
+} overlaySprite_t;                  /* 0x14 */
+
+typedef union
+{
+    overlaySprite_t single;
+    struct effect_s *parts[EFFECT_PARTS];
+} overlayEffect_t;                  /* 0x50 */
 
 typedef struct overlay_s
 {
@@ -64,8 +86,30 @@ typedef struct overlay_s
     s16         unk_86;             /* 0x086 */
     u8          unk_88[2];          /* 0x088 */
     s16         car;                /* 0x08a car number */
-    s16         lastWeapon;         /* 0x08c */
-    u8          unk_8e[0x8c];       /* 0x08e */
+    s16         lastWeapon;         /* 0x08c what the members up to 0x10c were set up for */
+    u8          unk_8e[2];          /* 0x08e */
+    overlayEffect_t effect;         /* 0x090 */
+    s16         partDelay;          /* 0x0e0 */
+    s16         partTimer;          /* 0x0e2 */
+    s16         partCount;          /* 0x0e4 */
+    u8          unk_e6[6];          /* 0x0e6 */
+    s16         partHeight;         /* 0x0ec */
+    u8          unk_ee[2];          /* 0x0ee */
+    s16         unk_f0;             /* 0x0f0 frames left */
+    s16         unk_f2;             /* 0x0f2 frame, distance or draw slot */
+    union
+    {
+        sprite_t *sprite;
+        s16     timer;
+    } u;                            /* 0x0f4 */
+    sprite_t    *unk_f8;            /* 0x0f8 */
+    u8          unk_fc[8];          /* 0x0fc */
+    s16         unk_104;            /* 0x104 */
+    u8          unk_106[2];         /* 0x106 */
+    s16         sound;              /* 0x108 -1 for none */
+    u8          unk_10a[2];         /* 0x10a */
+    s32         volume;             /* 0x10c */
+    u8          unk_110[0xa];       /* 0x110 */
     s16         unk_11a;            /* 0x11a */
     s16         unk_11c;            /* 0x11c */
     u8          unk_11e[2];         /* 0x11e */
@@ -78,11 +122,19 @@ extern SVECTOR g_4cd328;
 extern SVECTOR g_4cd338;
 extern overlay_t g_543ae0[MAX_CARS];
 
+extern SVECTOR g_473190;
+
 /* other units */
 void sub_411d40(groundHit_t *ground, s32 column, s32 row);
 s32 sub_456320(sheet_t *sheet, s32 angle);
 
+void sub_452bb0(overlay_t *overlay);
+void sub_452d10(overlay_t *overlay);
+void sub_452dc0(overlay_t *overlay);
+void sub_452f90(overlay_t *overlay);
+
 /* this unit */
+void sub_453460(void);
 void sub_453ef0(MATRIX *camera);
 void sub_454090(overlayState_t *states);
 void sub_454360(camera_t *view);

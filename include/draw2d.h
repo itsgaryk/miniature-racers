@@ -49,7 +49,7 @@ typedef struct
     s32 unk_38;                 /* 0x38 */
     u8 unk_3c[4];               /* 0x3c */
     s32 unk_40;                 /* 0x40 font */
-    u8 unk_44[4];               /* 0x44 */
+    s32 unk_44;                 /* 0x44 */
     s32 unk_48;                 /* 0x48 */
     s32 unk_4c;                 /* 0x4c */
     s32 unk_50;                 /* 0x50 the empty tile */

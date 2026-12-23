@@ -1623,9 +1623,7 @@ void sub_40c110(image_t *image, s16 x, s16 y, s32 depth)
 }
 
 /* Draw an image at its real size. */
-/* NOT MATCHING: the operands of one compare are swapped. This source is exact when the functions
-   above it are left out, so the declarations before it decide this. */
-// STUB: 0x0040c4e0
+// FUNCTION: 0x0040c4e0
 void sub_40c4e0(image_t *image, s16 x, s16 y, s32 depth)
 {
     s32 v;
