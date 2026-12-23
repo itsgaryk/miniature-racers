@@ -485,7 +485,7 @@ void sub_40da20(car_t *car)
 }
 
 /* aim the chase camera so that all the cars still racing stay on screen */
-/* NOT MATCHING: registers of x and y and of the closing clamp, two compare operand orders */
+/* NOT MATCHING: two compares with their operands swapped, and where minY is set (16 bytes) */
 // STUB: 0x0040da40
 void sub_40da40(camera_t *camera)
 {
@@ -510,8 +510,8 @@ void sub_40da40(camera_t *camera)
 
     shift.vx = 0;
     shift.vy = 0;
-    shift.vz = 0;
     tries = 0;
+    shift.vz = 0;
     offset.vx = 0;
     offset.vy = 0;
     offset.vz = 0;
@@ -634,9 +634,16 @@ void sub_40da40(camera_t *camera)
         offset.vx = 0;
         offset.vy = 0;
     }
+    if (g_race.unk_e0 == -1)
+    {
+        step = 5;
+    }
+    else
+    {
+        step = 15;
+    }
     dx = g_race.unk_1e4 - offset.vx;
     dy = g_race.unk_1e6 - offset.vy;
-    step = g_race.unk_e0 == -1 ? 5 : 15;
     if (abs(dx) < step)
     {
         g_race.unk_1e4 = offset.vx;
