@@ -43,7 +43,7 @@ void sub_45ee00(void);
 void sub_45ee40(void);
 void sub_45ee80(void);
 void sub_45ee90(void);
-int sub_45eed0(int tune);
+int sub_45eed0(int tune, int loop);
 void sub_45efa0(void);
 void sub_45f020(void);
 void sub_45f060(int track);

@@ -201,20 +201,12 @@ void sub_415040(void)
 }
 
 /* resets the scene's camera */
-/* NON-MATCHING: argument setup scheduled differently */
-// STUB: 0x004151b0
+// FUNCTION: 0x004151b0
 void sub_4151b0(s32 unused)
 {
-    SVECTOR rotation;
-    VECTOR translation;
+    SVECTOR rotation = { 0, 0, 0 };
+    VECTOR translation = { 0, 0, 0 };
 
-    rotation.vx = 0;
-    translation.vx = 0;
-    rotation.vy = 0;
-    rotation.vz = 0;
-    rotation.pad = 0;
-    translation.vy = 0;
-    translation.vz = 0;
     sub_43c700(160, 120);
     SetGeomOffset(g_4734d8 / 2, g_4734dc / 2);
     RotMatrix(&rotation, &g_standings_519b78.matrix);
@@ -236,18 +228,16 @@ void sub_415230(image_t *image, s16 unused)
 }
 
 /* shows the title of the current game mode */
-/* NON-MATCHING: one instruction pair ordered differently */
-// STUB: 0x00415280
+// FUNCTION: 0x00415280
 void sub_415280(char *title, s32 buttons)
 {
     s32 text;
 
     if (g_race.unk_130)
     {
-        sub_455190(title, 39, buttons);
-        return;
+        text = 39;
     }
-    switch (g_game->gameType)
+    else switch (g_game->gameType)
     {
     case 0: text = 17; break;
     case 1: text = 18; break;
@@ -346,11 +336,12 @@ void sub_415630(s32 sound)
 // STUB: 0x00415640
 void sub_415640(void)
 {
-    if (g_519b6c == g_519b70)
-        return;
-    g_519b6c = g_519b70;
-    if (g_519b6c)
-        sub_45eed0(g_519b6c, 1);
+    if (g_519b6c != g_519b70)
+    {
+        g_519b6c = g_519b70;
+        if (g_519b6c)
+            sub_45eed0(g_519b6c, 1);
+    }
 }
 
 /* plays something now and restarts the music after a delay (guess) */
@@ -362,13 +353,13 @@ void sub_415670(s32 sound, s32 delay)
         sub_45eed0(sound, 0);
 }
 
-/* NON-MATCHING: registers of the reload */
+/* NON-MATCHING: the original loads g_519b6c into eax first */
 // STUB: 0x00415690
 void sub_415690(void)
 {
-    if (g_519b74 > 0)
+    if (g_519b74 > 0 && --g_519b74 == 0)
     {
-        if (--g_519b74 == 0 && g_519b6c)
+        if (g_519b6c)
             sub_45eed0(g_519b6c, 1);
     }
 }
@@ -791,23 +782,14 @@ void sub_416100(void)
 }
 
 /* places the 64 markers of a ring */
-/* NON-MATCHING: the original keeps the store to rotation.vz that the loop overwrites */
-// STUB: 0x00416240
+// FUNCTION: 0x00416240
 void sub_416240(void)
 {
-    SVECTOR rotation;
-    SVECTOR point;
+    SVECTOR rotation = { 0, 0, 0 };
+    SVECTOR point = { 0, 0, 0 };
     MATRIX matrix;
     s32 i;
 
-    rotation.vx = 0;
-    rotation.vy = 0;
-    rotation.vz = 0;
-    rotation.pad = 0;
-    point.vx = 0;
-    point.vy = 0;
-    point.vz = 0;
-    point.pad = 0;
     for (i = 0; i < 64; i++)
     {
         rotation.vz = i * 4096 / 64;
