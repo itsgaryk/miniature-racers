@@ -390,13 +390,14 @@ sheet_t *sub_403790(u8 *data)
     object_t *object;
     char *out;
     s32 sheetTiles, columns, rows, column, row, i, j;
-    s16 viewX, viewY;
     u16 sheetCount, sheetNumber, model, unk, kind, spawnCount;
     u16 directionMapCount, viewCount, surfaceMapCount;
     u8 value, b1, b2;
-    s16 skipped, skipped2;
     s16 first, last, otherFirst, otherLast;
     s32 swapped;
+    s16 tempFirst, tempLast;
+    s16 skipped, skipped2;
+    s16 viewX, viewY;
 
     sheetTiles = 0;
     READ_STRING(g_4d3700);
@@ -713,12 +714,12 @@ sheet_t *sub_403790(u8 *data)
         {
             if (g_5207e0[i + 1].first < g_5207e0[i].first)
             {
-                first = g_5207e0[i].first;
+                tempFirst = g_5207e0[i].first;
                 g_5207e0[i].first = g_5207e0[i + 1].first;
-                g_5207e0[i + 1].first = first;
-                last = g_5207e0[i].last;
+                g_5207e0[i + 1].first = tempFirst;
+                tempLast = g_5207e0[i].last;
                 g_5207e0[i].last = g_5207e0[i + 1].last;
-                g_5207e0[i + 1].last = last;
+                g_5207e0[i + 1].last = tempLast;
                 swapped = 1;
             }
         }
@@ -736,7 +737,7 @@ sheet_t *sub_403790(u8 *data)
         }
         for (j = 0; j < 64; j++)
         {
-            READ_U8(g_directionMaps[i][j]);
+            READ_U8(g_directionMaps[i][0][j]);
         }
     }
 
@@ -764,7 +765,7 @@ sheet_t *sub_403790(u8 *data)
         }
         for (j = 0; j < 64; j++)
         {
-            READ_U8(g_surfaceMaps[i][j]);
+            READ_U8(g_surfaceMaps[i][0][j]);
         }
     }
     if (g_race.track == 25)
