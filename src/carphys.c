@@ -1,7 +1,6 @@
 /* carphys.c -- car movement, collisions and lap counting */
 
 #include "carphys.h"
-#include "winmain.h"
 #include "carctrl.h"
 #include "carupdate.h"
 #include "draw2d.h"
@@ -11,6 +10,7 @@
 #include "hud.h"
 #include "music.h"
 #include "netgame.h"
+#include "nethost.h"
 #include "option.h"
 #include "raceflow.h"
 #include "racesetup.h"
