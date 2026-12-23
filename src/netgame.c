@@ -748,6 +748,9 @@ void sub_424ea0(task_t *task)
     }
 }
 
+/* Finds the first and the last of the cars at the edges of the view. */
+/* NOT MATCHING: the original keeps leader in esi and saves it around the first two loops; here it
+   stays in memory and bottom gets esi. */
 // STUB: 0x00425420
 s32 sub_425420(s16 *leader, s16 *loser, s32 a3)
 {
@@ -779,11 +782,11 @@ s32 sub_425420(s16 *leader, s16 *loser, s32 a3)
         if (!car->unk_150)
         {
             x = car->screenX;
-            y = car->screenY;
             if (left > x)
             {
                 left = x;
             }
+            y = car->screenY;
             if (top > y)
             {
                 top = y;
@@ -835,7 +838,7 @@ s32 sub_425420(s16 *leader, s16 *loser, s32 a3)
             {
                 progress = car->unk_16e;
             }
-            if (lowest > progress ||
+            if (progress < lowest ||
                 (progress == lowest &&
                  (lowestTie > car->unk_172 ||
                   (lowestTie == car->unk_172 && !sub_412830(car, &g_cars[*loser])))))
@@ -844,7 +847,7 @@ s32 sub_425420(s16 *leader, s16 *loser, s32 a3)
                 lowestTie = car->unk_172;
                 *loser = i;
             }
-            if (highest < progress ||
+            if (progress > highest ||
                 (progress == highest &&
                  (highestTie < car->unk_172 ||
                   (highestTie == car->unk_172 && sub_412830(car, &g_cars[*leader])))))

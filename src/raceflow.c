@@ -2,6 +2,8 @@
 
 #include "raceflow.h"
 
+/* Sets up everything that is shown over the race. */
+/* NOT MATCHING: the original loads the first g_4734cc into ecx, not eax. */
 // STUB: 0x0041f1e0
 void sub_41f1e0(void)
 {
@@ -148,6 +150,9 @@ void sub_41f1e0(void)
     g_race.unk_460 = 1;
 }
 
+/* Shows the best time of the track. */
+/* NOT MATCHING: the original clears unk_470 with a zero that it keeps in ebx from before the call
+   of sub_43cc70. */
 // STUB: 0x0041f5e0
 void sub_41f5e0(void)
 {
