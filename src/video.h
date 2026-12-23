@@ -109,6 +109,14 @@ typedef struct
     u8          unk_4[0x10];        /* 0x4 */
 } trackInfo_t;                      /* 0x14 */
 
+typedef struct
+{
+    u8          unk_0[0x2c];        /* 0x00 */
+    s32         unk_2c;             /* 0x2c rectangle of a stream's screen */
+    u8          unk_30[0x2c];       /* 0x30 */
+    s32         unk_5c;             /* 0x5c */
+} unk5940fc_t;
+
 void sub_45bee0(u32 *out);
 void sub_45bf30(faceAnim_t *anim, int frame);
 void sub_45bfd0(faceAnim_t *anim);
@@ -143,6 +151,7 @@ s32 sub_45ccc0(void);
 u32 sub_45ccd0(void);
 void sub_45cce0(void);
 int sub_45cd10(void);
+void sub_45ce60(int stream);
 void sub_45d000(s32 *phrase);
 s32 sub_45d050(void);
 int sub_45d060(void *directSound);
@@ -150,6 +159,7 @@ void sub_45d090(void);
 
 /* Functions of other units, to move to their owners' headers */
 int sub_404d20(int id);
+void sub_4133f0(char *tunePath, char *streamPath);
 void sub_40cd30(u8 *a, u8 *b, int c, int d, int x, int y, int w, int h);
 void sub_41d3b0(int a, int b);
 void sub_431c70(void);
@@ -182,6 +192,7 @@ extern Smack *g_475468;
 extern s32 g_47546c;                /* a stream is open */
 extern s32 g_475470;
 extern s32 g_475474;                /* texture page the stream decodes into, -1 for none */
+extern char *g_475478[0x71];       /* Smacker file names */
 extern s32 g_47563c;
 extern s32 g_4cd870;
 extern s32 g_4cd874;                /* Smacker sound goes through DirectSound */
@@ -213,6 +224,7 @@ extern u16 g_521132;
 extern u8 *g_5930e4[];
 extern texRect_t *g_5934e4;
 extern u32 *g_5940e8;
+extern unk5940fc_t *g_5940fc;
 extern faceAnim_t *g_594100[];
 extern faceAnim_t *g_594154[];
 extern s32 g_592658;

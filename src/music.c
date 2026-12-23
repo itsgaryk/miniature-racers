@@ -23,51 +23,6 @@ void sub_45e3e0(void)
     g_50d600 = 0;
 }
 
-// FUNCTION: 0x0045ece0
-void sub_45ece0(int type)
-{
-    s16 index[8];
-    s16 time[8];
-    int count = 0;
-    int sorted;
-    int i;
-    int next;
-
-    for (i = 0; i < 8; i++)
-    {
-        if (g_4f7210[i].active && g_4f7210[i].type == type)
-        {
-            index[count] = i;
-            time[count] = g_4f7210[i].time;
-            count++;
-        }
-    }
-    do
-    {
-        sorted = 1;
-        for (i = 0; i < count - 1; i++)
-        {
-            if (time[i + 1] < time[i])
-            {
-                s16 oldTime = time[i];
-                s16 oldIndex = index[i];
-
-                time[i] = time[i + 1];
-                time[i + 1] = oldTime;
-                index[i] = index[i + 1];
-                index[i + 1] = oldIndex;
-                sorted = 0;
-            }
-        }
-    } while (!sorted);
-    next = g_4f7210[0].time;
-    for (i = 0; i < count; i++)
-    {
-        g_4f7210[index[i]].time = next;
-        next += g_50d5f8;
-    }
-}
-
 // FUNCTION: 0x0045eda0
 void sub_45eda0(void)
 {
@@ -398,42 +353,6 @@ void sub_45f340(int track)
     {
         sub_45f300(0x3000);
         sub_45f060(g_4cd868);
-    }
-}
-
-// FUNCTION: 0x0045f420
-void sub_45f420(void)
-{
-    unk543ae0_t *entry = &g_543ae0[g_592df8];
-    int frames;
-
-    if (entry->lastFrame == 0)
-    {
-        g_50d5e0 = 0;
-        g_50d5dc = g_474d00[entry->unk_a];
-        frames = 1;
-        g_50d378 = 1;
-    }
-    else
-    {
-        frames = entry->lastFrame - entry->frame;
-    }
-    entry->lastFrame = entry->frame;
-    for (; frames > 0; frames--)
-    {
-        if (g_50d5e0 > 0)
-        {
-            g_50d5e0--;
-        }
-        else if (g_50d218 == 0 && g_50d5dc >= 0)
-        {
-            sub_45f4d0();
-        }
-        if (g_50d218)
-        {
-            sub_457f40(&g_50d1c4);
-        }
-        sub_457b00(&g_50d1c4);
     }
 }
 

@@ -8,6 +8,7 @@
 
 #include "car.h"
 #include "game.h"
+#include "video.h"
 
 /* One command of the script that sub_45f4d0 runs */
 typedef struct
@@ -70,7 +71,6 @@ void sub_45f420(void);
 void sub_45f4d0(void);
 
 /* Functions of other units, to move to their owners' headers */
-void sub_4133f0(char *path, char *name);
 void sub_41d070(s16 a, s16 b, int c, int d, int e);
 void sub_425a40(int car);
 void sub_427a30(void);

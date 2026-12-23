@@ -649,6 +649,70 @@ int sub_45cd10(void)
     return paletteChanged;
 }
 
+// FUNCTION: 0x0045ce60
+void sub_45ce60(int stream)
+{
+    char path[0x800];
+    texRect_t *rect;
+
+    if (stream >= 0 && stream < sizeof(g_475478) / sizeof(g_475478[0]) && g_475478[stream])
+    {
+        if (stream == 0x70 || stream == 0x6e)
+        {
+            sub_4133f0(path, 0);
+        }
+        else
+        {
+            sub_4133f0(0, path);
+        }
+        strcat(path, g_475478[stream]);
+        g_475468 = SmackOpen(path, 0xfe000, 0);
+        if (g_475468 == 0)
+        {
+            g_47546c = 0;
+        }
+        else
+        {
+            if (stream >= 0x6e)
+            {
+                g_475474 = -1;
+                if (g_4cd874)
+                {
+                    if (stream == 0x6e)
+                    {
+                        g_4cd878 = 1;
+                    }
+                }
+                else
+                {
+                    g_47546c = 0;
+                    return;
+                }
+            }
+            else
+            {
+                if (stream == 100)
+                {
+                    rect = &g_5934e4[g_5940fc->unk_2c + 1];
+                }
+                else
+                {
+                    rect = &g_5934e4[g_5940fc->unk_5c];
+                }
+                g_4cd878 = 0;
+                rect->w = g_475468->Width;
+                rect->h = g_475468->Height;
+                SmackToBuffer(g_475468, rect->x, rect->y, 0x100, 0x100,
+                              g_5930e4[rect->page & 0xff], 0);
+                g_475474 = rect->page & 0xff;
+            }
+            g_47546c = 1;
+            g_4cd87c = 0;
+        }
+        g_47563c = 0;
+    }
+}
+
 // FUNCTION: 0x0045d000
 void sub_45d000(s32 *phrase)
 {
