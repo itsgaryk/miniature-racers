@@ -86,6 +86,7 @@ typedef union
     rowScreen_t rows;
     u8          unk_0;              /* sub_41a220: a tween */
 } postScreen_t;
+#include "standings.h"
 
 extern s16 g_46da50[8];
 extern s16 g_46da60[8];
@@ -94,17 +95,15 @@ extern s16 g_46daa0[8][3];
 extern textBox_t g_postrace_519d8c;
 extern textBox_t g_postrace_519db0;
 extern textBox_t g_postrace_519f84[6];
-extern s8 g_postrace_51a210;
 extern s32 g_postrace_51a214[];
 extern postScreen_t g_postrace_51a234;
 
-/* Functions of other units */
 
 s16 sub_4166d0(s16 *out);
-void sub_416780(void);
 void sub_417100(s32 set);
 void sub_417190(void);
 image_t *sub_417220(void);
 void sub_417240(void);
+void sub_416780(void);
 
 #endif

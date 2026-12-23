@@ -6,6 +6,7 @@
 #include <stdlib.h>
 
 #include "car.h"
+#include "carstate.h"
 #include "comm.h"
 #include "game.h"
 #include "sheet.h"
@@ -49,15 +50,6 @@ typedef struct
     u8          unk_1c[4];          /* 0x1c */
 } unk4f7210_t;                      /* 0x20 */
 
-typedef struct
-{
-    u16 buttons;
-    u8 unk_02[6];
-    s32 unk_08;
-    u8 unk_0c[8];
-} netCar_t;
-
-extern s32 g_58f864;                    /* time of the last network update */
 extern unk4f7210_t g_4f7210[8];
 extern SVECTOR g_4d10b2;       /* angle of the start camera, probably */
 extern s32 g_516838;
@@ -77,12 +69,7 @@ void sub_41fdf0(void);
 s32 sub_420010(s32 player, s32 place);
 void sub_420bd0(char *text, s32 y, s32 player);
 void sub_420c50(void);
-void sub_423270(void);
 void sub_42d000(car_t *car);
-void sub_43d740(car_t *car);
-void sub_43dd80(car_t *car);
-void sub_43e270(car_t *car);
-void sub_442340(s32 x, s32 y, s32 angle);
 void sub_45e370(s32 player);
 
 void sub_4241b0(s32 result, char *file, s32 line);
@@ -132,6 +119,5 @@ void sub_426d40(sheet_t *sheet, s16 x, s16 y, s16 z, s16 steps,
                 s32 objectX, s32 objectY, s32 objectZ);
 void sub_426e60(task_t *task);
 
-extern netCar_t g_592a40[];
 
 #endif

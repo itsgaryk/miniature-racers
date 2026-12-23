@@ -12,6 +12,7 @@
 #include "text.h"
 #include "titlebar.h"
 #include "tween.h"
+#include "standings.h"
 
 // FUNCTION: 0x0041e280
 void sub_41e280(void)
@@ -47,7 +48,7 @@ void sub_41e280(void)
     g_listscreen_51a27c = 0;
     g_listscreen_51a274 = 0;
     g_listscreen_51a278 = 1;
-    g_listscreen_51a280 = g_5934e4 + g_5940fc->first[21];
+    g_listscreen_51a280 = g_levelData.images + g_levelData.groups->first[21];
     sub_423000(0);
     sub_45b890(g_listscreen_51a898);
     sub_415630(0x11);

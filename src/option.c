@@ -213,7 +213,7 @@ void sub_408cd0(sprite_t *sprite, s16 id)
 {
     image_t *image;
 
-    image = &g_5934e4[abs(id)];
+    image = &g_levelData.images[abs(id)];
     if (sprite)
     {
         if (id < 0)

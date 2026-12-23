@@ -7,6 +7,7 @@
 #include "gamemath.h"
 #include "trackcol.h"
 #include "car.h"
+#include "loader.h"
 
 s32 sub_4123c0(car_t *car, tileRef_t *place, s32 x, s32 y);
 s32 sub_412660(car_t *car);
@@ -21,7 +22,7 @@ void sub_413090(VECTOR *centre, s32 range);
 void sub_4131b0(VECTOR *centre);
 void sub_413390(car_t *car);
 void sub_4133c0(car_t *car);
-void *sub_4133d0(void);
+level_t *sub_4133d0(void);
 
 extern u8 g_46d050[5][16];
 extern SVECTOR g_46d0a0;

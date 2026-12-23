@@ -379,8 +379,8 @@ void sub_45c800(void)
 {
     u16 i;
 
-    g_519238 = g_594100;
-    g_51923c = g_594154;
+    g_519238 = g_levelData.anims;
+    g_51923c = &g_levelData.anims[21];
     for (i = 0; i < 0x15; i++)
     {
         g_51923c[i]->state = 1;
@@ -616,7 +616,7 @@ int sub_45cd10(void)
 
         g_47563c++;
         rgb = g_475468->Palette;
-        entry = (PALETTEENTRY *)g_5940e8;
+        entry = (PALETTEENTRY *)g_levelData.palette;
         for (i = 0; i < 0xff; i++)
         {
             entry[i].peRed = rgb[2];
@@ -694,17 +694,17 @@ void sub_45ce60(int stream)
             {
                 if (stream == 100)
                 {
-                    rect = &g_5934e4[g_5940fc->first[11] + 1];
+                    rect = &g_levelData.images[g_levelData.groups->first[11] + 1];
                 }
                 else
                 {
-                    rect = &g_5934e4[g_5940fc->first[23]];
+                    rect = &g_levelData.images[g_levelData.groups->first[23]];
                 }
                 g_4cd878 = 0;
                 rect->size.w = g_475468->Width;
                 rect->size.h = g_475468->Height;
                 SmackToBuffer(g_475468, rect->u, rect->v, 0x100, 0x100,
-                              g_5930e4[rect->flags.all & 0xff], 0);
+                              g_levelData.pages[rect->flags.all & 0xff], 0);
                 g_475474 = rect->flags.all & 0xff;
             }
             g_47546c = 1;

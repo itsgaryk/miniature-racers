@@ -28,6 +28,7 @@
 #include "trackobj.h"
 #include "tween.h"
 #include "video.h"
+#include "standings.h"
 
 // FUNCTION: 0x00417350
 void sub_417350(s32 screen, s32 hideLeft, s32 hideRight)
@@ -109,7 +110,7 @@ void sub_417560(void)
 }
 
 // FUNCTION: 0x00417590
-void sub_417590(void)
+u8 sub_417590(void)
 {
     s16 x = sub_458060(g_51b5e5);
     s16 y = sub_458060(g_51b5e6);

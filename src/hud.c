@@ -311,6 +311,7 @@ static __inline int InRange(int v, int lo, int hi)
 // FUNCTION: 0x0040d670
 void sub_40d670(int index, MATRIX *camera)
 {
+    int margin;
     car_t *car;
     screenPoint_t mark;
     union
@@ -322,7 +323,6 @@ void sub_40d670(int index, MATRIX *camera)
     MATRIX m;
     int z;
     int depth;
-    int margin;
 
     car = &g_cars[index];
     u.eye.vx = camera->t[0];

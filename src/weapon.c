@@ -28,7 +28,7 @@ void sub_42dcd0(car_t *car)
         weapon->pulse.power = 100;
         weapon->pulse.delay = 30;
         weapon->pulse.unk_e = 0;
-        image = g_5940f8->unk_4 + 20;
+        image = g_levelData.marks->unk_4 + 20;
         weapon->pulse.sprite = sub_408630(image, &car->world, &g_470020, 20, 20, &g_470028,
                                             0, 1, 1);
         weapon->pulse.unk_14 = 0;
@@ -165,7 +165,7 @@ void sub_42e090(car_t *car)
             weapon->shield.frame = 0;
         }
     }
-    sub_408cd0(sprite, g_5940f8->unk_4 + weapon->shield.frame / 2 + 12);
+    sub_408cd0(sprite, g_levelData.marks->unk_4 + weapon->shield.frame / 2 + 12);
     sprite->unk_96 = car->sprite->unk_96 - 15;
 }
 
@@ -203,7 +203,7 @@ void sub_42e1e0(car_t *car)
     sub_42d000(car);
     car->weapon = WEAPON_SHIELD;
     car->unk_28c = 1;
-    image = g_5940f8->unk_4 + 12;
+    image = g_levelData.marks->unk_4 + 12;
     weapon->shield.sprite = sub_408630(image, &car->world, &g_470030, 100, 100, &g_470038, 1, 0, 0);
     weapon->shield.frame = 0;
     car->unk_284 = 1;

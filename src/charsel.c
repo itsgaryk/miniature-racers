@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "loader.h"
 #include "charsel.h"
 #include "draw2d.h"
 #include "game.h"
@@ -65,7 +66,7 @@ void sub_45f720(void)
         g_charsel_51787c.anyPad = 0;
     g_charsel_51787c.padsDone = 0;
     sub_450f60(g_charsel_51787c.playerOfPad);
-    g_charsel_517748 = g_5934e4 + g_5940fc->first[20];
+    g_charsel_517748 = g_levelData.images + g_levelData.groups->first[20];
     sub_455190("CHOOSE A\nCHARACTER", -1, 0);
     sub_43c700(0xa0, 0x78);
 }
@@ -471,7 +472,7 @@ s32 sub_4604a0(void)
     {
         sprite = g_charsel_517748 + sub_45fae0(entry);
         if (sub_45ccc0() && g_charsel_51787c.videoEntry == entry && sub_45ccd0())
-            sub_43c1b0(g_5934e4 + g_5940fc->first[23], 0xfc, 0x16, g_charsel_51787c.listX + y + 4);
+            sub_43c1b0(g_levelData.images + g_levelData.groups->first[23], 0xfc, 0x16, g_charsel_51787c.listX + y + 4);
         else
             sub_43c1b0(sprite, 0xfc, 0x16, g_charsel_51787c.listX + y + 4);
         sub_43c1b0(&g_charsel_517748[9], 0xfe, 6, g_charsel_51787c.listX + y);

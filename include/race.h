@@ -22,7 +22,7 @@ struct pickup_t;
 struct savedWeapon_s;
 
 /* A place to look from */
-typedef struct
+typedef struct viewPoint_t
 {
     SVECTOR     angle;                  /* 0x00 */
     VECTOR      pos;                    /* 0x08 */
@@ -264,8 +264,8 @@ typedef struct
     s32         unk_3e0;                /* 0x3e0 */
     s32         unk_3e4;                /* 0x3e4 */
     s16         unk_3e8[3][3];          /* 0x3e8 */
-    u16         unk_3fa[3];             /* 0x3fa red, green, blue */
-    u8          unk_400[4];             /* 0x400 */
+    SVECTOR     unk_3fa;                /* 0x3fa red, green, blue */
+    s16         unk_402;                /* 0x402 */
     s32         unk_404;                /* 0x404 */
     u8          unk_408[0x8];           /* 0x408 */
     s32         unk_410;                /* 0x410 */

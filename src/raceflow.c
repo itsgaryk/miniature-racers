@@ -35,14 +35,14 @@ void sub_41f1e0(void)
         {
             pos.vx = g_46e4f8[i] + origin.x;
             pos.vy = g_46e508[i] + origin.y;
-            g_race.unk_4b4[i] = sub_420cd0(g_46e518[i] + g_5940f8->unk_c,
+            g_race.unk_4b4[i] = sub_420cd0(g_46e518[i] + g_levelData.marks->unk_c,
                                            (screenPoint_t *)&pos, ICON_VISIBLE);
         }
         for (i = 0; i < TIME_DIGITS; i++)
         {
             pos.vx = g_46e4f8[i] + origin.x;
             pos.vy = g_46e508[i] + origin.y + 61;
-            g_race.unk_4d4[i] = sub_420cd0(g_46e518[i] + g_5940f8->unk_c, (screenPoint_t *)&pos, 0);
+            g_race.unk_4d4[i] = sub_420cd0(g_46e518[i] + g_levelData.marks->unk_c, (screenPoint_t *)&pos, 0);
         }
         pos.vx = 492;
         if (!g_4734cc)
@@ -50,7 +50,7 @@ void sub_41f1e0(void)
             pos.vx = 172;
         }
         pos.vy = 81;
-        g_race.unk_4d4[TIME_DIGITS] = sub_420cd0(g_5940f8->unk_c + 58, (screenPoint_t *)&pos, 0);
+        g_race.unk_4d4[TIME_DIGITS] = sub_420cd0(g_levelData.marks->unk_c + 58, (screenPoint_t *)&pos, 0);
     }
     else
     {
@@ -69,11 +69,11 @@ void sub_41f1e0(void)
     {
         pos.vx = origin.x + 50;
         pos.vy = origin.y + 25;
-        g_race.unk_454 = sub_420cd0(g_5940f8->unk_c + g_race.unk_100 + 46,
+        g_race.unk_454 = sub_420cd0(g_levelData.marks->unk_c + g_race.unk_100 + 46,
                                     (screenPoint_t *)&pos, ICON_VISIBLE);
         pos.vx = origin.x + 15;
         pos.vy = origin.y + 28;
-        sub_420cd0(g_5940f8->unk_c + 57, (screenPoint_t *)&pos, ICON_VISIBLE);
+        sub_420cd0(g_levelData.marks->unk_c + 57, (screenPoint_t *)&pos, ICON_VISIBLE);
     }
     if (g_race.unk_e8)
     {
@@ -89,7 +89,7 @@ void sub_41f1e0(void)
             for (i = 0; i < 8; i++)
             {
                 origin.y += 11;
-                frame = g_5940f8->unk_54 + 8;
+                frame = g_levelData.marks->unk_54 + 8;
                 if (i < 4)
                 {
                     g_race.unk_4f8[i] = sub_420cd0(g_game->players[0].controller + frame, &origin,
@@ -125,7 +125,7 @@ void sub_41f1e0(void)
             for (i = 0; i < g_race.carCount; i++)
             {
                 origin.y += 14;
-                icon = g_5940f8->unk_20 + 19;
+                icon = g_levelData.marks->unk_20 + 19;
                 g_race.unk_4f8[i] = sub_420cd0(icon, &origin, ICON_VISIBLE);
             }
             sub_420710();
@@ -190,12 +190,12 @@ void sub_41f5e0(void)
     {
         pos.vx = g_46e528[i] + 16;
         pos.vy = g_46e538[i] + top;
-        g_race.unk_490[i] = sub_420cd0(g_46e548[i] + g_5940f8->unk_c,
+        g_race.unk_490[i] = sub_420cd0(g_46e548[i] + g_levelData.marks->unk_c,
                                        (screenPoint_t *)&pos, ICON_VISIBLE);
     }
     pos.vx = 20;
     pos.vy = g_4734dc - 46;
-    g_race.unk_490[TIME_DIGITS] = sub_420cd0(g_5940f8->unk_c + 59,
+    g_race.unk_490[TIME_DIGITS] = sub_420cd0(g_levelData.marks->unk_c + 59,
                                              (screenPoint_t *)&pos, ICON_VISIBLE);
     for (i = TIME_DIGITS - 1; i >= 1; i--)
     {
@@ -203,7 +203,7 @@ void sub_41f5e0(void)
         if (digit)
         {
             g_race.unk_490[7 - i]->u.gfx =
-                &g_5934e4[digit + g_5940f8->unk_c + g_46e558[i] - '0'];
+                &g_levelData.images[digit + g_levelData.marks->unk_c + g_46e558[i] - '0'];
             g_race.unk_490[7 - i]->flags = ICON_VISIBLE;
         }
         else
@@ -240,11 +240,11 @@ void sub_41f770(void)
             {
                 if (g_race.unk_614 == 4)
                 {
-                    sub_40c4e0(&g_5934e4[g_5940f8->unk_c + 18], x, y, 1);
+                    sub_40c4e0(&g_levelData.images[g_levelData.marks->unk_c + 18], x, y, 1);
                 }
                 else
                 {
-                    sub_40c4e0(&g_5934e4[g_5940f8->unk_20 + 1], x, y, 1);
+                    sub_40c4e0(&g_levelData.images[g_levelData.marks->unk_20 + 1], x, y, 1);
                 }
             }
             else
@@ -259,23 +259,23 @@ void sub_41f770(void)
                 }
                 if (g_race.unk_614 == 4)
                 {
-                    sub_40c4e0(&g_5934e4[g_5940f8->unk_c + controller + 10], x, y, 1);
+                    sub_40c4e0(&g_levelData.images[g_levelData.marks->unk_c + controller + 10], x, y, 1);
                 }
                 else
                 {
-                    sub_40c4e0(&g_5934e4[g_46e578[controller] + g_5940f8->unk_20], x, y, 1);
+                    sub_40c4e0(&g_levelData.images[g_46e578[controller] + g_levelData.marks->unk_20], x, y, 1);
                 }
             }
         }
         if (g_race.unk_92c[side])
         {
             x = g_4734d8 - g_race.unk_60c * g_race.unk_614 - 33;
-            sub_40c4e0(&g_5934e4[g_5940f8->unk_20 + 3], x, y, 1);
+            sub_40c4e0(&g_levelData.images[g_levelData.marks->unk_20 + 3], x, y, 1);
         }
         else
         {
             x = g_race.unk_60c * g_race.unk_614 + 25;
-            sub_40c4e0(&g_5934e4[g_5940f8->unk_20 + 2], x, y, 1);
+            sub_40c4e0(&g_levelData.images[g_levelData.marks->unk_20 + 2], x, y, 1);
         }
         if (!g_race.unk_134)
         {
@@ -427,7 +427,7 @@ void sub_41fc60(void)
         digit = g_race.unk_478[i];
         if (digit)
         {
-            g_race.unk_4b4[7 - i]->u.gfx = &g_5934e4[digit + g_5940f8->unk_c + g_46e5b0[i] - '0'];
+            g_race.unk_4b4[7 - i]->u.gfx = &g_levelData.images[digit + g_levelData.marks->unk_c + g_46e5b0[i] - '0'];
             g_race.unk_4b4[7 - i]->flags = ICON_VISIBLE;
         }
         else
@@ -455,7 +455,7 @@ void sub_41fcd0(s32 used)
     {
         left = 9;
     }
-    g_race.unk_454->u.gfx = &g_5934e4[g_5940f8->unk_c + left + 46];
+    g_race.unk_454->u.gfx = &g_levelData.images[g_levelData.marks->unk_c + left + 46];
 }
 
 // FUNCTION: 0x0041fd20
@@ -472,7 +472,7 @@ void sub_41fd20(void)
         if (g_race.unk_480[i])
         {
             g_race.unk_4d4[7 - i]->u.gfx =
-                &g_5934e4[g_race.unk_480[i] + g_5940f8->unk_c + g_46e5d0[i] - '0'];
+                &g_levelData.images[g_race.unk_480[i] + g_levelData.marks->unk_c + g_46e5d0[i] - '0'];
             g_race.unk_4d4[7 - i]->flags = ICON_VISIBLE;
         }
         else

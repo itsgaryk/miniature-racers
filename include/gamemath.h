@@ -109,5 +109,8 @@ extern movements_t g_51605c;
 extern window_t g_536200[10];
 extern SVECTOR g_590d30[20];        /* where the vertices in g_590dd0 were at first */
 extern SVECTOR *g_590dd0[40];       /* vertices that move */
+s32 Sin(s32 angle);
+s32 Cos(s32 angle);
+s32 ArcTan(s32 y, s32 x);           /* arctangent */
 
 #endif

@@ -18,6 +18,7 @@
 #include "trackobj.h"
 #include "tween.h"
 #include "video.h"
+#include "standings.h"
 
 /* Not matched yet: esi and edi are swapped in the medal grid, the loop over the panels is set up in a
  * different order and the store of state 4 is scheduled two instructions early. */
@@ -128,7 +129,7 @@ void sub_419c00(s32 screen, s16 x, s16 y)
                         sub_43c1b0(&g_raceover_51a3f4[medal * 5 + frame], 0xf4, y - 9 + race * 32,
                                    group * 20 - 56);
                 }
-                sub_43c1b0(&g_5934e4[g_5940fc->first[16] + frame], 0xf4, y - 9 + race * 32,
+                sub_43c1b0(&g_levelData.images[g_levelData.groups->first[16] + frame], 0xf4, y - 9 + race * 32,
                            group * 20 - 56);
             }
         }

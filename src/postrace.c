@@ -11,7 +11,7 @@ s16 sub_4166d0(s16 *out)
 
     character = sub_409870(0);
     variant = sub_409b00() % 3;
-    switch (g_postrace_51a210)
+    switch (g_standings_519b78.unk_698)
     {
     case 1:
         *out = g_46da70[character][variant];
@@ -187,12 +187,12 @@ void sub_416780(void)
         switch (g_game->gameType)
         {
         case 0:
-            g_postrace_51a234.rows.unk_1c0 = &g_5934e4[g_5940fc->first[16] + 10];
+            g_postrace_51a234.rows.unk_1c0 = &g_levelData.images[g_levelData.groups->first[16] + 10];
             g_postrace_51a234.rows.unk_1c6 = sub_45cbe0(&g_game->characters[g_game->unk_2977]);
             break;
         case 1:
         case 2:
-            g_postrace_51a234.rows.unk_1c0 = &g_5934e4[g_5940fc->first[16] + 5];
+            g_postrace_51a234.rows.unk_1c0 = &g_levelData.images[g_levelData.groups->first[16] + 5];
             g_postrace_51a234.rows.unk_1c6 = sub_45cbe0(&g_game->characters[g_game->unk_2977]);
             break;
         case 4:
@@ -267,7 +267,7 @@ void sub_416780(void)
         break;
     case 10:
         sub_458210(&g_postrace_51a234.credit.unk_48, TWEEN_LINEAR, 1, 0, 128, 128, 1);
-        g_challenge_51a1c8 = &g_5934e4[sub_409870(0) + g_5940fc->first[21] + 24];
+        g_challenge_51a1c8 = &g_levelData.images[sub_409870(0) + g_levelData.groups->first[21] + 24];
         sub_461930(&g_postrace_51a234.credit.credits, g_51b5dc.text);
         g_postrace_51a234.credit.unk_49 = 0;
         break;
@@ -307,9 +307,10 @@ void sub_417100(s32 set)
     sub_414c20();
     for (i = 0; i < 2; i++)
     {
-        g_challenge_51a1d0[i].model = sub_41c380(set * 4 + 128 + i * 2, &position, &rotation, 0, 0, 1);
+        g_standings_519b78.objects[i].object = sub_41c380(set * 4 + 128 + i * 2,
+                                                      &position, &rotation, 0, 0, 1);
     }
-    g_challenge_51a1e0 = 0;
+    g_standings_519b78.unk_668 = 0;
 }
 
 // FUNCTION: 0x00417190
@@ -338,15 +339,15 @@ void sub_417190(void)
     default:
         g_592e1c = 5;
     }
-    g_51b60b = 0;
+    g_standings_519b78.unk_1a93 = 0;
     sub_415a60(0);
 }
 
 // FUNCTION: 0x00417220
 image_t *sub_417220(void)
 {
-    g_challenge_51a1ce = 0;
-    return g_challenge_51a1c8 = g_51b5dc.image;
+    g_standings_519b78.unk_656 = 0;
+    return g_standings_519b78.unk_650 = g_standings_519b78.faceImage;
 }
 
 // FUNCTION: 0x00417240
@@ -359,14 +360,14 @@ void sub_417240(void)
     sub_41b780();
     sub_4085f0();
     sub_414c20();
-    g_postrace_51a234.collection.unk_7c = sub_41c380(21, &position, &rotation, 0, 0, 1);
-    g_postrace_51a234.collection.unk_78 = sub_41c380(20, &position, &rotation, 0, 0, 1);
+    g_standings_519b78.u.other.unk_7c = sub_41c380(21, &position, &rotation, 0, 0, 1);
+    g_standings_519b78.u.other.unk_78 = sub_41c380(20, &position, &rotation, 0, 0, 1);
     sub_43caa0();
     for (i = 0; i < g_game->playerCount; i++)
     {
-        g_postrace_51a234.collection.objects[i] = sub_41c380(g_game->players[i].team * 2 + 128,
-                                                       &position, &rotation, 0, 0, 1);
-        g_4cdcb0[g_postrace_51a234.collection.objects[i]].unk_54 = 100;
+        g_standings_519b78.u.other.players[i] = sub_41c380(g_game->players[i].team * 2 + 128,
+                                                            &position, &rotation, 0, 0, 1);
+        g_4cdcb0[g_standings_519b78.u.other.players[i]].unk_54 = 100;
     }
-    sub_40cd30(&g_postrace_51a234.collection.name, &g_517650, 1, 1, -160, 96, 160, 16);
+    sub_40cd30(&g_standings_519b78.u.other.box, &g_517650, 1, 1, -160, 96, 160, 16);
 }

@@ -58,7 +58,6 @@ extern SVECTOR g_winner_51af3c; /* trophy angle */
 extern s32 g_winner_51af44;
 extern textBox_t g_winner_51af48;
 extern textBox_t g_winner_51af6c;
-extern standing_t g_592a50[];
 extern standings_t g_592b3e;
 
 void sub_41e490(void);

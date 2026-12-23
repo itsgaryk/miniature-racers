@@ -29,6 +29,7 @@
 #include "ttresult.h"
 #include "tween.h"
 #include "video.h"
+#include "standings.h"
 
 #define MENU_STATE_SIZE 0x1a98
 /* Slides in and draws the pre-race screen; returns nonzero once it has settled.
@@ -381,7 +382,7 @@ s32 sub_438b40(s16 x, s16 y)
     case 1:
         if (!sub_45ccc0())
         {
-            g_frontend_519d28 = &g_5934e4[g_5940fc->first[12]];
+            g_frontend_519d28 = &g_levelData.images[g_levelData.groups->first[12]];
             sub_458210(&g_frontend_51a848, 3, 12, 0, 0, 320, 1);
             sub_4557c0(6, 3);
             g_course_519e7d = 2;

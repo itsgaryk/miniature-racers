@@ -45,7 +45,6 @@ extern screenItem_t g_51b5dc;
 extern u8 g_51b60b;
 extern u8 g_51b610;
 extern s32 g_592e1c;
-extern image_t *g_5940f0;
 
 void sub_417fe0(s32 screen, s16 x, s16 y);
 void sub_418270(s32 screen, s16 x, s16 y);

@@ -42,7 +42,7 @@ void sub_45f0d0(void);
 void sub_45f150(void);
 void sub_45f170(void);
 void sub_45f190(HWND window);
-void sub_45f290(HWND window, int device);
+void sub_45f290(WPARAM flags, int device);
 void sub_45f2c0(void);
 void sub_45f300(int volume);
 void sub_45f320(void);

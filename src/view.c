@@ -166,7 +166,7 @@ s32 sub_455e10(sheet_t *sheet)
     {
         for (x = 0; x < sheet->columns; x++)
         {
-            if (tiles[x * sheet->rows + y].sprite == g_5940f8->unk_50)
+            if (tiles[x * sheet->rows + y].sprite == g_levelData.marks->unk_50)
             {
                 found = 1;
             }
@@ -362,10 +362,10 @@ void sub_456450(void)
     image_t *from, *to;
     s16       x, y;
 
-    if (g_5940f8->unk_14 != -1)
+    if (g_levelData.marks->unk_14 != -1)
     {
-        from = &g_5934e4[g_5940f8->unk_10];
-        to = &g_5934e4[g_5940f8->unk_14];
+        from = &g_levelData.images[g_levelData.marks->unk_10];
+        to = &g_levelData.images[g_levelData.marks->unk_14];
         for (y = 0; y < 4; y++)
         {
             for (x = 0; x < 4; x++)
@@ -403,7 +403,7 @@ void sub_4564e0(camera_t *camera)
     g_47326c = camera->y;
     g_473270 = camera->z;
 
-    sprites = &g_5934e4[g_5940f8->unk_14];
+    sprites = &g_levelData.images[g_levelData.marks->unk_14];
     for (y = 0; y < 4; y++)
     {
         for (x = 0; x < 4; x++)
@@ -430,13 +430,13 @@ void DrawSheet(point_t *points, s32 count, sheet_t *sheet)
     tile_t  *tiles, *tile;
 
     g_543ad8++;
-    if (g_5930e0 == 15 && sheet->id == 303)
+    if (g_levelData.number == 15 && sheet->id == 303)
     {
-        g_46cd74 = sheet->depthBias * 4 + 1120;
+        g_depthBias = sheet->depthBias * 4 + 1120;
     }
     else
     {
-        g_46cd74 = sheet->depthBias * 4 + 1520;
+        g_depthBias = sheet->depthBias * 4 + 1520;
     }
 
     /* Of three or more points in a vertical line, keep only the two ends */
@@ -652,7 +652,7 @@ void DrawSheet(point_t *points, s32 count, sheet_t *sheet)
             lastColumn = MAX(right.x / tileWidth, lastColumn);
         }
 
-        if (g_5940f8->unk_14 != -1 && !g_race.unk_210)
+        if (g_levelData.marks->unk_14 != -1 && !g_race.unk_210)
         {
             g_race.unk_210 = 2;
             sub_4564e0(&g_race.camera);
@@ -684,7 +684,7 @@ void DrawSheet(point_t *points, s32 count, sheet_t *sheet)
                         isFirst = 0;
                     }
                     tile = &tiles[column * sheet->rows + row];
-                    if (tile->sprite != g_5940f8->unk_50)
+                    if (tile->sprite != g_levelData.marks->unk_50)
                     {
                         g_tileCorners[0].vx = column * tileWidth;
                         g_tileCorners[1].vx = (column + 1) * tileWidth;
@@ -743,7 +743,7 @@ void sub_457030(SVECTOR *corners, s32 sprite, s32 size, s32 *shades)
         flags += RotTransPers(&corners[i], &g_5445a0, &g_7ad8c0[i].pos, &g_7ad8c0[i].z);
     }
 
-    data = (u8 *)&g_5934e4[sprite];
+    data = (u8 *)&g_levelData.images[sprite];
     face.corners[0].texture = *(u16 *)data;
     data += 4;
     left = *data++;

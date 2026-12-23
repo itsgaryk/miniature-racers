@@ -31,7 +31,6 @@ typedef struct
 } vramRect_t;                       /* 0x8 */
 
 extern spriteDef_t g_473318;
-extern s32 g_4cd980;
 extern s16 g_516074;
 extern s32 g_516124;
 extern vramRect_t g_5191a4;
@@ -39,12 +38,9 @@ extern vramRect_t g_5191ac;
 extern vramRect_t g_5191b4;
 extern vramRect_t g_5191bc;
 extern vramRect_t g_5191c4;
-extern s32 g_5191d0;
 extern vramRect_t g_519b0c;
 extern vramRect_t g_519b14;
 extern pool_t *g_519b68;
-extern s32 g_51b614;
-extern s32 g_51b61c;
 extern u8 g_51b78f;
 
 s32 sub_45b6c0(s32 spawn);

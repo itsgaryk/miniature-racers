@@ -13,6 +13,9 @@
 #include "raceover.h"
 #include "trackmap.h"
 #include "trackobj.h"
+#include "gamemode.h"
+#include "memcard.h"
+#include "standings.h"
 
 #define MAX_PARTICLES   100
 
@@ -64,7 +67,7 @@ void sub_45b790(confetti_t *particle)
         }
         else
         {
-            image = &g_5934e4[g_5940fc->first[22] +
+            image = &g_levelData.images[g_levelData.groups->first[22] +
                               (particle->shape * 5 + particle->colour) * 16 + particle->frame];
             sub_43c1b0(image, 0, (particle->x >> 6) - 160, (particle->y >> 6) - 120);
         }

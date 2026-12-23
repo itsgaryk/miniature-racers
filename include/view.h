@@ -46,5 +46,7 @@ extern point_t *g_leftEdge[10];                     // 0x004cd388
 extern point_t *g_rightEdge[10];                    // 0x004cd3b0
 extern s32 g_isCorner[10];                          // 0x004cd3d8
 extern s32 g_543ad8;                                /* counts calls of DrawSheet */
+void MoveSheets(void);
+void SortSheets(void);
 
 #endif

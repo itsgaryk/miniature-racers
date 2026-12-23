@@ -34,6 +34,7 @@
 #include "trackcol.h"
 #include "tween.h"
 #include "winner.h"
+#include "standings.h"
 
 // FUNCTION: 0x00434240
 void sub_434240(void)
@@ -484,7 +485,7 @@ void sub_435090(void)
 {
     if (g_game->gameType == 9)
     {
-        g_frontend_519d28 = &g_5934e4[g_5940fc->first[9]];
+        g_frontend_519d28 = &g_levelData.images[g_levelData.groups->first[9]];
     }
     else if (g_race.unk_130 == 0 && g_game->gameType == 10)
     {
@@ -493,12 +494,12 @@ void sub_435090(void)
             g_course_519e7d = 0;
             g_519b64 = 0;
             g_519b1c = 0;
-            g_course_519e80 = &g_5934e4[g_5940fc->first[11] + 1];
+            g_course_519e80 = &g_levelData.images[g_levelData.groups->first[11] + 1];
             g_519b1d = 0;
         }
         else
         {
-            g_frontend_519d28 = &g_5934e4[g_5940fc->first[12]];
+            g_frontend_519d28 = &g_levelData.images[g_levelData.groups->first[12]];
             g_course_519e7d = 3;
             if (g_51b794)
             {
@@ -509,11 +510,11 @@ void sub_435090(void)
     }
     else if (g_game->mode == 2)
     {
-        g_frontend_519d28 = &g_5934e4[g_5940fc->first[10]];
+        g_frontend_519d28 = &g_levelData.images[g_levelData.groups->first[10]];
     }
     else
     {
-        g_frontend_519d28 = &g_5934e4[g_5940fc->first[8]];
+        g_frontend_519d28 = &g_levelData.images[g_levelData.groups->first[8]];
     }
     if ((g_race.unk_130 != 0 || g_game->gameType != 10) &&
         (g_game->mode != 1 || (g_game->gameType != 4 && g_game->gameType != 3) ||
@@ -546,9 +547,9 @@ void sub_435210(void)
 
     g_519b28 = g_4705b8[g_519b27][0];
     g_519b29 = g_4705b8[g_519b27][1];
-    g_frontend_519d2c = &g_5934e4[g_5940fc->first[13] + g_519b27];
-    src = g_594544[g_519b27];
-    dst = g_5940e8;
+    g_frontend_519d2c = &g_levelData.images[g_levelData.groups->first[13] + g_519b27];
+    src = g_levelData.epal[g_519b27];
+    dst = g_levelData.palette;
     for (i = 0; i < 980; i++)
         *dst++ = *src++;
     if (g_4734c8)
@@ -562,7 +563,7 @@ void sub_435290(void)
 
     g_race.track = g_46c5b0[g_game->unk_72];
     i = sub_404300(0);
-    g_frontend_519d30 = &g_5934e4[g_5940fc->first[14] + i * 2];
+    g_frontend_519d30 = &g_levelData.images[g_levelData.groups->first[14] + i * 2];
     g_frontend_51a84f = 0;
 }
 

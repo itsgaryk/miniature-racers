@@ -135,7 +135,7 @@ void sub_41c710(worldObject_t *object, MATRIX *view)
     }
     SetRotMatrix(&object->world);
     SetTransMatrix(&object->world);
-    sub_40adb0(g_5934e8[object->model], object->unk_54, object->colours);
+    sub_40adb0(g_levelData.models[object->model], object->unk_54, object->colours);
     PopMatrix();
 }
 
@@ -265,7 +265,7 @@ void sub_41ca10(void)
 // FUNCTION: 0x0041ca60
 void sub_41ca60(object_t *object)
 {
-    model_t *model = g_5934e8[object->model];
+    model_t *model = g_levelData.models[object->model];
     poly_t *poly;
     s32 count;
     s32 i;
@@ -465,7 +465,7 @@ void sub_41cf20(object_t *object, MATRIX *view)
 {
     SVECTOR pos;
 
-    if (g_5934e8[object->model] != NULL)
+    if (g_levelData.models[object->model] != NULL)
     {
         RotMatrix(&object->rotation, &g_47b830);
         MulMatrix0(view, &g_47b830, &g_47b810);
@@ -483,7 +483,7 @@ void sub_41cf20(object_t *object, MATRIX *view)
         PushMatrix();
         SetRotMatrix(&g_47b810);
         SetTransMatrix(&g_47b810);
-        sub_40adb0(g_5934e8[object->model], object->depthBias, object->unk_78);
+        sub_40adb0(g_levelData.models[object->model], object->depthBias, object->unk_78);
         PopMatrix();
     }
 }
@@ -688,7 +688,7 @@ void sub_41d3b0(s16 sample, s32 handle)
                g_46e170[sample].volume - 10, 0);
 }
 
-// STUB: 0x0041d3f0
+// FUNCTION: 0x0041d3f0
 void sub_41d3f0(void)
 {
     s32 i;
@@ -698,16 +698,16 @@ void sub_41d3f0(void)
         g_50ca30[i].counts = NULL;
     }
     g_race.collision.cells = g_race.collision.lines = g_race.collision.maps = 0;
-    while (g_593ce8[g_race.collision.maps] != NULL)
+    while (g_levelData.collision[g_race.collision.maps] != NULL)
     {
-        sub_41d4b0(g_593ce8[g_race.collision.maps], &g_50ca30[g_race.collision.maps]);
+        sub_41d4b0(g_levelData.collision[g_race.collision.maps], &g_50ca30[g_race.collision.maps]);
         g_race.collision.maps++;
     }
-    if (g_5930e0 == 15)
+    if (g_levelData.number == 15)
     {
         g_50ca30[10].counts = NULL;
     }
-    if (g_5930e0 == 11)
+    if (g_levelData.number == 11)
     {
         g_50ca30[10].counts = NULL;
     }

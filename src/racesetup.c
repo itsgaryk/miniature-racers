@@ -20,7 +20,7 @@ void sub_426f30(car_t *car)
     task->u.spin.timer = 0;
     task->u.spin.car = car;
     task->u.spin.frame = 0;
-    image = g_5940f8->unk_4 + 12;
+    image = g_levelData.marks->unk_4 + 12;
     task->u.spin.sprite = sub_408630(image, &car->world, &g_46eb50, 100, 100, &g_46eb58, 1, 1, 0);
     car->unk_b0 = 1;
     sub_41d070(57, car->index, 0, 128, &car->world);
@@ -75,7 +75,7 @@ void sub_427060(car_t *car)
     task->run = sub_426fb0;
     task->u.spin.timer = 0;
     task->u.spin.car = car;
-    image = g_5940f8->unk_4 + 2;
+    image = g_levelData.marks->unk_4 + 2;
     task->u.spin.sprite = sub_408630(image, &car->world, &g_46eb60, 100, 100, &g_46eb68, 1, 1, 4);
 }
 
@@ -302,8 +302,8 @@ void sub_427430(car_t *car)
 // FUNCTION: 0x00427450
 void sub_427450(task_t *task)
 {
-    sub_408cd0(task->u.magnet.sprites[0], g_5940f8->unk_2c + (task->u.magnet.frame >> 2));
-    sub_408cd0(task->u.magnet.sprites[1], g_5940f8->unk_2c + (task->u.magnet.frame >> 2));
+    sub_408cd0(task->u.magnet.sprites[0], g_levelData.marks->unk_2c + (task->u.magnet.frame >> 2));
+    sub_408cd0(task->u.magnet.sprites[1], g_levelData.marks->unk_2c + (task->u.magnet.frame >> 2));
     if (++task->u.magnet.frame >= 16)
     {
         task->u.magnet.frame = 0;
@@ -330,7 +330,7 @@ task_t *sub_4274e0(magnet_t *magnet)
     task->run = sub_427450;
     task->u.magnet.life = 20;
     task->u.magnet.frame = 0;
-    tile = g_5940f8->unk_2c;
+    tile = g_levelData.marks->unk_2c;
     g_46eb80.vz = magnet->angle - 0x400;
     pos.vx = magnet->position.vx + Cos(magnet->angle + 0xf0) * 190 / 4096;
     pos.vy = magnet->position.vy + Sin(magnet->angle + 0xf0) * 190 / 4096;
@@ -610,7 +610,7 @@ void sub_427ae0(task_t *task)
     int i;
     int j;
 
-    if (g_5934e8[29] && (task->u.animate.frame & 1))
+    if (g_levelData.models[29] && (task->u.animate.frame & 1))
     {
         if (g_590e20 > 14)
         {
@@ -620,13 +620,13 @@ void sub_427ae0(task_t *task)
         {
             g_590e20++;
         }
-        from = &g_5934e4[g_590e28];
-        g_590e28 = g_5940f8->unk_54 + g_590e20 + 16;
-        poly = g_5934e8[29]->polygons;
-        to = &g_5934e4[g_590e28];
+        from = &g_levelData.images[g_590e28];
+        g_590e28 = g_levelData.marks->unk_54 + g_590e20 + 16;
+        poly = g_levelData.models[29]->polygons;
+        to = &g_levelData.images[g_590e28];
         du = (to->u - from->u) << 16;
         dv = (to->v - from->v) << 16;
-        model = g_5934e8[29];
+        model = g_levelData.models[29];
         for (i = 0; i < model->polygonCount; i++)
         {
             if (poly->corners[0].texture & 0x1000)
@@ -656,7 +656,7 @@ void sub_427c00(s32 unk)
     task->run = sub_427ae0;
     task->u.animate.unk_10 = unk;
     task->u.animate.frame = 0;
-    g_590e28 = g_5940f8->unk_0;
+    g_590e28 = g_levelData.marks->unk_0;
     g_590e20 = 0;
 }
 
@@ -705,9 +705,9 @@ void sub_427ca0(s16 r, s16 g, s32 b)
 // FUNCTION: 0x00427cc0
 void sub_427cc0(s16 r, s16 g, s32 b)
 {
-    g_race.unk_3fa[0] = r;
-    g_race.unk_3fa[1] = g;
-    g_race.unk_3fa[2] = b;
+    g_race.unk_3fa.vx = r;
+    g_race.unk_3fa.vy = g;
+    g_race.unk_3fa.vz = b;
 }
 
 // FUNCTION: 0x00427ce0

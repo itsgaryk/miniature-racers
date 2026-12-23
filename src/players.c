@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "loader.h"
 #include "draw2d.h"
 #include "menu.h"
 #include "panel.h"
@@ -31,16 +32,16 @@ s32 sub_454f80(void)
     sub_432560("<", &g_players_5176b8, 0xfb);
     sub_432560("OK", &g_players_5176f8, 0xfb);
     sub_432560(">", (panel_t *)&g_players_517738, 0xfb);
-    sub_43c1b0(&g_5934e4[g_5940fc->first[19] + (g_players_5177dc != 4)], 0xf0, drop - 112,
+    sub_43c1b0(&g_levelData.images[g_levelData.groups->first[19] + (g_players_5177dc != 4)], 0xf0, drop - 112,
                -52 - (s16)(drop / 2));
     for (i = 0; i < 8; i++)
     {
         s16 fall = sub_458060(g_players_5177cf[i]);
         if (g_players_5177dc == 4)
-            sub_43c1b0(&g_5934e4[g_5940fc->first[19] + i + 2], 0xef, g_473228[i] - fall - 180,
+            sub_43c1b0(&g_levelData.images[g_levelData.groups->first[19] + i + 2], 0xef, g_473228[i] - fall - 180,
                        g_473230[i] + (s16)(fall / 2) - 86);
         else
-            sub_43c1b0(&g_5934e4[g_5940fc->first[19] + i + 2], 0xef, g_473208[i] - fall - 180,
+            sub_43c1b0(&g_levelData.images[g_levelData.groups->first[19] + i + 2], 0xef, g_473208[i] - fall - 180,
                        g_473218[i] + (s16)(fall / 2) - 86);
     }
     return titleShown;
