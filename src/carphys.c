@@ -8,6 +8,7 @@
 #include "gamemath.h"
 #include "ground.h"
 #include "hud.h"
+#include "music.h"
 #include "netgame.h"
 #include "nethost.h"
 #include "option.h"
@@ -123,7 +124,7 @@ void sub_40e860(void)
             car->sprite = sub_4088b0(team, 75, 75);
         }
         car->sprite->visible = 0;
-        car->unk_108 = sub_420cd0(g_5940f8->unk_4 + 11, (iconPos_t *)&g_46cfb0, 0);
+        car->unk_108 = sub_420cd0(g_5940f8->unk_4 + 11, (screenPoint_t *)&g_46cfb0, 0);
         car->checkpoint = 0;
         car->lap = 0;
         car->progress = 0;
@@ -411,7 +412,7 @@ void sub_40f320(car_t *car)
     s16 volume;
     groundHit_t *contact;
     s32 bounced;
-    netMsg_t *event;
+    soundEvent_t *event;
 
     if (car->model == 3 && car->speed > 500 && sub_409b00() < 109)
     {
@@ -538,7 +539,7 @@ void sub_40f320(car_t *car)
                     }
                     if (g_game->mode == 4 && g_netActive)
                     {
-                        g_58fcd4->data.car = car->index;
+                        g_58fcd4->car = car->index;
                         sub_43a3f0(10);
                     }
                 }
@@ -551,10 +552,10 @@ void sub_40f320(car_t *car)
                     sub_41d070(17, car->index, 0, 128, &car->world);
                     if (g_game->mode == 4 && g_netActive)
                     {
-                        event = g_58fcd4;
-                        event->data.sound.car = car->index;
-                        event->data.sound.sound = 17;
-                        event->data.sound.volume = 128;
+                        event = (soundEvent_t *)g_58fcd4;
+                        event->car = car->index;
+                        event->sound = 17;
+                        event->volume = 128;
                         sub_43a3f0(9);
                     }
                 }
@@ -565,10 +566,10 @@ void sub_40f320(car_t *car)
                     sub_41d070(18, car->index, 0, volume, &car->world);
                     if (g_game->mode == 4 && g_netActive)
                     {
-                        event = g_58fcd4;
-                        event->data.sound.car = car->index;
-                        event->data.sound.sound = 18;
-                        event->data.sound.volume = (u8)volume;
+                        event = (soundEvent_t *)g_58fcd4;
+                        event->car = car->index;
+                        event->sound = 18;
+                        event->volume = (u8)volume;
                         sub_43a3f0(9);
                     }
                 }
@@ -1138,7 +1139,7 @@ car_t *sub_4104e0(void)
         if (!car->unk_150 && !car->unk_154)
         {
             if (!car->falling && !car->unk_a8
-                && (g_race.unk_440 != 1 || !g_4f7200[car->index].unk_14))
+                && (g_race.unk_440 != 1 || !g_4f7210[car->index].active))
             {
                 lap = car->lap;
             }
@@ -1794,7 +1795,7 @@ void sub_4112f0(car_t *car)
 // FUNCTION: 0x00411720
 void sub_411720(car_t *car)
 {
-    netMsg_t *event;
+    soundEvent_t *event;
 
     if (g_race.unk_168)
     {
@@ -1807,10 +1808,10 @@ void sub_411720(car_t *car)
     sub_41d070(6, car->index, 0, 90, &car->world);
     if (g_game->mode == 4 && g_netActive)
     {
-        event = g_58fcd4;
-        event->data.sound.car = car->index;
-        event->data.sound.sound = 6;
-        event->data.sound.volume = 90;
+        event = (soundEvent_t *)g_58fcd4;
+        event->car = car->index;
+        event->sound = 6;
+        event->volume = 90;
         sub_43a3f0(9);
     }
 }
@@ -2088,7 +2089,7 @@ void sub_4120c0(car_t *car, car_t *other, s32 angle, s32 overlap)
     s32 speedY = abs(other->velocity.vy - car->velocity.vy);
     s16 sound;
     s32 volume;
-    netMsg_t *event;
+    soundEvent_t *event;
 
     car->newVelocity.vx -= (Cos(angle) >> 6) * speedX >> 6;
     car->newVelocity.vy -= (Sin(angle) >> 6) * speedY >> 6;
@@ -2103,10 +2104,10 @@ void sub_4120c0(car_t *car, car_t *other, s32 angle, s32 overlap)
     sub_41d070(sound, car->index, sub_409b00() % 3, volume, &car->world);
     if (g_game->mode == 4 && g_netActive)
     {
-        event = g_58fcd4;
-        event->data.sound.car = car->index;
-        event->data.sound.sound = sound;
-        event->data.sound.volume = volume;
+        event = (soundEvent_t *)g_58fcd4;
+        event->car = car->index;
+        event->sound = sound;
+        event->volume = volume;
         sub_43a3f0(9);
     }
     car->unk_de = 0;

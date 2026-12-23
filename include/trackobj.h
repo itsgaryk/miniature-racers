@@ -3,6 +3,8 @@
 #ifndef TRACKOBJ_H
 #define TRACKOBJ_H
 
+#include "video.h"
+#include "sndevent.h"
 #include "charsel.h"
 #include "menu.h"
 #include "scene.h"
@@ -35,32 +37,6 @@ typedef struct
     s32 (*unk_04)(void);
     s32 (*run)(void);
 } screen_t;
-
-/* One of the 28 letters that can be picked on the name entry screen. */
-typedef struct
-{
-    s32 x, y;                   /* 0x00 */
-    s32 unk_08;
-    s32 unk_0c;
-    s32 isUpper;                /* 0x10 */
-    s32 unk_14;
-    s32 unk_18;
-    s32 unk_1c;
-    s32 unk_20;
-    s32 unk_24;
-    u8 unk_28[0x10];
-    image_t *unk_38;
-    image_t *unk_3c;
-    image_t *unk_40;
-    image_t *unk_44;
-    u16 unk_48;
-    u16 unk_4a;
-    s32 unk_4c;
-    s32 unk_50;
-    u8 unk_54[4];
-    u16 unk_58;
-    u16 unk_5a;
-} letter_t;
 
 typedef struct
 {
@@ -99,7 +75,6 @@ void sub_44ffd0(void);
 void sub_44ffe0(void);
 s32 sub_44fff0(void);
 void sub_450000(void);
-void sub_450020(void);
 void sub_450230(void);
 void sub_4505a0(s32 cameraX, s32 cameraY);
 image_t *sub_450810(s32 col, s32 row);
@@ -112,11 +87,9 @@ u32 *sub_450be0(void);
 void sub_450bf0(char c);
 void sub_450ca0(char c);
 void sub_450cc0(void);
-void sub_450ce0(void);
 s32 sub_450d20(s32 player);
 s32 sub_450e60(s32 pad);
 u16 sub_450eb0(void);
-s32 sub_450ed0(s32 buttons);
 void sub_450f60(u8 *map);
 s32 sub_450f80(u16 mask);
 u16 sub_450fa0(u8 *map);
@@ -162,7 +135,6 @@ extern char g_4cd260[];
 extern textBox_t g_4cd288;           /* message item */
 extern u16 g_4cd2ac;
 extern u16 g_4cd2b0;
-extern letter_t g_4d5340[28];
 /* Data of other units, owner not yet known. */
 extern s32 g_5171a4;            /* distance to the nearest exit */
 extern s32 g_5171a8;            /* name entry camera */
@@ -172,7 +144,6 @@ extern nameDecor_t *g_519240;
 extern u16 g_519244;
 extern u16 g_5200b4[];
 extern s32 g_5200c4;
-extern u16 g_5200c8;
 extern u8 g_5443f0[256];        /* DirectInput key states */
 extern char g_5444f0[];         /* name being typed */
 extern s32 g_544530[];

@@ -3,6 +3,7 @@
 #ifndef CARUPDATE_H
 #define CARUPDATE_H
 
+#include "video.h"
 #include "raceflow.h"
 #include "car.h"
 #include "trackmap.h"
@@ -44,7 +45,6 @@ void sub_4458f0(car_t *car);
 void sub_445ae0(car_t *car);
 void sub_445c50(car_t *car);
 void sub_445ca0(car_t *car);
-s16 sub_445cc0(u8 square);
 void sub_445d20(s32 *column, s32 *row, u16 heading, s32 forward);
 void sub_445db0(s32 column, s32 row, mapRace_t *race);
 u16 sub_445e80(s32 column, s32 row, u16 heading);
@@ -61,6 +61,5 @@ extern u8 g_471d68[4][16];          /* direction by quarter turns and entry in a
 extern magnet_t g_4735b8[];
 extern magnetTask_t *g_516850[8];
 extern mapRace_t g_519248[10];      /* paths found by sub_446100 */
-extern u16 g_519b08;                /* how many */
 
 #endif

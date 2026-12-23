@@ -616,26 +616,26 @@ void sub_450020(void)
             if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
             {
                 i = (u16)sub_445cc0(c);
-                g_4d5340[i].x = col * 0x5000 - 0x4afff;
-                g_4d5340[i].y = row * 0x5000 - 0x7d000;
-                g_4d5340[i].unk_4c = 0;
-                g_4d5340[i].unk_4a = 0;
-                g_4d5340[i].unk_58 = 0;
-                g_4d5340[i].unk_50 = 0;
-                g_4d5340[i].unk_08 = 0;
-                g_4d5340[i].unk_0c = 0;
+                g_4d5340[i].mapX = col * 0x5000 - 0x4afff;
+                g_4d5340[i].mapY = row * 0x5000 - 0x7d000;
+                g_4d5340[i].mood = 0;
+                g_4d5340[i].expression = 0;
+                g_4d5340[i].bobStep = 0;
+                g_4d5340[i].slide = 0;
+                g_4d5340[i].visible = 0;
+                g_4d5340[i].unk_c = 0;
                 if (c >= 'A' && c <= 'Z')
                 {
-                    g_4d5340[i].isUpper = 1;
+                    g_4d5340[i].isLetter = 1;
                 }
                 else
                 {
-                    g_4d5340[i].isUpper = 0;
+                    g_4d5340[i].isLetter = 0;
                 }
                 g_4d5340[i].unk_14 = 1;
                 if (c == 'a')
                 {
-                    g_4d5340[i].unk_44 = g_5171a0 + 12;
+                    g_4d5340[i].image = g_5171a0 + 12;
                 }
             }
         }
@@ -645,26 +645,26 @@ void sub_450020(void)
         g_4d5340[i].unk_38 = g_5171a0 + 19 + g_472a38[i];
         g_4d5340[i].unk_3c = g_5171a0 + 44;
         g_4d5340[i].unk_24 = 0;
-        g_4d5340[i].unk_1c = 60;
-        g_4d5340[i].unk_18 = 90;
+        g_4d5340[i].y = 60;
+        g_4d5340[i].x = 90;
         g_4d5340[i].unk_20 = g_472b18[i];
-        if (g_4d5340[i].isUpper)
+        if (g_4d5340[i].isLetter)
         {
-            g_4d5340[i].unk_44 = g_5171a0;
+            g_4d5340[i].image = g_5171a0;
             g_4d5340[i].unk_40 = g_5171a0 + 76 + g_472aa8[i];
-            g_4d5340[i].unk_48 = 0;
+            g_4d5340[i].baseImage = 0;
         }
         else
         {
             if (current == i)
             {
-                g_4d5340[i].unk_44 = g_5171a0 + 12;
-                g_4d5340[i].unk_48 = 12;
+                g_4d5340[i].image = g_5171a0 + 12;
+                g_4d5340[i].baseImage = 12;
             }
             else
             {
-                g_4d5340[i].unk_44 = g_5171a0 + 6;
-                g_4d5340[i].unk_48 = 6;
+                g_4d5340[i].image = g_5171a0 + 6;
+                g_4d5340[i].baseImage = 6;
             }
             g_4d5340[i].unk_40 = NULL;
         }
@@ -684,38 +684,41 @@ void sub_450230(void)
     sub_433a10(&g_5171a8, &g_5171ac);
     for (i = 27; i > 0; i--)
     {
-        if (g_4d5340[i].unk_08 != 0)
+        if (g_4d5340[i].visible != 0)
         {
-            sub_450a30(g_4d5340[i].unk_38, (g_5171a8 >> 8) - (g_4d5340[i].x >> 8),
-                       (g_5171ac >> 8) - (g_4d5340[i].y >> 8), 0, g_4d5340[i].unk_18, 0x46,
-                       g_4d5340[i].unk_5a);
+            sub_450a30(g_4d5340[i].unk_38, (g_5171a8 >> 8) - (g_4d5340[i].mapX >> 8),
+                       (g_5171ac >> 8) - (g_4d5340[i].mapY >> 8), 0, g_4d5340[i].x, 0x46,
+                       g_4d5340[i].activeStep);
         }
-        if (g_4d5340[i].unk_0c != 0)
+        if (g_4d5340[i].unk_c != 0)
         {
-            sub_450990(g_4d5340[i].unk_3c, (g_5171a8 >> 8) - (g_4d5340[i].x >> 8),
-                       (g_5171ac >> 8) - (g_4d5340[i].y >> 8), 0, g_4d5340[i].unk_1c, 0x47);
+            sub_450990(g_4d5340[i].unk_3c, (g_5171a8 >> 8) - (g_4d5340[i].mapX >> 8),
+                       (g_5171ac >> 8) - (g_4d5340[i].mapY >> 8), 0, g_4d5340[i].y, 0x47);
         }
-        if (g_4d5340[i].isUpper != 0)
+        if (g_4d5340[i].isLetter != 0)
         {
-            sub_450990(g_4d5340[i].unk_40, (g_5171a8 >> 8) - (g_4d5340[i].x >> 8),
-                       (g_5171ac >> 8) - (g_4d5340[i].y >> 8), 0, g_4d5340[i].unk_20, 0x48);
+            sub_450990(g_4d5340[i].unk_40, (g_5171a8 >> 8) - (g_4d5340[i].mapX >> 8),
+                       (g_5171ac >> 8) - (g_4d5340[i].mapY >> 8), 0, g_4d5340[i].unk_20, 0x48);
         }
         if (g_4d5340[i].unk_14 != 0)
         {
             if (i < 22)
             {
-                sub_450990(&g_5171a0[g_4d5340[i].unk_4a], (g_5171a8 >> 8) - (g_4d5340[i].x >> 8),
-                           (g_5171ac >> 8) - (g_4d5340[i].y >> 8),
-                           (g_5171a0[g_4d5340[i].unk_4a].size.w >> 1) - (g_5171a0[18].size.w >> 1)
-                               + g_4739b8[g_4d5340[i].unk_4a],
-                           g_5171a0[18].size.h - g_5171a0[g_4d5340[i].unk_4a].size.h - 57, 0x49);
-                sub_450990(&g_5171a0[18], (g_5171a8 >> 8) - (g_4d5340[i].x >> 8),
-                           (g_5171ac >> 8) - (g_4d5340[i].y >> 8), 0, -20, 0x49);
+                sub_450990(&g_5171a0[g_4d5340[i].expression],
+                           (g_5171a8 >> 8) - (g_4d5340[i].mapX >> 8),
+                           (g_5171ac >> 8) - (g_4d5340[i].mapY >> 8),
+                           (g_5171a0[g_4d5340[i].expression].size.w >> 1)
+                               - (g_5171a0[18].size.w >> 1)
+                               + g_4739b8[g_4d5340[i].expression],
+                           g_5171a0[18].size.h
+                               - g_5171a0[g_4d5340[i].expression].size.h - 57, 0x49);
+                sub_450990(&g_5171a0[18], (g_5171a8 >> 8) - (g_4d5340[i].mapX >> 8),
+                           (g_5171ac >> 8) - (g_4d5340[i].mapY >> 8), 0, -20, 0x49);
             }
             else
             {
-                sub_450990(g_4d5340[i].unk_44, (g_5171a8 >> 8) - (g_4d5340[i].x >> 8),
-                           (g_5171ac >> 8) - (g_4d5340[i].y >> 8), 0, -20, 0x49);
+                sub_450990(g_4d5340[i].image, (g_5171a8 >> 8) - (g_4d5340[i].mapX >> 8),
+                           (g_5171ac >> 8) - (g_4d5340[i].mapY >> 8), 0, -20, 0x49);
             }
         }
     }
@@ -891,7 +894,7 @@ image_t *sub_450810(s32 col, s32 row)
 }
 
 /* u and v are in each other's registers. */
-// FUNCTION: 0x00450990
+// STUB: 0x00450990
 void sub_450990(image_t *sprite, s32 u, s32 v, s32 dx, s32 dy, u16 z)
 {
     s32 bottom, x, top;

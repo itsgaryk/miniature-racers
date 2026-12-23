@@ -39,15 +39,15 @@ void sub_453ef0(MATRIX *camera)
             position.z -= overlay->state.height / 256;
             if (overlay->state.sheet != -1)
             {
-                g_4cdcb0[slot].unk_64 = &g_sheetPool[overlay->state.sheet];
+                g_4cdcb0[slot].owner = &g_sheetPool[overlay->state.sheet];
             }
             else
             {
-                g_4cdcb0[slot].unk_64 = 0;
+                g_4cdcb0[slot].owner = 0;
             }
             sub_41c850(slot, &position, &overlay->state.rotation);
-            MulMatrix0(&g_4cdcb0[slot].matrix, (MATRIX *)overlay->state.matrix,
-                    &g_4cdcb0[slot].matrix);
+            MulMatrix0(&g_4cdcb0[slot].local, (MATRIX *)overlay->state.matrix,
+                       &g_4cdcb0[slot].local);
             g_4cdcb0[slot].unk_54 = depth;
             sub_4545e0(overlay);
         }

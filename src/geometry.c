@@ -87,7 +87,7 @@ void sub_448ad0(void)
 // FUNCTION: 0x00448b30
 void sub_448b30(void)
 {
-    iconPos_t position;
+    screenPoint_t position;
 
     if (!g_race.unk_124)
     {

@@ -20,7 +20,7 @@
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 
 /* Put a car on a road tile, facing the way to drive. Returns the height of the ground there. */
-// STUB: 0x004123c0
+// FUNCTION: 0x004123c0
 s32 sub_4123c0(car_t *car, tileRef_t *place, s32 x, s32 y)
 {
     sheet_t *sheet;

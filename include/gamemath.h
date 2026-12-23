@@ -110,8 +110,4 @@ extern window_t g_536200[10];
 extern SVECTOR g_590d30[20];        /* where the vertices in g_590dd0 were at first */
 extern SVECTOR *g_590dd0[40];       /* vertices that move */
 
-s32 sub_429550(s32 angle);
-s32 sub_4295b0(s32 angle);
-s32 sub_429670(s32 y, s32 x);           /* arctangent */
-
 #endif

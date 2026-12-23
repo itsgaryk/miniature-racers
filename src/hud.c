@@ -186,7 +186,7 @@ void sub_40d280(car_t *car, pickup_t *pickup)
     sub_41d070(30, car->index, 0, 0x80, &car->world);
     if (g_game->mode == 4 && g_netActive != 0)
     {
-        g_58fcd4->data.car = pickup->obj->u.pickup.unk_6a | (car->index << 8);
+        g_58fcd4->car = pickup->obj->u.pickup.unk_6a | (car->index << 8);
         sub_43a3f0(12);
     }
 }
@@ -236,7 +236,7 @@ void sub_40d430(car_t *car)
     }
     if (g_game->mode == 4 && g_netActive != 0)
     {
-        g_58fcd4->data.car = car->index;
+        g_58fcd4->car = car->index;
         sub_43a3f0(13);
     }
 }
@@ -419,9 +419,9 @@ void sub_40d800(car_t *car, int depth, SVECTOR *pos)
             sub_41c670(car->unk_8e, 1);
             slot = car->unk_8e;
         }
-        g_4cdcb0[slot].unk_64 = car->sheet;
+        g_4cdcb0[slot].owner = car->sheet;
         sub_41c850(slot, pos, &car->rotation);
-        MulMatrix0(&g_4cdcb0[slot].matrix, &car->matrix, &g_4cdcb0[slot].matrix);
+        MulMatrix0(&g_4cdcb0[slot].local, &car->matrix, &g_4cdcb0[slot].local);
         g_4cdcb0[slot].unk_54 = height;
     }
     else

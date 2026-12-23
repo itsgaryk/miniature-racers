@@ -53,7 +53,7 @@ effect_t *sub_44c090(VECTOR *pos, SVECTOR *velocity)
 
 /* update: fall until something is hit, then burst. A stub although the bytes are the same,
  * because of the MATCH-PENDING arms below. */
-// STUB: 0x0044c190
+// FUNCTION: 0x0044c190
 void sub_44c190(effect_t *e)
 {
     s16 id;
@@ -179,7 +179,7 @@ void sub_44c430(VECTOR *pos)
 
     for (angle = 0; angle < 0x400; angle += 0x100)
     {
-        n = sub_429550(angle) / 256;
+        n = Sin(angle) / 256;
         if (n > 0)
         {
             a = 0;
@@ -478,7 +478,7 @@ void sub_44cb50(int i)
             return;
         }
         speed = abs(g_cars[i].groundSpeed);
-        angle = sub_429670(g_cars[i].velocity.vx, g_cars[i].velocity.vy) + 0x400;
+        angle = ArcTan(g_cars[i].velocity.vx, g_cars[i].velocity.vy) + 0x400;
         pos = &g_cars[i].world;
     }
     if (speed > 500)
@@ -502,14 +502,14 @@ void sub_44cc30(VECTOR *pos, int angle, int speed, int side)
         if (e != NULL)
         {
             a = side ? angle + 0x800 : angle;
-            e->x = sub_4295b0(a) * 3000 / 4096 + (pos->vx << 8);
-            e->y = sub_429550(a) * 3000 / 4096 + (pos->vy << 8);
+            e->x = Cos(a) * 3000 / 4096 + (pos->vx << 8);
+            e->y = Sin(a) * 3000 / 4096 + (pos->vy << 8);
             e->z = pos->vz << 8;
             e->world.vx = e->x >> 8;
             e->world.vy = e->y >> 8;
             e->world.vz = e->z >> 8;
-            e->velocity.vx = sub_4295b0(a) / 4;
-            e->velocity.vy = sub_429550(a) / 4;
+            e->velocity.vx = Cos(a) / 4;
+            e->velocity.vy = Sin(a) / 4;
             e->velocity.vz = 0;
             e->unk_30 = 0;
             e->type = 6;
@@ -619,8 +619,8 @@ effect_t *sub_44cf10(int i)
                 speed = abs(g_cars[i].speed);
                 pos = &g_cars[i].world;
             }
-            e->x = sub_4295b0(angle) * 30000 / 4096 + (pos->vx << 8);
-            e->y = sub_429550(angle) * 30000 / 4096 + (pos->vy << 8);
+            e->x = Cos(angle) * 30000 / 4096 + (pos->vx << 8);
+            e->y = Sin(angle) * 30000 / 4096 + (pos->vy << 8);
             e->z = pos->vz << 8;
             e->world.vx = e->x / 256;
             e->world.vy = e->y / 256;
@@ -680,7 +680,7 @@ void sub_44d110(effect_t *e)
     size = abs(speed) / 48;
     if (size > 10)
     {
-        size += sub_429550(e->u.skid.frame * 700) >> 8;
+        size += Sin(e->u.skid.frame * 700) >> 8;
     }
     else
     {
@@ -689,8 +689,8 @@ void sub_44d110(effect_t *e)
     off = speed < 0 ? -size : size;
     sub_408e80(spr, off, size / 3 + 30);
     r = (off << 8) / 2 + 10000;
-    e->x = sub_4295b0(angle) * r / 4096 + (pos->vx << 8);
-    e->y = sub_429550(angle) * r / 4096 + (pos->vy << 8);
+    e->x = Cos(angle) * r / 4096 + (pos->vx << 8);
+    e->y = Sin(angle) * r / 4096 + (pos->vy << 8);
     e->z = pos->vz << 8;
     e->world.vx = e->x / 256;
     e->world.vy = e->y / 256;
@@ -752,8 +752,8 @@ void sub_44d3e0(VECTOR *pos, int heading, int side, int speed)
         {
             r2 = speed / 2 + 5000;
             r1 = speed + 5000;
-            e->x = sub_4295b0(heading) * r2 / 4096 + sub_4295b0(side) * r1 / 4096 + (pos->vx << 8);
-            e->y = sub_429550(heading) * r2 / 4096 + sub_429550(side) * r1 / 4096 + (pos->vy << 8);
+            e->x = Cos(heading) * r2 / 4096 + Cos(side) * r1 / 4096 + (pos->vx << 8);
+            e->y = Sin(heading) * r2 / 4096 + Sin(side) * r1 / 4096 + (pos->vy << 8);
             e->z = pos->vz << 8;
             e->x += (sub_409b00() - 0x4000) >> 2;
             e->y += (sub_409b00() - 0x4000) >> 2;
@@ -928,8 +928,8 @@ void sub_44d890(VECTOR *pos, int angle, int speed)
             e->world.vx = e->x >> 8;
             e->world.vy = e->y >> 8;
             e->world.vz = e->z >> 8;
-            e->velocity.vx = sub_4295b0(angle) / 4;
-            e->velocity.vy = sub_429550(angle) / 4;
+            e->velocity.vx = Cos(angle) / 4;
+            e->velocity.vy = Sin(angle) / 4;
             e->velocity.vz = -200 - speed / 4;
             e->u.trail.unk_50 = (pos->vz << 8) + e->velocity.vz + 100;
             e->unk_30 = 0;
@@ -1512,8 +1512,8 @@ void sub_44e840(effect_t *e)
     rot.vy = 0;
     rot.vz = e->u.flyer.unk_7e;
     RotMatrix(&rot, &e->u.flyer.matrix);
-    e->u.flyer.unk_7e = sub_429670(-dy, dx);
-    a = (sub_429670(-dy, dx) + 0xfff) % 0xfff;
+    e->u.flyer.unk_7e = ArcTan(-dy, dx);
+    a = (ArcTan(-dy, dx) + 0xfff) % 0xfff;
     e->u.flyer.rotation.vz = a - e->u.flyer.model->rotation.vz;
     if (abs(e->u.flyer.rotation.vz) > 0x7ff)
     {
@@ -1610,8 +1610,8 @@ void sub_44ea00(effect_t *e)
         {
             g_47227c -= 0x1000;
         }
-        v.vx = sub_429550(g_47227c) * 6;
-        v.vy = sub_4295b0(g_47227c) * 3;
+        v.vx = Sin(g_47227c) * 6;
+        v.vy = Cos(g_47227c) * 3;
         v.vz = 0;
         SetRotMatrix(&e->u.flyer.matrix);
         SetTransMatrix(&g_4734f8);
@@ -1647,13 +1647,13 @@ void sub_44ebd0(effect_t *e)
     dy = g_515c68[e->u.swimmer.current].vy - e->u.swimmer.model->position.vy;
     dx = g_515c68[e->u.swimmer.current].vx - e->u.swimmer.model->position.vx;
     dz = g_515c68[e->u.swimmer.current].vz - e->u.swimmer.model->position.vz;
-    e->u.swimmer.rotation.vz = ((sub_429670(-dy, dx) + 0xfff) % 0xfff
+    e->u.swimmer.rotation.vz = ((ArcTan(-dy, dx) + 0xfff) % 0xfff
             - e->u.swimmer.model->rotation.vz - 0x800) / 32;
     e->u.swimmer.rotation.vy = 0;
     e->u.swimmer.rotation.vx = 150;
     rot.vx = 0;
     rot.vy = 0;
-    rot.vz = sub_429670(-dy, dx);
+    rot.vz = ArcTan(-dy, dx);
     RotMatrix(&rot, &e->u.swimmer.matrix);
     e->u.swimmer.unk_74 = 0;
     e->velocity.vx = dx * 256 / 64;
@@ -1701,8 +1701,8 @@ void sub_44edd0(effect_t *e)
     s32 out[3];
     s16 t = e->u.swimmer.timer;
 
-    v.vx = sub_429550(e->u.swimmer.unk_74);
-    v.vy = sub_4295b0(e->u.swimmer.unk_74) / 2;
+    v.vx = Sin(e->u.swimmer.unk_74);
+    v.vy = Cos(e->u.swimmer.unk_74) / 2;
     v.vz = 0;
     SetRotMatrix(&e->u.swimmer.matrix);
     SetTransMatrix(&g_4734f8);

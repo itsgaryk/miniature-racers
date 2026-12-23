@@ -3,8 +3,6 @@
 #ifndef LAPMENU_H
 #define LAPMENU_H
 
-#include "tween.h"
-#include "racecamera.h"
 #include "menu.h"
 
 extern panel_t g_lapmenu_5176b8;

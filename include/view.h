@@ -3,6 +3,7 @@
 #ifndef VIEW_H
 #define VIEW_H
 
+#include "racecamera.h"
 #include "raster.h"
 #include "lapmenu.h"
 #include "overlay.h"
@@ -28,7 +29,6 @@ void sub_4564e0(camera_t *camera);
 void DrawSheet(point_t *points, s32 count, sheet_t *sheet);     // 0x004566b0
 s32 sub_456fc0(SVECTOR *corners);
 void sub_457030(SVECTOR *corners, s32 sprite, s32 size, s32 *shades);
-void sub_4578d0(camera_t *view, s16 a, s32 b, s16 c, s16 d);
 void sub_4585e0(carReport_t *follow);
 
 extern s32 g_473258;                                /* offset of the animated tile's picture */

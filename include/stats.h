@@ -3,9 +3,7 @@
 #ifndef STATS_H
 #define STATS_H
 
-#include "powerup.h"
 #include "car.h"
-#include "types.h"
 #include "game.h"
 #include "menu.h"
 

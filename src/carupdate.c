@@ -1248,7 +1248,7 @@ s16 sub_446620(mapRace_t *race)
 // FUNCTION: 0x00446670
 void sub_446670(car_t *car, magnet_t *magnet)
 {
-    netMsg_t *event;
+    soundEvent_t *event;
     s32      angle, turn, distance, pull;
 
     angle = ArcTan(car->world.vx - magnet->position.vx, car->world.vy - magnet->position.vy);
@@ -1291,10 +1291,10 @@ void sub_446670(car_t *car, magnet_t *magnet)
             sub_41d070(70, car->index, 0, 128, &car->world);
             if (g_game->mode == 4 && g_netActive)
             {
-                event = g_58fcd4;
-                event->data.sound.sound = 79;
-                event->data.sound.volume = 128;
-                event->data.sound.car = (u8)car->index;
+                event = (soundEvent_t *)g_58fcd4;
+                event->sound = 79;
+                event->volume = 128;
+                event->car = (u8)car->index;
                 sub_43a3f0(9);
             }
         }
@@ -1363,7 +1363,7 @@ void sub_446a20(magnet_t *magnet)
     }
     if (g_game->mode == 4 && g_netActive)
     {
-        g_58fcd4->data.magnet = magnet->number;
+        g_58fcd4->car = magnet->number;
         sub_43a3f0(11);
     }
 }

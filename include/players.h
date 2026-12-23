@@ -3,10 +3,8 @@
 #ifndef PLAYERS_H
 #define PLAYERS_H
 
-#include "titlebar.h"
-#include "types.h"
-#include "sheet.h"
 #include "menu.h"
+#include "sheet.h"
 
 extern s16 g_473208[8];
 extern s16 g_473218[8];

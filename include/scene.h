@@ -3,8 +3,6 @@
 #ifndef SCENE_H
 #define SCENE_H
 
-#include "car.h"
-#include "types.h"
 #include "game.h"
 #include "geometry.h"
 #include "race.h"

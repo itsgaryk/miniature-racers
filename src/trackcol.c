@@ -14,7 +14,7 @@
 #include "sound.h"
 #include "tourney.h"
 
-#define CELL_SIZE       0x40                    /* a cell in the units of collisionBox_t */
+#define CELL_SIZE       0x40                    /* a cell in the units of collisionLine_t */
 #define FAR_AWAY        0xff
 
 /* Take a value from the track file. READ_S16 sets only the low half of the members and globals that
@@ -44,10 +44,10 @@ s32 sub_402eb0(void)
         offsetY = 0;
         g_5168ac.startX = (g_5168ac.path.x0 >> 7) & 0x3f;
         g_5168ac.startY = (g_5168ac.path.y0 >> 7) & 0x3f;
-        g_5168ac.pathBounds.x1 = g_5168ac.insideBox->x1;
-        g_5168ac.pathBounds.y0 = g_5168ac.insideBox->y0;
-        g_5168ac.pathBounds.y1 = g_5168ac.insideBox->y1;
-        g_5168ac.pathBounds.x0 = g_5168ac.insideBox->x0;
+        g_5168ac.pathBounds.x1 = g_5168ac.insideBox->bounds.x1;
+        g_5168ac.pathBounds.y0 = g_5168ac.insideBox->bounds.y0;
+        g_5168ac.pathBounds.y1 = g_5168ac.insideBox->bounds.y1;
+        g_5168ac.pathBounds.x0 = g_5168ac.insideBox->bounds.x0;
         if (g_5168ac.pathBounds.x0 == 0)
         {
             columns = 2;
@@ -92,8 +92,8 @@ s32 sub_402eb0(void)
         {
             return sub_4033c0();
         }
-        if (g_51687c.nearestBox->x1 == g_51687c.nearestBox->x0
-            || g_51687c.nearestBox->y1 == g_51687c.nearestBox->y0)
+        if (g_51687c.nearestBox->bounds.x1 == g_51687c.nearestBox->bounds.x0
+            || g_51687c.nearestBox->bounds.y1 == g_51687c.nearestBox->bounds.y0)
         {
             g_5168ac.turnAngle = g_46c208[g_5168ac.exitSide];
             return 1;
@@ -112,7 +112,7 @@ s32 sub_402eb0(void)
 // FUNCTION: 0x004030e0
 void sub_4030e0(void)
 {
-    collisionBox_t *box;
+    collisionLine_t *box;
     s16 count, side, distance;
 
     box = g_51687c.map->cells[g_51687c.cell];
@@ -121,25 +121,25 @@ void sub_4030e0(void)
         if (g_5168ac.insideBox != box && (box->kind & KIND_SIDE))
         {
             distance = 0xfff;
-            if (box->x1 < box->x0)
+            if (box->bounds.x1 < box->bounds.x0)
             {
-                g_5168ac.wallBounds.x1 = box->x0 + g_5168ac.cellX;
-                g_5168ac.wallBounds.x0 = box->x1 + g_5168ac.cellX;
+                g_5168ac.wallBounds.x1 = box->bounds.x0 + g_5168ac.cellX;
+                g_5168ac.wallBounds.x0 = box->bounds.x1 + g_5168ac.cellX;
             }
             else
             {
-                g_5168ac.wallBounds.x0 = box->x0 + g_5168ac.cellX;
-                g_5168ac.wallBounds.x1 = box->x1 + g_5168ac.cellX;
+                g_5168ac.wallBounds.x0 = box->bounds.x0 + g_5168ac.cellX;
+                g_5168ac.wallBounds.x1 = box->bounds.x1 + g_5168ac.cellX;
             }
-            if (box->y1 < box->y0)
+            if (box->bounds.y1 < box->bounds.y0)
             {
-                g_5168ac.wallBounds.y1 = box->y0 + g_5168ac.cellY;
-                g_5168ac.wallBounds.y0 = box->y1 + g_5168ac.cellY;
+                g_5168ac.wallBounds.y1 = box->bounds.y0 + g_5168ac.cellY;
+                g_5168ac.wallBounds.y0 = box->bounds.y1 + g_5168ac.cellY;
             }
             else
             {
-                g_5168ac.wallBounds.y0 = box->y0 + g_5168ac.cellY;
-                g_5168ac.wallBounds.y1 = box->y1 + g_5168ac.cellY;
+                g_5168ac.wallBounds.y0 = box->bounds.y0 + g_5168ac.cellY;
+                g_5168ac.wallBounds.y1 = box->bounds.y1 + g_5168ac.cellY;
             }
             if ((g_5168ac.wallBounds.x1 == g_5168ac.pathBounds.x0
                     || g_5168ac.wallBounds.x0 == g_5168ac.pathBounds.x1)
@@ -261,12 +261,12 @@ s32 sub_4033c0(void)
     {
         return 0;
     }
-    if (g_51687c.nearestBox->x1 == g_51687c.nearestBox->x0)
+    if (g_51687c.nearestBox->bounds.x1 == g_51687c.nearestBox->bounds.x0)
     {
         g_5168ac.turnAngle = g_46c214[g_5168ac.exitSide & 1];
         return 1;
     }
-    if (g_51687c.nearestBox->y1 != g_51687c.nearestBox->y0)
+    if (g_51687c.nearestBox->bounds.y1 != g_51687c.nearestBox->bounds.y0)
     {
         g_5168ac.turnAngle = g_46c210[g_5168ac.exitSide >> 1];
         return 1;
@@ -278,7 +278,7 @@ s32 sub_4033c0(void)
 // FUNCTION: 0x00403580
 void sub_403580(void)
 {
-    collisionBox_t *box;
+    collisionLine_t *box;
     s16 count;
     s32 x, y, side;
 
@@ -287,9 +287,9 @@ void sub_403580(void)
     {
         if (box->kind & KIND_SIDE)
         {
-            y = ((box->y1 + box->y0) >> 1) + g_5168ac.cellY;
+            y = ((box->bounds.y1 + box->bounds.y0) >> 1) + g_5168ac.cellY;
             side = 3;
-            x = ((box->x1 + box->x0) >> 1) - g_5168ac.startX + g_5168ac.cellX;
+            x = ((box->bounds.x1 + box->bounds.x0) >> 1) - g_5168ac.startX + g_5168ac.cellX;
             if (x < 0)
             {
                 x = -x;

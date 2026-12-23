@@ -3,6 +3,7 @@
 #ifndef CARPHYS_H
 #define CARPHYS_H
 
+#include "netgame.h"
 #include "racehud.h"
 #include "carfx.h"
 #include "geometry.h"
@@ -28,7 +29,6 @@ void sub_410040(car_t *car, groundHit_t *contact);
 void sub_4102e0(camera_t *view);
 car_t *sub_4104e0(void);
 void sub_4105d0(car_t *car);
-void sub_410870(car_t *car);
 void sub_4108a0(car_t *car);
 void sub_410920(car_t *car);
 void sub_410aa0(car_t *car, s32 sound);
@@ -44,7 +44,6 @@ void sub_4112e0(void);
 void sub_4112f0(car_t *car);
 void sub_411720(car_t *car);
 void sub_411790(s32 car);
-void sub_4117b0(void);
 s32 sub_4118e0(VECTOR *position, groundHit_t *contact);
 s32 sub_411f20(car_t *car, car_t *other);
 void sub_4120c0(car_t *car, car_t *other, s32 angle, s32 overlap);

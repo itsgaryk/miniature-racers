@@ -5,15 +5,11 @@
 #ifndef HUD_H
 #define HUD_H
 
-#include "menumodel.h"
-#include "option.h"
-#include "types.h"
-#include "sheet.h"
-#include "carupdate.h"
 #include <stdio.h>
 #include <stdlib.h>
 
 #include "car.h"
+#include "draw2d.h"
 #include "game.h"
 #include "directx.h"
 #include "effect.h"
@@ -21,6 +17,9 @@
 #include "object.h"
 #include "sound.h"
 #include "sndevent.h"
+#include "geometry.h"
+#include "option.h"
+#include "menumodel.h"
 
 /* where sub_4576c0 says a camera is */
 typedef struct viewpoint_t
@@ -64,17 +63,6 @@ typedef struct upgrade_t
     u8 unk_05;
 } upgrade_t;
 
-/* 0x74-byte record updated from a car */
-typedef struct trail_t
-{
-    MATRIX matrix;
-    u8 pad_20[0x54 - 0x20];
-    s32 unk_54;
-    u8 pad_58[0x64 - 0x58];
-    sheet_t *unk_64;
-    u8 pad_68[0x74 - 0x68];
-} trail_t;
-
 extern s32 g_46ce08[10];
 extern s32 g_46ce30[10];
 extern s32 g_46ce68;            /* frames the camera failed to settle */
@@ -94,18 +82,11 @@ extern upgrade_t g_4745d8[];
 extern MATRIX g_47b688;
 extern MATRIX g_47b6f0;
 extern MATRIX g_47b778;          /* the camera's view */
-extern trail_t g_4cdcb0[];
 extern char g_4d3700[];
 extern pickup_t g_543180[50];
 
 /* other units */
 void sub_409500(void);
-char sub_409870(s32 car);
-s32 sub_409b00(void);
-void sub_41b800(s32 handle);
-void sub_41c670(s32 slot, s32 on);
-void sub_420e30(void *sprite, screenPoint_t *at);
-void sub_425690(void);
 void sub_4270c0(void);
 void __cdecl sub_462a20(s32 status);      /* CRT _exit */
 void sub_42cbf0(car_t *car);

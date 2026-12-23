@@ -242,7 +242,7 @@ void sub_43c710(s32 degrees, s32 width, s32 height)
     s32 half, distance;
 
     half = (degrees << 12) / 360 / 2;
-    distance = sub_4295b0(half) * width / (sub_429550(half) * 2);
+    distance = Cos(half) * width / (Sin(half) * 2);
     if (distance == 0)
     {
         distance = 1;

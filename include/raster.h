@@ -3,7 +3,6 @@
 #ifndef RASTER_H
 #define RASTER_H
 
-#include "text.h"
 #include "draw2d.h"
 #include "geometry.h"
 #include "sprite.h"

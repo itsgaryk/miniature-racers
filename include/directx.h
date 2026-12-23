@@ -3,7 +3,6 @@
 #ifndef DIRECTX_H
 #define DIRECTX_H
 
-#include "types.h"
 #include "draw2d.h"
 #include "raster.h"
 

@@ -6,16 +6,11 @@
 #include "car.h"
 #include "draw2d.h"
 #include "game.h"
+#include "geometry.h"
 #include "race.h"
 #include "overlay.h"
 #include "raster.h"
 #include "sound.h"
-
-typedef struct
-{
-    s16 x;
-    s16 y;
-} iconPos_t;
 
 #define ICON_BOX      0x4000    /* plain box: size and attr are held in the icon */
 #define ICON_VISIBLE  0x8000
@@ -48,9 +43,6 @@ extern icon_t g_4d0a00[ICON_COUNT];
 extern icon_t *g_543970[60];          /* glyph icons */
 extern int g_592df8;                /* the local player's car */
 
-void sub_4269c0(s32 colour_a, s32 colour_b, icon_t *icon, s16 unk);
-void sub_426a60(s32 pip, s16 side, s32 down);
-
 void sub_41fe20(s32 ticks);
 void sub_420410(s32 pip, s32 side, s32 state);
 void sub_420230(void);
@@ -59,12 +51,11 @@ void sub_4207f0(car_t *car);
 void sub_420a80(car_t *car, s32 value);
 void sub_420a40(s32 player, s32 length, s32 value, s32 style);
 void sub_420ad0(char *text, s32 x, s32 y, s32 unk);
-icon_t *sub_420cd0(u16 frame, iconPos_t *pos, s16 flags);
+icon_t *sub_420cd0(s16 frame, screenPoint_t *pos, s16 flags);
+void sub_420e30(icon_t *icon, screenPoint_t *pos);
 void sub_420e40(icon_t *icon, s32 x, s32 y);
 void sub_420eb0(icon_t *icon);
 
-void sub_420bd0(char *text, s32 y, s32 unk);
-void sub_420c50(void);
-icon_t *sub_420d40(u16 attr, iconPos_t *pos, s16 flags, u8 w, u8 h);
+icon_t *sub_420d40(u16 attr, screenPoint_t *pos, s16 flags, u8 w, u8 h);
 
 #endif

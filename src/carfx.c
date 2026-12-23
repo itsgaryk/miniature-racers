@@ -299,10 +299,10 @@ void sub_43d250(car_t *car, s16 kind, s16 sound)
         if (g_game->mode == 4 && g_netActive)
         {
             msg = g_58fcd4;
-            msg->data.effect.car = car->index;
-            msg->data.effect.kind = msgKind;
-            msg->data.effect.unk_4 = car->velocity.vz;
-            msg->data.effect.sound = sound;
+            msg->car = car->index;
+            msg->kind = msgKind;
+            msg->unk_8 = car->velocity.vz;
+            msg->sound = sound;
             sub_43a3f0(7);
         }
         sub_40da20(car);

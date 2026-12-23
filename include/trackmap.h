@@ -3,6 +3,7 @@
 #ifndef TRACKMAP_H
 #define TRACKMAP_H
 
+#include "video.h"
 #include "cheat.h"
 #include "loader.h"
 #include "types.h"
@@ -99,6 +100,5 @@ extern s32 g_47b8a8;                /* cars still have to leave */
 extern u16 g_5169b8[1000];          /* the path so far */
 extern u16 g_517188;                /* its length */
 extern s32 g_51719c;
-extern image_t *g_5171a0;        /* sprites of the map */
 
 #endif

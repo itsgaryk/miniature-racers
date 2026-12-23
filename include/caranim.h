@@ -3,8 +3,8 @@
 #ifndef CARANIM_H
 #define CARANIM_H
 
-#include "trackmap.h"
 #include "game.h"
+#include "trackmap.h"
 
 extern mapCar_t g_4d12a0[];
 

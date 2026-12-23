@@ -44,7 +44,7 @@ void sub_401000(void)
     rotation.vy = 0;
     rotation.vz = 0;
     RotMatrix(&rotation, &g_516964);
-    g_50ca30[0].inverseScale = size;
+    g_50ca30[0].drawnScale = size;
 }
 
 // FUNCTION: 0x00401090
@@ -77,11 +77,11 @@ void sub_401090(s32 collisionMap, MATRIX *toObject, MATRIX *toWorld)
         }
         SetRotMatrix(toWorld);
         sub_4491c0(&g_47b5b8, &g_5445a0, &g_47b5a0);
-        g_5168ac.position.vx = ((g_47b5a0.vx * g_51687c.map->inverseScale) << 4) >> 12;
-        g_5168ac.position.vy = ((g_47b5a0.vy * g_51687c.map->inverseScale) << 4) >> 12;
+        g_5168ac.position.vx = ((g_47b5a0.vx * g_51687c.map->drawnScale) << 4) >> 12;
+        g_5168ac.position.vy = ((g_47b5a0.vy * g_51687c.map->drawnScale) << 4) >> 12;
         sub_4491c0(&g_5168ac.velocity, &g_5445a0, &g_47b5a0);
-        g_5168ac.velocity.vx = (g_47b5a0.vx * g_51687c.map->inverseScale) >> 12;
-        g_5168ac.velocity.vy = (g_47b5a0.vy * g_51687c.map->inverseScale) >> 12;
+        g_5168ac.velocity.vx = (g_47b5a0.vx * g_51687c.map->drawnScale) >> 12;
+        g_5168ac.velocity.vy = (g_47b5a0.vy * g_51687c.map->drawnScale) >> 12;
     }
 }
 
@@ -218,7 +218,7 @@ void sub_401360(car_t *car)
 void sub_401600(VECTOR *position, s32 loudness, s32 player)
 {
     s32 volume, sound, mode;
-    netMsg_t *message;
+    soundEvent_t *message;
 
     if (g_5168ac.hitSpeed > 600)
     {
@@ -262,17 +262,17 @@ void sub_401600(VECTOR *position, s32 loudness, s32 player)
             sub_41d070(sound, 0, 0, volume, position);
             if (loudness == 4096 && g_game->mode == 4 && g_netActive)
             {
-                message = g_58fcd4;
-                message->data.sound.sound = sound;
-                message->data.sound.volume = volume;
-                message->data.sound.car = player;
+                message = (soundEvent_t *)g_58fcd4;
+                message->sound = sound;
+                message->volume = volume;
+                message->car = player;
                 sub_43a3f0(9);
             }
         }
     }
 }
 
-// STUB: 0x00401730
+// FUNCTION: 0x00401730
 void sub_401730(walker_t *walker)
 {
     object_t *object;
@@ -335,11 +335,11 @@ void sub_401730(walker_t *walker)
                     }
                     SetRotMatrix(&object->unk_44);
                     sub_4491c0(&g_47b5b0, &g_5445a0, &g_47b590);
-                    g_5168ac.position.vx = ((g_47b590.vx * g_51687c.map->inverseScale) << 4) >> 12;
-                    g_5168ac.position.vy = ((g_47b590.vy * g_51687c.map->inverseScale) << 4) >> 12;
+                    g_5168ac.position.vx = ((g_47b590.vx * g_51687c.map->drawnScale) << 4) >> 12;
+                    g_5168ac.position.vy = ((g_47b590.vy * g_51687c.map->drawnScale) << 4) >> 12;
                     sub_4491c0(&g_5168ac.velocity, &g_5445a0, &g_47b590);
-                    g_5168ac.velocity.vx = (g_47b590.vx * g_51687c.map->inverseScale) >> 12;
-                    g_5168ac.velocity.vy = (g_47b590.vy * g_51687c.map->inverseScale) >> 12;
+                    g_5168ac.velocity.vx = (g_47b590.vx * g_51687c.map->drawnScale) >> 12;
+                    g_5168ac.velocity.vy = (g_47b590.vy * g_51687c.map->drawnScale) >> 12;
                 }
                 if (g_5168ac.hasHitObject)
                 {
@@ -591,29 +591,29 @@ s32 sub_401fc0(void)
 }
 
 // FUNCTION: 0x00402000
-void sub_402000(collisionBox_t *box)
+void sub_402000(collisionLine_t *box)
 {
-    g_5168ac.wallBounds.x0 = g_5168ac.wall.x0 = box->x0 * 128 + g_5168ac.cellX;
-    g_5168ac.wallBounds.x1 = g_5168ac.wall.x1 = box->x1 * 128 + g_5168ac.cellX;
+    g_5168ac.wallBounds.x0 = g_5168ac.wall.x0 = box->bounds.x0 * 128 + g_5168ac.cellX;
+    g_5168ac.wallBounds.x1 = g_5168ac.wall.x1 = box->bounds.x1 * 128 + g_5168ac.cellX;
     g_5168ac.solidSide = box->kind;
     if (g_5168ac.solidSide & KIND_FLIPPED)
     {
-        g_5168ac.wallBounds.y1 = g_5168ac.wall.y0 = box->y1 * 128 + g_5168ac.cellY;
-        g_5168ac.wallBounds.y0 = g_5168ac.wall.y1 = box->y0 * 128 + g_5168ac.cellY;
+        g_5168ac.wallBounds.y1 = g_5168ac.wall.y0 = box->bounds.y1 * 128 + g_5168ac.cellY;
+        g_5168ac.wallBounds.y0 = g_5168ac.wall.y1 = box->bounds.y0 * 128 + g_5168ac.cellY;
     }
     else
     {
-        g_5168ac.wallBounds.y0 = g_5168ac.wall.y0 = box->y0 * 128 + g_5168ac.cellY;
-        g_5168ac.wallBounds.y1 = g_5168ac.wall.y1 = box->y1 * 128 + g_5168ac.cellY;
+        g_5168ac.wallBounds.y0 = g_5168ac.wall.y0 = box->bounds.y0 * 128 + g_5168ac.cellY;
+        g_5168ac.wallBounds.y1 = g_5168ac.wall.y1 = box->bounds.y1 * 128 + g_5168ac.cellY;
     }
     g_5168ac.wallSlope = box->slope;
     g_5168ac.solidSide &= KIND_SIDE;
 }
 
-// STUB: 0x004020c0
+// FUNCTION: 0x004020c0
 void sub_4020c0(void)
 {
-    collisionBox_t *box;
+    collisionLine_t *box;
     s32 x0, y0, x1, y1, count;
 
     x0 = (g_5168ac.pathBounds.x0 - g_5168ac.cellX) >> 7;
@@ -623,7 +623,8 @@ void sub_4020c0(void)
     box = g_51687c.map->cells[g_51687c.cell];
     for (count = g_51687c.map->counts[g_51687c.cell]; count > 0; count--)
     {
-        if (box->x0 <= x1 && box->x1 >= x0 && box->y0 <= y1 && box->y1 >= y0)
+        if (box->bounds.x0 <= x1 && box->bounds.x1 >= x0
+            && box->bounds.y0 <= y1 && box->bounds.y1 >= y0)
         {
             g_51687c.box = box;
             if (box != g_51687c.ignoredBox)
