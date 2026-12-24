@@ -100,6 +100,10 @@ s32 g_7ad8b0;
 s32 g_810b50;
 // GLOBAL: 0x008b6ba4
 span_t *g_8b6ba4;
+// GLOBAL: 0x008b6bb0
+face_t g_8b6bb0;
+// GLOBAL: 0x008b6be0
+edge_t g_8b6be0;
 // GLOBAL: 0x008b6c24
 s32 g_8b6c24;
 

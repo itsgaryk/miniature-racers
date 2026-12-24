@@ -740,7 +740,7 @@ void sub_424ea0(task_t *task)
         {
             g_race.camera.unk_5c = 1;
             g_race.camera.preset = 1000;
-            sub_4579a0(&g_race.camera, g_4d10b2.vy, g_4d10b2.vz, g_4d10b2.vx);
+            sub_4579a0(&g_race.camera, g_4d1040[START_VIEW].distance, g_4d1040[START_VIEW].height, g_4d1040[START_VIEW].heading);
         }
         g_race.unk_e0 = -1;
         g_race.unk_150 = alive;

@@ -14,7 +14,6 @@
 void sub_4043a0(void);
 
 #define MAX_CHECKPOINTS 100
-#define MAX_VIEWS       100
 #define CHECKPOINTS_END 0xffff
 
 /* A range of roadTile_t.progress */

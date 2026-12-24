@@ -39,7 +39,6 @@ typedef struct
     u8          volume;             /* 0x6 */
 } soundEvent_t;
 
-extern SVECTOR g_4d10b2;       /* angle of the start camera, probably */
 extern s32 g_516838;
 extern s32 g_51683c;
 extern s32 g_516844;  /* frames the task list has run */

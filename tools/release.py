@@ -3,8 +3,7 @@
 
     release.py [--output FILE]      the default is build/miniature-racers.zip
 
-The program that link.py makes still holds parts of the original: its unfinished functions and most
-of its initial data. Here those places are blanked out. micro.fill lists them, with the place in
+The program that link.py makes still holds a little of the original: some tables and the icon. Here those places are blanked out. micro.fill lists them, with the place in
 MICRO.ENG that each comes from, and the launcher fills them in from the player's own disc.
 
 Needs what link.py needs, plus MinGW-w64 for 32-bit Windows and its zlib (on Debian and Ubuntu
@@ -102,7 +101,7 @@ def split(program, original, parts):
 
 def make_program():
     """Link the game and write it to the build folder as micro.part and micro.fill."""
-    if not link.command_build(argparse.Namespace(tried=[], original=[], output=None)):
+    if not link.command_build(argparse.Namespace(original=[], output=None)):
         raise Error("the program did not link")
     program = (link.BUILD / "micro.exe").read_bytes()
     original = (decomp.HOME / "MICRO.ENG").read_bytes()

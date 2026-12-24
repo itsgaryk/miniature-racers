@@ -51,6 +51,8 @@ char g_47b5d8[24] = { 0 };
 
 // GLOBAL: 0x00504f60
 char g_504f60[32];
+// GLOBAL: 0x005207e0
+progressRange_t g_5207e0[MAX_CHECKPOINTS];
 // GLOBAL: 0x00516878
 s32 g_516878;
 
@@ -790,9 +792,9 @@ sheet_t *sub_403790(u8 *data)
         READ_S16(g_4d1040[i].distance);
         READ_S16(g_4d1040[i].height);
     }
-    g_race.unk_1d0 = g_4d1040[19].heading = 0x200;
-    g_4d1040[19].distance = 400;
-    g_4d1040[19].height = 700;
+    g_race.unk_1d0 = g_4d1040[START_VIEW].heading = 0x200;
+    g_4d1040[START_VIEW].distance = 400;
+    g_4d1040[START_VIEW].height = 700;
 
     READ_S16(surfaceMapCount);
     for (i = 0; i < surfaceMapCount; i++)

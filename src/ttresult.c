@@ -344,7 +344,7 @@ void sub_436c50(void)
         {
             sub_40cca0(&semis[i], 0, offset);
             if (g_game->unk_29a1 != 1 || g_game->unk_29a2 != i / 2 || sub_414ca0())
-                sub_40cda0(car == 0xff ? "????" : g_game->characters[car].name, &semis[i], 0xfb);
+                sub_40cda0(car == 0xff ? "????????" : g_game->characters[car].name, &semis[i], 0xfb);
         }
     }
     for (i = 0; i < 2; i++)
@@ -353,7 +353,7 @@ void sub_436c50(void)
 
         sub_40cca0(&finals[i], 0, offset);
         if (g_game->unk_29a1 != 2 || g_game->unk_29a2 != i / 2 || sub_414ca0())
-            sub_40cda0(car == 0xff ? "????" : g_game->characters[car].name, &finals[i], 0xfb);
+            sub_40cda0(car == 0xff ? "????????" : g_game->characters[car].name, &finals[i], 0xfb);
         left = semis[0].x + semis[0].width / 2;
         right = finals[0].x + finals[0].width / 2;
         top = semis[i * 2].y + semis[i * 2].height / 2 + offset;
@@ -375,7 +375,7 @@ void sub_436c50(void)
 
         sub_40cca0(&g_menuState.ladder.unk_520, 0, offset);
         if (g_game->unk_29a1 != 3 || sub_414ca0())
-            sub_40cda0(car == 0xff ? "????" : g_game->characters[car].name,
+            sub_40cda0(car == 0xff ? "????????" : g_game->characters[car].name,
                        &g_menuState.ladder.unk_520,
                        0xfb);
         left = finals[0].x + finals[0].width / 2;

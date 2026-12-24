@@ -79,7 +79,7 @@ s32 sub_432950(void)
             else
             {
                 sub_40cbe0(&g_menuPage.gametype.unk_48[i], 0x80, 0x80, 0x80, 0, 0x1000);
-                sub_40cca0(&g_menuPage.gametype.unk_48[i], slide, 0);
+                sub_40cca0(&g_menuPage.gametype.unk_48[i], spin, 0);
                 sub_40cda0(sub_45c990(i), &g_menuPage.gametype.unk_48[i], 1);
             }
             for (j = 0; j < sub_45c840(i); j++)

@@ -57,7 +57,7 @@ address,size,name,area,status,notes
 0x00404d40,267,sub_404d40,render-scene,done,
 0x00404e50,1540,sub_404e50,net-menus,done,
 0x00405460,1199,sub_405460,net-menus,done,
-0x00405910,452,sub_405910,net-menus,in-progress,
+0x00405910,452,sub_405910,net-menus,done,
 0x00405ae0,736,sub_405ae0,net-menus,done,
 0x00405dc0,343,sub_405dc0,net-menus,done,
 0x00405f20,371,sub_405f20,net-menus,done,

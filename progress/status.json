@@ -1,5 +1,5 @@
 {
-  "summary": "The build with the original compiler works, and functions are being rebuilt and checked against the original. The importer can take the game's data files from the player's own copy.",
+  "summary": "The game plays on Windows with every function from the source here. The few that are not byte-identical yet gave the same results as the original in side-by-side tests. Eight data tables and the icon still come from the player's own copy, like the game's data files.",
   "approach": "Byte-matching. Each rebuilt function must compile, with the original compiler (Visual C++ 4.1), to the same bytes as the original.",
   "milestones": [
     {

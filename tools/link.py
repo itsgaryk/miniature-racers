@@ -1,28 +1,25 @@
 #!/usr/bin/env python3
 """Link the source into a Windows program, filling the gaps from your own copy of the game.
 
-    link.py build [--output FILE] [--try NAME ...] [--original NAME ...]
+    link.py build [--output FILE] [--original NAME ...]
     link.py missing
 
 The program is linked by Visual C++ 4.1's own linker from four parts:
 
-  1. the finished functions in src/
-  2. gap.obj, which this tool makes from ~/.mm3/MICRO.ENG: the functions that are not
-     finished, the initial values and memory of the variables that src/ does not define, and the icon
+  1. the functions and variables in src/
+  2. gap.obj, which this tool makes from ~/.mm3/MICRO.ENG: the variables that src/ does not
+     define, and the icon
   3. platform/, which is new code and not part of the original: it replaces what today's Windows
      no longer has
   4. the libraries: the C runtime, DirectX, Smacker and Windows
 
-Part 2 shrinks as the source grows. It holds code and data of the original game, so neither
-gap.obj nor the program may be committed or shared. Both stay in build/, which Git ignores.
+Part 2 holds data of the original game, so neither gap.obj nor the program may be committed or
+shared. Both stay in build/, which Git ignores.
 
-Only finished functions come from the source. One marked STUB may still behave wrongly, so it comes
-from the original too, except the two in FIXED_DISTANCE. NAME below is a function, a unit (all its
-stubs), or "stubs" (all of them):
+Every function comes from the source, also one marked STUB: it is not byte-identical, but it has to
+behave the same. To find the function that causes a fault, take some from the original instead:
 
-  --try NAME        use the source of these unfinished functions, to see whether they work
-  --original NAME   take these functions from the original even though they have source, to find
-                    the one that causes a fault
+  --original NAME   a function, a unit (all its stubs), or "stubs" (all of them)
 
 `missing` prints what gap.obj has to supply.
 
@@ -62,8 +59,8 @@ CONSTANTS = 0x40500040      # initialised data, read
 DATA = 0xC0500040           # initialised data, read and write
 MEMORY = 0xC0500080         # uninitialised data, read and write
 
-# Unfinished functions that must come from the source all the same: the original's code holds the
-# distance from g_race to g_menuState as a plain number, which is wrong in a program linked anew.
+# Functions that can't come from the original: its code holds the distance from g_race to
+# g_menuState as a plain number, which is wrong in a program linked anew.
 FIXED_DISTANCE = ["sub_414cc0", "sub_414de0"]
 
 
@@ -392,7 +389,11 @@ class GapObject:
     # -- variables
 
     def _memory(self):
-        """Lay out the constants and variables as the original does, in three blocks."""
+        """Copy the variables that src/ does not define.
+
+        Code of the original may reach any of them from a neighbour. When there is some, lay all of
+        them out as the original does, in three blocks.
+        """
         image, program = self.image, self.program
         self.variables = sorted(a for a in program.defined if a >= image.code_end)
         sections = [s for s in image.sections if s[0] in (".rdata", ".data")]
@@ -403,6 +404,8 @@ class GapObject:
             spans.append((name, start, start + stored, flags))
             if size > stored:
                 spans.append((".bss", start + stored, start + size, MEMORY))
+        if not program.gap:
+            spans = self._borrowed(spans)
         self.blocks = [(start, end, f"original_{start:06x}") for _, start, end, _ in spans]
         found = []
         for (name, start, end, flags), (_, _, label) in zip(spans, self.blocks):
@@ -424,6 +427,22 @@ class GapObject:
             for at in self.image.relocations:
                 if start <= at < end and not self._is_defined(at):
                     self._variable(at, at - start, contents, relocations)
+
+    def _borrowed(self, spans):
+        """Return only the parts of the spans that src/ uses, or that such a part points to."""
+        image, program = self.image, self.program
+        ends = sorted({*self.variables, *program.needed, *(end for _, _, end, _ in spans)})
+        waiting = [a for a in program.needed if a >= image.code_end and a not in program.defined]
+        parts = {}
+        while waiting:
+            address = waiting.pop()
+            span = next((s for s in spans if s[1] <= address < s[2]), None)
+            if span is None or address in parts or self._is_defined(address):
+                continue
+            end = ends[bisect.bisect_right(ends, address)]
+            parts[address] = (span[0], address, end, span[3])
+            waiting += [image.u32(at) for at in image.relocations if address <= at < end]
+        return [parts[address] for address in sorted(parts)]
 
     def _is_defined(self, address):
         """Return whether a variable that src/ defines holds this address."""
@@ -546,15 +565,15 @@ def named_functions(source, names):
     return chosen
 
 
-def prepare(tried, original):
+def prepare(original):
     """Compile the source and make gap.obj. Return (the program, the gap object, the units)."""
     image, source = decomp.load_image(), decomp.Source()
     if source.problems:
         raise Error("\n".join(source.problems))
-    stubs = {m.name for m in source.marked if m.kind == "STUB"}
-    tried = [*tried, *(name for name in FIXED_DISTANCE if name in stubs)]
-    original = (named_functions(source, ["stubs"]) - named_functions(source, tried)
-                | named_functions(source, original))
+    fixed = [name for name in FIXED_DISTANCE if name in original]
+    if fixed:
+        raise Error(f"{fixed[0]} can't come from the original, see FIXED_DISTANCE")
+    original = named_functions(source, original) - set(FIXED_DISTANCE)
     objects = compile_source(source)
     if original:
         objects = {unit: drop_functions(data, original) for unit, data in objects.items()}
@@ -571,7 +590,7 @@ def prepare(tried, original):
 
 
 def command_build(args):
-    program, gap, units = prepare(args.tried, args.original)
+    program, gap, units = prepare(args.original)
     for problem in program.problems + gap.problems:
         print(f"problem: {problem}")
     (BUILD / "gap.obj").write_bytes(gap.writer.bytes())
@@ -595,27 +614,18 @@ def command_build(args):
     return True
 
 
-def image_end(image, address):
-    """Return where the stored part of the section that holds this address ends."""
-    return next(start + min(size, stored) for _, start, size, stored in image.sections
-                if start <= address < start + size)
-
-
 def command_missing(_):
-    program, gap, _ = prepare([], [])
+    program, gap, _ = prepare([])
     source = program.source
     for address in program.gap:
         row = source.functions[address]
         print(f"0x{address:08x}  {row['size']:>5} bytes  {source.unit_at(address)}")
     size = sum(int(source.functions[a]["size"]) for a in program.gap)
-    print(f"{len(program.gap)} functions that src/ does not finish, {size} bytes")
+    print(f"{len(program.gap)} functions without source, {size} bytes")
     for start, end, _ in gap.blocks:
-        needed = sorted(a for a in program.needed if start <= a < end and a not in program.defined)
-        stored = start < image_end(program.image, start)
-        print(f"0x{start:08x} to 0x{end:08x}: {len(needed)} variables that src/ uses and does not "
-              f"define{', with starting values' if stored else ''}")
-        for address in needed if stored else ():
-            print(f"    0x{address:08x}  {', '.join(sorted(map(plain_name, program.needed[address])))}")
+        names = sorted(map(plain_name, program.needed.get(start, ())))
+        print(f"0x{start:08x}  {end - start:>5} bytes  {', '.join(names) or 'pointed to by another'}")
+    print(f"{len(gap.blocks)} variables that src/ uses and does not define")
     for problem in program.problems + gap.problems:
         print(f"problem: {problem}")
     return True
@@ -626,7 +636,6 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     build = commands.add_parser("build")
     build.add_argument("--output")
-    build.add_argument("--try", dest="tried", nargs="+", default=[], metavar="NAME")
     build.add_argument("--original", nargs="+", default=[], metavar="NAME")
     build.set_defaults(run=command_build)
     commands.add_parser("missing").set_defaults(run=command_missing)
