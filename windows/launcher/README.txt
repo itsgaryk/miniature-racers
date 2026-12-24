@@ -1,4 +1,4 @@
-Miniature Racers for Windows (test build)
+Miniature Racers for Windows (release candidate 1)
 
 No game data is included. You need your own English copy of Micro Machines V3.
 
