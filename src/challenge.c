@@ -13,6 +13,7 @@
 #include "loader.h"
 #include "menu.h"
 #include "menumodel.h"
+#include "menustate.h"
 #include "option.h"
 #include "panel.h"
 #include "quad.h"
@@ -43,15 +44,15 @@ u8 g_46db48[3][8] =
 // FUNCTION: 0x00417350
 void sub_417350(s32 screen, s32 hideLeft, s32 hideRight)
 {
-    g_51b60e = screen;
-    g_51b60c = g_51b60d;
-    g_51b60d = 2;
-    g_challenge_51a1ce = 0;
+    g_menuState.common.nextScreen = screen;
+    g_menuState.common.previousScreen = g_menuState.common.screen;
+    g_menuState.common.screen = 2;
+    g_menuState.challenge.unk_656 = 0;
     if (hideLeft)
-        sub_458210(&g_51b5e5, TWEEN_SLOW_OUT, 12, 0, 0, -320, 1);
+        sub_458210(&g_menuState.common.unk_1a6d, TWEEN_SLOW_OUT, 12, 0, 0, -320, 1);
     if (hideRight)
-        sub_458210(&g_51b5e6, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
-    sub_458210(&g_51b5e4, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+        sub_458210(&g_menuState.common.unk_1a6e, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+    sub_458210(&g_menuState.common.unk_1a6c, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
     sub_415460();
     if (sub_45ccc0())
         sub_45cce0();
@@ -68,7 +69,7 @@ void sub_417350(s32 screen, s32 hideLeft, s32 hideRight)
         sub_415630(17);
         break;
     case 6:
-        g_challenge_51a3fb = 0;
+        g_menuState.raceover.unk_883 = 0;
         switch (g_game->gameType)
         {
         case 0:
@@ -76,9 +77,9 @@ void sub_417350(s32 screen, s32 hideLeft, s32 hideRight)
         case 2:
         case 4:
         case 6:
-            if (g_51b60c == 9)
+            if (g_menuState.common.previousScreen == 9)
             {
-                g_challenge_51a3fb = 1;
+                g_menuState.raceover.unk_883 = 1;
                 sub_415280("SELECT\nGROUP", 0);
             }
             break;
@@ -105,7 +106,7 @@ void sub_417350(s32 screen, s32 hideLeft, s32 hideRight)
         break;
     case 12:
         if (g_race.unk_dc)
-            sub_458210(&g_51b5e7, TWEEN_LINEAR, 6, 6, 48, 0, 1);
+            sub_458210(&g_menuState.common.unk_1a6f, TWEEN_LINEAR, 6, 6, 48, 0, 1);
         sub_4557c0(6, 3);
         sub_41d380(0);
         break;
@@ -122,29 +123,29 @@ void sub_417560(void)
 // FUNCTION: 0x00417590
 u8 sub_417590(void)
 {
-    s16 x = sub_458060(g_51b5e5);
-    s16 y = sub_458060(g_51b5e6);
+    s16 x = sub_458060(g_menuState.common.unk_1a6d);
+    s16 y = sub_458060(g_menuState.common.unk_1a6e);
     s32 screen;
     s32 i;
 
-    sub_40cca0(&g_challenge_519e1c, 0, y);
-    sub_40cca0(&g_challenge_519df8, -x, 0);
-    sub_40cca0(&g_challenge_519dd4, x, 0);
-    sub_40cca0(&g_challenge_519e40, x, 0);
+    sub_40cca0(&g_menuState.challenge.unk_2a4, 0, y);
+    sub_40cca0(&g_menuState.challenge.unk_280, -x, 0);
+    sub_40cca0(&g_menuState.challenge.unk_25c, x, 0);
+    sub_40cca0(&g_menuState.challenge.unk_2c8, x, 0);
     for (i = 0; i < 8; i++)
     {
-        sub_40cca0(&g_challenge_519e64[i], y, 0);
-        sub_40cca0(&g_challenge_519e64[i + 8], y, 0);
-        sub_40cca0(&g_challenge_519e64[i + 16], y, 0);
+        sub_40cca0(&g_menuState.challenge.unk_2ec[i], y, 0);
+        sub_40cca0(&g_menuState.challenge.unk_2ec[i + 8], y, 0);
+        sub_40cca0(&g_menuState.challenge.unk_2ec[i + 16], y, 0);
     }
-    screen = g_51b60d;
+    screen = g_menuState.common.screen;
     switch (screen)
     {
     case 1:
-        screen = g_51b60e;
+        screen = g_menuState.common.nextScreen;
         break;
     case 2:
-        screen = g_51b60c;
+        screen = g_menuState.common.previousScreen;
         break;
     }
     switch (screen)
@@ -196,8 +197,8 @@ u8 sub_417590(void)
     case 11:
         if (sub_417830())
         {
-            g_51b5d8 = 0;
-            g_race.unk_dc = g_51b60a == 0;
+            g_menuState.common.unk_1a60 = 0;
+            g_race.unk_dc = g_menuState.common.unk_1a92 == 0;
             if (g_race.unk_dc)
             {
                 sub_417350(12, 1, 1);
@@ -212,7 +213,7 @@ u8 sub_417590(void)
             case 6:
                 sub_408f90();
                 sub_417350(6, 1, 1);
-                g_challenge_51a3fb = 1;
+                g_menuState.raceover.unk_883 = 1;
                 break;
             case 8:
                 sub_408f90();
@@ -223,8 +224,8 @@ u8 sub_417590(void)
         }
         break;
     }
-    if (screen == 3 && g_challenge_51a663 != 0 && g_challenge_51a663 != 5 &&
-        g_challenge_51a663 != 6)
+    if (screen == 3 && g_menuState.challenge.unk_aeb != 0 && g_menuState.challenge.unk_aeb != 5 &&
+        g_menuState.challenge.unk_aeb != 6)
         sub_4179b0();
     sub_4551e0();
 }
@@ -232,7 +233,7 @@ u8 sub_417590(void)
 // FUNCTION: 0x00417830
 s32 sub_417830(void)
 {
-    s16 x = sub_458060(g_51b5e4);
+    s16 x = sub_458060(g_menuState.common.unk_1a6c);
     char *text = "";
 
     switch (g_game->gameType)
@@ -262,14 +263,14 @@ s32 sub_417830(void)
         text = "RACE ANOTHER\nKNOCKOUT TOURNAMENT?";
         break;
     }
-    sub_40cda0(text, &g_challenge_519e1c, 0xf4);
-    sub_4323c0(&g_challenge_519d0c, 0, x);
-    sub_4323c0(&g_challenge_519d4c, 0, x);
-    sub_4328f0(&g_challenge_519d0c, g_51b60a, 0x1800);
-    sub_4328f0(&g_challenge_519d4c, g_51b60a == 0, 0x1800);
-    sub_432560("YES", &g_challenge_519d0c, 0xf4);
-    sub_432560("NO", &g_challenge_519d4c, 0xf4);
-    if (g_51b60d == 11 && sub_417960())
+    sub_40cda0(text, &g_menuState.challenge.unk_2a4, 0xf4);
+    sub_4323c0(&g_menuState.challenge.unk_194, 0, x);
+    sub_4323c0(&g_menuState.challenge.unk_1d4, 0, x);
+    sub_4328f0(&g_menuState.challenge.unk_194, g_menuState.common.unk_1a92, 0x1800);
+    sub_4328f0(&g_menuState.challenge.unk_1d4, g_menuState.common.unk_1a92 == 0, 0x1800);
+    sub_432560("YES", &g_menuState.challenge.unk_194, 0xf4);
+    sub_432560("NO", &g_menuState.challenge.unk_1d4, 0xf4);
+    if (g_menuState.common.screen == 11 && sub_417960())
         return 1;
     return 0;
 }
@@ -284,17 +285,17 @@ s32 sub_417960(void)
         sub_415420();
         return 1;
     }
-    if (g_51b60a)
+    if (g_menuState.common.unk_1a92)
     {
         if (buttons & 2)
         {
-            g_51b60a = 0;
+            g_menuState.common.unk_1a92 = 0;
             sub_415400();
         }
     }
     else if (buttons & 1)
     {
-        g_51b60a = 1;
+        g_menuState.common.unk_1a92 = 1;
         sub_415400();
     }
     return 0;
@@ -306,70 +307,74 @@ void sub_4179b0(void)
 {
     SVECTOR position;
 
-    switch (g_challenge_51a663)
+    switch (g_menuState.challenge.unk_aeb)
     {
     case 1:
-        if (sub_458010(g_challenge_51a666))
+        if (sub_458010(g_menuState.challenge.unk_aee))
         {
-            g_challenge_51a638 = sub_458060(g_challenge_51a666);
+            g_menuState.challenge.unk_ac0 = sub_458060(g_menuState.challenge.unk_aee);
         }
         else
         {
             sub_417c30();
-            sub_458210(&g_challenge_51a667, TWEEN_LINEAR, 12, 0, 0x3555, 0x444, 1);
-            g_challenge_51a663 = 2;
+            sub_458210(&g_menuState.challenge.unk_aef, TWEEN_LINEAR, 12, 0, 0x3555, 0x444, 1);
+            g_menuState.challenge.unk_aeb = 2;
         }
         break;
     case 2:
-        if (sub_458010(g_challenge_51a667))
+        if (sub_458010(g_menuState.challenge.unk_aef))
         {
-            g_challenge_519cdc.vz = sub_458060(g_challenge_51a667);
+            g_menuState.challenge.unk_164.vz = sub_458060(g_menuState.challenge.unk_aef);
         }
         else
         {
-            sub_40cd30(&g_challenge_51a63c, &g_517650, 1, 1, -160, 56, 320, 12);
-            g_challenge_51a663 = 3;
+            sub_40cd30(&g_menuState.challenge.unk_ac4, &g_517650, 1, 1, -160, 56, 320, 12);
+            g_menuState.challenge.unk_aeb = 3;
         }
         break;
     case 3:
         if (sub_450eb0() & 0x140)
         {
-            g_challenge_51a663 = 4;
-            sub_458210(&g_challenge_51a666, TWEEN_LINEAR, 12, 0, 0x444, 0x3555, 1);
-            sub_458210(&g_challenge_51a667, TWEEN_LINEAR, 12, 0, 0x444, 0x3555, 1);
+            g_menuState.challenge.unk_aeb = 4;
+            sub_458210(&g_menuState.challenge.unk_aee, TWEEN_LINEAR, 12, 0, 0x444, 0x3555, 1);
+            sub_458210(&g_menuState.challenge.unk_aef, TWEEN_LINEAR, 12, 0, 0x444, 0x3555, 1);
         }
-        sprintf(g_519bd2, "LEVEL %d", g_challenge_51a661);
-        sub_40cda0(g_519bd2, &g_challenge_51a63c, 0);
+        sprintf(g_menuState.common.text, "LEVEL %d", g_menuState.challenge.unk_ae9);
+        sub_40cda0(g_menuState.common.text, &g_menuState.challenge.unk_ac4, 0);
         if (sub_414ca0())
-            sub_43c1b0(&g_challenge_51a1c4[1], 0, -(g_challenge_51a1c4[1].size.w >> 1), -80);
+            sub_43c1b0(&g_menuState.challenge.unk_64c[1], 0,
+                       -(g_menuState.challenge.unk_64c[1].size.w >> 1), -80);
         break;
     case 4:
-        if (!sub_458010(g_challenge_51a666) && !sub_458010(g_challenge_51a667))
+        if (!sub_458010(g_menuState.challenge.unk_aee) &&
+            !sub_458010(g_menuState.challenge.unk_aef))
         {
-            g_challenge_51a663 = 5;
+            g_menuState.challenge.unk_aeb = 5;
         }
         else
         {
-            g_challenge_519cdc.vz = sub_458060(g_challenge_51a667);
-            g_challenge_51a638 = sub_458060(g_challenge_51a666);
+            g_menuState.challenge.unk_164.vz = sub_458060(g_menuState.challenge.unk_aef);
+            g_menuState.challenge.unk_ac0 = sub_458060(g_menuState.challenge.unk_aee);
         }
         break;
     }
-    if (g_challenge_51a663 == 1 || g_challenge_51a663 == 2 || g_challenge_51a663 == 3 ||
-        g_challenge_51a663 == 4)
+    if (g_menuState.challenge.unk_aeb == 1 || g_menuState.challenge.unk_aeb == 2 ||
+        g_menuState.challenge.unk_aeb == 3 ||
+        g_menuState.challenge.unk_aeb == 4)
     {
-        sub_417ce0(g_challenge_51a634, g_challenge_51a638);
-        g_challenge_519cd4.vz += 45;
-        g_challenge_51a634 -= 2;
+        sub_417ce0(g_menuState.challenge.unk_abc, g_menuState.challenge.unk_ac0);
+        g_menuState.challenge.unk_15c.vz += 45;
+        g_menuState.challenge.unk_abc -= 2;
     }
     SetGeomOffset(g_4734d8 / 2, g_4734dc / 2);
-    if (g_challenge_51a663 == 2 || g_challenge_51a663 == 3 || g_challenge_51a663 == 4)
+    if (g_menuState.challenge.unk_aeb == 2 || g_menuState.challenge.unk_aeb == 3 ||
+        g_menuState.challenge.unk_aeb == 4)
     {
-        position.vx = g_challenge_519cdc.vx;
-        position.vy = g_challenge_519cdc.vy;
-        position.vz = g_challenge_519cdc.vz - 20;
-        sub_41c850(g_challenge_519cf0, &position, &g_challenge_519cd4);
-        sub_41c710(g_challenge_519cc4, &g_519b78);
+        position.vx = g_menuState.challenge.unk_164.vx;
+        position.vy = g_menuState.challenge.unk_164.vy;
+        position.vz = g_menuState.challenge.unk_164.vz - 20;
+        sub_41c850(g_menuState.challenge.unk_178, &position, &g_menuState.challenge.unk_15c);
+        sub_41c710(g_menuState.challenge.unk_14c, &g_menuState.common.camera);
     }
 }
 
@@ -385,16 +390,17 @@ void sub_417c30(void)
     g_race.unk_3d0 = 0x800;
     g_race.unk_3d4 = 0;
     sub_41c470();
-    g_challenge_519cdc.vx = position.vx = 0;
-    g_challenge_519cdc.vy = position.vy = 60;
-    g_challenge_519cdc.vz = position.vz = 0x3555;
-    g_challenge_519cd4.vx = -682;
-    g_challenge_519cd4.vy = 0;
-    g_challenge_519cd4.vz = 0;
-    g_challenge_519cf0 = sub_41c380(0x80, &position, &g_challenge_519cd4, 0, 0, 1);
-    model = &models[g_challenge_519cf0];
-    models[g_challenge_519cf0].unk_54 = 0;
-    g_challenge_519cc4 = model;
+    g_menuState.challenge.unk_164.vx = position.vx = 0;
+    g_menuState.challenge.unk_164.vy = position.vy = 60;
+    g_menuState.challenge.unk_164.vz = position.vz = 0x3555;
+    g_menuState.challenge.unk_15c.vx = -682;
+    g_menuState.challenge.unk_15c.vy = 0;
+    g_menuState.challenge.unk_15c.vz = 0;
+    g_menuState.challenge.unk_178 =
+        sub_41c380(0x80, &position, &g_menuState.challenge.unk_15c, 0, 0, 1);
+    model = &models[g_menuState.challenge.unk_178];
+    models[g_menuState.challenge.unk_178].unk_54 = 0;
+    g_menuState.challenge.unk_14c = model;
 }
 
 /* The sunburst behind the unlocked car. */
@@ -409,7 +415,7 @@ void sub_417ce0(s16 angle, s32 distance)
     VECTOR translation = {0, 0, distance};
     s32 i;
 
-    g_challenge_51a664 = (g_challenge_51a664 + 1) % 32;
+    g_menuState.challenge.unk_aec = (g_menuState.challenge.unk_aec + 1) % 32;
     if (g_4734c8)
     {
         s32 r, g, b;
@@ -432,9 +438,11 @@ void sub_417ce0(s16 angle, s32 distance)
     SetTransMatrix(&matrix);
     for (i = 0; i < 64; i++)
     {
-        RotTransPers(&g_challenge_51a234.points[i], &g_5445a0, &g_challenge_51a234.screen[i].vx,
+        RotTransPers(&g_menuState.challenge.unk_6bc.points[i], &g_5445a0,
+                     &g_menuState.challenge.unk_6bc.screen[i].vx,
                      &flag);
-        g_challenge_51a234.screen[i].vy = g_challenge_51a234.screen[i].vy * 3 / 4;
+        g_menuState.challenge.unk_6bc.screen[i].vy =
+            g_menuState.challenge.unk_6bc.screen[i].vy * 3 / 4;
     }
     quad.corners[0].texture = 0x40;
     quad.cornerCount = 4;
@@ -447,12 +455,12 @@ void sub_417ce0(s16 angle, s32 distance)
     g_7ad8c0[3].pos.y = g_4734dc / 2;
     for (i = 0; i < 64; i += 2)
     {
-        g_7ad8c0[0].pos.x = g_challenge_51a234.screen[i].vx + g_4734d8 / 2;
-        g_7ad8c0[0].pos.y = g_challenge_51a234.screen[i].vy + g_4734dc / 2;
-        g_7ad8c0[1].pos.x = g_challenge_51a234.screen[(i + 2) % 64].vx + g_4734d8 / 2;
-        g_7ad8c0[1].pos.y = g_challenge_51a234.screen[(i + 2) % 64].vy + g_4734dc / 2;
-        g_7ad8c0[2].pos.x = g_challenge_51a234.screen[(i + 1) % 64].vx + g_4734d8 / 2;
-        g_7ad8c0[2].pos.y = g_challenge_51a234.screen[(i + 1) % 64].vy + g_4734dc / 2;
+        g_7ad8c0[0].pos.x = g_menuState.challenge.unk_6bc.screen[i].vx + g_4734d8 / 2;
+        g_7ad8c0[0].pos.y = g_menuState.challenge.unk_6bc.screen[i].vy + g_4734dc / 2;
+        g_7ad8c0[1].pos.x = g_menuState.challenge.unk_6bc.screen[(i + 2) % 64].vx + g_4734d8 / 2;
+        g_7ad8c0[1].pos.y = g_menuState.challenge.unk_6bc.screen[(i + 2) % 64].vy + g_4734dc / 2;
+        g_7ad8c0[2].pos.x = g_menuState.challenge.unk_6bc.screen[(i + 1) % 64].vx + g_4734d8 / 2;
+        g_7ad8c0[2].pos.y = g_menuState.challenge.unk_6bc.screen[(i + 1) % 64].vy + g_4734dc / 2;
         if (g_4734c8)
             sub_443590(&quad, g_7ad8c0, colours);
         else
@@ -463,7 +471,7 @@ void sub_417ce0(s16 angle, s32 distance)
 // FUNCTION: 0x00417fa0
 u8 sub_417fa0(u8 *ramp)
 {
-    s32 i = g_challenge_51a664 >> 3;
+    s32 i = g_menuState.challenge.unk_aec >> 3;
 
-    return ramp[i] + (ramp[i + 1] - ramp[i]) * (g_challenge_51a664 & 7) / 8;
+    return ramp[i] + (ramp[i + 1] - ramp[i]) * (g_menuState.challenge.unk_aec & 7) / 8;
 }

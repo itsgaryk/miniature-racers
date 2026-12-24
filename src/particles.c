@@ -28,6 +28,23 @@ s16 g_516074;
 // GLOBAL: 0x00516124
 s32 g_516124;
 
+// GLOBAL: 0x005191a4
+vramRect_t g_5191a4;
+// GLOBAL: 0x005191ac
+vramRect_t g_5191ac;
+// GLOBAL: 0x005191b4
+vramRect_t g_5191b4;
+// GLOBAL: 0x005191bc
+vramRect_t g_5191bc;
+// GLOBAL: 0x005191c4
+vramRect_t g_5191c4;
+// GLOBAL: 0x00519b0c
+vramRect_t g_519b0c;
+// GLOBAL: 0x00519b14
+vramRect_t g_519b14;
+// GLOBAL: 0x00519b68
+pool_t *g_519b68;
+
 #define MAX_PARTICLES   100
 
 // FUNCTION: 0x0045b6c0

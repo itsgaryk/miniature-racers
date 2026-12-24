@@ -7,6 +7,7 @@
 #include "ctrlsel.h"
 #include "game.h"
 #include "menu.h"
+#include "menustate.h"
 #include "option.h"
 #include "panel.h"
 #include "race.h"
@@ -41,6 +42,25 @@ u8 g_470590[8] = { 128, 148, 224, 146, 255, 192, 224, 192 };
 // GLOBAL: 0x00470598
 u8 g_470598[10] = { 2, 16, 22, 35, 56, 64, 72 };
 
+// GLOBAL: 0x005191d4
+glide_t g_5191d4;
+// GLOBAL: 0x00519204
+s32 g_519204;
+// GLOBAL: 0x00519208
+s32 g_519208;
+// GLOBAL: 0x0051920c
+s32 g_51920c;
+// GLOBAL: 0x00519210
+s32 g_519210;
+// GLOBAL: 0x00519214
+gridPoint_t *g_519214;
+// GLOBAL: 0x00519b1e
+courseCursor_t g_519b1e;
+// GLOBAL: 0x00519b2a
+u8 g_519b2a[8];
+// GLOBAL: 0x00519b32
+u8 g_519b32[46];
+
 // FUNCTION: 0x00433860
 s32 sub_433860(void)
 {
@@ -49,20 +69,22 @@ s32 sub_433860(void)
     u8 team, number;
     char buf[40];
 
-    slide = sub_458060(g_ctrlsel_517788);
-    spin = sub_458060(g_ctrlsel_51778a);
-    team = g_ctrlsel_517787 >> 1;
-    number = g_ctrlsel_517787 + 1;
-    sub_40cca0(&g_517694, slide, 0);
-    sub_4323c0(&g_ctrlsel_5176b8, 0, slide);
-    g_ctrlsel_5176f8.scale.vx = g_ctrlsel_5176f8.scale.vy = g_ctrlsel_5176f8.scale.vz = spin;
-    g_ctrlsel_5176f8.pos.vx = 0;
+    slide = sub_458060(g_menuPage.ctrlsel.unk_f4);
+    spin = sub_458060(g_menuPage.ctrlsel.unk_f6);
+    team = g_menuPage.ctrlsel.unk_f3 >> 1;
+    number = g_menuPage.ctrlsel.unk_f3 + 1;
+    sub_40cca0(&g_menuPage.common.unk_0, slide, 0);
+    sub_4323c0(&g_menuPage.ctrlsel.unk_24, 0, slide);
+    g_menuPage.ctrlsel.unk_64.scale.vx = g_menuPage.ctrlsel.unk_64.scale.vy =
+        g_menuPage.ctrlsel.unk_64.scale.vz = spin;
+    g_menuPage.ctrlsel.unk_64.pos.vx = 0;
     if (spin == 0x3000)
-        g_ctrlsel_5176f8.angle.vy += 45;
-    sub_4512f0(&g_ctrlsel_5176f8);
+        g_menuPage.ctrlsel.unk_64.angle.vy += 45;
+    sub_4512f0(&g_menuPage.ctrlsel.unk_64);
     if (g_game->mode == 2)
     {
-        sprintf(buf, "%s PLAYER %d PRESS FIRE", g_473588[team], (g_ctrlsel_517787 & 1) + 1);
+        sprintf(buf, "%s PLAYER %d PRESS FIRE", g_473588[team],
+                (g_menuPage.ctrlsel.unk_f3 & 1) + 1);
     }
     else
     {
@@ -81,9 +103,9 @@ s32 sub_433860(void)
             break;
         }
     }
-    sub_4328f0(&g_ctrlsel_5176b8, g_ctrlsel_517786 == 2, 0x1800);
-    sub_432560(buf, &g_ctrlsel_5176b8, 1);
-    sub_40cda0("SELECT CONTROLLER", &g_517694, 1);
+    sub_4328f0(&g_menuPage.ctrlsel.unk_24, g_menuPage.ctrlsel.unk_f2 == 2, 0x1800);
+    sub_432560(buf, &g_menuPage.ctrlsel.unk_24, 1);
+    sub_40cda0("SELECT CONTROLLER", &g_menuPage.common.unk_0, 1);
     return sub_4551e0();
 }
 

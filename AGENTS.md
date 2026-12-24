@@ -78,8 +78,14 @@ struct changes the code: after a store to one member through an index, the compi
 members again, which it does not do for separate variables. If the original reads a global again
 for no visible reason, look for a struct that holds both. `disasm` shows members as `g_race+0xf0`.
 
-The menu screens reuse the memory from 0x005176b8 to 0x005179ff, each with its own layout. Name those
-variables `g_<unit>_<address>`, in the header of the unit that uses them, so that each layout stays apart.
+The menu screens share two blocks of memory, each with its own layout. Both are unions in `menustate.h`
+with one struct per screen, and are never split into variables of their own:
+
+- `g_menuPage`, 0x00517694 to 0x00517fd7: the screens before a race.
+- `g_menuState`, 0x00519b78 to 0x0051b60f: the screens around a race. The original copies it as one piece.
+
+A member is named after its offset in the block: `g_menuPage.charsel.unk_24` is at 0x005176b8. Add new
+ones to the struct of the screen that uses them.
 
 ## Names
 

@@ -17,7 +17,8 @@ Part 2 shrinks as the source grows. It holds code and data of the original game,
 gap.obj nor the program may be committed or shared. Both stay in build/, which Git ignores.
 
 Only finished functions come from the source. One marked STUB may still behave wrongly, so it comes
-from the original too. NAME below is a function, a unit (all its stubs), or "stubs" (all of them):
+from the original too, except the two in FIXED_DISTANCE. NAME below is a function, a unit (all its
+stubs), or "stubs" (all of them):
 
   --try NAME        use the source of these unfinished functions, to see whether they work
   --original NAME   take these functions from the original even though they have source, to find
@@ -60,6 +61,10 @@ CODE = 0x60500020           # code, execute and read, 16-byte alignment
 CONSTANTS = 0x40500040      # initialised data, read
 DATA = 0xC0500040           # initialised data, read and write
 MEMORY = 0xC0500080         # uninitialised data, read and write
+
+# Unfinished functions that must come from the source all the same: the original's code holds the
+# distance from g_race to g_menuState as a plain number, which is wrong in a program linked anew.
+FIXED_DISTANCE = ["sub_414cc0", "sub_414de0"]
 
 
 def run_tool(name, *arguments):
@@ -546,6 +551,8 @@ def prepare(tried, original):
     image, source = decomp.load_image(), decomp.Source()
     if source.problems:
         raise Error("\n".join(source.problems))
+    stubs = {m.name for m in source.marked if m.kind == "STUB"}
+    tried = [*tried, *(name for name in FIXED_DISTANCE if name in stubs)]
     original = (named_functions(source, ["stubs"]) - named_functions(source, tried)
                 | named_functions(source, original))
     objects = compile_source(source)

@@ -8,6 +8,7 @@
 #include "carupdate.h"
 #include "comm.h"
 #include "gamemode.h"
+#include "menustate.h"
 #include "netgame.h"
 #include "netmsg.h"
 #include "overlay.h"
@@ -139,6 +140,15 @@ image_t *g_5171a0;
 
 // GLOBAL: 0x004cd880
 u8 g_4cd880[256];
+
+// GLOBAL: 0x00519234
+u16 g_519234;
+// GLOBAL: 0x00519238
+faceAnim_t **g_519238;
+// GLOBAL: 0x0051923c
+faceAnim_t **g_51923c;
+// GLOBAL: 0x00519b08
+u16 g_519b08;
 
 /* Follow the state that the host sent: its phase, engine sounds, places, energy bars and icons */
 // FUNCTION: 0x0045bba0
@@ -1079,25 +1089,25 @@ void sub_45d090(void)
     sub_43c700(0xa0, 0x78);
     g_4cd870 = 0;
     sub_4557c0(5, 3);
-    sub_4323f0(&g_video_5176dc, &g_51763c, -32, 48, 56, 24);
-    sub_4323f0(&g_video_51771c, &g_51763c, 32, 48, 56, 24);
-    sub_4323f0(&g_video_51775c, &g_51763c, 0, -8, 100, 16);
-    sub_4323f0(&g_video_51779c, &g_51763c, 0, 12, 100, 16);
-    sub_432320(&g_video_51775c, (g_591e3c & 1) ? 0x80 : 0x40);
-    sub_432320(&g_video_51779c, (g_591e3c & 2) ? 0x80 : 0x40);
-    sub_40cd30(&g_517694, &g_517650, 1, 1, -160, -44, 320, 32);
-    sub_40cd30(&g_video_5176b8, &g_517650, 1, 1, -160, -20, 320, 40);
-    g_video_5177dc = 0;
-    sub_458210(g_video_5177e0, 2, 12, 0, 320, 0, 1);
+    sub_4323f0(&g_menuPage.netname.unk_48, &g_51763c, -32, 48, 56, 24);
+    sub_4323f0(&g_menuPage.netname.unk_88, &g_51763c, 32, 48, 56, 24);
+    sub_4323f0(&g_menuPage.netname.unk_c8, &g_51763c, 0, -8, 100, 16);
+    sub_4323f0(&g_menuPage.netname.unk_108, &g_51763c, 0, 12, 100, 16);
+    sub_432320(&g_menuPage.netname.unk_c8, (g_591e3c & 1) ? 0x80 : 0x40);
+    sub_432320(&g_menuPage.netname.unk_108, (g_591e3c & 2) ? 0x80 : 0x40);
+    sub_40cd30(&g_menuPage.common.unk_0, &g_517650, 1, 1, -160, -44, 320, 32);
+    sub_40cd30(&g_menuPage.netname.unk_24, &g_517650, 1, 1, -160, -20, 320, 40);
+    g_menuPage.netname.unk_148 = 0;
+    sub_458210(&g_menuPage.netname.unk_14c, 2, 12, 0, 320, 0, 1);
     sub_41d3b0(9, 0);
     sub_455190("NETWORK", 21, 0);
     sub_431c70();
-    g_video_5177de = 0;
+    g_menuPage.netname.unk_14a = 0;
     for (i = 1; i >= 0; i--)
     {
         if (g_591e3c & (1 << i))
         {
-            g_video_5177de = i;
+            g_menuPage.netname.unk_14a = i;
         }
     }
 }

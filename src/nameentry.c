@@ -7,6 +7,7 @@
 #include "draw2d.h"
 #include "game.h"
 #include "menu.h"
+#include "menustate.h"
 #include "nameentry.h"
 #include "raster.h"
 #include "sound.h"
@@ -33,6 +34,15 @@ char g_474248[40] =
 
 // GLOBAL: 0x005200cc
 s32 g_5200cc;
+
+// GLOBAL: 0x00518ba0
+textBox_t g_518ba0[40];
+// GLOBAL: 0x00519140
+textBox_t g_519140;
+// GLOBAL: 0x00519164
+textBox_t g_519164;
+// GLOBAL: 0x00519188
+nameEntry_t g_519188;
 
 // FUNCTION: 0x00432020
 s32 sub_432020(void)
@@ -87,7 +97,7 @@ void sub_432100(s32 selected)
         sub_43c1b0(&g_levelData.images[g_levelData.groups->first[2] + 63], 1,
                    (sub_40cb40(&g_51763c, buf) >> 1) + x - 111, 82);
     if (g_517690 == 0 && g_519188.state == 2)
-        sub_40cca0(&g_517694, x, 0);
+        sub_40cca0(&g_menuPage.common.unk_0, x, 0);
     sub_40cca0(&g_519140, x, 0);
     sub_40cca0(&g_519164, x, 0);
     sub_40cda0("ENTER NEW NAME...", &g_519140, 0xfb);

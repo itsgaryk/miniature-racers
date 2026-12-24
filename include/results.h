@@ -28,8 +28,6 @@ typedef struct resultsScreen_t
 } resultsScreen_t;
 
 extern spriteDef_t g_46db60;
-extern resultsScreen_t g_results_519df8;
-extern s32 g_51b5e8[8]; /* value shown on each row */
 extern s32 g_592e18;
 extern s32 g_592e20;
 

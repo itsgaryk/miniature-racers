@@ -14,6 +14,7 @@
 #include "hud.h"
 #include "loader.h"
 #include "menumodel.h"
+#include "menustate.h"
 #include "music.h"
 #include "option.h"
 #include "panel.h"
@@ -55,26 +56,26 @@ void sub_4363a0(s32 unused, s32 time, s32 *record)
     s16 spin;
     char *name;
 
-    offset = sub_458060(g_frontend_51a848);
+    offset = sub_458060(g_menuState.frontend.unk_cd0);
     angle.vx = 0;
     angle.vy = 0;
     angle.vz = 0;
     angle.pad = 0;
-    spin = sub_458060(g_frontend_519e81);
+    spin = sub_458060(g_menuState.frontend.unk_309);
     angle.vy += spin;
-    g_470620.vx = sub_458060(g_frontend_519e80) * 4 + 0xc0;
+    g_470620.vx = sub_458060(g_menuState.frontend.unk_308) * 4 + 0xc0;
     g_470620.vy = 0x40;
-    sub_41c850(g_frontend_519e7c, &g_470620, &angle);
+    sub_41c850(g_menuState.frontend.unk_304, &g_470620, &angle);
     SetGeomOffset(0x140, 0xf0);
-    sub_41c710(&g_4cdcb0[g_frontend_519e7c], &g_519b78);
+    sub_41c710(&g_4cdcb0[g_menuState.frontend.unk_304], &g_menuState.common.camera);
     if (g_470620.vx <= 0xc8)
     {
         sub_43c700(0xb0, 0x54);
-        sub_43cbf0(*record, g_frontend_519c36);
+        sub_43cbf0(*record, g_menuState.frontend.unk_be);
         if (*record == NO_TIME)
         {
             if (sub_414ca0())
-                sub_40cda0("NO RECORD TIME", &g_frontend_519e84, 0);
+                sub_40cda0("NO RECORD TIME", &g_menuState.frontend.unk_30c, 0);
         }
         else
         {
@@ -101,14 +102,14 @@ void sub_4363a0(s32 unused, s32 time, s32 *record)
             }
             else
                 name = g_47bda4;
-            sub_40cda0(name, &g_frontend_519e84, 0);
+            sub_40cda0(name, &g_menuState.frontend.unk_30c, 0);
             if (!g_game->unk_29a3 || *record < time || sub_414ca0())
-                sub_40cda0(g_frontend_519c36, &g_frontend_519ea8, 0);
+                sub_40cda0(g_menuState.frontend.unk_be, &g_menuState.frontend.unk_330, 0);
         }
     }
     sub_43c700(0xa0, 0x78);
-    sub_40cca0(&g_frontend_519ef0, -offset, 0);
-    sub_40cca0(&g_frontend_519ecc, 0, offset);
+    sub_40cca0(&g_menuState.frontend.unk_378, -offset, 0);
+    sub_40cca0(&g_menuState.frontend.unk_354, 0, offset);
     if (g_game->unk_29a2 > 0 || g_game->unk_29a3)
     {
         if (g_game->unk_29a3)
@@ -116,17 +117,17 @@ void sub_4363a0(s32 unused, s32 time, s32 *record)
             if (*record >= time && time < NO_TIME)
             {
                 if (sub_414ca0())
-                    sub_40cda0("A NEW RECORD!", &g_frontend_519ecc, 0xfb);
+                    sub_40cda0("A NEW RECORD!", &g_menuState.frontend.unk_354, 0xfb);
                 g_47bda4 = sub_4097e0(0);
                 *record = time;
             }
             else
             {
-                sub_40cda0("BAD LUCK!", &g_frontend_519ecc, 0xfb);
+                sub_40cda0("BAD LUCK!", &g_menuState.frontend.unk_354, 0xfb);
                 if (sub_414ca0())
                 {
-                    sub_43cbf0(time, g_519bd2);
-                    sub_40cda0(g_519bd2, &g_frontend_519ef0, 0xfb);
+                    sub_43cbf0(time, g_menuState.common.text);
+                    sub_40cda0(g_menuState.common.text, &g_menuState.frontend.unk_378, 0xfb);
                 }
             }
         }
@@ -137,30 +138,30 @@ void sub_4363a0(s32 unused, s32 time, s32 *record)
 // STUB: 0x00436670
 void sub_436670(void)
 {
-    s32 x = sub_458060(g_frontend_519f20);
-    s32 y = sub_458060(g_frontend_519f21);
+    s32 x = sub_458060(g_menuState.frontend.unk_3a8);
+    s32 y = sub_458060(g_menuState.frontend.unk_3a9);
     SVECTOR angle = {0};
     SVECTOR pos = {0, 0, 600};
 
-    sub_40cca0(&g_frontend_519c50, y, 0);
-    sub_40cda0(sub_4097e0(g_frontend_519f22 * 2), &g_frontend_519c50, 0xfb);
-    if (g_frontend_51a854 == 8 && sub_414ca0())
-        sub_40cda0("PRESS\nFIRE", &g_ladder_519ea0[0], 0xfb);
+    sub_40cca0(&g_menuState.frontend.unk_d8, y, 0);
+    sub_40cda0(sub_4097e0(g_menuState.frontend.unk_3aa * 2), &g_menuState.frontend.unk_d8, 0xfb);
+    if (g_menuState.frontend.unk_cdc == 8 && sub_414ca0())
+        sub_40cda0("PRESS\nFIRE", &g_menuState.ladder.unk_328[0], 0xfb);
     SetGeomOffset(g_4734d8 / 2, g_4734dc / 2);
-    angle.vx = sub_458060(g_frontend_519f14);
-    angle.vy = sub_458060(g_frontend_519f15);
-    angle.vz = sub_458060(g_frontend_519f16);
-    pos.vx = sub_458060(g_frontend_519f17) << 2;
-    pos.vy = sub_458060(g_frontend_519f18) * 4 + 40;
-    sub_41c850(g_frontend_519f0c, &pos, &angle);
-    sub_41c710(&g_4cdcb0[g_frontend_519f0c], &g_519b78);
-    angle.vx = sub_458060(g_frontend_519f1a);
-    angle.vy = sub_458060(g_frontend_519f1b);
-    angle.vz = sub_458060(g_frontend_519f1c);
-    pos.vx = sub_458060(g_frontend_519f1d) << 2;
-    pos.vy = sub_458060(g_frontend_519f1e) * 4 + 40;
-    sub_41c850(g_frontend_519f10, &pos, &angle);
-    sub_41c710(&g_4cdcb0[g_frontend_519f10], &g_519b78);
+    angle.vx = sub_458060(g_menuState.frontend.unk_39c);
+    angle.vy = sub_458060(g_menuState.frontend.unk_39d);
+    angle.vz = sub_458060(g_menuState.frontend.unk_39e);
+    pos.vx = sub_458060(g_menuState.frontend.unk_39f) << 2;
+    pos.vy = sub_458060(g_menuState.frontend.unk_3a0) * 4 + 40;
+    sub_41c850(g_menuState.pair.unk_394, &pos, &angle);
+    sub_41c710(&g_4cdcb0[g_menuState.pair.unk_394], &g_menuState.common.camera);
+    angle.vx = sub_458060(g_menuState.frontend.unk_3a2);
+    angle.vy = sub_458060(g_menuState.frontend.unk_3a3);
+    angle.vz = sub_458060(g_menuState.frontend.unk_3a4);
+    pos.vx = sub_458060(g_menuState.frontend.unk_3a5) << 2;
+    pos.vy = sub_458060(g_menuState.frontend.unk_3a6) * 4 + 40;
+    sub_41c850(g_menuState.pair.unk_398, &pos, &angle);
+    sub_41c710(&g_4cdcb0[g_menuState.pair.unk_398], &g_menuState.common.camera);
 }
 
 // FUNCTION: 0x00436850
@@ -169,7 +170,7 @@ s32 sub_436850(preview_t *preview)
     s32 shrunk = (0x1000 - preview->scale) * 4 / 3;
     s16 shiftX = shrunk * 5 / 4096;
     s16 shiftY = shrunk * 15 / 4096;
-    s32 shown = preview < &g_frontend_519f24[g_race.humanCount];
+    s32 shown = preview < &g_menuState.frontend.unk_3ac[g_race.humanCount];
     s32 done = 0;
     SVECTOR pos = {0, 0, 0, 0};
     previewModel_t *body;
@@ -181,10 +182,11 @@ s32 sub_436850(preview_t *preview)
                    preview->scale);
         if (g_game->mode == 2)
         {
-            sprintf(g_519bd2, "PLAYER %d", ((preview - g_frontend_519f24) & 1) + 1);
+            sprintf(g_menuState.common.text, "PLAYER %d",
+                    ((preview - g_menuState.frontend.unk_3ac) & 1) + 1);
             preview->label.offsetX = preview->drawX;
             preview->label.offsetY = preview->drawY;
-            sub_40cda0(g_519bd2, &preview->label, 0);
+            sub_40cda0(g_menuState.common.text, &preview->label, 0);
         }
         else
         {
@@ -235,7 +237,7 @@ s32 sub_436850(preview_t *preview)
         else
             SetGeomOffset(preview->drawX * 2 + 64, preview->drawY * 2 + 128);
         sub_41c850(preview->model, &pos, &preview->ref->angle);
-        sub_41c710(preview->ref->model, &g_519b78);
+        sub_41c710(preview->ref->model, &g_menuState.common.camera);
         break;
     case 3:
         done = 1;
@@ -286,10 +288,10 @@ void sub_436b30(preview_t *preview)
 // STUB: 0x00436c50
 void sub_436c50(void)
 {
-    textBox_t *finals = g_frontend_51a050;
-    textBox_t *semis = g_frontend_519fc0;
-    textBox_t *quarters = g_ladder_519ea0;
-    char *text = g_519bd2;
+    textBox_t *finals = g_menuState.ladder.unk_4d8;
+    textBox_t *semis = g_menuState.ladder.unk_448;
+    textBox_t *quarters = g_menuState.ladder.unk_328;
+    char *text = g_menuState.common.text;
     s16 offset;
     s32 i;
     s16 left;
@@ -298,9 +300,9 @@ void sub_436c50(void)
     s16 bottom;
     s16 middle;
 
-    offset = sub_458060(g_frontend_51a848);
-    sub_4372f0(g_frontend_51a0bc[0]);
-    sub_4372f0(g_frontend_51a0bc[1]);
+    offset = sub_458060(g_menuState.frontend.unk_cd0);
+    sub_4372f0(g_menuState.ladder.unk_544[0]);
+    sub_4372f0(g_menuState.ladder.unk_544[1]);
     if (g_game->playerCount > 4)
     {
         for (i = 0; i < 8; i++)
@@ -371,12 +373,13 @@ void sub_436c50(void)
     {
         u8 car = g_game->unk_299e;
 
-        sub_40cca0(&g_frontend_51a098, 0, offset);
+        sub_40cca0(&g_menuState.ladder.unk_520, 0, offset);
         if (g_game->unk_29a1 != 3 || sub_414ca0())
-            sub_40cda0(car == 0xff ? "????" : g_game->characters[car].name, &g_frontend_51a098,
+            sub_40cda0(car == 0xff ? "????" : g_game->characters[car].name,
+                       &g_menuState.ladder.unk_520,
                        0xfb);
         left = finals[0].x + finals[0].width / 2;
-        right = g_frontend_51a098.x + g_frontend_51a098.width / 2;
+        right = g_menuState.ladder.unk_520.x + g_menuState.ladder.unk_520.width / 2;
         top = finals[0].y + finals[0].height / 2 + offset;
         bottom = finals[1].y + finals[1].height / 2 + offset;
         middle = (bottom + top) / 2;
@@ -395,11 +398,11 @@ void sub_436c50(void)
         sprintf(text, "%s\nMATCH %d", g_473a18[g_game->unk_29a1], g_game->unk_29a2 + 1);
     else
         strcpy(text, g_473a18[g_game->unk_29a1]);
-    sub_40cca0(&g_frontend_519c50, offset, 0);
-    sub_40cda0(text, &g_frontend_519c50, 0xfb);
-    sub_4328f0(&g_frontend_51a0c4, 1, 0x1800);
-    sub_4323c0(&g_frontend_51a0c4, 0, offset);
-    sub_432560("OK", &g_frontend_51a0c4, 0xfd);
+    sub_40cca0(&g_menuState.frontend.unk_d8, offset, 0);
+    sub_40cda0(text, &g_menuState.frontend.unk_d8, 0xfb);
+    sub_4328f0(&g_menuState.ladder.unk_54c, 1, 0x1800);
+    sub_4323c0(&g_menuState.ladder.unk_54c, 0, offset);
+    sub_432560("OK", &g_menuState.ladder.unk_54c, 0xfd);
 }
 
 /* Make a heading pulse. */
@@ -421,13 +424,13 @@ s32 sub_437340(void)
     s32 i;
     s32 ready = sub_435950();
 
-    switch (g_frontend_51a854)
+    switch (g_menuState.frontend.unk_cdc)
     {
     case 0:
         if (g_race.unk_130)
         {
             if (sub_437f60())
-                g_frontend_51a854 = 11;
+                g_menuState.frontend.unk_cdc = 11;
             break;
         }
         if (sub_433ca0(0) && !sub_437f60())
@@ -447,82 +450,82 @@ s32 sub_437340(void)
             break;
         case 8:
             sub_4352e0();
-            g_frontend_51a854 = 4;
+            g_menuState.frontend.unk_cdc = 4;
             break;
         case 9:
             sub_437d60();
             break;
         case 10:
-            g_frontend_51a854 = 11;
+            g_menuState.frontend.unk_cdc = 11;
             break;
         default:
-            g_frontend_51a854 = 1;
+            g_menuState.frontend.unk_cdc = 1;
             for (i = 0; g_race.carCount > i; i++)
             {
                 if (g_game->mode == 2)
-                    sub_458210(&g_frontend_519f24[i].slide, TWEEN_SLOW_IN, 12,
+                    sub_458210(&g_menuState.frontend.unk_3ac[i].slide, TWEEN_SLOW_IN, 12,
                                (g_race.carCount - (i & 0xfe) - 1) * 3, -320, 0, 1);
                 else
-                    sub_458210(&g_frontend_519f24[i].slide, TWEEN_SLOW_IN, 12,
+                    sub_458210(&g_menuState.frontend.unk_3ac[i].slide, TWEEN_SLOW_IN, 12,
                                (g_race.carCount - i - 1) * 3, -320, 0, 1);
             }
             break;
         }
         if (g_game->gameType != 10)
         {
-            sub_458210(&g_frontend_51a848, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+            sub_458210(&g_menuState.frontend.unk_cd0, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
             if (!g_race.unk_e8)
                 sub_415440();
-            g_519b98 = 0;
+            g_menuState.common.unk_20 = 0;
         }
         break;
     case 1:
-        if (!sub_458010(g_frontend_519f24[0].slide))
+        if (!sub_458010(g_menuState.frontend.unk_3ac[0].slide))
         {
-            g_frontend_51a364 = 0;
+            g_menuState.frontend.unk_7ec = 0;
             if ((g_game->gameType == 11 || g_game->gameType == 3 || g_game->gameType == 4) &&
                 g_game->unk_29a3)
-                g_frontend_51a854 = 6;
+                g_menuState.frontend.unk_cdc = 6;
             else
-                g_frontend_51a854 = 8;
+                g_menuState.frontend.unk_cdc = 8;
         }
         break;
     case 2:
-        if (!sub_458010(g_frontend_519f14))
+        if (!sub_458010(g_menuState.frontend.unk_39c))
         {
-            g_frontend_51a854 = 3;
-            sub_458210(&g_frontend_519f14, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
-            sub_458210(&g_frontend_519f15, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
-            sub_458210(&g_frontend_519f16, TWEEN_SLOW_IN, 8, 0, 0, -0x400, 1);
-            sub_458210(&g_frontend_519f17, TWEEN_SLOW_IN, 8, 0, 0, -48, 1);
-            sub_458210(&g_frontend_519f18, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
-            sub_458210(&g_frontend_519f1a, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
-            sub_458210(&g_frontend_519f1b, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
-            sub_458210(&g_frontend_519f1c, TWEEN_SLOW_IN, 8, 0, 0, 0x400, 1);
-            sub_458210(&g_frontend_519f1d, TWEEN_SLOW_IN, 8, 0, 0, 48, 1);
-            sub_458210(&g_frontend_519f1e, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+            g_menuState.frontend.unk_cdc = 3;
+            sub_458210(&g_menuState.frontend.unk_39c, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+            sub_458210(&g_menuState.frontend.unk_39d, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+            sub_458210(&g_menuState.frontend.unk_39e, TWEEN_SLOW_IN, 8, 0, 0, -0x400, 1);
+            sub_458210(&g_menuState.frontend.unk_39f, TWEEN_SLOW_IN, 8, 0, 0, -48, 1);
+            sub_458210(&g_menuState.frontend.unk_3a0, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+            sub_458210(&g_menuState.frontend.unk_3a2, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+            sub_458210(&g_menuState.frontend.unk_3a3, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
+            sub_458210(&g_menuState.frontend.unk_3a4, TWEEN_SLOW_IN, 8, 0, 0, 0x400, 1);
+            sub_458210(&g_menuState.frontend.unk_3a5, TWEEN_SLOW_IN, 8, 0, 0, 48, 1);
+            sub_458210(&g_menuState.frontend.unk_3a6, TWEEN_SLOW_IN, 8, 0, 0, 0, 1);
         }
         break;
     case 3:
-        if (!sub_458010(g_frontend_519f14))
+        if (!sub_458010(g_menuState.frontend.unk_39c))
         {
-            g_frontend_51a854 = 1;
-            sub_458210(&g_frontend_519f20, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+            g_menuState.frontend.unk_cdc = 1;
+            sub_458210(&g_menuState.frontend.unk_3a8, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
             for (i = 0; g_race.carCount > i; i++)
-                sub_458210(&g_frontend_519f24[i].slide, TWEEN_SLOW_IN, 12,
+                sub_458210(&g_menuState.frontend.unk_3ac[i].slide, TWEEN_SLOW_IN, 12,
                            (g_race.carCount - i - 1) * 3, -320, 0, 1);
         }
         break;
     case 4:
-        if ((sub_450eb0() & 0x140) && !sub_458010(g_frontend_51a848))
+        if ((sub_450eb0() & 0x140) && !sub_458010(g_menuState.frontend.unk_cd0))
         {
-            g_frontend_51a854 = 5;
-            sub_458210(&g_frontend_51a848, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            g_menuState.frontend.unk_cdc = 5;
+            sub_458210(&g_menuState.frontend.unk_cd0, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
             sub_415460();
         }
         break;
     case 5:
-        if (!sub_458010(g_frontend_51a848) && g_519b60)
+        if (!sub_458010(g_menuState.frontend.unk_cd0) && g_519b60)
         {
             if (g_game->unk_29a1 == 3)
             {
@@ -550,11 +553,11 @@ s32 sub_437340(void)
             sub_450f60(g_game->controllers);
             g_game->controllers[g_game->unk_299f] = 0;
             g_game->controllers[g_game->unk_29a0] = 1;
-            g_frontend_51a854 = 1;
-            sub_458210(&g_frontend_51a848, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+            g_menuState.frontend.unk_cdc = 1;
+            sub_458210(&g_menuState.frontend.unk_cd0, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
             sub_415440();
             for (i = 0; g_race.carCount > i; i++)
-                sub_458210(&g_frontend_519f24[i].slide, TWEEN_SLOW_IN, 12,
+                sub_458210(&g_menuState.frontend.unk_3ac[i].slide, TWEEN_SLOW_IN, 12,
                            (g_race.carCount - i - 1) * 3, -320, 0, 1);
             sub_4343a0();
             memcpy(g_levelData.palette, g_levelData.epal[9], 0x3d4);
@@ -568,39 +571,39 @@ s32 sub_437340(void)
         {
             if (g_game->playerCount - g_game->unk_29a2 == 1)
             {
-                g_frontend_51a854 = 10;
-                g_frontend_51a851 = 0;
-                sub_458210(&g_frontend_519e81, TWEEN_LINEAR, 12, 0, 0, 0x1800, 1);
-                sub_458210(&g_frontend_519e80, TWEEN_SLOW_OUT, 12, 0, 0, 150, 1);
+                g_menuState.frontend.unk_cdc = 10;
+                g_menuState.frontend.unk_cd9 = 0;
+                sub_458210(&g_menuState.frontend.unk_309, TWEEN_LINEAR, 12, 0, 0, 0x1800, 1);
+                sub_458210(&g_menuState.frontend.unk_308, TWEEN_SLOW_OUT, 12, 0, 0, 150, 1);
             }
             else
-                g_frontend_51a854 = 7;
-            sub_458210(&g_frontend_51a848, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
-            sub_458210(&g_frontend_519f24[0].slide, TWEEN_SLOW_OUT, 12, 0, 0, -320, 1);
+                g_menuState.frontend.unk_cdc = 7;
+            sub_458210(&g_menuState.frontend.unk_cd0, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            sub_458210(&g_menuState.frontend.unk_3ac[0].slide, TWEEN_SLOW_OUT, 12, 0, 0, -320, 1);
             sub_415420();
             sub_415460();
         }
         break;
     case 7:
-        if (!sub_458010(g_frontend_519f24[0].slide))
+        if (!sub_458010(g_menuState.frontend.unk_3ac[0].slide))
         {
-            sub_458210(&g_frontend_519f24[0].slide, TWEEN_SLOW_IN, 12, 0, -320, 0, 1);
-            g_frontend_51a854 = 8;
-            g_frontend_519f24[0].state = 0;
+            sub_458210(&g_menuState.frontend.unk_3ac[0].slide, TWEEN_SLOW_IN, 12, 0, -320, 0, 1);
+            g_menuState.frontend.unk_cdc = 8;
+            g_menuState.frontend.unk_3ac[0].state = 0;
             g_game->unk_29a3 = 0;
             g_game->unk_29a2++;
             g_game->players[g_game->playerCount - g_game->unk_29a2] = g_game->players[0];
-            sub_41b800(g_frontend_519f24[0].model);
+            sub_41b800(g_menuState.frontend.unk_3ac[0].model);
             sub_41b8b0();
             sub_434810();
             sub_4043a0();
             sub_414c20();
-            sub_434770(&g_frontend_519f24[0], g_game->players[0].team,
+            sub_434770(&g_menuState.frontend.unk_3ac[0], g_game->players[0].team,
                        g_game->players[0].controller);
             sub_415440();
-            g_frontend_519f24[0].name = sub_4097e0(0);
-            g_frontend_519f24[0].sprite = &g_frontend_519d28[sub_409870(0)];
-            g_frontend_519f24[0].scale = 0x400;
+            g_menuState.frontend.unk_3ac[0].name = sub_4097e0(0);
+            g_menuState.frontend.unk_3ac[0].sprite = &g_menuState.frontend.unk_1b0[sub_409870(0)];
+            g_menuState.frontend.unk_3ac[0].scale = 0x400;
         }
         break;
     case 8:
@@ -610,61 +613,63 @@ s32 sub_437340(void)
             {
                 s32 character;
 
-                g_frontend_51a854 = 9;
-                g_frontend_51a852 = 125;
+                g_menuState.frontend.unk_cdc = 9;
+                g_menuState.frontend.unk_cda = 125;
                 do
                 {
-                    g_frontend_51a84e = sub_409b00() % g_race.carCount;
-                    character = sub_409870(g_frontend_51a84e);
+                    g_menuState.frontend.unk_cd6 = sub_409b00() % g_race.carCount;
+                    character = sub_409870(g_menuState.frontend.unk_cd6);
                 } while (!g_race.unk_e8 && (g_race.track == 16 || g_race.track == 17) &&
                          character == 1);
                 sub_437f50(character);
             }
             else
             {
-                g_frontend_51a854 = 9;
-                g_frontend_51a852 = 50;
+                g_menuState.frontend.unk_cdc = 9;
+                g_menuState.frontend.unk_cda = 50;
             }
         }
         break;
     case 9:
         if (sub_45ccc0() && sub_45ccd0())
-            g_frontend_519f24[g_frontend_51a84e].sprite =
+            g_menuState.frontend.unk_3ac[g_menuState.frontend.unk_cd6].sprite =
                 &g_levelData.images[g_levelData.groups->first[23]];
-        if (g_frontend_51a852 > 0)
+        if (g_menuState.frontend.unk_cda > 0)
         {
-            if (g_frontend_51a852 == 50)
+            if (g_menuState.frontend.unk_cda == 50)
                 sub_45eed0(g_46da48 + 2, 0);
-            g_frontend_51a852--;
+            g_menuState.frontend.unk_cda--;
         }
         else if (!sub_45ccc0())
             sub_436100();
         break;
     case 10:
-        if (!sub_458010(g_frontend_519f24[g_race.carCount - 1].slide))
-            g_frontend_51a854 = 11;
+        if (!sub_458010(g_menuState.frontend.unk_3ac[g_race.carCount - 1].slide))
+            g_menuState.frontend.unk_cdc = 11;
         break;
     }
 
     sub_451190();
-    if (!g_race.unk_130 && g_frontend_51a854 == 11 && g_game->gameType == 9)
+    if (!g_race.unk_130 && g_menuState.frontend.unk_cdc == 11 && g_game->gameType == 9)
     {
-        if (g_frontend_51a84d / 2 > g_frontend_519f22 + 1)
+        if (g_menuState.frontend.unk_cd5 / 2 > g_menuState.frontend.unk_3aa + 1)
         {
-            g_frontend_519f22++;
+            g_menuState.frontend.unk_3aa++;
             sub_437d60();
-            g_frontend_519f24[0].ref->model->model = g_frontend_519f22 * 4 + 0x80;
-            g_frontend_519f24[1].ref->model->model = g_frontend_519f22 * 4 + 0x82;
+            g_menuState.frontend.unk_3ac[0].ref->model->model =
+                g_menuState.frontend.unk_3aa * 4 + 0x80;
+            g_menuState.frontend.unk_3ac[1].ref->model->model =
+                g_menuState.frontend.unk_3aa * 4 + 0x82;
         }
         else
         {
-            g_game->playerCount = g_frontend_51a84d;
+            g_game->playerCount = g_menuState.frontend.unk_cd5;
             sub_450f60(g_game->controllers);
             for (i = 0; i < (s8)(g_game->playerCount / 2); i++)
                 g_game->controllers[g_game->unk_2988[i]] = i;
         }
     }
-    if (g_frontend_51a854 == 11 && g_519b60)
+    if (g_menuState.frontend.unk_cdc == 11 && g_519b60)
         return 1;
     return 0;
 }
@@ -673,31 +678,31 @@ s32 sub_437340(void)
 // FUNCTION: 0x00437d60
 void sub_437d60(void)
 {
-    s32 match = g_frontend_519f22;
+    s32 match = g_menuState.frontend.unk_3aa;
 
-    g_frontend_51a854 = 2;
+    g_menuState.frontend.unk_cdc = 2;
     g_game->playerCount = 2;
-    sub_458210(&g_frontend_519f14, 2, 12, 0, 0, 0x1000, 1);
-    sub_458210(&g_frontend_519f15, 2, 12, 0, 0, 0, 1);
-    sub_458210(&g_frontend_519f16, 2, 12, 0, 0, 0, 1);
-    sub_458210(&g_frontend_519f17, 2, 12, 0, 0, 0, 1);
-    sub_458210(&g_frontend_519f18, 2, 12, 0, 100, 0, 1);
-    sub_458210(&g_frontend_519f1a, 2, 12, 0, 0, 0x1000, 1);
-    sub_458210(&g_frontend_519f1b, 2, 12, 0, 0, 0, 1);
-    sub_458210(&g_frontend_519f1c, 2, 12, 0, 0, 0, 1);
-    sub_458210(&g_frontend_519f1d, 2, 12, 0, 0, 0, 1);
-    sub_458210(&g_frontend_519f1e, 2, 12, 0, 100, 0, 1);
-    sub_458210(&g_frontend_519f21, 2, 12, 0, 0x140, 0, 1);
-    sub_458210(&g_frontend_519f20, 0, 1, 0, 0x140, 0x140, 0);
-    sub_41b800(g_frontend_519f24[0].model);
-    sub_41b800(g_frontend_519f24[1].model);
+    sub_458210(&g_menuState.frontend.unk_39c, 2, 12, 0, 0, 0x1000, 1);
+    sub_458210(&g_menuState.frontend.unk_39d, 2, 12, 0, 0, 0, 1);
+    sub_458210(&g_menuState.frontend.unk_39e, 2, 12, 0, 0, 0, 1);
+    sub_458210(&g_menuState.frontend.unk_39f, 2, 12, 0, 0, 0, 1);
+    sub_458210(&g_menuState.frontend.unk_3a0, 2, 12, 0, 100, 0, 1);
+    sub_458210(&g_menuState.frontend.unk_3a2, 2, 12, 0, 0, 0x1000, 1);
+    sub_458210(&g_menuState.frontend.unk_3a3, 2, 12, 0, 0, 0, 1);
+    sub_458210(&g_menuState.frontend.unk_3a4, 2, 12, 0, 0, 0, 1);
+    sub_458210(&g_menuState.frontend.unk_3a5, 2, 12, 0, 0, 0, 1);
+    sub_458210(&g_menuState.frontend.unk_3a6, 2, 12, 0, 100, 0, 1);
+    sub_458210(&g_menuState.frontend.unk_3a9, 2, 12, 0, 0x140, 0, 1);
+    sub_458210(&g_menuState.frontend.unk_3a8, 0, 1, 0, 0x140, 0x140, 0);
+    sub_41b800(g_menuState.frontend.unk_3ac[0].model);
+    sub_41b800(g_menuState.frontend.unk_3ac[1].model);
     sub_41b8b0();
     g_cars[0].unk_164 = g_473584[match];
     g_cars[0].team = 0;
     g_cars[1].team = 1;
     g_cars[1].unk_164 = g_cars[0].unk_164;
-    sub_434770(&g_frontend_519f24[0], 0, g_cars[0].unk_164);
-    sub_434770(&g_frontend_519f24[1], 1, g_473584[match]);
+    sub_434770(&g_menuState.frontend.unk_3ac[0], 0, g_cars[0].unk_164);
+    sub_434770(&g_menuState.frontend.unk_3ac[1], 1, g_473584[match]);
     sub_450f60(g_game->controllers);
     g_game->controllers[g_game->unk_2988[match]] = match;
 }

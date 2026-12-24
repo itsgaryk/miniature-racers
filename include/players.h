@@ -10,14 +10,6 @@ extern s16 g_473208[8];
 extern s16 g_473218[8];
 extern s16 g_473228[4];
 extern s16 g_473230[4];
-extern panel_t g_players_5176b8;
-extern panel_t g_players_5176f8;
-extern u8 g_players_5177c8;
-extern u8 g_players_5177cd;
-extern u8 g_players_5177ce;
-extern u8 g_players_5177cf[8];
-extern s32 g_players_5177dc;
-extern u8 g_players_517738;
 
 s32 sub_454f80(void);
 

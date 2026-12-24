@@ -62,7 +62,6 @@ extern image_t *g_58fd20;           /* pieces of the panel frame, eight images e
 /* Shared by all menus. The screens also reuse the memory from 0x005176b8 to 0x005179ff, each with
    its own layout; those variables are named g_<unit>_<address> in the header of the unit. */
 extern s32 g_517690;                /* the next screen */
-extern textBox_t g_517694;
 extern s32 g_51919c;
 extern s32 g_5191a0;                /* the player choosing */
 extern s32 g_5191cc;

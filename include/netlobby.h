@@ -9,26 +9,6 @@
 
 #define CHAT_LINES 8
 
-extern panel_t g_netlobby_519e7c;    /* JOIN, or OK */
-extern panel_t g_netlobby_519ebc;    /* < */
-extern panel_t g_netlobby_519efc;    /* > */
-extern panel_t g_netlobby_519f3c;    /* EXIT */
-extern panel_t g_netlobby_519f7c;    /* START */
-extern panel_t g_netlobby_519fbc;    /* GAME TYPE */
-extern panel_t g_netlobby_519ffc;    /* CHAT */
-extern panel_t g_netlobby_51a03c;    /* the first of two choices */
-extern panel_t g_netlobby_51a07c;    /* and the second */
-extern panel_t g_netlobby_51a0bc[7]; /* the tournaments */
-extern textBox_t g_netlobby_51a284;
-extern textBox_t g_netlobby_51a2a8;
-extern textBox_t g_netlobby_51a2cc;
-extern textBox_t g_netlobby_51a2f0;
-extern textBox_t g_netlobby_51a314;
-extern textBox_t g_netlobby_51a338[16]; /* eight names, then eight ranks */
-extern textBox_t g_netlobby_51a578[CHAT_LINES];
-extern textBox_t g_netlobby_51a698;
-extern textBox_t g_netlobby_51a6bc;
-extern image_t *g_netlobby_519c4c; /* the background */
 extern s32 g_46c960;               /* counts frames, 0 to 11 */
 extern MessageHandler g_46c940[8]; /* handlers of the menu messages; [5] takes in a session message */
 extern const GUID g_46e668;        /* no session */
@@ -38,17 +18,6 @@ extern char g_8c08f0[];       /* name of the session shown */
 extern s32 g_8c0ac0;          /* frames until the next search */
 extern s32 g_8c0ac4;          /* more than one session was found */
 extern s32 g_8c0ad4;          /* the session shown can be joined */
-extern s32 (*g_51a6e0)(void); /* runs the current screen */
-extern s32 (*g_51a6e4)(void); /* the screen to switch to */
-extern s32 g_51a6e8;          /* state of the screen */
-extern s32 g_51a6ec;          /* state to switch to */
-extern s32 g_51a6f0;          /* setup page being left */
-extern s32 g_51a6f8;          /* character shown */
-extern u8 g_netlobby_51a27c;  /* tweens that slide the items */
-extern u8 g_netlobby_51a27d;
-extern u8 g_netlobby_51a27e;
-extern u8 g_netlobby_51a27f;
-extern u8 g_netlobby_51a281;
 extern DPID g_8c08c0[MAX_NET_PLAYERS]; /* the player who has each character */
 extern s8 g_8c0928[CHAT_LINES];        /* character of each line, or -1 */
 extern char g_8c0930[CHAT_LINES][50];  /* chat */

@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "comm_local.h"
+#include "menustate.h"
 #include "option.h"
 #include "winner.h"
 #include "directx.h"
@@ -855,17 +856,18 @@ void sub_409c00(void)
 
     sub_4557c0(5, 3);
     sub_41d3b0(9, 0);
-    sub_40cd30(&g_517694, &g_51763c, ALIGN_END, ALIGN_CENTRE, -160, -70, 304, 12);
-    sub_40cd30(&g_option_5176b8, &g_517650, ALIGN_CENTRE, ALIGN_CENTRE, -160, -32, 320, 48);
-    sub_4323f0(&g_option_5176dc, &g_51763c, -32, 32, 56, 24);
-    sub_4323f0(&g_option_51771c, &g_51763c, 32, 32, 56, 24);
+    sub_40cd30(&g_menuPage.common.unk_0, &g_51763c, ALIGN_END, ALIGN_CENTRE, -160, -70, 304, 12);
+    sub_40cd30(&g_menuPage.option.unk_24, &g_517650, ALIGN_CENTRE, ALIGN_CENTRE, -160, -32, 320,
+               48);
+    sub_4323f0(&g_menuPage.option.unk_48, &g_51763c, -32, 32, 56, 24);
+    sub_4323f0(&g_menuPage.option.unk_88, &g_51763c, 32, 32, 56, 24);
     for (i = 0; i < 6; i++)
     {
-        sub_4323f0(&g_option_51775c[i], &g_51763c, 80, i * 20 - 32, 128, 16);
+        sub_4323f0(&g_menuPage.option.unk_c8[i], &g_51763c, 80, i * 20 - 32, 128, 16);
     }
-    g_option_5178f4 = 0;
-    g_option_5178f5 = 0;
-    sub_458210(&g_option_5178f7, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+    g_menuPage.option.unk_260 = 0;
+    g_menuPage.option.unk_261 = 0;
+    sub_458210(&g_menuPage.option.unk_263, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
     switch (g_game->gameType)
     {
     case 0:
@@ -894,44 +896,44 @@ s32 sub_409d80(void)
 
     buttons = sub_409bb0(sub_450eb0(), -1);
     ready = sub_409ef0();
-    switch (g_option_5178f4)
+    switch (g_menuPage.option.unk_260)
     {
     case 0:
-        if (sub_458010(g_option_5178f7) == 0 && ready)
+        if (sub_458010(g_menuPage.option.unk_263) == 0 && ready)
         {
-            g_option_5178f4 = 1;
+            g_menuPage.option.unk_260 = 1;
         }
         break;
     case 1:
-        if ((buttons & 4) && g_option_5178f5)
+        if ((buttons & 4) && g_menuPage.option.unk_261)
         {
             sub_41d3b0(0, 0);
-            g_option_5178f5--;
+            g_menuPage.option.unk_261--;
         }
-        if ((buttons & 8) && g_option_5178f5 < 5)
+        if ((buttons & 8) && g_menuPage.option.unk_261 < 5)
         {
             sub_41d3b0(0, 0);
-            g_option_5178f5++;
+            g_menuPage.option.unk_261++;
         }
         if (buttons & 0x140)
         {
-            g_game->unk_2974 = g_option_5178f5;
-            g_option_5178f4 = 2;
+            g_game->unk_2974 = g_menuPage.option.unk_261;
+            g_menuPage.option.unk_260 = 2;
             sub_41d3b0(6, 0);
-            sub_458210(&g_option_5178f7, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            sub_458210(&g_menuPage.option.unk_263, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
             sub_4557c0(6, 3);
             sub_41d3b0(10, 0);
         }
         if (buttons & 0x80)
         {
-            g_option_5178f4 = 2;
+            g_menuPage.option.unk_260 = 2;
             sub_44ffb0();
-            sub_458210(&g_option_5178f7, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            sub_458210(&g_menuPage.option.unk_263, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
             sub_4557c0(6, 3);
             sub_41d3b0(10, 0);
         }
     case 2:
-        if (sub_458010(g_option_5178f7) == 0 && ready)
+        if (sub_458010(g_menuPage.option.unk_263) == 0 && ready)
         {
             return 1;
         }
@@ -946,14 +948,14 @@ s32 sub_409ef0(void)
     s16 offset;
     int i;
 
-    offset = sub_458060(g_option_5178f7);
-    sub_40cca0(&g_517694, offset, 0);
-    sub_40cda0("SELECT TOURNAMENT", &g_517694, 0xfb);
+    offset = sub_458060(g_menuPage.option.unk_263);
+    sub_40cca0(&g_menuPage.common.unk_0, offset, 0);
+    sub_40cda0("SELECT TOURNAMENT", &g_menuPage.common.unk_0, 0xfb);
     for (i = 0; i < 6; i++)
     {
-        sub_4323c0(&g_option_51775c[i], offset, 0);
-        sub_4328f0(&g_option_51775c[i], g_option_5178f5 == i, 0x1800);
-        sub_432560(sub_45c990(i), &g_option_51775c[i], 0xfd);
+        sub_4323c0(&g_menuPage.option.unk_c8[i], offset, 0);
+        sub_4328f0(&g_menuPage.option.unk_c8[i], g_menuPage.option.unk_261 == i, 0x1800);
+        sub_432560(sub_45c990(i), &g_menuPage.option.unk_c8[i], 0xfd);
     }
     return sub_4551e0();
 }

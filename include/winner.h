@@ -34,14 +34,6 @@ typedef struct winnerScreen_t
 extern s32 g_46e3f0[7][8];           /* points, by players (from 2) and place (from 1) */
 extern lightSetup_t g_46e3c8[];
 extern spriteDef_t g_46e3e0;
-extern image_t *g_winner_519c4c;
-extern winnerScreen_t g_winner_51a234;
-extern light_t g_winner_51aee0[3];
-extern SVECTOR g_winner_51af34; /* trophy position */
-extern SVECTOR g_winner_51af3c; /* trophy angle */
-extern s32 g_winner_51af44;
-extern textBox_t g_winner_51af48;
-extern textBox_t g_winner_51af6c;
 
 void sub_41e490(void);
 void sub_41e5c0(s16 x);

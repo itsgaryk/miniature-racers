@@ -5,6 +5,7 @@
 #include "loader.h"
 #include "draw2d.h"
 #include "menu.h"
+#include "menustate.h"
 #include "panel.h"
 #include "players.h"
 #include "raster.h"
@@ -24,30 +25,30 @@ s16 g_473230[4] = { 52, 76, 78, 102 };
 // FUNCTION: 0x00454f80
 s32 sub_454f80(void)
 {
-    s16 slide = sub_458060(g_players_5177cd);
-    s16 drop = sub_458060(g_players_5177ce);
+    s16 slide = sub_458060(g_menuPage.players.unk_139);
+    s16 drop = sub_458060(g_menuPage.players.unk_13a);
     s32 titleShown;
     s32 i;
 
-    sub_40cca0(&g_517694, slide, 0);
-    sub_4323c0(&g_players_5176b8, 0, slide);
-    sub_4323c0(&g_players_5176f8, 0, slide);
-    sub_4323c0((panel_t *)&g_players_517738, 0, slide);
-    sub_4328f0(&g_players_5176b8, g_players_5177c8 == 4, 0x1800);
-    sub_4328f0(&g_players_5176f8, g_players_5177c8 == 5, 0x1800);
-    sub_4328f0((panel_t *)&g_players_517738, g_players_5177c8 == 6, 0x1800);
+    sub_40cca0(&g_menuPage.common.unk_0, slide, 0);
+    sub_4323c0(&g_menuPage.players.unk_24, 0, slide);
+    sub_4323c0(&g_menuPage.players.unk_64, 0, slide);
+    sub_4323c0((panel_t *)&g_menuPage.players.unk_a4, 0, slide);
+    sub_4328f0(&g_menuPage.players.unk_24, g_menuPage.players.unk_134 == 4, 0x1800);
+    sub_4328f0(&g_menuPage.players.unk_64, g_menuPage.players.unk_134 == 5, 0x1800);
+    sub_4328f0((panel_t *)&g_menuPage.players.unk_a4, g_menuPage.players.unk_134 == 6, 0x1800);
     titleShown = sub_4551e0();
-    sub_40cda0("CHOOSE NUMBER OF PLAYERS", &g_517694, 0xfb);
-    sub_432560("<", &g_players_5176b8, 0xfb);
-    sub_432560("OK", &g_players_5176f8, 0xfb);
-    sub_432560(">", (panel_t *)&g_players_517738, 0xfb);
-    i = g_players_5177dc != 4;
+    sub_40cda0("CHOOSE NUMBER OF PLAYERS", &g_menuPage.common.unk_0, 0xfb);
+    sub_432560("<", &g_menuPage.players.unk_24, 0xfb);
+    sub_432560("OK", &g_menuPage.players.unk_64, 0xfb);
+    sub_432560(">", (panel_t *)&g_menuPage.players.unk_a4, 0xfb);
+    i = g_menuPage.players.unk_148 != 4;
     sub_43c1b0(&g_levelData.images[g_levelData.groups->first[19] + i], 0xf0, drop - 112,
                -52 - (s16)(drop / 2));
     for (i = 0; i < 8; i++)
     {
-        s16 fall = sub_458060(g_players_5177cf[i]);
-        if (g_players_5177dc == 4)
+        s16 fall = sub_458060(g_menuPage.players.unk_13b[i]);
+        if (g_menuPage.players.unk_148 == 4)
             sub_43c1b0(&g_levelData.images[g_levelData.groups->first[19] + i + 2], 0xef, g_473228[i] - fall - 180,
                        g_473230[i] + (s16)(fall / 2) - 86);
         else

@@ -45,13 +45,6 @@ extern sortedSprite_t *g_8c04a0[DEPTH_BUCKETS];     /* by the third byte of the 
 extern s32 g_8c08a0;                    /* entries of g_8bf500 in use */
 
 /* The tournament menu */
-extern textBox_t g_option_5176b8;
-extern panel_t g_option_5176dc;
-extern panel_t g_option_51771c;
-extern panel_t g_option_51775c[6];
-extern u8 g_option_5178f4;              /* state: sliding in, choosing, sliding out */
-extern u8 g_option_5178f5;              /* the tournament selected */
-extern u8 g_option_5178f7;              /* tween */
 
 sprite_t *sub_408630(s16 id, VECTOR *pos, SVECTOR *rotation, s16 width, s16 height, color_t *color,
                      s16 unk_6c, s16 visible, s32 unused);   // 0x00408630
@@ -86,6 +79,5 @@ void sub_409c00(void);
 s32 sub_409d80(void);
 s32 sub_409ef0(void);
 void sub_409f80(s32 enabled);
-
 
 #endif

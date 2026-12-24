@@ -8,7 +8,7 @@
 
 #include "players.h"
 
-/* g_players_5177dc, what the screen is for. It picks the title and the limits. */
+/* g_menuPage.players.unk_148, what the screen is for. It picks the title and the limits. */
 enum
 {
     PLAYERS_MULTI,
@@ -21,7 +21,7 @@ enum
     PLAYERS_NETWORK                 /* a guess: used when gameState_t.mode is 4 */
 };
 
-/* g_players_5177c8, what the screen is doing */
+/* g_menuPage.players.unk_134, what the screen is doing */
 enum
 {
     PLAYERS_ENTERING,
@@ -35,11 +35,6 @@ enum
 
 extern char *g_4731c8[8];           /* titles */
 extern s32 g_4731e8[8];             /* icons beside them */
-extern u8 g_playercount_5177c9;     /* the button selected at the last change */
-extern u8 g_playercount_5177ca;     /* fewest players */
-extern u8 g_playercount_5177cb;     /* most players */
-extern u8 g_playercount_5177cc;     /* players added or taken away at a time */
-extern s8 *g_playercount_5177d8;    /* the number being chosen */
 
 /* other units */
 s32 sub_450ed0(s32 shared);         /* number of controllers, or of those that can be shared */

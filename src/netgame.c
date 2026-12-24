@@ -38,6 +38,11 @@ s32 g_51684c;
 // GLOBAL: 0x005200d0
 task_t g_taskPool[MAX_TASKS];
 
+// GLOBAL: 0x00519b0a
+u8 g_519b0a;
+// GLOBAL: 0x00519b0b
+u8 g_519b0b;
+
 /* The message goes nowhere: the call that showed it is not in the release version. */
 // FUNCTION: 0x004241b0
 void sub_4241b0(s32 result, char *file, s32 line)

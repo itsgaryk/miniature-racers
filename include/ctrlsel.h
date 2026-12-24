@@ -48,12 +48,6 @@ extern u8 g_470580[8];
 extern u8 g_470588[8];
 extern u8 g_470590[8];
 extern u8 g_470598[10];
-extern panel_t g_ctrlsel_5176b8;
-extern menuModel_t g_ctrlsel_5176f8;
-extern u8 g_ctrlsel_517786;
-extern u8 g_ctrlsel_517787;
-extern u8 g_ctrlsel_517788; /* tween ids */
-extern u8 g_ctrlsel_51778a;
 extern glide_t g_5191d4;
 extern s32 g_519204; /* bounds */
 extern s32 g_519208;

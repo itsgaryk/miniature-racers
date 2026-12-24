@@ -4,6 +4,7 @@
 #include "charsel.h"
 #include "cheat.h"
 #include "memcard.h"
+#include "menustate.h"
 #include "nameentry.h"
 #include "option.h"
 #include "panel.h"
@@ -28,6 +29,25 @@ spriteDef_t g_470288 = { 81, 96, { 1, 1, 1 }, 1, 0 };
 s32 g_47bda0;
 // GLOBAL: 0x0058fd30
 u8 g_58fd30[4096];
+
+// GLOBAL: 0x00518058
+panel_t g_518058;
+// GLOBAL: 0x005180a0
+cardPort_t g_5180a0[CARD_PORTS];
+// GLOBAL: 0x005187c8
+saveHeader_t g_5187c8;
+// GLOBAL: 0x005189c8
+saveList_t g_5189c8;
+// GLOBAL: 0x00518b14
+cardScreen_t g_518b14;
+// GLOBAL: 0x00518b23
+char g_518b23[60];
+// GLOBAL: 0x00518b5f
+char g_518b5f[60];
+// GLOBAL: 0x00518b9b
+cardState_t g_518b9b;
+// GLOBAL: 0x005191d0
+s32 g_5191d0;
 
 /* Writes the player's save file again, if it is on the card. */
 // FUNCTION: 0x0042f9e0
@@ -82,25 +102,27 @@ void sub_42fbb0(s32 party, s32 player)
 
     if (player & 0x80)
         player = g_game->unk_9c - 1;
-    sub_40cd30(&g_memcard_5178a4, &g_517650, 1, 1, -160, -112, 320, 32);
-    sub_40cd30(&g_memcard_5178c8, &g_517650, 1, 1, -148, -52, 192, 136);
-    sub_40cd30(&g_memcard_517cd0, &g_51763c, 1, 1, 68, -65, 80, 12);
-    sub_40cd30(&g_517ef4, &g_51763c, 1, 1, 68, 8, 80, 12);
-    sub_4323f0(&g_memcard_517f98, &g_51763c, -44, 100, 140, 16);
-    sub_4323f0(&g_517f18, &g_51763c, 108, 72, 80, 32);
+    sub_40cd30(&g_menuPage.memcard.unk_210, &g_517650, 1, 1, -160, -112, 320, 32);
+    sub_40cd30(&g_menuPage.memcard.unk_234, &g_517650, 1, 1, -148, -52, 192, 136);
+    sub_40cd30(&g_menuPage.memcard.unk_63c, &g_51763c, 1, 1, 68, -65, 80, 12);
+    sub_40cd30(&g_menuPage.memcard.unk_860, &g_51763c, 1, 1, 68, 8, 80, 12);
+    sub_4323f0(&g_menuPage.memcard.unk_904, &g_51763c, -44, 100, 140, 16);
+    sub_4323f0(&g_menuPage.memcard.unk_884, &g_51763c, 108, 72, 80, 32);
     sub_4323f0(&g_518058, &g_51763c, 108, 100, 80, 16);
     for (i = 0; i < SAVE_MAX_FILES; i++)
     {
-        sub_4323f0(&g_memcard_517910[i], &g_51763c, i % (s8)2 * 105 - 96, i / (s8)2 * 17 - 44, 104, 16);
-        g_memcard_517910[i].text.alignX = 0;
+        sub_4323f0(&g_menuPage.memcard.unk_27c[i], &g_51763c, i % (s8)2 * 105 - 96,
+                   i / (s8)2 * 17 - 44, 104, 16);
+        g_menuPage.memcard.unk_27c[i].text.alignX = 0;
     }
     if (i & 1)
     {
-        sub_4323f0(&g_memcard_517910[i - 1], &g_51763c, -43, i / (s8)2 * 17 - 44, 104, 16);
-        g_memcard_517910[i - 1].text.alignX = 0;
+        sub_4323f0(&g_menuPage.memcard.unk_27c[i - 1], &g_51763c, -43, i / (s8)2 * 17 - 44, 104,
+                   16);
+        g_menuPage.memcard.unk_27c[i - 1].text.alignX = 0;
     }
     for (i = 0; i < CHARACTER_COUNT; i++)
-        sub_4323f0(&g_memcard_517cf4[i], &g_51763c, 108, i * 17 - 44, 80, 16);
+        sub_4323f0(&g_menuPage.memcard.unk_660[i], &g_51763c, 108, i * 17 - 44, 80, 16);
     for (i = 0; i < CARD_PORTS; i++)
     {
         g_5180a0[i].freeSlots = SAVE_MAX_FILES;
@@ -207,7 +229,8 @@ s32 sub_42fe30(void)
     case 18:
         if (sub_458010(g_518b14.playerAnim))
         {
-            sub_4323c0(&g_memcard_517cf4[g_518b14.player], sub_458060(g_518b14.playerAnim), 0);
+            sub_4323c0(&g_menuPage.memcard.unk_660[g_518b14.player],
+                       sub_458060(g_518b14.playerAnim), 0);
         }
         else
         {
@@ -220,7 +243,7 @@ s32 sub_42fe30(void)
         {
             x = sub_458060(g_518b14.playerAnim);
             for (i = g_518b14.player + 1; i < g_game->unk_9c; i++)
-                sub_4323c0(&g_memcard_517cf4[i], 0, x);
+                sub_4323c0(&g_menuPage.memcard.unk_660[i], 0, x);
         }
         else
         {
@@ -295,7 +318,7 @@ s32 sub_430310(void)
 {
     if (!sub_458010(g_518b14.playerAnim))
         return 1;
-    sub_4323c0(&g_memcard_517cf4[g_game->unk_9c - 1], sub_458060(g_518b14.playerAnim), 0);
+    sub_4323c0(&g_menuPage.memcard.unk_660[g_game->unk_9c - 1], sub_458060(g_518b14.playerAnim), 0);
     return 0;
 }
 
@@ -307,8 +330,8 @@ void sub_430360(void)
 
     for (i = g_518b14.player + 1; i < g_game->unk_9c; i++)
     {
-        sub_4323c0(&g_memcard_517cf4[i - 1], 0, 0);
-        g_memcard_517cf4[i - 1].pulse = g_memcard_517cf4[i].pulse;
+        sub_4323c0(&g_menuPage.memcard.unk_660[i - 1], 0, 0);
+        g_menuPage.memcard.unk_660[i - 1].pulse = g_menuPage.memcard.unk_660[i].pulse;
         g_game->characters[i - 1] = g_game->characters[i];
         g_game->saveIds[i - 1] = g_game->saveIds[i];
     }
@@ -913,15 +936,15 @@ void sub_431510(void)
                 dx = -dx;
             break;
         }
-        sub_40cca0(&g_memcard_5178a4, 0, down);
+        sub_40cca0(&g_menuPage.memcard.unk_210, 0, down);
         down = -down;
-        sub_40cca0(&g_517ef4, down, 0);
-        sub_40cca0(&g_memcard_517cd0, down, 0);
-        sub_4323c0(&g_517f18, down, 0);
+        sub_40cca0(&g_menuPage.memcard.unk_860, down, 0);
+        sub_40cca0(&g_menuPage.memcard.unk_63c, down, 0);
+        sub_4323c0(&g_menuPage.memcard.unk_884, down, 0);
         sub_4323c0(&g_518058, down, 0);
         for (i = 0; i < CHARACTER_COUNT; i++)
-            sub_4323c0(&g_memcard_517cf4[i], down, 0);
-        sub_40cca0(&g_memcard_5178c8, side, 0);
+            sub_4323c0(&g_menuPage.memcard.unk_660[i], down, 0);
+        sub_40cca0(&g_menuPage.memcard.unk_234, side, 0);
     }
     switch (g_518b9b.current)
     {
@@ -934,14 +957,15 @@ void sub_431510(void)
     sub_4328f0(&g_518058, selected, 0x1000);
     if (g_518b14.party)
     {
-        sub_40cda0("PARTY", &g_memcard_517cd0, 99);
+        sub_40cda0("PARTY", &g_menuPage.memcard.unk_63c, 99);
         for (i = 0; i < CHARACTER_COUNT; i++)
         {
-            sub_43c3b0(&g_470278, 99, GetTextLeft(&g_memcard_517cd0), g_memcard_517cf4[i].text.y + 1);
+            sub_43c3b0(&g_470278, 99, GetTextLeft(&g_menuPage.memcard.unk_63c),
+                       g_menuPage.memcard.unk_660[i].text.y + 1);
             if (g_game->unk_9c > i)
             {
                 selected = g_518b9b.current == 10 && g_518b14.player == i;
-                button = &g_memcard_517cf4[i];
+                button = &g_menuPage.memcard.unk_660[i];
                 sub_432320(button, sub_45f6b0(i) ? 64 : 128);
                 sub_4328f0(button, selected, 0x1000);
                 sub_432560(g_game->characters[i].name, button, 98);
@@ -952,16 +976,18 @@ void sub_431510(void)
     else
     {
         player = &g_game->characters[g_518b14.savingPlayer];
-        sub_43c3b0(&g_470288, 100, GetTextLeft(&g_memcard_517cd0), g_memcard_517cf4[0].text.y + 1);
-        sub_40cda0(player->name, &g_memcard_517cd0, 99);
-        sub_43c1b0(&g_memcard_517748[18 + (s8)player->unk_a], 98, GetTextLeft(&g_memcard_517cd0) + 28,
-                   g_memcard_517cf4[0].text.y + 9);
+        sub_43c3b0(&g_470288, 100, GetTextLeft(&g_menuPage.memcard.unk_63c),
+                   g_menuPage.memcard.unk_660[0].text.y + 1);
+        sub_40cda0(player->name, &g_menuPage.memcard.unk_63c, 99);
+        sub_43c1b0(&g_menuPage.memcard.unk_b4[18 + (s8)player->unk_a], 98,
+                   GetTextLeft(&g_menuPage.memcard.unk_63c) + 28,
+                   g_menuPage.memcard.unk_660[0].text.y + 9);
         sprintf(g_518b23, "%s%d\n%s%d\n%s%d", "CARS ", player->unk_36c, "RACES ", player->unk_368,
                 "WINS ", player->unk_36a);
-        sub_40cda0(g_518b23, &g_517ef4, 99);
-        sub_432320(&g_517f18, sub_458060(g_518b14.saveAnim));
-        sub_4328f0(&g_517f18, g_518b9b.current == 15, 0x1000);
-        sub_432560("SAVE\nCHARACTER", &g_517f18, 99);
+        sub_40cda0(g_518b23, &g_menuPage.memcard.unk_860, 99);
+        sub_432320(&g_menuPage.memcard.unk_884, sub_458060(g_518b14.saveAnim));
+        sub_4328f0(&g_menuPage.memcard.unk_884, g_518b9b.current == 15, 0x1000);
+        sub_432560("SAVE\nCHARACTER", &g_menuPage.memcard.unk_884, 99);
         sub_432560("CANCEL", &g_518058, 99);
     }
     switch (state)
@@ -1014,37 +1040,40 @@ void sub_431970(s16 dx)
                     shade = sub_458060(g_518b14.saveAnim);
                 break;
             }
-            sub_43c1b0(&g_memcard_517748[10 + g_5180a0[0].entries[i].character], 199,
-                       g_memcard_517910[i].text.x + dx + 8, g_memcard_517910[i].text.y + 2);
-            g_memcard_517910[i].text.alignX = 0;
+            sub_43c1b0(&g_menuPage.memcard.unk_b4[10 + g_5180a0[0].entries[i].character], 199,
+                       g_menuPage.memcard.unk_27c[i].text.x + dx + 8,
+                       g_menuPage.memcard.unk_27c[i].text.y + 2);
+            g_menuPage.memcard.unk_27c[i].text.alignX = 0;
             sprintf(g_518b23, "      %s", g_5180a0[0].entries[i].name);
-            sub_432320(&g_memcard_517910[i], shade);
-            sub_4328f0(&g_memcard_517910[i], g_518b9b.current == 9 && g_518b14.entry == i, 0x1000);
-            sub_4323c0(&g_memcard_517910[i], dx, 0);
-            sub_432560(g_518b23, &g_memcard_517910[i], 199);
+            sub_432320(&g_menuPage.memcard.unk_27c[i], shade);
+            sub_4328f0(&g_menuPage.memcard.unk_27c[i], g_518b9b.current == 9 &&
+                       g_518b14.entry == i, 0x1000);
+            sub_4323c0(&g_menuPage.memcard.unk_27c[i], dx, 0);
+            sub_432560(g_518b23, &g_menuPage.memcard.unk_27c[i], 199);
         }
         else
         {
-            sub_43c3b0(&g_470268, 200, g_memcard_517910[i].text.x + dx, g_memcard_517910[i].text.y + 1);
+            sub_43c3b0(&g_470268, 200, g_menuPage.memcard.unk_27c[i].text.x + dx,
+                       g_menuPage.memcard.unk_27c[i].text.y + 1);
         }
-        sub_4323c0(&g_memcard_517f98, dx, 0);
+        sub_4323c0(&g_menuPage.memcard.unk_904, dx, 0);
         if (g_518b14.party)
         {
             if (!g_5180a0[0].count)
             {
                 if (g_470260 < 9)
-                    sub_40cda0("NO MMV3 SAVE GAMES FOUND!", &g_memcard_517f98.text, 199);
+                    sub_40cda0("NO MMV3 SAVE GAMES FOUND!", &g_menuPage.memcard.unk_904.text, 199);
             }
             else
             {
-                sub_4328f0(&g_memcard_517f98, g_518b9b.current == 14, 0x1000);
-                sub_432560("LOAD ALL", &g_memcard_517f98, 199);
+                sub_4328f0(&g_menuPage.memcard.unk_904, g_518b9b.current == 14, 0x1000);
+                sub_432560("LOAD ALL", &g_menuPage.memcard.unk_904, 199);
             }
         }
         else if (!g_47bda0 || g_470260 < 9)
         {
             sprintf(g_518b23, "%d SLOTS FREE", g_5180a0[0].freeSlots);
-            sub_40cda0(g_518b23, &g_memcard_517f98.text, 199);
+            sub_40cda0(g_518b23, &g_menuPage.memcard.unk_904.text, 199);
         }
     }
 }
