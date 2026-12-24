@@ -13,6 +13,7 @@
 #include "loader.h"
 #include "menu.h"
 #include "menumodel.h"
+#include "menustate.h"
 #include "option.h"
 #include "panel.h"
 #include "postrace.h"
@@ -56,13 +57,13 @@ void sub_418950(s32 screen, s16 x, s16 y)
     s32 car = g_539d80[g_game->players[g_race.carCount - 1].unk_9];
     s32 i;
 
-    switch (g_collection_51a2c2)
+    switch (g_menuState.collection.unk_74a)
     {
     case 0:
-        if (!sub_458010(g_51b5e5))
+        if (!sub_458010(g_menuState.common.unk_1a6d))
         {
-            sub_458210(&g_collection_51a2b4, TWEEN_SLOW_IN, 12, 12, 700, 0, 1);
-            g_collection_51a2c2 = 1;
+            sub_458210(&g_menuState.collection.unk_73c, TWEEN_SLOW_IN, 12, 12, 700, 0, 1);
+            g_menuState.collection.unk_74a = 1;
             memcpy(g_levelData.palette, g_levelData.epal[10], 0x3d4);
             g_58f868 = 1;
             g_4cd880[1] = 1;
@@ -70,102 +71,104 @@ void sub_418950(s32 screen, s16 x, s16 y)
         }
         break;
     case 1:
-        if (!sub_458010(g_collection_51a2b4))
-            g_collection_51a2c2 = 2;
+        if (!sub_458010(g_menuState.collection.unk_73c))
+            g_menuState.collection.unk_74a = 2;
         break;
     case 2:
-        g_collection_51a2c2 = 3;
-        sub_458210(&g_collection_51a2bb, TWEEN_BOUNCE, 12, 0, -300, 100, 1);
-        sub_458210(&g_collection_51a258, TWEEN_SLOW_IN, 12, 0, 160, 0, 1);
+        g_menuState.collection.unk_74a = 3;
+        sub_458210(&g_menuState.collection.unk_743, TWEEN_BOUNCE, 12, 0, -300, 100, 1);
+        sub_458210(&g_menuState.collection.unk_6e0, TWEEN_SLOW_IN, 12, 0, 160, 0, 1);
         break;
     case 3:
-        if (!sub_458010(g_collection_51a2bb))
+        if (!sub_458010(g_menuState.collection.unk_743))
         {
-            if (g_collection_51a2c3 - g_race.carCount == -1 &&
+            if (g_menuState.collection.unk_74b - g_race.carCount == -1 &&
                 owner->carStats[car].unk_0 >= player->carStats[car].unk_0)
             {
-                g_collection_51a2c2 = 6;
-                sub_458210(&g_collection_51a2b6, TWEEN_SLOW_IN, 12, 0, -800, 250, 1);
-                sub_458210(&g_collection_51a2b7, TWEEN_SLOW_OUT, 6, 6, 341, -682, 1);
-                sub_458210(&g_collection_51a2b8, TWEEN_SLOW_OUT, 6, 6, 455, 0, 1);
-                sub_458210(&g_collection_51a2b9, TWEEN_SLOW_OUT, 6, 6, 0, 455, 1);
+                g_menuState.collection.unk_74a = 6;
+                sub_458210(&g_menuState.collection.unk_73e, TWEEN_SLOW_IN, 12, 0, -800, 250, 1);
+                sub_458210(&g_menuState.collection.unk_73f, TWEEN_SLOW_OUT, 6, 6, 341, -682, 1);
+                sub_458210(&g_menuState.collection.unk_740, TWEEN_SLOW_OUT, 6, 6, 455, 0, 1);
+                sub_458210(&g_menuState.collection.unk_741, TWEEN_SLOW_OUT, 6, 6, 0, 455, 1);
             }
             else
             {
-                if (g_collection_51a2c3 - g_race.carCount == -1)
+                if (g_menuState.collection.unk_74b - g_race.carCount == -1)
                 {
                     for (i = owner->carStats[car].unk_0; i < player->carStats[car].unk_0; i++)
                         sub_41ddc0(owner, car);
                 }
-                g_collection_51a2c2 = 4;
-                sub_458210(&g_collection_51a2b4, TWEEN_BOUNCE, 18, 0, 0, 0, 1);
-                sub_458210(&g_collection_51a2bd, TWEEN_LINEAR, 6, 12, -682, -341, 1);
-                sub_458210(&g_collection_51a2be, TWEEN_LINEAR, 6, 12, 0, 0, 1);
-                sub_458210(&g_collection_51a2bf, TWEEN_LINEAR, 6, 12, 455, 227, 1);
-                sub_458210(&g_collection_51a2ba, TWEEN_SLOW_IN, 12, 6, -125, 200, 1);
-                sub_458210(&g_collection_51a2bb, TWEEN_SLOW_IN, 6, 6, 100, -175, 1);
-                sub_458210(&g_collection_51a2bc, TWEEN_SLOW_IN, 12, 6, 512, 750, 1);
+                g_menuState.collection.unk_74a = 4;
+                sub_458210(&g_menuState.collection.unk_73c, TWEEN_BOUNCE, 18, 0, 0, 0, 1);
+                sub_458210(&g_menuState.collection.unk_745, TWEEN_LINEAR, 6, 12, -682, -341, 1);
+                sub_458210(&g_menuState.collection.unk_746, TWEEN_LINEAR, 6, 12, 0, 0, 1);
+                sub_458210(&g_menuState.collection.unk_747, TWEEN_LINEAR, 6, 12, 455, 227, 1);
+                sub_458210(&g_menuState.collection.unk_742, TWEEN_SLOW_IN, 12, 6, -125, 200, 1);
+                sub_458210(&g_menuState.collection.unk_743, TWEEN_SLOW_IN, 6, 6, 100, -175, 1);
+                sub_458210(&g_menuState.collection.unk_744, TWEEN_SLOW_IN, 12, 6, 512, 750, 1);
                 sub_415460();
             }
-            if (g_collection_51a2c3 - g_race.carCount == -1)
+            if (g_menuState.collection.unk_74b - g_race.carCount == -1)
                 memset(&player->carStats[car], 0, sizeof(player->carStats[car]));
         }
         break;
     case 4:
-        if (!sub_458010(g_collection_51a2bb))
+        if (!sub_458010(g_menuState.collection.unk_743))
         {
-            g_collection_51a2c2 = 5;
-            sub_458210(&g_collection_51a2bb, TWEEN_SLOW_OUT, 5, 1, -175, 100, 1);
-            sub_458210(&g_collection_51a258, TWEEN_SLOW_OUT, 12, 0, 0, 160, 1);
+            g_menuState.collection.unk_74a = 5;
+            sub_458210(&g_menuState.collection.unk_743, TWEEN_SLOW_OUT, 5, 1, -175, 100, 1);
+            sub_458210(&g_menuState.collection.unk_6e0, TWEEN_SLOW_OUT, 12, 0, 0, 160, 1);
         }
         break;
     case 5:
-        if (!sub_458010(g_collection_51a2b4))
+        if (!sub_458010(g_menuState.collection.unk_73c))
             sub_419a60();
         break;
     case 6:
-        if (!sub_458010(g_collection_51a2b6) && !sub_458010(g_collection_51a2b7) &&
-            !sub_458010(g_collection_51a2b8) && !sub_458010(g_collection_51a2b9))
+        if (!sub_458010(g_menuState.collection.unk_73e) &&
+            !sub_458010(g_menuState.collection.unk_73f) &&
+            !sub_458010(g_menuState.collection.unk_740) &&
+            !sub_458010(g_menuState.collection.unk_741))
         {
             sub_41d070(0x23, 0, 0, 0x7f, 0);
-            g_collection_51a2c2 = 7;
-            g_collection_51a2c0 = 16;
+            g_menuState.collection.unk_74a = 7;
+            g_menuState.collection.unk_748 = 16;
         }
         break;
     case 7:
-        if (g_collection_51a2c0 > 0)
+        if (g_menuState.collection.unk_748 > 0)
         {
-            g_collection_51a2c0--;
+            g_menuState.collection.unk_748--;
         }
         else
         {
-            sub_458210(&g_collection_51a2b6, TWEEN_SLOW_OUT, 12, 0, -475, -1275, 1);
-            sub_458210(&g_collection_51a2ba, TWEEN_SLOW_OUT, 12, 0, -125, -925, 1);
-            sub_458210(&g_collection_51a2bb, TWEEN_SLOW_OUT, 12, 0, 100, 100, 1);
-            sub_458210(&g_collection_51a2bc, TWEEN_SLOW_OUT, 12, 0, 512, 512, 1);
-            sub_458210(&g_collection_51a258, TWEEN_SLOW_OUT, 12, 0, 0, 160, 1);
-            g_collection_51a2c2 = 8;
+            sub_458210(&g_menuState.collection.unk_73e, TWEEN_SLOW_OUT, 12, 0, -475, -1275, 1);
+            sub_458210(&g_menuState.collection.unk_742, TWEEN_SLOW_OUT, 12, 0, -125, -925, 1);
+            sub_458210(&g_menuState.collection.unk_743, TWEEN_SLOW_OUT, 12, 0, 100, 100, 1);
+            sub_458210(&g_menuState.collection.unk_744, TWEEN_SLOW_OUT, 12, 0, 512, 512, 1);
+            sub_458210(&g_menuState.collection.unk_6e0, TWEEN_SLOW_OUT, 12, 0, 0, 160, 1);
+            g_menuState.collection.unk_74a = 8;
         }
         break;
     case 8:
-        if (!sub_458010(g_collection_51a2b6))
+        if (!sub_458010(g_menuState.collection.unk_73e))
             sub_419a60();
         break;
     case 9:
-        if (!sub_458010(g_collection_51a2b4))
+        if (!sub_458010(g_menuState.collection.unk_73c))
         {
-            g_collection_51a2c2 = 10;
+            g_menuState.collection.unk_74a = 10;
             sub_43cad0();
             sub_417220();
             sub_415a60(3);
-            sub_458210(&g_51b5e4, TWEEN_SLOW_IN, 12, 75, 320, 0, 1);
-            sub_458210(&g_51b5e5, TWEEN_SLOW_IN, 12, 0, -220, 64, 1);
+            sub_458210(&g_menuState.common.unk_1a6c, TWEEN_SLOW_IN, 12, 75, 320, 0, 1);
+            sub_458210(&g_menuState.common.unk_1a6d, TWEEN_SLOW_IN, 12, 0, -220, 64, 1);
             memcpy(g_levelData.palette, g_levelData.epal[9], 0x3d4);
             g_58f868 = 1;
         }
         break;
     }
-    switch (g_collection_51a2c2)
+    switch (g_menuState.collection.unk_74a)
     {
     case 0:
     case 9:
@@ -173,10 +176,10 @@ void sub_418950(s32 screen, s16 x, s16 y)
         sub_418680(screen, x);
         break;
     }
-    sprintf(g_519bd2, "%s'S COLLECTION", sub_4097e0(0));
-    sub_40cca0(&g_challenge_519df8, y, 0);
-    sub_40cda0(g_519bd2, &g_challenge_519df8, 0xf4);
-    switch (g_collection_51a2c2)
+    sprintf(g_menuState.common.text, "%s'S COLLECTION", sub_4097e0(0));
+    sub_40cca0(&g_menuState.challenge.unk_280, y, 0);
+    sub_40cda0(g_menuState.common.text, &g_menuState.challenge.unk_280, 0xf4);
+    switch (g_menuState.collection.unk_74a)
     {
     case 3:
     case 4:
@@ -184,31 +187,40 @@ void sub_418950(s32 screen, s16 x, s16 y)
     case 6:
     case 7:
     case 8:
-        switch (g_collection_51a2c2)
+        switch (g_menuState.collection.unk_74a)
         {
         case 3:
-            g_collection_51a25a[g_collection_51a2c3].vy = sub_458060(g_collection_51a2bb);
+            g_menuState.collection.unk_6e2[g_menuState.collection.unk_74b].vy =
+                sub_458060(g_menuState.collection.unk_743);
             break;
         case 4:
         case 5:
-            g_collection_51a27a[g_collection_51a2c3].vx = sub_458060(g_collection_51a2bd);
-            g_collection_51a27a[g_collection_51a2c3].vy = sub_458060(g_collection_51a2be);
-            g_collection_51a27a[g_collection_51a2c3].vz = sub_458060(g_collection_51a2bf);
+            g_menuState.collection.unk_702[g_menuState.collection.unk_74b].vx =
+                sub_458060(g_menuState.collection.unk_745);
+            g_menuState.collection.unk_702[g_menuState.collection.unk_74b].vy =
+                sub_458060(g_menuState.collection.unk_746);
+            g_menuState.collection.unk_702[g_menuState.collection.unk_74b].vz =
+                sub_458060(g_menuState.collection.unk_747);
         case 8:
-            g_collection_51a25a[g_collection_51a2c3].vx = sub_458060(g_collection_51a2ba);
-            g_collection_51a25a[g_collection_51a2c3].vy = sub_458060(g_collection_51a2bb);
-            g_collection_51a25a[g_collection_51a2c3].vz = sub_458060(g_collection_51a2bc);
+            g_menuState.collection.unk_6e2[g_menuState.collection.unk_74b].vx =
+                sub_458060(g_menuState.collection.unk_742);
+            g_menuState.collection.unk_6e2[g_menuState.collection.unk_74b].vy =
+                sub_458060(g_menuState.collection.unk_743);
+            g_menuState.collection.unk_6e2[g_menuState.collection.unk_74b].vz =
+                sub_458060(g_menuState.collection.unk_744);
             break;
         }
-        sub_40cca0(&g_collection_51a234, 0, sub_458060(g_collection_51a258));
-        sub_40cda0(sub_4097e0(g_collection_51a2c3), &g_collection_51a234, 0xf4);
-        sub_41c850(g_collection_51a29c[g_collection_51a2c3],
-                   &g_collection_51a25a[g_collection_51a2c3],
-                   &g_collection_51a27a[g_collection_51a2c3]);
-        sub_41c710(&g_4cdcb0[g_collection_51a29c[g_collection_51a2c3]], &g_519b78);
+        sub_40cca0(&g_menuState.collection.unk_6bc, 0, sub_458060(g_menuState.collection.unk_6e0));
+        sub_40cda0(sub_4097e0(g_menuState.collection.unk_74b), &g_menuState.collection.unk_6bc,
+                   0xf4);
+        sub_41c850(g_menuState.collection.unk_724[g_menuState.collection.unk_74b],
+                   &g_menuState.collection.unk_6e2[g_menuState.collection.unk_74b],
+                   &g_menuState.collection.unk_702[g_menuState.collection.unk_74b]);
+        sub_41c710(&g_4cdcb0[g_menuState.collection.unk_724[g_menuState.collection.unk_74b]],
+                   &g_menuState.common.camera);
         break;
     }
-    switch (g_collection_51a2c2)
+    switch (g_menuState.collection.unk_74a)
     {
     case 6:
     case 7:
@@ -217,81 +229,83 @@ void sub_418950(s32 screen, s16 x, s16 y)
         SVECTOR position;
         SVECTOR rotation;
 
-        rotation.vx = sub_458060(g_collection_51a2b7);
-        rotation.vy = sub_458060(g_collection_51a2b8);
-        rotation.vz = sub_458060(g_collection_51a2b9);
+        rotation.vx = sub_458060(g_menuState.collection.unk_73f);
+        rotation.vy = sub_458060(g_menuState.collection.unk_740);
+        rotation.vz = sub_458060(g_menuState.collection.unk_741);
         position.vz = 512;
-        if (g_collection_51a2c2 == 8)
+        if (g_menuState.collection.unk_74a == 8)
         {
-            position.vx = sub_458060(g_collection_51a2b6);
+            position.vx = sub_458060(g_menuState.collection.unk_73e);
             position.vy = 250;
         }
         else
         {
             position.vx = -475;
-            position.vy = sub_458060(g_collection_51a2b6);
+            position.vy = sub_458060(g_menuState.collection.unk_73e);
         }
-        sub_41c850(g_collection_51a2ac, &position, &rotation);
-        sub_41c710(&g_4cdcb0[g_collection_51a2ac], &g_519b78);
+        sub_41c850(g_menuState.collection.unk_734, &position, &rotation);
+        sub_41c710(&g_4cdcb0[g_menuState.collection.unk_734], &g_menuState.common.camera);
         break;
     }
     }
-    if (g_collection_51a2c2 != 10 && g_collection_51a2c2 != 0)
+    if (g_menuState.collection.unk_74a != 10 && g_menuState.collection.unk_74a != 0)
     {
         SVECTOR position = {140, 30, 512};
         SVECTOR rotation = {182, -238, 0};
 
-        switch (g_collection_51a2c2)
+        switch (g_menuState.collection.unk_74a)
         {
         default:
-            position.vx += sub_458060(g_collection_51a2b4);
+            position.vx += sub_458060(g_menuState.collection.unk_73c);
             break;
         case 2:
         case 3:
         case 4:
         case 5:
-            position.vy += sub_458060(g_collection_51a2b4);
+            position.vy += sub_458060(g_menuState.collection.unk_73c);
             break;
         }
-        sub_41c850(g_collection_51a2b0, &position, &rotation);
-        sub_419ad0(&g_4cdcb0[g_collection_51a2b0], &g_519b78);
+        sub_41c850(g_menuState.collection.unk_738, &position, &rotation);
+        sub_419ad0(&g_4cdcb0[g_menuState.collection.unk_738], &g_menuState.common.camera);
     }
     if (sub_4192e0(0))
     {
         g_race.unk_dc = 1;
         sub_417350(12, 1, 0);
-        sub_458210(&g_51b5e5, TWEEN_SLOW_OUT, 12, 0, 64, -220, 1);
-        sub_458210(&g_collection_51a2b4, TWEEN_SLOW_OUT, 12, 0, 0, 700, 1);
-        sub_458210(&g_collection_51a2b5, TWEEN_SLOW_OUT, 12, 0, 0, 4096, 1);
+        sub_458210(&g_menuState.common.unk_1a6d, TWEEN_SLOW_OUT, 12, 0, 64, -220, 1);
+        sub_458210(&g_menuState.collection.unk_73c, TWEEN_SLOW_OUT, 12, 0, 0, 700, 1);
+        sub_458210(&g_menuState.collection.unk_73d, TWEEN_SLOW_OUT, 12, 0, 0, 4096, 1);
     }
 }
 
 /* The OK button (and EXIT), returns nonzero when the screen is finished with. */
-/* Not matched yet: the original reloads g_challenge_51a663 twice inside the last test, and swaps esi and edi. */
+/* Not matched yet: the original reloads g_menuState.challenge.unk_aeb twice inside the last test, and swaps esi and edi. */
 // FUNCTION: 0x004192e0
 s32 sub_4192e0(s32 withExit)
 {
-    s16 x = sub_458060(g_51b5e4);
+    s16 x = sub_458060(g_menuState.common.unk_1a6c);
     u16 buttons;
-    u8 *state = &g_challenge_51a663;
+    u8 *state = &g_menuState.challenge.unk_aeb;
 
-    sub_4323c0(&g_challenge_519d4c, 0, x);
-    sub_4328f0(&g_challenge_519d4c, g_51b60a == 0, 0x1800);
-    sub_432560("OK", &g_challenge_519d4c, 0xf4);
+    sub_4323c0(&g_menuState.challenge.unk_1d4, 0, x);
+    sub_4328f0(&g_menuState.challenge.unk_1d4, g_menuState.common.unk_1a92 == 0, 0x1800);
+    sub_432560("OK", &g_menuState.challenge.unk_1d4, 0xf4);
     if (withExit)
     {
-        sub_4323c0(&g_challenge_519d0c, 0, x);
-        sub_4328f0(&g_challenge_519d0c, g_51b60a, 0x1800);
-        sub_432560("EXIT", &g_challenge_519d0c, 0xf4);
+        sub_4323c0(&g_menuState.challenge.unk_194, 0, x);
+        sub_4328f0(&g_menuState.challenge.unk_194, g_menuState.common.unk_1a92, 0x1800);
+        sub_432560("EXIT", &g_menuState.challenge.unk_194, 0xf4);
     }
-    if (!sub_458010(g_51b5e4))
+    if (!sub_458010(g_menuState.common.unk_1a6c))
     {
         if (withExit)
         {
-            if (g_51b60d != 0 && g_51b60d != 1 && g_51b60d != 2)
+            if (g_menuState.common.screen != 0 && g_menuState.common.screen != 1 &&
+                g_menuState.common.screen != 2)
                 return sub_417960();
         }
-        else if (g_51b60d != 0 && g_51b60d != 1 && g_51b60d != 2)
+        else if (g_menuState.common.screen != 0 && g_menuState.common.screen != 1 &&
+                 g_menuState.common.screen != 2)
         {
             buttons = sub_450eb0();
             if ((*state == 0 && (buttons & 0x140)) ||
@@ -321,9 +335,9 @@ s32 sub_419410(void)
     s32 busy = g_race.unk_17c || g_race.unk_180 || g_race.unk_178 || g_race.unk_174 || g_race.unk_184;
     s32 unlocked;
 
-    if (!busy && g_game->mode == 0 && g_51b60d == 3 && ready)
+    if (!busy && g_game->mode == 0 && g_menuState.common.screen == 3 && ready)
     {
-        switch (g_challenge_51a663)
+        switch (g_menuState.challenge.unk_aeb)
         {
         case 0:
             unlocked = 0;
@@ -357,7 +371,7 @@ s32 sub_419410(void)
         case 4:
             return 1;
         case 5:
-            g_challenge_51a663 = 6;
+            g_menuState.challenge.unk_aeb = 6;
             return 0;
         }
     }
@@ -406,14 +420,14 @@ void sub_419690(character_t *player, s32 level)
     model_t *mesh;
     s32 i;
 
-    g_challenge_51a660 = sub_41e130(player, level);
-    g_challenge_51a661 = player->carStats[(s8)g_challenge_51a660].unk_0;
-    g_challenge_51a663 = 1;
-    g_challenge_51a662 = player->unk_a;
-    sub_458210(&g_challenge_51a666, TWEEN_LINEAR, 12, 0, 0x3555, 0x444, 1);
+    g_menuState.challenge.unk_ae8 = sub_41e130(player, level);
+    g_menuState.challenge.unk_ae9 = player->carStats[(s8)g_menuState.challenge.unk_ae8].unk_0;
+    g_menuState.challenge.unk_aeb = 1;
+    g_menuState.challenge.unk_aea = player->unk_a;
+    sub_458210(&g_menuState.challenge.unk_aee, TWEEN_LINEAR, 12, 0, 0x3555, 0x444, 1);
     sub_415a60(0);
     sub_4557b0(10, 11);
-    sub_404500((s8)g_challenge_51a660);
+    sub_404500((s8)g_menuState.challenge.unk_ae8);
     mesh = g_levelData.models[128];
     for (i = 0; i < mesh->vertexCount; i++)
     {
@@ -513,16 +527,16 @@ s32 sub_4199a0(void)
 // FUNCTION: 0x00419a60
 void sub_419a60(void)
 {
-    g_collection_51a2c3 += g_race.carCount - 1;
-    if (g_collection_51a2c3 < g_game->playerCount)
+    g_menuState.collection.unk_74b += g_race.carCount - 1;
+    if (g_menuState.collection.unk_74b < g_game->playerCount)
     {
-        g_collection_51a2c2 = 2;
+        g_menuState.collection.unk_74a = 2;
         return;
     }
-    g_collection_51a2c2 = 9;
+    g_menuState.collection.unk_74a = 9;
     sub_415ef0();
-    sub_458210(&g_51b5e6, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
-    sub_458210(&g_collection_51a2b4, TWEEN_SLOW_OUT, 12, 0, 0, 700, 1);
+    sub_458210(&g_menuState.common.unk_1a6e, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+    sub_458210(&g_menuState.collection.unk_73c, TWEEN_SLOW_OUT, 12, 0, 0, 700, 1);
 }
 
 /* The trophy car in the corner of the collection. */

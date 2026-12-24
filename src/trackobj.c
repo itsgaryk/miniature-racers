@@ -190,6 +190,11 @@ u8 g_544578;
 // GLOBAL: 0x00544580
 u8 g_544580[8];
 
+// GLOBAL: 0x00519240
+nameDecor_t *g_519240;
+// GLOBAL: 0x00519244
+u16 g_519244;
+
 // FUNCTION: 0x0044f0a0
 void sub_44f0a0(effect_t *cup)
 {

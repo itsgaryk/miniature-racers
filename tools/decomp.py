@@ -306,8 +306,7 @@ class Source:
             else:
                 count = 1
             address = self.address_of(name)
-            overlay = re.fullmatch(r"g_[a-z]\w*_[0-9a-f]{6}", name)     # one screen's use of shared memory
-            if kind in sizes and count and address is not None and not overlay:
+            if kind in sizes and count and address is not None:
                 self.objects.append((address, address + sizes[kind] * count, name))
 
     def inside(self, address):

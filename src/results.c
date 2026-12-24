@@ -9,6 +9,7 @@
 #include "collection.h"
 #include "draw2d.h"
 #include "loader.h"
+#include "menustate.h"
 #include "option.h"
 #include "postrace.h"
 #include "race.h"
@@ -36,19 +37,19 @@ void sub_41a830(s32 screen, s16 x, s16 y)
 
     if (screen == 3)
     {
-        sub_40cda0("RACE RESULTS", &g_results_519df8.title[0], 0xf4);
+        sub_40cda0("RACE RESULTS", &g_menuState.results.unk_280.title[0], 0xf4);
     }
     else if (g_game->gameType != 6 && g_game->gameType != 4)
     {
-        sub_40cda0("CURRENT STANDINGS", &g_results_519df8.title[0], 0xf4);
+        sub_40cda0("CURRENT STANDINGS", &g_menuState.results.unk_280.title[0], 0xf4);
     }
     else
     {
-        sprintf(g_519bd2, "1ST TO %d WINS", sub_45ccb0(g_game->unk_2974));
-        sub_40cda0(g_519bd2, &g_results_519df8.title[0], 0xf4);
+        sprintf(g_menuState.common.text, "1ST TO %d WINS", sub_45ccb0(g_game->unk_2974));
+        sub_40cda0(g_menuState.common.text, &g_menuState.results.unk_280.title[0], 0xf4);
     }
     sub_418680(screen, x);
-    sub_41aa40(g_results_519df8.drivers, screen, y);
+    sub_41aa40(g_menuState.results.unk_280.drivers, screen, y);
     if (!sub_4192e0(0))
         return;
     if (screen == 3)
@@ -117,13 +118,13 @@ void sub_41aab0(textBox_t (*boxes)[8], s32 i, s32 screen, s16 x)
     s32 slot;
     s32 value;
 
-    if (g_51b60d == 4 || screen == 5 || i > 0 || sub_414ca0())
+    if (g_menuState.common.screen == 4 || screen == 5 || i > 0 || sub_414ca0())
         show = 1;
     else
         show = 0;
     slot = i;
     highlight = 0;
-    g_519bd2[0] = 0;
+    g_menuState.common.text[0] = 0;
     if (g_race.unk_134)
     {
         slot = i * 2;
@@ -133,8 +134,9 @@ void sub_41aab0(textBox_t (*boxes)[8], s32 i, s32 screen, s16 x)
             if (show)
             {
                 if (g_game->gameType != 6)
-                    sprintf(g_519bd2, "PTS %d", g_results_519df8.points[i]);
-                highlight = g_results_519df8.points[i] == 0;
+                    sprintf(g_menuState.common.text, "PTS %d",
+                            g_menuState.results.unk_280.points[i]);
+                highlight = g_menuState.results.unk_280.points[i] == 0;
             }
             value = g_game->players[slot].unk_8;
         }
@@ -143,9 +145,9 @@ void sub_41aab0(textBox_t (*boxes)[8], s32 i, s32 screen, s16 x)
             if (show)
             {
                 if (g_game->gameType == 6)
-                    sprintf(g_519bd2, "WINS %d ", (u16)g_game->teamWins[team]);
+                    sprintf(g_menuState.common.text, "WINS %d ", (u16)g_game->teamWins[team]);
                 else
-                    sprintf(g_519bd2, "PTS %d", (u16)g_game->teamWins[team]);
+                    sprintf(g_menuState.common.text, "PTS %d", (u16)g_game->teamWins[team]);
             }
             value = (u16)g_game->teamWins[team];
         }
@@ -157,12 +159,12 @@ void sub_41aab0(textBox_t (*boxes)[8], s32 i, s32 screen, s16 x)
         {
         default:
             if (g_game->unk_6b == 1)
-                sub_43cbf0(g_game->players[i].unk_0, g_519bd2);
+                sub_43cbf0(g_game->players[i].unk_0, g_menuState.common.text);
             else
-                sub_43cbf0(g_game->players[i].unk_4, g_519bd2);
+                sub_43cbf0(g_game->players[i].unk_4, g_menuState.common.text);
             break;
         case 5:
-            sprintf(g_519bd2, "PTS %d", g_results_519df8.points[i]);
+            sprintf(g_menuState.common.text, "PTS %d", g_menuState.results.unk_280.points[i]);
             break;
         case 1:
         case 6:
@@ -173,7 +175,7 @@ void sub_41aab0(textBox_t (*boxes)[8], s32 i, s32 screen, s16 x)
         switch (g_game->gameType)
         {
         default:
-            highlight = g_results_519df8.points[i] == 0;
+            highlight = g_menuState.results.unk_280.points[i] == 0;
             break;
         case 0:
         case 1:
@@ -199,12 +201,12 @@ void sub_41aab0(textBox_t (*boxes)[8], s32 i, s32 screen, s16 x)
         case 5:
         case 11:
             value = (u16)g_game->characters[g_game->players[i].character].points;
-            sprintf(g_519bd2, "PTS %d", value);
+            sprintf(g_menuState.common.text, "PTS %d", value);
             break;
         case 4:
         case 6:
             value = (u16)g_game->characters[g_game->players[i].character].wins;
-            sprintf(g_519bd2, "WINS %d ", value);
+            sprintf(g_menuState.common.text, "WINS %d ", value);
             break;
         }
     }
@@ -220,16 +222,17 @@ void sub_41aab0(textBox_t (*boxes)[8], s32 i, s32 screen, s16 x)
         sub_40cbe0(&boxes[1][i], 0x80, 0x80, 0x80, 0, 0x1000);
         sub_40cbe0(&boxes[2][i], 0x80, 0x80, 0x80, 0, 0x1000);
     }
-    if (screen != 3 || g_51b60d != 4)
-        g_51b5e8[i] = value;
+    if (screen != 3 || g_menuState.common.screen != 4)
+        g_menuState.results.unk_1a70[i] = value;
     if (show)
     {
-        if ((screen != 3 || g_51b60d != 4) && i > 0 && g_51b5e8[i - 1] == g_51b5e8[i])
+        if ((screen != 3 || g_menuState.common.screen != 4) && i > 0 &&
+            g_menuState.results.unk_1a70[i - 1] == g_menuState.results.unk_1a70[i])
             sub_40cda0(" = ", &boxes[0][i], 0xf4);
         else
             sub_40cda0(g_473a28[i], &boxes[0][i], 0xf4);
         sub_40cda0(sub_4097e0(slot), &boxes[1][i], 0xf4);
-        sub_40cda0(g_519bd2, &boxes[2][i], 0xf4);
+        sub_40cda0(g_menuState.common.text, &boxes[2][i], 0xf4);
     }
 }
 
@@ -242,54 +245,54 @@ void sub_41af70(s32 screen, s16 x, s16 y)
     s32 mode;
     s16 top;
 
-    offset = sub_458060(g_results_519df8.offsetTween);
-    switch (g_results_519df8.state)
+    offset = sub_458060(g_menuState.results.unk_280.offsetTween);
+    switch (g_menuState.results.unk_280.state)
     {
     case 0:
-        if (!sub_458010(g_51b5e5) && !sub_458010(g_51b5e6))
+        if (!sub_458010(g_menuState.common.unk_1a6d) && !sub_458010(g_menuState.common.unk_1a6e))
         {
-            g_results_519df8.state = 1;
-            sub_458210(&g_results_519df8.offsetTween, 3, 0xc, 0, 0, 0x140, 1);
+            g_menuState.results.unk_280.state = 1;
+            sub_458210(&g_menuState.results.unk_280.offsetTween, 3, 0xc, 0, 0, 0x140, 1);
         }
         break;
     case 1:
-        if (!sub_458010(g_results_519df8.offsetTween))
+        if (!sub_458010(g_menuState.results.unk_280.offsetTween))
         {
-            g_results_519df8.state = 2;
-            g_results_519df8.wait = 0;
+            g_menuState.results.unk_280.state = 2;
+            g_menuState.results.unk_280.wait = 0;
         }
         break;
     case 2:
-        if (g_results_519df8.wait > 0)
+        if (g_menuState.results.unk_280.wait > 0)
         {
-            g_results_519df8.wait--;
+            g_menuState.results.unk_280.wait--;
         }
-        else if (g_results_519df8.points[g_results_519df8.row])
+        else if (g_menuState.results.unk_280.points[g_menuState.results.unk_280.row])
         {
-            sub_41b230(g_results_519df8.row, 1);
-            g_results_519df8.wait = 1;
-            g_results_519df8.points[g_results_519df8.row]--;
+            sub_41b230(g_menuState.results.unk_280.row, 1);
+            g_menuState.results.unk_280.wait = 1;
+            g_menuState.results.unk_280.points[g_menuState.results.unk_280.row]--;
         }
         else
         {
-            sub_458210(&g_results_519df8.pointTween, 3, 0xc, 0, 0, 0x140, 1);
-            g_results_519df8.state = 3;
+            sub_458210(&g_menuState.results.unk_280.pointTween, 3, 0xc, 0, 0, 0x140, 1);
+            g_menuState.results.unk_280.state = 3;
         }
         break;
     case 3:
-        if (!sub_458010(g_results_519df8.pointTween))
+        if (!sub_458010(g_menuState.results.unk_280.pointTween))
         {
-            g_results_519df8.row--;
-            if (g_results_519df8.row < 0)
+            g_menuState.results.unk_280.row--;
+            if (g_menuState.results.unk_280.row < 0)
             {
                 sub_417350(5, 0, 0);
                 sub_416780();
-                sub_458210(&g_51b5e6, 0, 1, 0, 0, 0, 1);
-                sub_41aa40(g_results_519df8.drivers, 5, y);
+                sub_458210(&g_menuState.common.unk_1a6e, 0, 1, 0, 0, 0, 1);
+                sub_41aa40(g_menuState.results.unk_280.drivers, 5, y);
                 return;
             }
-            sub_458210(&g_results_519df8.pointTween, 0, 1, 0, 0, 0, 1);
-            g_results_519df8.state = 1;
+            sub_458210(&g_menuState.results.unk_280.pointTween, 0, 1, 0, 0, 0, 1);
+            g_menuState.results.unk_280.state = 1;
         }
         break;
     }
@@ -299,22 +302,22 @@ void sub_41af70(s32 screen, s16 x, s16 y)
         top = y;
     for (i = 0; i < g_race.carCount; i++)
     {
-        if (i > g_results_519df8.row)
+        if (i > g_menuState.results.unk_280.row)
             v = offset;
-        else if (i == g_results_519df8.row)
-            v = sub_458060(g_results_519df8.pointTween);
+        else if (i == g_menuState.results.unk_280.row)
+            v = sub_458060(g_menuState.results.unk_280.pointTween);
         else
             v = 0;
-        sub_40cca0(&g_results_519df8.totals[0][i], x, v);
-        sub_40cca0(&g_results_519df8.totals[1][i], x, v);
-        sub_40cca0(&g_results_519df8.totals[2][i], x, v);
-        sub_40cca0(&g_results_519df8.drivers[0][i], top, 0);
-        sub_40cca0(&g_results_519df8.drivers[1][i], top, 0);
-        sub_40cca0(&g_results_519df8.drivers[2][i], top, 0);
+        sub_40cca0(&g_menuState.results.unk_280.totals[0][i], x, v);
+        sub_40cca0(&g_menuState.results.unk_280.totals[1][i], x, v);
+        sub_40cca0(&g_menuState.results.unk_280.totals[2][i], x, v);
+        sub_40cca0(&g_menuState.results.unk_280.drivers[0][i], top, 0);
+        sub_40cca0(&g_menuState.results.unk_280.drivers[1][i], top, 0);
+        sub_40cca0(&g_menuState.results.unk_280.drivers[2][i], top, 0);
     }
-    sub_41aa40(g_results_519df8.totals, 3, x);
+    sub_41aa40(g_menuState.results.unk_280.totals, 3, x);
     sub_4160b0();
-    sub_41aa40(g_results_519df8.drivers, 5, top);
+    sub_41aa40(g_menuState.results.unk_280.drivers, 5, top);
     sub_415af0(0);
 }
 

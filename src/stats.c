@@ -7,6 +7,7 @@
 #include "draw2d.h"
 #include "game.h"
 #include "menu.h"
+#include "menustate.h"
 #include "option.h"
 #include "panel.h"
 #include "raster.h"
@@ -75,22 +76,22 @@ void sub_42c070(void)
 
     sub_43c700(160, 120);
     sub_4557c0(5, 3);
-    sub_40cd30(&g_517694, &g_517650, 0, 1, -18, -56, 64, 16);
-    sub_40cd30(&g_stats_5176b8, &g_517650, 0, 1, 71, -56, 64, 16);
-    sub_40cd30(&g_stats_5176dc, &g_51763c, 2, 0, -160, -70, 304, 12);
-    sub_4323f0(&g_stats_5178b0, &g_51763c, 60, 88, 24, 24);
-    sub_4323f0(&g_stats_5178f0, &g_51763c, 96, 88, 40, 24);
-    sub_4323f0(&g_stats_517930, &g_51763c, 132, 88, 24, 24);
+    sub_40cd30(&g_menuPage.common.unk_0, &g_517650, 0, 1, -18, -56, 64, 16);
+    sub_40cd30(&g_menuPage.stats.unk_24, &g_517650, 0, 1, 71, -56, 64, 16);
+    sub_40cd30(&g_menuPage.stats.unk_48, &g_51763c, 2, 0, -160, -70, 304, 12);
+    sub_4323f0(&g_menuPage.stats.unk_21c, &g_51763c, 60, 88, 24, 24);
+    sub_4323f0(&g_menuPage.stats.unk_25c, &g_51763c, 96, 88, 40, 24);
+    sub_4323f0(&g_menuPage.stats.unk_29c, &g_51763c, 132, 88, 24, 24);
     for (i = 0; i < 4; i++)
     {
-        sub_40cd30(&g_stats_517700[i][0], &g_51763c, 0, 1, -155, i * 28 - 36, 128, 24);
-        sub_40cd30(&g_stats_517700[i][1], &g_51763c, 0, 1, -18, i * 28 - 36, 64, 24);
-        sub_40cd30(&g_stats_517700[i][2], &g_51763c, 0, 1, 71, i * 28 - 36, 64, 24);
-        sub_458210(&g_stats_517973[i], 2, 12, i * 4, 320, 0, 1);
+        sub_40cd30(&g_menuPage.stats.unk_6c[i][0], &g_51763c, 0, 1, -155, i * 28 - 36, 128, 24);
+        sub_40cd30(&g_menuPage.stats.unk_6c[i][1], &g_51763c, 0, 1, -18, i * 28 - 36, 64, 24);
+        sub_40cd30(&g_menuPage.stats.unk_6c[i][2], &g_51763c, 0, 1, 71, i * 28 - 36, 64, 24);
+        sub_458210(&g_menuPage.stats.unk_2df[i], 2, 12, i * 4, 320, 0, 1);
     }
-    g_stats_517970 = 0;
-    g_stats_517971 = 0;
-    sub_458210(&g_stats_517972, 2, 12, 0, 320, 0, 1);
+    g_menuPage.stats.unk_2dc = 0;
+    g_menuPage.stats.unk_2dd = 0;
+    sub_458210(&g_menuPage.stats.unk_2de, 2, 12, 0, 320, 0, 1);
     sub_41d3b0(9, 0);
     if (g_520084 == 1 || g_520084 == 3)
         sub_455190("TEST DRIVE\nSTATS", 0x23, 0);
@@ -101,28 +102,30 @@ void sub_42c070(void)
 // FUNCTION: 0x0042c230
 s32 sub_42c230(void)
 {
-    u8 *tweens = g_stats_517973;
+    u8 *tweens = g_menuPage.stats.unk_2df;
     u16 buttons;
     s32 i;
 
     buttons = sub_409bb0(sub_450eb0(), 5);
     sub_42c620();
-    if ((buttons & 0x80) && (g_stats_517970 == 2 || g_stats_517970 == 4 || g_stats_517970 == 3))
+    if ((buttons & 0x80) &&
+        (g_menuPage.stats.unk_2dc == 2 || g_menuPage.stats.unk_2dc == 4 ||
+         g_menuPage.stats.unk_2dc == 3))
     {
         sub_44ffb0();
-        g_stats_517970 = 1;
-        sub_458210(&g_stats_517972, 3, 12, 0, 0, 320, 1);
+        g_menuPage.stats.unk_2dc = 1;
+        sub_458210(&g_menuPage.stats.unk_2de, 3, 12, 0, 0, 320, 1);
         sub_4557c0(6, 3);
         sub_41d3b0(10, 0);
         for (i = 0; i < 4; i++)
             sub_458210(&tweens[i], 3, 12, i * 4, 0, 320, 1);
         return 0;
     }
-    switch (g_stats_517970)
+    switch (g_menuPage.stats.unk_2dc)
     {
     case 0:
-        if (!sub_458010(g_stats_517972))
-            g_stats_517970 = 3;
+        if (!sub_458010(g_menuPage.stats.unk_2de))
+            g_menuPage.stats.unk_2dc = 3;
         break;
     case 1:
         if (!sub_458010(tweens[3]))
@@ -140,13 +143,13 @@ s32 sub_42c230(void)
         if (buttons & 2)
         {
             sub_41d3b0(0, 0);
-            g_stats_517970 = 3;
+            g_menuPage.stats.unk_2dc = 3;
         }
         if (buttons & 0x140)
         {
             sub_41d3b0(6, 0);
             sub_41d3b0(10, 0);
-            g_stats_517970 = 5;
+            g_menuPage.stats.unk_2dc = 5;
             for (i = 0; i < 4; i++)
                 sub_458210(&tweens[i], 3, 12, i * 4, 0, 320, 1);
         }
@@ -155,18 +158,18 @@ s32 sub_42c230(void)
         if (buttons & 1)
         {
             sub_41d3b0(0, 0);
-            g_stats_517970 = 2;
+            g_menuPage.stats.unk_2dc = 2;
         }
         if (buttons & 2)
         {
             sub_41d3b0(0, 0);
-            g_stats_517970 = 4;
+            g_menuPage.stats.unk_2dc = 4;
         }
         if (buttons & 0x140)
         {
             sub_41d3b0(6, 0);
-            g_stats_517970 = 1;
-            sub_458210(&g_stats_517972, 3, 12, 0, 0, 320, 1);
+            g_menuPage.stats.unk_2dc = 1;
+            sub_458210(&g_menuPage.stats.unk_2de, 3, 12, 0, 0, 320, 1);
             sub_4557c0(6, 3);
             sub_41d3b0(10, 0);
             for (i = 0; i < 4; i++)
@@ -177,13 +180,13 @@ s32 sub_42c230(void)
         if (buttons & 1)
         {
             sub_41d3b0(0, 0);
-            g_stats_517970 = 3;
+            g_menuPage.stats.unk_2dc = 3;
         }
         if (buttons & 0x140)
         {
             sub_41d3b0(6, 0);
             sub_41d3b0(10, 0);
-            g_stats_517970 = 7;
+            g_menuPage.stats.unk_2dc = 7;
             for (i = 0; i < 4; i++)
                 sub_458210(&tweens[i], 3, 12, i * 4, 0, -320, 1);
         }
@@ -192,33 +195,33 @@ s32 sub_42c230(void)
         if (!sub_458010(tweens[3]))
         {
             sub_41d3b0(9, 0);
-            g_stats_517970 = 6;
-            g_stats_517971 = g_stats_517971 - 4;
-            if (g_stats_517971 < 0)
-                g_stats_517971 = 40;
+            g_menuPage.stats.unk_2dc = 6;
+            g_menuPage.stats.unk_2dd = g_menuPage.stats.unk_2dd - 4;
+            if (g_menuPage.stats.unk_2dd < 0)
+                g_menuPage.stats.unk_2dd = 40;
             for (i = 0; i < 4; i++)
                 sub_458210(&tweens[i], 2, 12, i * 4, -320, 0, 1);
         }
         break;
     case 6:
         if (!sub_458010(tweens[3]))
-            g_stats_517970 = 2;
+            g_menuPage.stats.unk_2dc = 2;
         break;
     case 7:
         if (!sub_458010(tweens[3]))
         {
             sub_41d3b0(9, 0);
-            g_stats_517970 = 8;
-            g_stats_517971 += 4;
-            if (g_stats_517971 > 40)
-                g_stats_517971 = 0;
+            g_menuPage.stats.unk_2dc = 8;
+            g_menuPage.stats.unk_2dd += 4;
+            if (g_menuPage.stats.unk_2dd > 40)
+                g_menuPage.stats.unk_2dd = 0;
             for (i = 0; i < 4; i++)
                 sub_458210(&tweens[i], 2, 12, i * 4, 320, 0, 1);
         }
         break;
     case 8:
         if (!sub_458010(tweens[3]))
-            g_stats_517970 = 4;
+            g_menuPage.stats.unk_2dc = 4;
         break;
     }
     return 0;
@@ -233,36 +236,36 @@ void sub_42c620(void)
     s32 i;
     s16 offset;
 
-    offset = sub_458060(g_stats_517972);
-    sub_4323c0(&g_stats_5178b0, 0, offset);
-    sub_4323c0(&g_stats_5178f0, 0, offset);
-    sub_4323c0(&g_stats_517930, 0, offset);
-    sub_40cca0(&g_517694, offset, 0);
-    sub_40cca0(&g_stats_5176b8, offset, 0);
-    sub_40cca0(&g_stats_5176dc, offset, 0);
+    offset = sub_458060(g_menuPage.stats.unk_2de);
+    sub_4323c0(&g_menuPage.stats.unk_21c, 0, offset);
+    sub_4323c0(&g_menuPage.stats.unk_25c, 0, offset);
+    sub_4323c0(&g_menuPage.stats.unk_29c, 0, offset);
+    sub_40cca0(&g_menuPage.common.unk_0, offset, 0);
+    sub_40cca0(&g_menuPage.stats.unk_24, offset, 0);
+    sub_40cca0(&g_menuPage.stats.unk_48, offset, 0);
     for (i = 0; i < 4; i++)
     {
-        offset = sub_458060(g_stats_517973[i]);
-        sub_40cca0(&g_stats_517700[i][0], offset, 0);
-        sub_40cca0(&g_stats_517700[i][1], offset, 0);
-        sub_40cca0(&g_stats_517700[i][2], offset, 0);
+        offset = sub_458060(g_menuPage.stats.unk_2df[i]);
+        sub_40cca0(&g_menuPage.stats.unk_6c[i][0], offset, 0);
+        sub_40cca0(&g_menuPage.stats.unk_6c[i][1], offset, 0);
+        sub_40cca0(&g_menuPage.stats.unk_6c[i][2], offset, 0);
     }
-    sub_4328f0(&g_stats_5178b0, g_stats_517970 == 2, 0x1800);
-    sub_4328f0(&g_stats_5178f0, g_stats_517970 == 3, 0x1800);
-    sub_4328f0(&g_stats_517930, g_stats_517970 == 4, 0x1800);
-    sub_432560("<", &g_stats_5178b0, 1);
-    sub_432560("OK", &g_stats_5178f0, 1);
-    sub_432560(">", &g_stats_517930, 1);
+    sub_4328f0(&g_menuPage.stats.unk_21c, g_menuPage.stats.unk_2dc == 2, 0x1800);
+    sub_4328f0(&g_menuPage.stats.unk_25c, g_menuPage.stats.unk_2dc == 3, 0x1800);
+    sub_4328f0(&g_menuPage.stats.unk_29c, g_menuPage.stats.unk_2dc == 4, 0x1800);
+    sub_432560("<", &g_menuPage.stats.unk_21c, 1);
+    sub_432560("OK", &g_menuPage.stats.unk_25c, 1);
+    sub_432560(">", &g_menuPage.stats.unk_29c, 1);
     sub_4551e0();
-    sub_40cda0("1 LAP", &g_517694, 1);
-    sub_40cda0("3 LAPS", &g_stats_5176b8, 1);
+    sub_40cda0("1 LAP", &g_menuPage.common.unk_0, 1);
+    sub_40cda0("3 LAPS", &g_menuPage.stats.unk_24, 1);
     for (i = 0; i < 4; i++)
     {
-        track = g_stats_517971 + i;
+        track = g_menuPage.stats.unk_2dd + i;
         if (track < 43)
         {
             sub_43cbd0(g_46c5e0[track].name, first);
-            sub_40cda0(first, &g_stats_517700[i][0], 1);
+            sub_40cda0(first, &g_menuPage.stats.unk_6c[i][0], 1);
             switch (g_520084)
             {
             case 0:
@@ -275,7 +278,7 @@ void sub_42c620(void)
                 break;
             case 2:
                 sub_40cda0(g_game->characters[g_game->players[g_5191a0].character].name,
-                           &g_stats_5176dc, 1);
+                           &g_menuPage.stats.unk_48, 1);
                 sub_42ca20(g_game->characters[g_game->players[g_5191a0].character].times[0][track],
                            track, 1, 0,
                            g_game->characters[g_game->players[g_5191a0].character].times[0][track],
@@ -287,7 +290,7 @@ void sub_42c620(void)
                 break;
             case 3:
                 sub_40cda0(g_game->characters[g_game->players[g_5191a0].character].name,
-                           &g_stats_5176dc, 1);
+                           &g_menuPage.stats.unk_48, 1);
                 sub_42ca20(g_game->characters[g_game->players[g_5191a0].character].times[2][track],
                            track, 1, 1,
                            g_game->characters[g_game->players[g_5191a0].character].unk_312[track],
@@ -298,8 +301,8 @@ void sub_42c620(void)
                            second);
                 break;
             }
-            sub_40cda0(first, &g_stats_517700[i][1], 1);
-            sub_40cda0(second, &g_stats_517700[i][2], 1);
+            sub_40cda0(first, &g_menuPage.stats.unk_6c[i][1], 1);
+            sub_40cda0(second, &g_menuPage.stats.unk_6c[i][2], 1);
         }
     }
 }

@@ -35,6 +35,9 @@ magnet_t g_4735b8[5] =
     { { 5855, 7421, 0 }, 3584, 4, 32 }
 };
 
+// GLOBAL: 0x00519248
+mapRace_t g_519248[10];
+
 // FUNCTION: 0x00444720
 void sub_444720(void)
 {

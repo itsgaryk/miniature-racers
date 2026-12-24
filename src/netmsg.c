@@ -8,6 +8,7 @@
 #include "course.h"
 #include "frontend.h"
 #include "gamemath.h"
+#include "menustate.h"
 #include "race.h"
 #include "scene.h"
 #include "sndevent.h"
@@ -38,7 +39,7 @@ static __inline void UnpackSettings(u32 settings)
 // FUNCTION: 0x00407920
 s32 sub_407920(void)
 {
-    return g_51a6e0();
+    return g_menuState.netlobby.unk_b68();
 }
 
 // FUNCTION: 0x00407930
@@ -90,7 +91,7 @@ void sub_407a20(void)
     msg->header.unk_2 = g_46e65c;
     for (i = 0; i < g_race.carCount; i++)
     {
-        preview_t *car = &g_frontend_519f24[i];
+        preview_t *car = &g_menuState.frontend.unk_3ac[i];
 
         msg->cars[i].tileX = car->tileX;
         msg->cars[i].tileY = car->tileY;
@@ -308,11 +309,11 @@ void sub_408020(s32 message)
 // FUNCTION: 0x004080e0
 void sub_4080e0(void)
 {
-    if (g_51a6e8 == 4)
+    if (g_menuState.netlobby.unk_b70 == 4)
         g_race.unk_dc = 1;
-    g_51a6e8 = 0x11;
-    sub_458210(&g_netlobby_51a27f, 3, 12, 0, 0, 0x140, 1);
-    sub_458210(&g_netlobby_51a27c, 3, 12, 0, 0, 0x140, 1);
+    g_menuState.netlobby.unk_b70 = 0x11;
+    sub_458210(&g_menuState.netlobby.unk_707, 3, 12, 0, 0, 0x140, 1);
+    sub_458210(&g_menuState.netlobby.unk_704, 3, 12, 0, 0, 0x140, 1);
     sub_4557c0(6, 3);
     g_race.unk_e8 = 0;
     if (!g_game->unk_6e)

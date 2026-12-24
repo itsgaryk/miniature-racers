@@ -65,15 +65,6 @@ extern spriteDef_t g_470268;
 extern spriteDef_t g_470278;
 extern spriteDef_t g_470288;
 extern s32 g_47bda0;                            // the card is full
-extern textBox_t g_memcard_5178a4;              // 0x005178a4
-extern textBox_t g_memcard_5178c8;              // 0x005178c8
-extern panel_t g_memcard_517910[SAVE_MAX_FILES];    // 0x00517910
-extern image_t *g_memcard_517748;               // 0x00517748 10 on characters, 18 on cars
-extern textBox_t g_memcard_517cd0;
-extern panel_t g_memcard_517cf4[CHARACTER_COUNT];
-extern textBox_t g_517ef4;
-extern panel_t g_517f18;
-extern panel_t g_memcard_517f98;
 extern panel_t g_518058;
 extern cardPort_t g_5180a0[CARD_PORTS];
 extern saveHeader_t g_5187c8;

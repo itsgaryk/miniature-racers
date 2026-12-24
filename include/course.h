@@ -12,18 +12,6 @@ extern s16 g_4705e8[];
 extern u8 g_470618;
 extern s32 g_4706b8;
 extern s32 g_519b60;
-extern s32 g_519b98;
-extern image_t *g_frontend_519c4c;
-extern panel_t g_frontend_519d38;
-extern panel_t g_frontend_519d78;
-extern panel_t g_frontend_519db8;
-extern panel_t g_frontend_519df8;
-extern panel_t g_frontend_519e38;
-extern u8 g_frontend_519e78;
-extern u8 g_frontend_519e79;
-extern u8 g_course_519e7e;
-extern u8 g_frontend_51a84b;
-extern u8 g_frontend_51a84c;
 
 s32 sub_437f60(void);
 void sub_4386f0(char *text, s32 first);

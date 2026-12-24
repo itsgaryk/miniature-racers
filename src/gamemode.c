@@ -28,6 +28,7 @@
 #include "loader.h"
 #include "menu.h"
 #include "menumodel.h"
+#include "menustate.h"
 #include "music.h"
 #include "netgame.h"
 #include "netlobby.h"
@@ -762,7 +763,7 @@ void sub_4480a0(void)
                 }
                 else
                 {
-                    memcpy(g_spritePool, &g_standings_519b78, sizeof(g_standings_519b78));
+                    memcpy(g_spritePool, &g_menuState.standings, sizeof(g_menuState.standings));
                     g_471ddc = 1;
                     sub_434ac0();
                 }

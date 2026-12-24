@@ -105,7 +105,6 @@ typedef struct
 
 extern u8 g_474210[];                           // 0x00474210
 extern menuMusic_t g_519b6c;                    // 0x00519b6c
-extern standingsScreen_t g_standings_519b78;                 // 0x00519b78
 extern s32 g_51b614;                            // 0x0051b614 the screen's graphics are set up
 extern s32 g_51b61c;                            // 0x0051b61c the announcer is speaking
 extern u8 g_592e24;                             // 0x00592e24

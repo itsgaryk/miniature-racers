@@ -31,15 +31,6 @@ extern char *g_47a640[]; /* character names */
 extern s32 g_47a660;
 extern char g_4cd418[];
 extern u8 g_4cd458[]; /* list entry -> character */
-extern textBox_t g_charsel_5176b8;
-extern textBox_t g_charsel_5176dc;
-extern textBox_t g_charsel_517700;
-extern textBox_t g_charsel_517724;
-extern image_t *g_charsel_517748; /* character portraits */
-extern panel_t g_charsel_51775c;
-extern panel_t g_charsel_51779c;
-extern char g_charsel_5177dc[];
-extern charSelect_t g_charsel_51787c;
 extern u16 g_520090[]; /* pad buttons */
 
 s32 sub_45f6b0(s32 character);

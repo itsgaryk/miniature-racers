@@ -10,6 +10,7 @@
 #include "gametype.h"
 #include "geometry.h"
 #include "menu.h"
+#include "menustate.h"
 #include "option.h"
 #include "panel.h"
 #include "sound.h"
@@ -37,20 +38,20 @@ s32 sub_432950(void)
     image_t *icons;
 
     player = &g_game->characters[g_game->players[g_5191a0].character];
-    slide = sub_458060(g_gametype_5179ed);
-    spin = sub_458060(g_gametype_5179ee);
+    slide = sub_458060(g_menuPage.gametype.unk_359);
+    spin = sub_458060(g_menuPage.gametype.unk_35a);
     if (g_470480++ > 16)
         g_470480 = 0;
-    sub_4323c0(&g_gametype_5179ac, 0, slide);
-    sub_40cca0((textBox_t *)&g_gametype_5176b8, slide, 0);
+    sub_4323c0(&g_menuPage.gametype.unk_318, 0, slide);
+    sub_40cca0((textBox_t *)&g_menuPage.menuModels.unk_24, slide, 0);
     for (i = 0; i < 6; i++)
     {
-        sub_40cca0(&g_gametype_5176dc[i], slide, 0);
-        sub_4323c0(&g_gametype_5177ec[i], slide, 0);
+        sub_40cca0(&g_menuPage.gametype.unk_48[i], slide, 0);
+        sub_4323c0(&g_menuPage.gametype.unk_158[i], slide, 0);
     }
-    sub_4328f0(&g_gametype_5179ac, g_gametype_5179ec == 2, 0x1800);
+    sub_4328f0(&g_menuPage.gametype.unk_318, g_menuPage.gametype.unk_358 == 2, 0x1800);
     if (g_520088 == 0)
-        sub_432560("OK", &g_gametype_5179ac, 1);
+        sub_432560("OK", &g_menuPage.gametype.unk_318, 1);
 
     switch (g_game->gameType)
     {
@@ -67,19 +68,19 @@ s32 sub_432950(void)
     y = g_520088 == 0 ? -40 : -32;
     for (i = 0; i < 6; i++)
     {
-        if (i < g_gametype_5179f0)
+        if (i < g_menuPage.gametype.unk_35c)
         {
             if (g_520088)
             {
-                sub_4323c0(&g_gametype_5177ec[i], slide, 0);
-                sub_4328f0(&g_gametype_5177ec[i], g_game->unk_2974 == i, 0x1800);
-                sub_432560(sub_45c990(i), &g_gametype_5177ec[i], 0);
+                sub_4323c0(&g_menuPage.gametype.unk_158[i], slide, 0);
+                sub_4328f0(&g_menuPage.gametype.unk_158[i], g_game->unk_2974 == i, 0x1800);
+                sub_432560(sub_45c990(i), &g_menuPage.gametype.unk_158[i], 0);
             }
             else
             {
-                sub_40cbe0(&g_gametype_5176dc[i], 0x80, 0x80, 0x80, 0, 0x1000);
-                sub_40cca0(&g_gametype_5176dc[i], slide, 0);
-                sub_40cda0(sub_45c990(i), &g_gametype_5176dc[i], 1);
+                sub_40cbe0(&g_menuPage.gametype.unk_48[i], 0x80, 0x80, 0x80, 0, 0x1000);
+                sub_40cca0(&g_menuPage.gametype.unk_48[i], slide, 0);
+                sub_40cda0(sub_45c990(i), &g_menuPage.gametype.unk_48[i], 1);
             }
             for (j = 0; j < sub_45c840(i); j++)
             {
@@ -111,7 +112,7 @@ s32 sub_432950(void)
         y += 20;
     }
     sub_40cda0(g_game->characters[g_game->players[g_5191a0].character].name,
-               (textBox_t *)&g_gametype_5176b8, 1);
+               (textBox_t *)&g_menuPage.menuModels.unk_24, 1);
     return result;
 }
 
@@ -124,16 +125,17 @@ void sub_432cf0(void)
     sub_4557c0(5, 3);
     for (i = 0; i < 7; i++)
     {
-        sub_4323f0(&g_gametype_5177ec[i], &g_51763c, -80, i * 20 - 24, 128, 16);
-        sub_40cd30(&g_gametype_5176dc[i], &g_51763c, 0, 1, -124, i * 20 - 40, 128, 12);
+        sub_4323f0(&g_menuPage.gametype.unk_158[i], &g_51763c, -80, i * 20 - 24, 128, 16);
+        sub_40cd30(&g_menuPage.gametype.unk_48[i], &g_51763c, 0, 1, -124, i * 20 - 40, 128, 12);
     }
-    sub_40cd30((textBox_t *)&g_gametype_5176b8, &g_51763c, 2, 0, -160, -70, 304, 12);
-    sub_4323f0(&g_gametype_5179ac, &g_51763c, 96, 88, 40, 24);
-    g_gametype_5179f0 = sub_45cbe0(&g_game->characters[g_game->players[g_5191a0].character]);
+    sub_40cd30((textBox_t *)&g_menuPage.menuModels.unk_24, &g_51763c, 2, 0, -160, -70, 304, 12);
+    sub_4323f0(&g_menuPage.gametype.unk_318, &g_51763c, 96, 88, 40, 24);
+    g_menuPage.gametype.unk_35c =
+        sub_45cbe0(&g_game->characters[g_game->players[g_5191a0].character]);
     g_game->unk_2974 = 0;
-    g_gametype_5179ec = 0;
-    sub_458210(&g_gametype_5179ee, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
-    sub_458210(&g_gametype_5179ed, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+    g_menuPage.gametype.unk_358 = 0;
+    sub_458210(&g_menuPage.gametype.unk_35a, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+    sub_458210(&g_menuPage.gametype.unk_359, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
     sub_41d3b0(9, 0);
     switch (g_game->gameType)
     {
@@ -155,17 +157,17 @@ s32 sub_432e90(void)
     s32 done = sub_432950();
     u16 buttons;
 
-    switch (g_gametype_5179ec)
+    switch (g_menuPage.gametype.unk_358)
     {
     case 0:
-        if (!sub_458010(g_gametype_5179ed) && done)
+        if (!sub_458010(g_menuPage.gametype.unk_359) && done)
         {
-            g_gametype_5179ec = 2;
+            g_menuPage.gametype.unk_358 = 2;
             return 0;
         }
         break;
     case 1:
-        if (!sub_458010(g_gametype_5179ed) && done)
+        if (!sub_458010(g_menuPage.gametype.unk_359) && done)
         {
             if (g_52008c == 0)
             {
@@ -187,7 +189,7 @@ s32 sub_432e90(void)
                 sub_41d3b0(0, 0);
                 g_game->unk_2974--;
             }
-            if ((buttons & 8) && g_game->unk_2974 < g_gametype_5179f0 - 1)
+            if ((buttons & 8) && g_game->unk_2974 < g_menuPage.gametype.unk_35c - 1)
             {
                 sub_41d3b0(0, 0);
                 g_game->unk_2974++;
@@ -196,9 +198,9 @@ s32 sub_432e90(void)
         if (buttons & 0x80)
         {
             sub_44ffb0();
-            g_gametype_5179ec = 1;
-            sub_458210(&g_gametype_5179ee, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
-            sub_458210(&g_gametype_5179ed, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            g_menuPage.gametype.unk_358 = 1;
+            sub_458210(&g_menuPage.gametype.unk_35a, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            sub_458210(&g_menuPage.gametype.unk_359, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
             sub_4557c0(6, 3);
             sub_41d3b0(10, 0);
             return 0;
@@ -206,9 +208,9 @@ s32 sub_432e90(void)
         if (buttons & 0x140)
         {
             sub_41d3b0(6, 0);
-            g_gametype_5179ec = 1;
-            sub_458210(&g_gametype_5179ee, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
-            sub_458210(&g_gametype_5179ed, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            g_menuPage.gametype.unk_358 = 1;
+            sub_458210(&g_menuPage.gametype.unk_35a, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            sub_458210(&g_menuPage.gametype.unk_359, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
             sub_4557c0(6, 3);
             sub_41d3b0(10, 0);
         }
@@ -228,33 +230,33 @@ void sub_433080(void)
     sub_43c710(25, 320, 240);
     SetGeomOffset(320, 240);
     sub_448df0(50, 50, 50);
-    sub_448cd0(&g_gametype_517720);
-    sub_448d10(&g_gametype_517720, 318, 225);
-    sub_448da0(&g_gametype_517720, 200, 200, 200);
-    sub_448cf0(&g_gametype_517720);
-    sub_448cd0(&g_gametype_51773c);
-    sub_448d10(&g_gametype_51773c, 195, 161);
-    sub_448da0(&g_gametype_51773c, 50, 50, 50);
-    sub_448cf0(&g_gametype_51773c);
-    sub_448cd0(&g_gametype_517758);
-    sub_448d10(&g_gametype_517758, 278, 171);
-    sub_448da0(&g_gametype_517758, 40, 40, 40);
-    sub_448cf0(&g_gametype_517758);
+    sub_448cd0(&g_menuPage.menuModels.unk_8c);
+    sub_448d10(&g_menuPage.menuModels.unk_8c, 318, 225);
+    sub_448da0(&g_menuPage.menuModels.unk_8c, 200, 200, 200);
+    sub_448cf0(&g_menuPage.menuModels.unk_8c);
+    sub_448cd0(&g_menuPage.menuModels.unk_a8);
+    sub_448d10(&g_menuPage.menuModels.unk_a8, 195, 161);
+    sub_448da0(&g_menuPage.menuModels.unk_a8, 50, 50, 50);
+    sub_448cf0(&g_menuPage.menuModels.unk_a8);
+    sub_448cd0(&g_menuPage.menuModels.unk_c4);
+    sub_448d10(&g_menuPage.menuModels.unk_c4, 278, 171);
+    sub_448da0(&g_menuPage.menuModels.unk_c4, 40, 40, 40);
+    sub_448cf0(&g_menuPage.menuModels.unk_c4);
     sub_448e50(0);
     sub_433390();
-    sub_40cd30(&g_517694, &g_51763c, 2, 1, -160, -70, 304, 12);
-    sub_4323f0(&g_gametype_5176b8, &g_51763c, 0, 88, 192, 24);
-    g_gametype_517786 = 0;
-    g_gametype_517787 = 0;
-    sub_458210(&g_gametype_517788, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
-    sub_458210(&g_gametype_51778a, TWEEN_LINEAR, 1, 0, 0, 0, 1);
-    sub_458210(&g_gametype_517789, TWEEN_LINEAR, 1, 0, 0, 0, 1);
+    sub_40cd30(&g_menuPage.common.unk_0, &g_51763c, 2, 1, -160, -70, 304, 12);
+    sub_4323f0(&g_menuPage.menuModels.unk_24, &g_51763c, 0, 88, 192, 24);
+    g_menuPage.menuModels.unk_f2 = 0;
+    g_menuPage.menuModels.unk_f3 = 0;
+    sub_458210(&g_menuPage.menuModels.unk_f4, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+    sub_458210(&g_menuPage.menuModels.unk_f6, TWEEN_LINEAR, 1, 0, 0, 0, 1);
+    sub_458210(&g_menuPage.menuModels.unk_f5, TWEEN_LINEAR, 1, 0, 0, 0, 1);
     sub_4557c0(5, 3);
     sub_41d3b0(9, 0);
     sub_422550(g_game->playerCount);
     for (i = 0; i < g_game->playerCount; i++)
         sub_422710(i, i / 2);
-    sub_450f60(g_gametype_517774);
+    sub_450f60(g_menuPage.menuModels.unk_e0);
 
     if (g_game->mode == 2)
     {
@@ -299,17 +301,17 @@ void sub_433390(void)
 {
     SVECTOR angle = {0, 0, 0}; /* never read; the original keeps its 8 bytes of stack */
 
-    g_gametype_5176f8.angle.vx = 0;
-    g_gametype_5176f8.angle.vy = 0;
-    g_gametype_5176f8.scale.vx = 0x3000;
-    g_gametype_5176f8.angle.vz = 0;
-    g_gametype_5176f8.scale.vy = 0x3000;
-    g_gametype_5176f8.scale.vz = 0x3000;
-    g_gametype_5176f8.pos.vx = 0;
-    g_gametype_5176f8.pos.vy = 0;
-    g_gametype_5176f8.pos.vz = 1000;
-    g_gametype_5176f8.model = 3;
-    g_gametype_5176f8.colours = 0;
+    g_menuPage.menuModels.unk_64.angle.vx = 0;
+    g_menuPage.menuModels.unk_64.angle.vy = 0;
+    g_menuPage.menuModels.unk_64.scale.vx = 0x3000;
+    g_menuPage.menuModels.unk_64.angle.vz = 0;
+    g_menuPage.menuModels.unk_64.scale.vy = 0x3000;
+    g_menuPage.menuModels.unk_64.scale.vz = 0x3000;
+    g_menuPage.menuModels.unk_64.pos.vx = 0;
+    g_menuPage.menuModels.unk_64.pos.vy = 0;
+    g_menuPage.menuModels.unk_64.pos.vz = 1000;
+    g_menuPage.menuModels.unk_64.model = 3;
+    g_menuPage.menuModels.unk_64.colours = 0;
 }
 
 // FUNCTION: 0x004333f0
@@ -318,20 +320,20 @@ s32 sub_4333f0(void)
     s32 done = sub_433860();
     s32 i;
 
-    switch (g_gametype_517786)
+    switch (g_menuPage.menuModels.unk_f2)
     {
     case 0:
-        if (!sub_458010(g_gametype_517788) && done)
+        if (!sub_458010(g_menuPage.menuModels.unk_f4) && done)
         {
-            g_gametype_517786 = 1;
-            sub_458210(&g_gametype_51778a, TWEEN_SLOW_IN, 12, 0, 0, 0x3000, 1);
+            g_menuPage.menuModels.unk_f2 = 1;
+            sub_458210(&g_menuPage.menuModels.unk_f6, TWEEN_SLOW_IN, 12, 0, 0, 0x3000, 1);
         }
         sub_41d3b0(9, 0);
         break;
     case 1:
-        if (!sub_458010(g_gametype_51778a))
+        if (!sub_458010(g_menuPage.menuModels.unk_f6))
         {
-            g_gametype_517786 = 2;
+            g_menuPage.menuModels.unk_f2 = 2;
             return 0;
         }
         break;
@@ -339,56 +341,58 @@ s32 sub_4333f0(void)
         if (sub_450eb0() & 0x80)
         {
             sub_44ffb0();
-            g_gametype_517786 = 4;
+            g_menuPage.menuModels.unk_f2 = 4;
             sub_4557c0(6, 3);
-            sub_458210(&g_gametype_517788, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            sub_458210(&g_menuPage.menuModels.unk_f4, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
             if (g_game->gameType == 9)
-                sub_458210(&g_gametype_517789, TWEEN_SLOW_OUT, 12, 0, 0, 1000, 1);
+                sub_458210(&g_menuPage.menuModels.unk_f5, TWEEN_SLOW_OUT, 12, 0, 0, 1000, 1);
             else
-                sub_458210(&g_gametype_51778a, TWEEN_SLOW_IN, 12, 0, 0x3000, 0, 1);
+                sub_458210(&g_menuPage.menuModels.unk_f6, TWEEN_SLOW_IN, 12, 0, 0x3000, 0, 1);
             sub_41d3b0(10, 0);
         }
         if (sub_4336e0())
         {
-            if ((g_game->gameType == 8 && g_gametype_517787 != 0) || g_game->gameType == 3 ||
+            if ((g_game->gameType == 8 && g_menuPage.menuModels.unk_f3 != 0) ||
+                g_game->gameType == 3 ||
                 g_game->gameType == 4 ||
-                (g_game->gameType == 9 && g_game->playerCount - 2 <= g_gametype_517787) ||
-                g_game->playerCount - 1 <= g_gametype_517787)
+                (g_game->gameType == 9 &&
+                 g_game->playerCount - 2 <= g_menuPage.menuModels.unk_f3) ||
+                g_game->playerCount - 1 <= g_menuPage.menuModels.unk_f3)
             {
-                g_gametype_517786 = 4;
+                g_menuPage.menuModels.unk_f2 = 4;
                 sub_4557c0(6, 3);
             }
             else
             {
-                g_gametype_517786 = 3;
+                g_menuPage.menuModels.unk_f2 = 3;
             }
-            sub_458210(&g_gametype_517788, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+            sub_458210(&g_menuPage.menuModels.unk_f4, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
             sub_41d3b0(10, 0);
-            sub_458210(&g_gametype_51778a, TWEEN_SLOW_IN, 12, 0, 0x3000, 0, 1);
+            sub_458210(&g_menuPage.menuModels.unk_f6, TWEEN_SLOW_IN, 12, 0, 0x3000, 0, 1);
             return 0;
         }
         break;
     case 3:
-        if (!sub_458010(g_gametype_51778a))
+        if (!sub_458010(g_menuPage.menuModels.unk_f6))
         {
             if (g_game->gameType == 9)
-                g_gametype_517787 += 2;
+                g_menuPage.menuModels.unk_f3 += 2;
             else
-                g_gametype_517787++;
-            g_gametype_517786 = 1;
-            sub_458210(&g_gametype_517788, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
-            sub_458210(&g_gametype_51778a, TWEEN_SLOW_IN, 12, 0, 0, 0x3000, 1);
+                g_menuPage.menuModels.unk_f3++;
+            g_menuPage.menuModels.unk_f2 = 1;
+            sub_458210(&g_menuPage.menuModels.unk_f4, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+            sub_458210(&g_menuPage.menuModels.unk_f6, TWEEN_SLOW_IN, 12, 0, 0, 0x3000, 1);
             sub_41d3b0(9, 0);
             return 0;
         }
         break;
     case 4:
-        if (!sub_458010(g_gametype_517788) && done)
+        if (!sub_458010(g_menuPage.menuModels.unk_f4) && done)
         {
-            if (g_gametype_51771c)
-                free(g_gametype_51771c);
+            if (g_menuPage.menuModels.unk_64.colours)
+                free(g_menuPage.menuModels.unk_64.colours);
             for (i = 0; i < 18; i++)
-                g_game->controllers[i] = g_gametype_517774[i];
+                g_game->controllers[i] = g_menuPage.menuModels.unk_e0[i];
             if ((g_game->gameType == 8 || g_game->gameType == 3 || g_game->gameType == 4) &&
                 g_5191cc == 0)
             {
@@ -414,10 +418,10 @@ s32 sub_4336e0(void)
         device = sub_450f80(0x40);
         if (g_game->mode == 2)
         {
-            for (i = 0; i < g_gametype_517787; i++)
-                if (i == g_gametype_517774[device])
+            for (i = 0; i < g_menuPage.menuModels.unk_f3; i++)
+                if (i == g_menuPage.menuModels.unk_e0[device])
                     return 0;
-            g_gametype_517774[device] = g_gametype_517787;
+            g_menuPage.menuModels.unk_e0[device] = g_menuPage.menuModels.unk_f3;
             return 1;
         }
         switch (g_game->gameType)
@@ -425,20 +429,20 @@ s32 sub_4336e0(void)
         case 3:
         case 4:
         case 10:
-            sub_450f60(g_gametype_517774);
-            g_gametype_517774[device] = 0;
+            sub_450f60(g_menuPage.menuModels.unk_e0);
+            g_menuPage.menuModels.unk_e0[device] = 0;
             return 1;
         case 9:
-            for (i = 0; i < g_gametype_517787; i += 2)
+            for (i = 0; i < g_menuPage.menuModels.unk_f3; i += 2)
                 if (g_game->unk_2988[i / 2] == device)
                     return 0;
-            g_game->unk_2988[g_gametype_517787 >> 1] = device;
+            g_game->unk_2988[g_menuPage.menuModels.unk_f3 >> 1] = device;
             return 1;
         }
-        for (i = 0; i < g_gametype_517787; i++)
+        for (i = 0; i < g_menuPage.menuModels.unk_f3; i++)
             if ((&g_game->unk_299f)[i] == device)
                 return 0;
-        (&g_game->unk_299f)[g_gametype_517787] = device;
+        (&g_game->unk_299f)[g_menuPage.menuModels.unk_f3] = device;
         return 1;
     }
     return 0;

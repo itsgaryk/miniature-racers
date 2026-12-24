@@ -105,5 +105,4 @@ void sub_426d40(sheet_t *sheet, s16 x, s16 y, s16 z, s16 steps,
                 s32 objectX, s32 objectY, s32 objectZ);
 void sub_426e60(task_t *task);
 
-
 #endif

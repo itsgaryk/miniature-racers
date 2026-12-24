@@ -22,7 +22,7 @@
 #include "loader.h"
 #include "quad.h"
 
-/* Screens after a race, in g_51b60e. The names of the others are not known. */
+/* Screens after a race, in g_menuState.common.nextScreen. The names of the others are not known. */
 #define SCREEN_8        8
 #define SCREEN_LEAVE    12
 
@@ -92,12 +92,6 @@ extern s16 g_46da50[8];
 extern s16 g_46da60[8];
 extern s16 g_46da70[8][3];
 extern s16 g_46daa0[8][3];
-extern textBox_t g_postrace_519d8c;
-extern textBox_t g_postrace_519db0;
-extern textBox_t g_postrace_519f84[6];
-extern s32 g_postrace_51a214[];
-extern postScreen_t g_postrace_51a234;
-
 
 s16 sub_4166d0(s16 *out);
 void sub_417100(s32 set);

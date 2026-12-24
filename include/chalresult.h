@@ -31,18 +31,6 @@ typedef struct modelSlot_t
 
 extern lightSetup_t g_46dad0[3];
 extern u8 g_46db38[];
-extern light_t g_challenge_519c70[3];
-extern image_t *g_challenge_51a1c8;
-extern modelSlot_t g_challenge_51a1d0[2]; /* the spinning trophies */
-extern s16 g_challenge_51a1e0;
-extern textBox_t g_chalresult_51a234;
-extern textBox_t g_chalresult_51a258;
-extern u8 g_chalresult_51a27c; /* tween id */
-extern u8 g_chalresult_51a27d; /* state of the challenge-completed screen */
-extern u16 g_chalresult_51a27e;
-extern scroller_t g_chalresult_51a280;
-extern screenItem_t g_51b5dc;
-extern u8 g_51b60b;
 extern u8 g_51b610;
 extern s32 g_592e1c;
 

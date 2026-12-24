@@ -156,14 +156,6 @@ extern s32 g_4cd87c;                /* frame to stop at */
 extern u8 g_4cd880[256];            /* texture pages to upload again */
 extern portrait_t g_4d5340[];
 extern image_t *g_5171a0;
-extern textBox_t g_video_5176b8;
-extern panel_t g_video_5176dc;
-extern panel_t g_video_51771c;
-extern panel_t g_video_51775c;
-extern panel_t g_video_51779c;
-extern u16 g_video_5177dc;
-extern u16 g_video_5177de;                /* choice on the network screen */
-extern u8 g_video_5177e0[];
 extern faceAnim_t **g_519238;
 extern faceAnim_t **g_51923c;
 extern u16 g_519234;                /* current entrant */

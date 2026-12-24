@@ -9,6 +9,7 @@
 #include "game.h"
 #include "loader.h"
 #include "menu.h"
+#include "menustate.h"
 #include "option.h"
 #include "racescreen.h"
 #include "table.h"
@@ -24,58 +25,59 @@ char *g_473a28[8] = { "1ST", "2ND", "3RD", "4TH", "5TH", "6TH", "7TH", "8TH" };
 // FUNCTION: 0x0041a220
 void sub_41a220(s32 screen, s16 x, s16 y)
 {
-    s16 shift = g_51b60d != 8 ? x : 0;
-    s16 slide = sub_458060(g_racescreen_51a234);
+    s16 shift = g_menuState.common.screen != 8 ? x : 0;
+    s16 slide = sub_458060(g_menuState.racescreen.unk_6bc);
     s32 ready;
 
     sub_414e60(&ready);
-    if (g_51b608 < 38)
+    if (g_menuState.racescreen.unk_1a90 < 38)
     {
-        g_51b608++;
-        if (g_51b608 == 25)
-            sub_458210(&g_racescreen_51a234, TWEEN_SLOW_IN, 12, 0, 0, 320, 1);
+        g_menuState.racescreen.unk_1a90++;
+        if (g_menuState.racescreen.unk_1a90 == 25)
+            sub_458210(&g_menuState.racescreen.unk_6bc, TWEEN_SLOW_IN, 12, 0, 0, 320, 1);
     }
-    else if (g_51b608 == 38)
+    else if (g_menuState.racescreen.unk_1a90 == 38)
     {
-        g_51b608++;
+        g_menuState.racescreen.unk_1a90++;
         g_game->unk_2976--;
-        sub_458210(&g_racescreen_51a234, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
+        sub_458210(&g_menuState.racescreen.unk_6bc, TWEEN_SLOW_IN, 12, 0, 320, 0, 1);
     }
-    else if (g_51b608 < 50)
+    else if (g_menuState.racescreen.unk_1a90 < 50)
     {
-        g_51b608++;
+        g_menuState.racescreen.unk_1a90++;
     }
     sub_418680(screen, shift);
-    if (sub_458010(g_51b5e6))
-        sub_40cca0(&g_challenge_519db0, y, 0);
+    if (sub_458010(g_menuState.common.unk_1a6e))
+        sub_40cca0(&g_menuState.challenge.unk_238, y, 0);
     else
-        sub_40cca0(&g_challenge_519db0, 0, slide);
-    if (g_51b608 >= 25 && g_51b608 <= 38 && g_game->unk_2976 == 1)
-        sub_40cca0(&g_challenge_519d8c, 0, slide);
+        sub_40cca0(&g_menuState.challenge.unk_238, 0, slide);
+    if (g_menuState.racescreen.unk_1a90 >= 25 && g_menuState.racescreen.unk_1a90 <= 38 &&
+        g_game->unk_2976 == 1)
+        sub_40cca0(&g_menuState.challenge.unk_214, 0, slide);
     else
-        sub_40cca0(&g_challenge_519d8c, y, 0);
-    if (g_51b608 >= 38 && g_game->unk_2976 == 0)
+        sub_40cca0(&g_menuState.challenge.unk_214, y, 0);
+    if (g_menuState.racescreen.unk_1a90 >= 38 && g_game->unk_2976 == 0)
     {
         sub_43c1b0(&g_levelData.images[13 + g_levelData.groups->first[6]], 0xf3, slide, 0);
     }
-    else if (g_51b608 >= 50 && g_game->unk_2976 == 0)
+    else if (g_menuState.racescreen.unk_1a90 >= 50 && g_game->unk_2976 == 0)
     {
         sub_43c1b0(&g_levelData.images[13 + g_levelData.groups->first[6]], 0xf3, y, 0);
     }
     else
     {
-        sprintf(g_519bd2, "%d", g_game->unk_2976);
-        sub_40cda0("LIVES\nREMAINING:", &g_challenge_519d8c, 0xf4);
-        sub_40cda0(g_519bd2, &g_challenge_519db0, 0xf4);
+        sprintf(g_menuState.common.text, "%d", g_game->unk_2976);
+        sub_40cda0("LIVES\nREMAINING:", &g_menuState.challenge.unk_214, 0xf4);
+        sub_40cda0(g_menuState.common.text, &g_menuState.challenge.unk_238, 0xf4);
     }
-    sub_40cda0("NUMBER OF LIVES", &g_challenge_519df8, 0xf4);
+    sub_40cda0("NUMBER OF LIVES", &g_menuState.challenge.unk_280, 0xf4);
     if (sub_4192e0(0))
     {
         if (g_game->unk_2976 == 0)
             sub_417350(11, 1, 1);
         else
             sub_417350(12, 1, 1);
-        sub_458210(&g_racescreen_51a234, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
+        sub_458210(&g_menuState.racescreen.unk_6bc, TWEEN_SLOW_OUT, 12, 0, 0, 320, 1);
     }
 }
 
@@ -87,17 +89,17 @@ void sub_41a480(s32 screen, s16 x, s16 y)
 
     if (screen == 3)
     {
-        sub_40cda0("RACE RESULTS", &g_challenge_519df8, 0xf4);
+        sub_40cda0("RACE RESULTS", &g_menuState.challenge.unk_280, 0xf4);
         sub_418680(screen, x);
         if (sub_414ca0())
         {
-            sprintf(g_519bd2, "%s %s", g_473a28[0], sub_4097e0(0));
-            sub_40cda0(g_519bd2, &g_challenge_519e64[8], 0xf4);
+            sprintf(g_menuState.common.text, "%s %s", g_473a28[0], sub_4097e0(0));
+            sub_40cda0(g_menuState.common.text, &g_menuState.challenge.unk_2ec[8], 0xf4);
         }
-        sub_40cda0("LOSER:", &g_challenge_519e64[9], 0xf4);
-        sub_40cda0(sub_4097e0(1), &g_challenge_519e64[17], 0xf4);
+        sub_40cda0("LOSER:", &g_menuState.challenge.unk_2ec[9], 0xf4);
+        sub_40cda0(sub_4097e0(1), &g_menuState.challenge.unk_2ec[17], 0xf4);
         if (sub_414ca0())
-            sub_40cda0("WINNER", &g_challenge_519dd4, 0xf4);
+            sub_40cda0("WINNER", &g_menuState.challenge.unk_25c, 0xf4);
         if (sub_4192e0(0))
         {
             if (sub_414e60(&result))
@@ -141,21 +143,21 @@ void sub_41a600(s32 screen, s16 x, s16 y)
 
     sub_416030(&time, &target);
     sub_418680(screen, x);
-    sub_43cbf0(target, g_519bd2);
-    sub_40cda0("TARGET TIME:", &g_challenge_519e64[8], 0xf4);
-    sub_40cda0(g_519bd2, &g_challenge_519e64[16], 0xf4);
-    sub_43cbf0(time, g_519bd2);
-    sub_40cda0("YOUR TIME:", &g_challenge_519e64[9], 0xf4);
+    sub_43cbf0(target, g_menuState.common.text);
+    sub_40cda0("TARGET TIME:", &g_menuState.challenge.unk_2ec[8], 0xf4);
+    sub_40cda0(g_menuState.common.text, &g_menuState.challenge.unk_2ec[16], 0xf4);
+    sub_43cbf0(time, g_menuState.common.text);
+    sub_40cda0("YOUR TIME:", &g_menuState.challenge.unk_2ec[9], 0xf4);
     if (time >= target || sub_414ca0())
-        sub_40cda0(g_519bd2, &g_challenge_519e64[17], 0xf4);
+        sub_40cda0(g_menuState.common.text, &g_menuState.challenge.unk_2ec[17], 0xf4);
     if (time < target && time < 0x7fffffff)
     {
         if (sub_414ca0())
-            sub_40cda0("A NEW RECORD!", &g_challenge_519dd4, 0xf4);
+            sub_40cda0("A NEW RECORD!", &g_menuState.challenge.unk_25c, 0xf4);
     }
     else
     {
-        sub_40cda0("BAD LUCK!", &g_challenge_519dd4, 0xf4);
+        sub_40cda0("BAD LUCK!", &g_menuState.challenge.unk_25c, 0xf4);
     }
     if (sub_4192e0(0))
     {
@@ -182,8 +184,8 @@ void sub_41a760(s32 screen, s16 x, s16 y)
     s32 i;
 
     sub_418680(screen, x);
-    sub_40cda0("KNOCKOUT\nCHAMPION", &g_challenge_519df8, 0xf4);
-    sub_40cda0(g_game->characters[g_game->unk_299e].name, &g_challenge_519e40, 0xf4);
+    sub_40cda0("KNOCKOUT\nCHAMPION", &g_menuState.challenge.unk_280, 0xf4);
+    sub_40cda0(g_game->characters[g_game->unk_299e].name, &g_menuState.challenge.unk_2c8, 0xf4);
     if (sub_4192e0(0))
     {
         sub_417560();

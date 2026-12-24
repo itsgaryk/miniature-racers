@@ -13,7 +13,6 @@ extern spriteDef_t g_470628;
 extern u16 g_470638; /* text flash phase */
 extern char *g_473a18[];         /* knockout round names */
 extern char *g_47bda4;           /* name of the record holder */
-extern char g_frontend_519c36[]; /* record time */
 extern image_t g_58fce0[];
 
 void sub_4363a0(s32 unused, s32 time, s32 *record);
