@@ -8,6 +8,9 @@
 #include "race.h"
 #include "racecamera.h"
 
+// GLOBAL: 0x004d1040
+cameraPreset_t g_4d1040[MAX_VIEWS];
+
 // FUNCTION: 0x004574d0
 void sub_4574d0(camera_t *camera)
 {

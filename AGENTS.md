@@ -23,10 +23,10 @@ python3 tools/decomp.py gate   # must print "GATE: green"
 | `decomp.py gate` | Everything. Must be green before a merge. |
 | `decomp.py progress` | Run the gate, then update `progress/functions.csv` and the README |
 
-`tools/link.py build` links the whole program, taking what is not finished from your own copy of
-the game. Unfinished functions (`STUB`) come from the original unless you name them:
-`link.py build --try hud` runs the source of that unit's stubs. A stub that misbehaves there has a
-real mistake, not only a different register, so this is a quick way to find what is wrong with it.
+`tools/link.py build` links the whole program with every function from the source, including the
+unfinished ones (`STUB`). So a stub must behave like the original even though its bytes differ: when
+you change one, run both versions on the same input. `link.py build --original hud` takes that
+unit's stubs from your copy of the game instead, to find the function that causes a fault.
 
 A function is **matched** when every byte is identical, with every address filled in: each call must
 reach the right function, each variable must be the right one, and strings and constants must have
@@ -47,8 +47,6 @@ the right contents. It must also pass `rules`.
   that nothing refers to, right after a table, usually belong to it.
 - The compiler folds a constant index into the address, so `table[i - 1]` refers to a place before
   the table. Do not declare the table there.
-- An unfinished function comes from the original and may reach a variable from its neighbour, or
-  compare with the address of the next one. Define such a variable once the function is finished.
 - `include/<unit>.h` holds the unit's prototypes, `extern` globals and types. There is one
   declaration of each, in the header of the unit that owns it, and no `extern` in `src/`. Add what
   you need to another lane's header, in address order, but tell that lane before changing what is

@@ -12,7 +12,10 @@ typedef struct
     s16 height;   /* 0x4 */
 } cameraPreset_t; /* 0x6 */
 
-extern cameraPreset_t g_4d1040[];
+#define MAX_VIEWS       100
+#define START_VIEW      19  /* the angle of the start camera, probably */
+
+extern cameraPreset_t g_4d1040[MAX_VIEWS];
 
 void sub_4574d0(camera_t *camera);
 void sub_4575b0(camera_t *camera);

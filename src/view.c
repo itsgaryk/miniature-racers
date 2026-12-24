@@ -36,8 +36,14 @@ s32 g_543ad8;
 
 // GLOBAL: 0x004cd340
 SVECTOR g_tileCorners[4];
+// GLOBAL: 0x004cd388
+point_t *g_leftEdge[10];
+// GLOBAL: 0x004cd3b0
+point_t *g_rightEdge[10];
 // GLOBAL: 0x004cd3d8
 s32 g_isCorner[10];
+// GLOBAL: 0x00520970
+sheet_t g_sheetPool[MAX_SHEETS];
 
 #define MIN(a, b)   ((a) < (b) ? (a) : (b))
 #define MAX(a, b)   ((a) > (b) ? (a) : (b))

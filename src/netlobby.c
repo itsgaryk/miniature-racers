@@ -264,7 +264,7 @@ void sub_405460(void)
     sub_432560("CHAT", &g_menuState.netlobby.unk_484, 0xfd);
 }
 
-// STUB: 0x00405910
+// FUNCTION: 0x00405910
 void sub_405910(void)
 {
     s16 x = sub_458060(g_menuState.netlobby.unk_704);

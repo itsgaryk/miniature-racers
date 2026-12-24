@@ -1,6 +1,7 @@
 /* racesetup.c -- the start of a race: tasks for the grid, messages and sounds, lights, and what is
    special about each track */
 
+#include "racecamera.h"
 #include "racesetup.h"
 #include "gamemath.h"
 #include "loader.h"
@@ -1282,19 +1283,19 @@ void sub_427d00(s32 track)
 // FUNCTION: 0x00429010
 void sub_429010(s32 track)
 {
-    g_4d10b2.vx = g_race.unk_1d0;
+    g_4d1040[START_VIEW].heading = g_race.unk_1d0;
     g_race.unk_1c4 = 0;
     g_516840 = -1;
     switch (track)
     {
     case 2:
         sub_4278b0();
-        g_4d10b2.vx = 300;
-        g_4d10b2.vz = 800;
+        g_4d1040[START_VIEW].heading = 300;
+        g_4d1040[START_VIEW].height = 800;
         if (g_race.unk_e4 == 1)
         {
             g_race.unk_1c4 = 1;
-            g_race.unk_1c8 = g_4d10b2.vx;
+            g_race.unk_1c8 = g_4d1040[START_VIEW].heading;
         }
         break;
     case 3:
@@ -1305,13 +1306,13 @@ void sub_429010(s32 track)
         sub_4278b0();
         break;
     case 7:
-        g_4d10b2.vy = 600;
-        g_4d10b2.vz = 1000;
-        g_4d10b2.vx = 0;
+        g_4d1040[START_VIEW].distance = 600;
+        g_4d1040[START_VIEW].height = 1000;
+        g_4d1040[START_VIEW].heading = 0;
         break;
     case 13:
         sub_426d40(&g_sheetPool[8], 0, 2, 0, 550, 7743, 1922, 264);
-        g_4d10b2.vx = -1640;
+        g_4d1040[START_VIEW].heading = -1640;
         /* fall through */
     case 11:
     case 12:
@@ -1320,23 +1321,23 @@ void sub_429010(s32 track)
         if (g_race.unk_e4 == 1)
         {
             g_race.unk_1c4 = 1;
-            g_race.unk_1c8 = g_4d10b2.vx;
+            g_race.unk_1c8 = g_4d1040[START_VIEW].heading;
         }
         break;
     case 21:
-        g_4d10b2.vx = 1500;
+        g_4d1040[START_VIEW].heading = 1500;
         break;
     case 22:
-        g_4d10b2.vx = 1500;
+        g_4d1040[START_VIEW].heading = 1500;
         break;
     case 23:
-        g_4d10b2.vx = 1500;
+        g_4d1040[START_VIEW].heading = 1500;
         break;
     case 24:
-        g_4d10b2.vx = 1500;
+        g_4d1040[START_VIEW].heading = 1500;
         break;
     case 25:
-        g_4d10b2.vx = 1500;
+        g_4d1040[START_VIEW].heading = 1500;
         break;
     case 31:
         sub_427c00(0);
@@ -1348,20 +1349,20 @@ void sub_429010(s32 track)
         sub_427330();
         sub_427c50();
         sub_427c00(0);
-        g_4d10b2.vx = 300;
+        g_4d1040[START_VIEW].heading = 300;
         break;
     case 34:
         if (g_race.unk_e4 == 1)
         {
             g_race.unk_1c4 = 1;
-            g_race.unk_1c8 = g_4d10b2.vx;
+            g_race.unk_1c8 = g_4d1040[START_VIEW].heading;
         }
         break;
     case 35:
         if (g_race.unk_e4 == 1)
         {
             g_race.unk_1c4 = 1;
-            g_race.unk_1c8 = g_4d10b2.vx;
+            g_race.unk_1c8 = g_4d1040[START_VIEW].heading;
         }
         sub_45ee40();
         sub_427c00(0);
@@ -1377,32 +1378,32 @@ void sub_429010(s32 track)
     case 45:
         break;
     case 51:
-        g_4d10b2.vy = 600;
-        g_4d10b2.vz = 700;
+        g_4d1040[START_VIEW].distance = 600;
+        g_4d1040[START_VIEW].height = 700;
         break;
     case 52:
     case 53:
     case 54:
-        g_4d10b2.vy = 600;
-        g_4d10b2.vz = 870;
+        g_4d1040[START_VIEW].distance = 600;
+        g_4d1040[START_VIEW].height = 870;
         break;
     case 55:
     case 56:
     case 57:
     case 58:
-        g_4d10b2.vy = 600;
-        g_4d10b2.vz = 750;
+        g_4d1040[START_VIEW].distance = 600;
+        g_4d1040[START_VIEW].height = 750;
         break;
     case 61:
-        g_4d10b2.vz = 900;
+        g_4d1040[START_VIEW].height = 900;
         break;
     case 62:
         break;
     case 63:
         break;
     case 64:
-        g_4d10b2.vz = 800;
-        g_4d10b2.vx = 1500;
+        g_4d1040[START_VIEW].height = 800;
+        g_4d1040[START_VIEW].heading = 1500;
         break;
     case 65:
         break;
@@ -1418,20 +1419,20 @@ void sub_429010(s32 track)
         if (g_race.unk_e4 == 1)
         {
             g_race.unk_1c4 = 1;
-            g_race.unk_1c8 = g_4d10b2.vx;
+            g_race.unk_1c8 = g_4d1040[START_VIEW].heading;
         }
         break;
     case 73:
-        g_4d10b2.vx = -400;
-        g_4d10b2.vy = 500;
-        g_4d10b2.vz = 900;
+        g_4d1040[START_VIEW].heading = -400;
+        g_4d1040[START_VIEW].distance = 500;
+        g_4d1040[START_VIEW].height = 900;
         break;
     case 74:
     case 75:
     case 76:
     case 77:
     case 78:
-        g_4d10b2.vz = 800;
+        g_4d1040[START_VIEW].height = 800;
         break;
     }
 }

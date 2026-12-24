@@ -145,7 +145,7 @@ void sub_419c00(s32 screen, s16 x, s16 y)
     case 6:
         for (group = 0; group <= 6; group++)
         {
-            sub_4323c0(&g_menuState.raceover.unk_6bc[group], 0, y);
+            sub_4323c0(&g_menuState.raceover.unk_6bc[group], y, 0);
             sub_4328f0(&g_menuState.raceover.unk_6bc[group], g_game->unk_2974 == group, 0x1800);
             sub_432560(sub_45c990(group), &g_menuState.raceover.unk_6bc[group], 0xf4);
         }
