@@ -17,8 +17,9 @@ with every function from the source here, so the unfinished functions do not hol
 All 37 are written and are marked `// STUB:` in `src/`. Run side by side with the original on
 captured game states, they gave the same results
 ([PR 45](https://github.com/itsgaryk/miniature-racers/pull/45)). Matching them would not change how
-the game plays. An automatic search over source variations has been run on them and has mostly
-stopped finding matches.
+the game plays, and an automatic search over source variations has mostly stopped finding matches.
+So this is optional, and no more work on it is planned while the game is fully playable. The lists
+below are for anyone who wants to pick it up.
 
 **Off by** is the number of instructions that differ in the best attempt so far, noted by hand on
 23 December 2026. The version in `src/` can be further off, because some best attempts used code
@@ -84,9 +85,9 @@ from the player's copy, with the icon (1,300 bytes). `python3 tools/link.py miss
 
 | Table | Contents |
 |---|---|
-| `g_472438` | Layout of the career map |
-| `g_473a50`, `g_473b58`, `g_473c60`, `g_473d68`, `g_473e70` | Which commentary clips belong to which phrase |
-| `g_4746e8`, `g_474d00` | Music scripts, and where each one starts |
+| `g_472438` | The career's road map: what is in each square of a 30 by 51 grid |
+| `g_473a50`, `g_473b58`, `g_473c60`, `g_473d68`, `g_473e70` | The phrases of five commentators: the first and last video frame of each |
+| `g_4746e8`, `g_474d00` | The steps of 17 scripted sequences, which move cars and the camera, play sounds and wait, and where each one starts |
 
 They can stay like this: the player needs their own copy for the other data files anyway.
 
