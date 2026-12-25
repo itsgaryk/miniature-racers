@@ -1,4 +1,6 @@
+import csv
 import datetime
+import re
 import sys
 import tempfile
 import unittest
@@ -67,6 +69,17 @@ class ProgressTest(unittest.TestCase):
                 self.functions(rows)
                 with self.assertRaises(progress.DataError):
                     progress.update(self.root, DAY_1)
+
+
+class WhatsLeftTest(unittest.TestCase):
+    def test_lists_the_unfinished_functions(self):
+        root = Path(__file__).resolve().parent.parent
+        with open(root / "progress" / "functions.csv", encoding="utf-8", newline="") as file:
+            unfinished = [row["address"] for row in csv.DictReader(file)
+                          if row["status"] in ("todo", "in-progress")]
+        text = (root / "docs" / "WHATS_LEFT.md").read_text(encoding="utf-8")
+        listed = re.findall(r"^\| `(0x[0-9a-f]{8})` \|", text, re.MULTILINE)
+        self.assertEqual(sorted(listed), unfinished)
 
 
 if __name__ == "__main__":
