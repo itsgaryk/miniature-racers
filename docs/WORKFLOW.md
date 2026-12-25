@@ -14,6 +14,7 @@ workflow of [Squabble](https://github.com/itsgaryk/squabble), the Quarrel decomp
 3. Open a draft pull request early. Its description links the Linear ticket (such as `DECOMP-12`).
 4. When your work changes what is finished, update the files in `progress/` and run
    `python3 tools/progress.py` in the same pull request. See [progress/README.md](../progress/README.md).
+   Update [WHATS_LEFT.md](WHATS_LEFT.md) too.
 5. Before merging, rebase on the latest `main`, run the tests again, and push your own branch
    with `--force-with-lease`.
 6. Squash merge once the checks are green. Then move the ticket to *Done* and comment with the
