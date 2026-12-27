@@ -22,6 +22,14 @@ into the source, each time with the same result.
 About 35 menu screens were also compared side by side after the menu memory moved. The team screens
 past the player count were not reached.
 
+## Pictures between the steps
+
+Release candidate 3 shows more pictures than the 25 a second that the game makes. The regression race
+gives the same times with them and without them (`Smooth=0` in `display.ini`). On an imitated 60 Hz
+screen the race ran at a steady 60 pictures and 25 steps a second. Tested on 27 December 2026 under
+Wine 9: the menus, Challenge races, a pause, the results, the prize car and the start of driving
+school.
+
 ## Modes
 
 Every mode except network play was played on 23 December 2026, under Wine 9 and with a computer or a
