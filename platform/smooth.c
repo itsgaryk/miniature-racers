@@ -75,6 +75,7 @@
 
 #define KEPT_BLOCKS     16
 #define FARTHEST        600     /* what moves further in one step has jumped to another place */
+#define AT_CAR          400     /* what is nearer to a car came from it */
 
 typedef void (__cdecl *drawWorld_t)(float part);
 typedef int (__cdecl *smoothWorld_t)(drawWorld_t draw);
@@ -261,13 +262,99 @@ static int ShortPlaceBetween(SVECTOR *place, float part)
     return 1;
 }
 
+/* How far each car is from its new place in the picture that is being drawn */
+static struct
+{
+    VECTOR  place;                          /* the new one */
+    s32     x, y, z;
+} g_shift[MAX_CARS];
+
+/* What was not there the step before, such as a new puff of smoke, comes from a car as a rule. The
+   car is not at its new place yet, so the puff would appear in front of it. It goes along with the
+   car instead. Gives the car's number, or -1. */
+static int CarAt(s32 x, s32 y, s32 z)
+{
+    int nearest = -1;
+    s32 least = AT_CAR;
+    int i;
+
+    for (i = 0; i < g_race.carCount; i++)
+    {
+        s32 distance = abs(x - g_shift[i].place.vx) + abs(y - g_shift[i].place.vy)
+                     + abs(z - g_shift[i].place.vz);
+
+        if (distance < least)
+        {
+            least = distance;
+            nearest = i;
+        }
+    }
+    return nearest;
+}
+
+static void GoAlong(VECTOR *place)
+{
+    int car = CarAt(place->vx, place->vy, place->vz);
+
+    if (car >= 0)
+    {
+        place->vx += g_shift[car].x;
+        place->vy += g_shift[car].y;
+        place->vz += g_shift[car].z;
+    }
+}
+
+static void ShortGoAlong(SVECTOR *place)
+{
+    int car = CarAt(place->vx, place->vy, place->vz);
+
+    if (car >= 0)
+    {
+        place->vx += (s16)g_shift[car].x;
+        place->vy += (s16)g_shift[car].y;
+        place->vz += (s16)g_shift[car].z;
+    }
+}
+
+/* The weapon that a car holds. The rest of its place follows from the car. */
+static void MoveWeapon(car_t *car, float part)
+{
+    weaponState_t *weapon = &car->weaponState;
+    weaponState_t *before = BEFORE(weaponState_t, weapon);
+
+    if (BEFORE(car_t, car)->weapon != car->weapon)
+        return;
+    switch (car->weapon)
+    {
+    case WEAPON_1:
+        weapon->mallet.length = (s16)Between(before->mallet.length, weapon->mallet.length, part);
+        if (IsNear(weapon->mallet.headX - before->mallet.headX, weapon->mallet.headY - before->mallet.headY,
+                   weapon->mallet.headZ - before->mallet.headZ))
+        {
+            weapon->mallet.headX = (s16)Between(before->mallet.headX, weapon->mallet.headX, part);
+            weapon->mallet.headY = (s16)Between(before->mallet.headY, weapon->mallet.headY, part);
+            weapon->mallet.headZ = (s16)Between(before->mallet.headZ, weapon->mallet.headZ, part);
+        }
+        break;
+    case WEAPON_PULSE:
+        weapon->pulse.size = (s16)Between(before->pulse.size, weapon->pulse.size, part);
+        break;
+    case WEAPON_HAMMER:
+        weapon->hammer.angle = (s16)Between(before->hammer.angle, weapon->hammer.angle, part);
+        break;
+    }
+}
+
 static void MoveEffect(effect_t *effect, float part)
 {
     effect_t *before = BEFORE(effect_t, effect);
 
     /* The place in the pool may have belonged to another effect. */
     if (before->type != effect->type || before->u.s.sprite != effect->u.s.sprite)
+    {
+        GoAlong(&effect->world);
         return;
+    }
     if (!PlaceBetween(&effect->world, part))
         return;
     switch (effect->type)
@@ -293,11 +380,24 @@ static void MoveSprite(sprite_t *sprite, float part)
     sprite_t *before = BEFORE(sprite_t, sprite);
     int i;
 
-    if (!before->visible || before->unk_94 || !ShortPlaceBetween(&sprite->position, part))
+    if (!before->visible || before->unk_94)
+    {
+        ShortGoAlong(&sprite->position);
         return;
+    }
+    if (!ShortPlaceBetween(&sprite->position, part))
+        return;
+    if (before->unk_96 < sprite->unk_96)
+        sprite->unk_96 = before->unk_96;
     TurnBetween(&sprite->rotation, part);
     for (i = 0; i < 4; i++)
+    {
+        /* The top byte of each corner's colour is how solid it is. */
+        u32 solid = Between(before->unk_98[i * 2] >> 24, sprite->unk_98[i * 2] >> 24, part);
+
         ShortPlaceBetween(&sprite->vertices[i], part);
+        sprite->unk_98[i * 2] = (sprite->unk_98[i * 2] & 0xffffff) | solid << 24;
+    }
 }
 
 /* Moves everything that the drawing uses back from its new place. */
@@ -321,12 +421,17 @@ static void MoveAll(float part)
     {
         car_t *car = &g_cars[i];
 
+        g_shift[i].place = car->world;
         if (PlaceBetween(&car->world, part))
         {
             car->unk_28 = Between(*BEFORE(s32, &car->unk_28), car->unk_28, part);
             TurnBetween(&car->rotation, part);
             MatrixBetween(&car->matrix, part);
+            MoveWeapon(car, part);
         }
+        g_shift[i].x = car->world.vx - g_shift[i].place.vx;
+        g_shift[i].y = car->world.vy - g_shift[i].place.vy;
+        g_shift[i].z = car->world.vz - g_shift[i].place.vz;
     }
     for (sheet = g_race.sheets; sheet; sheet = sheet->next)
         ShortPlaceBetween(&sheet->position, part);
@@ -337,10 +442,17 @@ static void MoveAll(float part)
     }
     for (i = g_race.unk_29c; i >= 0; i = g_4cdcb0[i].next)
     {
-        if (BEFORE(worldObject_t, &g_4cdcb0[i])->model == g_4cdcb0[i].model &&
-            ShortPlaceBetween(&g_4cdcb0[i].pos, part))
+        worldObject_t *model = &g_4cdcb0[i];
+        worldObject_t *before = BEFORE(worldObject_t, model);
+
+        if (before->model != model->model || !before->unk_58)
         {
-            MatrixBetween(&g_4cdcb0[i].local, part);
+            if (model->unk_58)
+                ShortGoAlong(&model->pos);
+        }
+        else if (ShortPlaceBetween(&model->pos, part))
+        {
+            MatrixBetween(&model->local, part);
         }
     }
     for (effect = g_515c64; effect; effect = effect->next)
@@ -358,8 +470,33 @@ static void MoveAll(float part)
 
 /* -- drawing -- */
 
+/* What a car is drawn over changes when it leaves a ramp, for instance. On the way it is still there
+   in part, so it is not hidden yet by what it was above. The depths were worked out when the race was
+   drawn the last time, and are still in the variables as they were kept after that. */
+static void KeepCarsOnTop(void)
+{
+    int i;
+
+    for (i = 0; i < g_race.carCount; i++)
+    {
+        car_t *car = &g_cars[i];
+        worldObject_t *model = &g_4cdcb0[car->unk_8e];
+        worldObject_t *shown = (worldObject_t *)(g_smooth.last + ((char *)model - g_smooth.base));
+        sprite_t *kept;
+
+        if (model->unk_58 && shown->unk_58 && shown->unk_54 < model->unk_54)
+            model->unk_54 = shown->unk_54;
+        if (car->sprite)
+        {
+            kept = (sprite_t *)(g_smooth.last + ((char *)car->sprite - g_smooth.base));
+            if (kept->unk_96 < car->sprite->unk_96)
+                car->sprite->unk_96 = kept->unk_96;
+        }
+    }
+}
+
 /* The second half of sub_4484d0 */
-static void DrawWorld(void)
+static void DrawWorld(int between)
 {
     MATRIX view;
 
@@ -381,6 +518,8 @@ static void DrawWorld(void)
     else
     {
         sub_40d610(&view);
+        if (between)
+            KeepCarsOnTop();
     }
     sub_44b060();
     sub_442a20();
@@ -416,12 +555,15 @@ static void DrawWorld(void)
 /* Draws the race again: 0 is the step before the last, 1 the last. */
 static void __cdecl DrawBetween(float part)
 {
+    int between;
+
     Keep(g_smooth.now);
     PutBack(g_smooth.last);
-    if (g_smooth.steps >= 2 && part < 1)
+    between = g_smooth.steps >= 2 && part < 1;
+    if (between)
         MoveAll(part);
     g_race.unk_2a0 = -1;        /* models that the drawing would free, which it has done already */
-    DrawWorld();
+    DrawWorld(between);
     PutBack(g_smooth.now);
 }
 
@@ -585,7 +727,62 @@ void sub_4484d0(void)
     }
     sub_45f320();
     smooth = (g_game->mode != 4 || g_netActive) && StartWorld();
-    DrawWorld();
+    DrawWorld(0);
     if (smooth)
         g_smooth.end();
+}
+
+/* Draws the race's sprites, those that can be seen through last and by depth. The original leaves out
+   the last of the 256 lists each time, so a puff of smoke is missing from a picture whenever its
+   depth ends in 255. With more pictures, that showed as flickering. */
+void sub_408a30(MATRIX *view)
+{
+    sprite_t *sprite;
+    sprite_t *next;
+    sortedSprite_t *entry;
+    sortedSprite_t *following;
+    int i;
+    int bucket;
+
+    if (g_4734c8)
+    {
+        memset(g_8bf100, 0, sizeof(g_8bf100));
+        memset(g_8c04a0, 0, sizeof(g_8c04a0));
+        g_8c08a0 = 0;
+    }
+    for (sprite = g_race.sprites; sprite; sprite = next)
+    {
+        next = sprite->next;
+        if (sprite->unk_94)
+        {
+            sub_408f10(sprite);
+        }
+        else if (sprite->visible)
+        {
+            sub_408b20(sprite, view);
+        }
+    }
+    if (!g_4734c8)
+    {
+        return;
+    }
+    for (i = 0; i < DEPTH_BUCKETS; i++)
+    {
+        for (entry = g_8bf100[i]; entry; entry = following)
+        {
+            bucket = (entry->matrix.t[2] & 0xff0000) >> 16;
+            following = entry->next;
+            entry->next = g_8c04a0[bucket];
+            g_8c04a0[bucket] = entry;
+        }
+    }
+    for (i = 0; i < DEPTH_BUCKETS; i++)
+    {
+        for (entry = g_8c04a0[i]; entry; entry = entry->next)
+        {
+            SetTransMatrix(&entry->matrix);
+            SetRotMatrix(&entry->matrix);
+            sub_40afa0(entry->sprite);
+        }
+    }
 }
