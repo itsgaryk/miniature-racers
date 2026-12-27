@@ -72,6 +72,8 @@ static Picture *g_recording = g_next;
 static States g_now;                    /* the states as the game set them */
 static drawWorld_t g_drawWorld;
 static bool g_enabled = true;
+static int g_rate;                      /* the most pictures a second, or 0 */
+static double g_turnTime;               /* when the next one may come, if g_rate is below the screen's */
 static bool g_jump;                     /* the new picture has nothing to do with the old one */
 static int g_texturesLoaded;
 static int g_flips;                     /* since the last turn of the main loop */
@@ -84,9 +86,10 @@ static float g_shownPart = 1;
 
 /* -- recording -- */
 
-void FramesSetEnabled(bool enabled)
+void FramesSetRate(int rate)
 {
-    g_enabled = enabled;
+    g_enabled = rate <= 0 || rate > 1000 / STEP;
+    g_rate = rate;
 }
 
 static bool Smooth()
@@ -463,6 +466,13 @@ void FrameTurn()
     /* Showing a picture normally waits for the screen. This is for when it does not. */
     if (now - g_lastStart < refresh * 0.8 - 1)
         return;
+    if (g_rate > 0 && g_rate < RendererRefreshRate())
+    {
+        if (now < g_turnTime)
+            return;
+        const double turn = 1000.0 / g_rate;
+        g_turnTime = now - g_turnTime > turn ? now + turn : g_turnTime + turn;
+    }
     /* The screen takes the pictures at even times, so they must show even times too. */
     if (now - g_lastShown < refresh)
         now = g_lastShown;

@@ -25,7 +25,7 @@ past the player count were not reached.
 ## Pictures between the steps
 
 Release candidate 3 shows more pictures than the 25 a second that the game makes. The regression race
-gives the same times with them and without them (`Smooth=0` in `display.ini`). On an imitated 60 Hz
+gives the same times with them and without them (`FrameRate=25` in `display.ini`). On an imitated 60 Hz
 screen the race ran at a steady 60 pictures and 25 steps a second. Tested on 27 December 2026 under
 Wine 9: the menus, Challenge races, a pause, the results, the prize car and the start of driving
 school.
