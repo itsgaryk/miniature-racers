@@ -113,8 +113,8 @@ that come from it are blank, and the launcher fills them in from the player's ow
   resolution. The files go to `%LOCALAPPDATA%\Miniature Racers`.
 - `ddraw.dll` sits beside the game and takes the place of Windows' DirectDraw. It draws the races
   with Direct3D 9 at the full resolution and enlarges the 640 x 480 menus. It reads `display.ini`
-  and writes `mm3.log`, which says how the picture is drawn and where the game stopped if it
-  crashed.
+  and writes `mm3.log`, which says how the picture is drawn, how many frames a second the game
+  reaches, and where it stopped if it crashed.
 
 The display layer runs on Windows 11. The launcher has been tried under Wine 9 only, where the game
 needs `WINEDLLOVERRIDES=ddraw=n,b`.

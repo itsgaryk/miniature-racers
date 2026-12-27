@@ -1,5 +1,6 @@
 /*
- * Notes in mm3.log what makes the player wait:
+ * Gives the game a clock that is fine enough for its speed, and notes in mm3.log how many frames it
+ * reaches and what makes the player wait:
  *
  *   - Windows functions that take long, by name
  *   - times when the game stands still for any reason, with the places in the program where it was.
@@ -68,11 +69,96 @@ static void TimeLoaded(const char *library, const char *import, const char *name
         Time<__COUNTER__>(library, import, name, function);
 }
 
+/* -- the game's clock -- */
+
+/* The game starts a frame when timeGetTime is 40 ms further, so 25 times a second. The usual step of
+   that clock on Windows is 15.6 ms, which turns 40 ms into 46.9 ms, or 21 frames a second. Menus
+   count frames, so they get slower. Races catch up by moving 2 to 4 ticks of 20 ms per frame, so
+   they keep their speed but jerk. This clock has steps of 1 ms everywhere. */
+static LONGLONG g_ticksPerSecond;
+
+static LONGLONG Ticks()
+{
+    LARGE_INTEGER now;
+    QueryPerformanceCounter(&now);
+    return now.QuadPart;
+}
+
+static DWORD g_windowsStep;             /* the smallest step of timeGetTime since the last report */
+
+static DWORD WINAPI GameTime()
+{
+    static const DWORD offset = timeGetTime();
+    static const LONGLONG start = Ticks();
+    static DWORD lastWindows = offset;
+    static LONGLONG last = start;
+    const DWORD windows = timeGetTime();
+    const LONGLONG now = Ticks();
+    /* The game asks all the time while it waits, so between two such calls the clock only moves by
+       one step. */
+    if (windows != lastWindows && (now - last) * 1000 < g_ticksPerSecond &&
+        (!g_windowsStep || windows - lastWindows < g_windowsStep))
+        g_windowsStep = windows - lastWindows;
+    lastWindows = windows;
+    last = now;
+    return offset + (DWORD)((now - start) * 1000 / g_ticksPerSecond);
+}
+
+/* -- frames -- */
+
+static const DWORD REPORT_EVERY = 30;   /* seconds */
+static const DWORD LATE = 45;           /* milliseconds between frames that count as too many */
+
+static LONGLONG g_frameStart;           /* the last turn of the main loop, in ticks */
+
+static double Milliseconds(LONGLONG ticks)
+{
+    return ticks * 1000.0 / g_ticksPerSecond;
+}
+
+void FrameShown(LONGLONG showStart)
+{
+    static LONGLONG first, last, work, show, longest;
+    static int frames, late;
+    const LONGLONG now = Ticks();
+    if (!last || Milliseconds(now - last) >= STANDSTILL)
+    {
+        /* the first frame, or one after a load or a video: start counting again */
+        first = last = now;
+        frames = late = 0;
+        work = show = longest = 0;
+        return;
+    }
+    frames++;
+    late += Milliseconds(now - last) >= LATE;
+    work += showStart - g_frameStart;
+    show += now - showStart;
+    if (now - g_frameStart > longest)
+        longest = now - g_frameStart;
+    last = now;
+    if (now - first < REPORT_EVERY * g_ticksPerSecond)
+        return;
+    Log("%.1f frames a second, %d of %d late; %.1f ms to draw one and %.1f ms to show it, at most %.1f ms; "
+        "Windows' clock has steps of %lu ms",
+        frames * 1000.0 / Milliseconds(now - first), late, frames, Milliseconds(work) / frames,
+        Milliseconds(show) / frames, Milliseconds(longest), g_windowsStep);
+    first = now;
+    frames = late = 0;
+    work = show = longest = 0;
+    g_windowsStep = 0;
+}
+
+LONGLONG FrameDrawn()
+{
+    return Ticks();
+}
+
 /* -- standstills -- */
 
 static BOOL WINAPI NextMessage(MSG *message, HWND window, UINT first, UINT last, UINT remove)
 {
     g_lastTurn = GetTickCount();
+    g_frameStart = Ticks();
     if (!g_started)
     {
         g_started = true;
@@ -136,6 +222,11 @@ static DWORD WINAPI Watch(void *)
 
 void WatchTime()
 {
+    LARGE_INTEGER frequency;
+    QueryPerformanceFrequency(&frequency);
+    g_ticksPerSecond = frequency.QuadPart;
+    ReplaceImport("winmm.dll", "timeGetTime", (void *)GameTime);
+
     TIME("winmm.dll", joyGetPosEx);
     TIME("winmm.dll", joyGetNumDevs);
     TIME("winmm.dll", joyGetDevCapsA);

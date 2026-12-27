@@ -21,10 +21,14 @@ int CopyStack(const DWORD *stack, DWORD *copy, int most);
    is likely a caller. Returns how many. */
 int FindCallers(const DWORD *stack, int length, DWORD *callers, int most);
 
-/* -- timing.cpp: also logs what takes long -- */
+/* -- timing.cpp: the game's clock; also logs the frame rate and what takes long -- */
 
 void WatchTime();
 void LogIfSlow(const char *name, DWORD start);
+/* Around showing a frame, to count frames and measure them. The first returns the time that the
+   second needs. */
+LONGLONG FrameDrawn();
+void FrameShown(LONGLONG drawn);
 
 /* -- music.cpp: plays music without holding up the game -- */
 
