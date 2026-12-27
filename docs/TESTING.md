@@ -1,0 +1,50 @@
+# What has been tested
+
+How the rebuilt game was compared with the original, and what was played. What still needs a test is
+in [WHATS_LEFT.md](WHATS_LEFT.md#not-tested-yet).
+
+## Code and data
+
+- **Matched functions and tables** are compared byte for byte by `python3 tools/decomp.py gate`.
+- **Unmatched functions** were run beside the original's code from captured game states, and their
+  results compared ([PR 45](https://github.com/itsgaryk/miniature-racers/pull/45), 24 December 2026).
+  This found three faults, now fixed: `sub_432950`, `sub_419c00` and `sub_436c50`.
+- **Importer**: installing from the disc image, from a zip of it and from an extracted folder gave the
+  same 172 files each time.
+
+## The regression race
+
+A Challenge race in which the player does nothing always ends the same way, so it shows quickly
+whether a change broke something. The original and the rebuilt game both give Bonnie 00.53.62 and
+Dwayne 01.03.06. It was repeated after the variables, the menu memory and the last functions moved
+into the source, each time with the same result.
+
+About 35 menu screens were also compared side by side after the menu memory moved. The team screens
+past the player count were not reached.
+
+## Modes
+
+Every mode except network play was played on 23 December 2026, under Wine 9 and with a computer or a
+script driving. No fault was found in the source.
+
+| Mode | Played |
+|---|---|
+| Challenge | A win with the prize car; a loss, losing a life and going on to the next line-up |
+| Head to head, two-player race, team race, Player Share | To the results |
+| Knockout | A whole one with four players |
+| Keepsies | To the results; the prize cars were put in by hand |
+| Time trials | A single race with ghost, the first Time Trial Challenge race, party time trials |
+| Tournament | Three races, not to the end |
+| Time trial tournament | One course |
+| Driving school | Lesson 1 played through. Lessons 2 and 3 driven to the finish without a pass; 4 and 5 only started. A pass was forced for 2 and 5, which ticks the lesson and opens the next |
+| Characters | Saving and loading; the original and the rebuilt game open each other's saves |
+
+The original ran alongside for the Challenge races, the knockout, about half of the tracks and
+driving school lessons 2 and 3. For the other modes it did not. Extra controllers were simulated.
+Race sound is produced by both versions, but it was recorded and not listened to.
+
+**Tracks.** 40 of the 43 tracks completed a lap. On tracks 13, 25 and 71 the computer-driven car gets
+stuck, at the same place in the original.
+
+**In the original too:** the knockout can name one winner on the ladder and show another on the
+champion screen.

@@ -34,8 +34,8 @@ the right contents. It must also pass `rules`.
 
 ## Files and markers
 
-- `config/units.csv` divides the code into units and gives each a lane. Unit `hud` is `src/hud.c`
-  (or `.cpp`). Unit boundaries are a guess from link order: move one if the evidence says so.
+- `config/units.csv` divides the code into units and gives each a
+  [lane](docs/ORIGINAL_GAME.md#how-the-areas-were-assigned). Unit `hud` is `src/hud.c` (or `.cpp`). Unit boundaries are a guess from link order: move one if the evidence says so.
 - Functions in a file are in address order. Each has a marker on the line directly above it:
   - `// FUNCTION: 0x00449020` for a finished function. The gate fails if it does not match.
   - `// STUB: 0x00449020` for one that does not match yet. It is compared and reported only.
