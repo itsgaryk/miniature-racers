@@ -216,6 +216,13 @@ struct Surface final : IDirectDrawSurface, IDirectDrawSurface3, IDirect3DTexture
 
     STDMETHODIMP Flip(IDirectDrawSurface *, DWORD) override
     {
+        const LONGLONG drawn = FrameDrawn();
+        const HRESULT result = Show();
+        FrameShown(drawn);
+        return result;
+    }
+    HRESULT Show()
+    {
         if (caps & DDSCAPS_3DDEVICE && g_repaint == PaintNothing)
         {
             RendererPresent();
