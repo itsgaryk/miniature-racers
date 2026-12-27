@@ -14,13 +14,14 @@ Mode
    screen's own resolution. The picture is 4:3, so a wide screen has black
    bars beside it.
 
+FPS
+   How many pictures a second the game shows. The game moves on 25 times a
+   second, as it always did, and the pictures in between are new, so its speed
+   is the same with every choice. 25 is the original. A screen faster than
+   60 Hz can also have its own rate.
+
 The races are drawn with the 3D card at the resolution you chose. The game's
 own pictures and textures stay as detailed as they were.
-
-The game moves on 25 times a second, as it always did. The pictures in between
-are new, so the screen gets as many as it can show: 60 a second on a 60 Hz
-screen. The speed of the game is unchanged. For the original 25 pictures, add a
-line Smooth=0 to display.ini, below [Display].
 
 The game's files, your saved games and mm3.log are in
 %LOCALAPPDATA%\Miniature Racers (the "Game folder" button opens it). Your copy

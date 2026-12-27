@@ -8,7 +8,8 @@
  *     Mode=windowed
  *     Width=1280
  *     Height=960
- *     Smooth=1     0 shows only the 25 pictures a second that the game makes
+ *     FrameRate=0  the most pictures a second: 25 shows only those that the game makes, 0 as many
+ *                  as the screen can
  */
 #include <string.h>
 #include <wchar.h>
@@ -44,8 +45,9 @@ void LoadSettings(HMODULE self)
     if (width >= 320 && height >= 240 && width <= 16384 && height <= 16384)
         g_chosen = {width, height};
     g_output = g_chosen;
-    FramesSetEnabled(GetPrivateProfileIntW(L"Display", L"Smooth", 1, path));
-    Log("display.ini: %ls, %ld x %ld", text, g_chosen.cx, g_chosen.cy);
+    const int rate = GetPrivateProfileIntW(L"Display", L"FrameRate", 0, path);
+    FramesSetRate(rate);
+    Log("display.ini: %ls, %ld x %ld, frame rate %d", text, g_chosen.cx, g_chosen.cy, rate);
 }
 
 HWND GameWindow()

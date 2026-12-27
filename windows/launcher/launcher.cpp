@@ -58,6 +58,9 @@ struct Size
 static const Size WINDOW_SIZES[] = {{640, 480},   {800, 600},   {1024, 768},  {1280, 960}, {1440, 1080},
                                     {1600, 1200}, {1920, 1440}, {2560, 1920}, {2880, 2160}};
 
+/* A frame rate in display.ini: as many pictures as the screen can show. */
+static const int FASTEST = 0;
+
 enum class State { CHECKING, NEEDS_DISC, IMPORTING, READY, PLAYING };
 
 static HWND g_dialog;
@@ -69,6 +72,68 @@ static std::vector<importer::GameFile> g_files;
 static std::vector<Size> g_listed;              /* what the resolution list shows */
 static Size g_windowSize = {1280, 960};         /* the choices, kept while another mode shows its own */
 static Size g_screenSize;
+static std::vector<int> g_frameRates;           /* what the list of frame rates shows */
+
+/* -- layout -- */
+
+struct Placed
+{
+    HWND window;
+    RECT place;
+};
+static std::vector<Placed> g_below;             /* what is below the status, as in the resource */
+static RECT g_statusPlace, g_discPlace;
+static SIZE g_dialogSize;
+
+static RECT PlaceInDialog(HWND window)
+{
+    RECT place;
+    GetWindowRect(window, &place);
+    MapWindowPoints(NULL, g_dialog, (POINT *)&place, 2);
+    return place;
+}
+
+static void RememberLayout()
+{
+    RECT dialog;
+    GetWindowRect(g_dialog, &dialog);
+    g_dialogSize = {dialog.right - dialog.left, dialog.bottom - dialog.top};
+    g_statusPlace = PlaceInDialog(GetDlgItem(g_dialog, IDC_STATUS));
+    g_discPlace = PlaceInDialog(GetDlgItem(g_dialog, IDC_DISC));
+    for (HWND child = GetWindow(g_dialog, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT))
+        if (const RECT place = PlaceInDialog(child); place.top >= g_statusPlace.bottom)
+            g_below.push_back({child, place});
+}
+
+/* Gives the status the height of its text, shows the progress below it during an import, and moves
+   the rest down as far as that needs. */
+static void LayOut()
+{
+    HWND status = GetDlgItem(g_dialog, IDC_STATUS), progress = GetDlgItem(g_dialog, IDC_PROGRESS);
+    std::wstring text(GetWindowTextLengthW(status) + 1, 0);
+    text.resize(GetWindowTextW(status, text.data(), text.size()));
+    const int width = g_statusPlace.right - g_statusPlace.left, height = g_statusPlace.bottom - g_statusPlace.top;
+    RECT needed = {0, 0, width, 0};
+    HDC dc = GetDC(status);
+    HGDIOBJ previous = SelectObject(dc, (HFONT)SendMessageW(status, WM_GETFONT, 0, 0));
+    DrawTextW(dc, text.c_str(), -1, &needed, DT_CALCRECT | DT_WORDBREAK | DT_NOPREFIX);
+    SelectObject(dc, previous);
+    ReleaseDC(status, dc);
+
+    const int forText = std::max<int>(0, needed.bottom - height);
+    int extra = forText;
+    if (g_state == State::IMPORTING)
+        extra += PlaceInDialog(progress).bottom - PlaceInDialog(progress).top + height / 2;
+    const UINT flags = SWP_NOZORDER | SWP_NOACTIVATE;
+    SetWindowPos(status, NULL, 0, 0, width, height + forText, flags | SWP_NOMOVE);
+    SetWindowPos(GetDlgItem(g_dialog, IDC_DISC), NULL, 0, 0, g_discPlace.right - g_discPlace.left,
+                 g_discPlace.bottom - g_discPlace.top + extra, flags | SWP_NOMOVE);
+    for (const Placed &item : g_below)
+        SetWindowPos(item.window, NULL, item.place.left, item.place.top + (item.window == progress ? forText : extra),
+                     0, 0, flags | SWP_NOSIZE);
+    SetWindowPos(g_dialog, NULL, 0, 0, g_dialogSize.cx, g_dialogSize.cy + extra, flags | SWP_NOMOVE);
+    InvalidateRect(g_dialog, NULL, TRUE);
+}
 
 /* -- text -- */
 
@@ -82,6 +147,7 @@ static std::wstring Widen(const std::string &text)
 static void SetStatus(const std::wstring &text)
 {
     SetDlgItemTextW(g_dialog, IDC_STATUS, text.c_str());
+    LayOut();
 }
 
 /* -- settings -- */
@@ -179,21 +245,43 @@ static Size SelectedSize()
     return i >= 0 && i < (int)g_listed.size() ? g_listed[i] : DesktopSize();
 }
 
-static void ShowNote()
-{
-    const int mode = Selected(IDC_MODE);
-    const Size size = SelectedSize();
-    const wchar_t *note = L"";
-    if (mode == MODE_BORDERLESS)
-        note = L"Borderless always uses the screen's own resolution.";
-    else if (mode == MODE_FULL_SCREEN && size.width * 3 > size.height * 4)
-        note = L"The picture is 4:3, with black bars beside it.";
-    SetDlgItemTextW(g_dialog, IDC_NOTE, note);
-}
-
 static std::wstring SizeText(Size size)
 {
     return std::to_wstring(size.width) + L"x" + std::to_wstring(size.height);
+}
+
+/* In hertz, or 0 if Windows does not say. */
+static int ScreenRate()
+{
+    DEVMODEW mode = {};
+    mode.dmSize = sizeof(mode);
+    if (!EnumDisplaySettingsW(NULL, ENUM_CURRENT_SETTINGS, &mode) || mode.dmDisplayFrequency <= 1)
+        return 0;
+    return mode.dmDisplayFrequency;
+}
+
+static void ListFrameRates()
+{
+    const auto add = [](int rate, const std::wstring &label) {
+        g_frameRates.push_back(rate);
+        SendDlgItemMessageW(g_dialog, IDC_FRAME_RATE, CB_ADDSTRING, 0, (LPARAM)label.c_str());
+    };
+    add(25, L"25 (original)");
+    add(60, L"60");
+    const int screen = ScreenRate();
+    if (screen > 60)
+        add(FASTEST, std::to_wstring(screen) + L" (this screen)");
+    size_t select = g_frameRates.size() - 1;
+    const std::wstring chosen = ReadSetting(L"FrameRate");
+    for (size_t i = 0; i < g_frameRates.size(); i++)
+        if (chosen == std::to_wstring(g_frameRates[i]))
+            select = i;
+    SendDlgItemMessageW(g_dialog, IDC_FRAME_RATE, CB_SETCURSEL, select, 0);
+}
+
+static std::wstring SelectedFrameRate()
+{
+    return std::to_wstring(g_frameRates[Selected(IDC_FRAME_RATE)]);
 }
 
 static void LoadChoices()
@@ -214,7 +302,7 @@ static void LoadChoices()
     if (swscanf(ReadSetting(L"Screen").c_str(), L"%dx%d", &size.width, &size.height) == 2)
         g_screenSize = size;
     ListResolutions();
-    ShowNote();
+    ListFrameRates();
 }
 
 static void SaveChoices()
@@ -222,6 +310,7 @@ static void SaveChoices()
     WriteSetting(L"Mode", MODES[Selected(IDC_MODE)].name);
     WriteSetting(L"Window", SizeText(g_windowSize));
     WriteSetting(L"Screen", SizeText(g_screenSize));
+    WriteSetting(L"FrameRate", SelectedFrameRate());
 }
 
 /* -- states -- */
@@ -238,9 +327,11 @@ static void SetState(State state)
     } controls[] = {{IDC_BROWSE, !busy},
                     {IDC_PLAY, state == State::READY},
                     {IDC_MODE, !playing},
-                    {IDC_RESOLUTION, !playing && Selected(IDC_MODE) != MODE_BORDERLESS}};
+                    {IDC_RESOLUTION, !playing && Selected(IDC_MODE) != MODE_BORDERLESS},
+                    {IDC_FRAME_RATE, !playing}};
     for (const auto &item : controls)
         EnableWindow(GetDlgItem(g_dialog, item.control), item.enabled);
+    LayOut();
     ShowWindow(GetDlgItem(g_dialog, IDC_PROGRESS), importing ? SW_SHOW : SW_HIDE);
     SetDlgItemTextW(g_dialog, IDCANCEL, importing ? L"Cancel" : L"Close");
     EnableWindow(GetDlgItem(g_dialog, IDCANCEL), TRUE);
@@ -358,6 +449,7 @@ static void Play()
     WritePrivateProfileStringW(L"Display", L"Mode", MODES[Selected(IDC_MODE)].name, settings.c_str());
     WritePrivateProfileStringW(L"Display", L"Width", std::to_wstring(size.width).c_str(), settings.c_str());
     WritePrivateProfileStringW(L"Display", L"Height", std::to_wstring(size.height).c_str(), settings.c_str());
+    WritePrivateProfileStringW(L"Display", L"FrameRate", SelectedFrameRate().c_str(), settings.c_str());
 
     const std::wstring program = (g_folder / L"micro.exe").wstring();
     std::wstring command = L"\"" + program + L"\"";     /* no arguments: any would turn off the 3D card */
@@ -432,6 +524,7 @@ static INT_PTR CALLBACK DialogProcedure(HWND dialog, UINT message, WPARAM wParam
     {
     case WM_INITDIALOG:
         g_dialog = dialog;
+        RememberLayout();
         SendMessageW(dialog, WM_SETICON, ICON_BIG, (LPARAM)LoadIconW(NULL, IDI_APPLICATION));
         LoadChoices();
         SetDlgItemTextW(dialog, IDC_FILE, ReadSetting(L"Disc").c_str());
@@ -462,7 +555,6 @@ static INT_PTR CALLBACK DialogProcedure(HWND dialog, UINT message, WPARAM wParam
             if (HIWORD(wParam) == CBN_SELCHANGE)
             {
                 ListResolutions();
-                ShowNote();
                 EnableWindow(GetDlgItem(dialog, IDC_RESOLUTION), Selected(IDC_MODE) != MODE_BORDERLESS);
             }
             return TRUE;
@@ -470,7 +562,6 @@ static INT_PTR CALLBACK DialogProcedure(HWND dialog, UINT message, WPARAM wParam
             if (HIWORD(wParam) == CBN_SELCHANGE)
             {
                 (Selected(IDC_MODE) == MODE_WINDOW ? g_windowSize : g_screenSize) = SelectedSize();
-                ShowNote();
             }
             return TRUE;
         }

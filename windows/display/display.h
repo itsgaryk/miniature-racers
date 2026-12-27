@@ -106,7 +106,7 @@ void FrameTextureGone(Texture *texture);
 /* Returns whether it took care of showing the picture. */
 bool FrameFlip();
 
-void FramesSetEnabled(bool enabled);
+void FramesSetRate(int rate);
 /* Every turn of the game's main loop */
 void FrameTurn();
 /* Before something that takes long: shows the last picture as the game made it. */
