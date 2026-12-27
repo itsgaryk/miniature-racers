@@ -11,7 +11,7 @@ it is open. Up and Down choose, Left and Right change a value, Enter does it, F1
 | Pause, Step one frame, Speed | F11 also goes on by one frame while the game is paused |
 | Win a point | In races for points: the others are suddenly far behind |
 | Win the game | Finishes first, wins the last points, or passes the driving lesson |
-| Skip to the last lap, Finish now | Finish now keeps the place that the car has |
+| Skip to the last lap, Finish now | Finish now gives the next free place, which is the first if no car has finished |
 | Give weapon | To player 1, or to every car |
 | Computer drives my car | Until it is switched off |
 | Go to track | Any track, also locked ones. From the menus it starts a race of 3 laps and ends the Challenge that was going on |
