@@ -102,10 +102,11 @@ They can stay like this: the player needs their own copy for the other data file
 
 ## Not tested yet
 
-- **Release candidate 3 on real Windows.** It draws pictures between the 25 steps a second of the
+- **Release candidate 4 on real Windows.** It draws pictures between the 25 steps a second of the
   game, as many as the screen shows (`windows/display/frames.cpp`, `platform/smooth.c`). It has a
   finer clock, which should bring the game from about 21 to the original's 25 steps a second, and it
-  starts the menu music without waiting for the CD player. All were checked under Wine 9 only. Every
+  starts the menu music without waiting for the CD player. The flickering of release candidate 3 is
+  mended. All were checked under Wine 9 only. Every
   30 seconds `mm3.log` says how many pictures and steps a second the game reaches.
 - **Slow start on Windows.** An earlier build showed a black window for about 10 seconds at start and
   took 1 to 2 seconds to return to the menu. [PR 26](https://github.com/itsgaryk/miniature-racers/pull/26)

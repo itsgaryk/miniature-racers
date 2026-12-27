@@ -9,6 +9,8 @@
 
 #include <vector>
 
+#include <float.h>
+
 #include "display.h"
 
 /* the old Direct3D's numbers for the render states that need more than passing on */
@@ -257,6 +259,11 @@ void RendererDrawFan(const GameVertex *vertices, int count)
     GameVertex scaled[8];
     if (!g_device || g_lost || count < 3 || count > 8)
         return;
+    /* Behind the camera, where a shape has no place on the screen. The game hands those over too, and
+       a modern card spreads some of them over the whole picture. */
+    for (int i = 0; i < count; i++)
+        if (!(vertices[i].rhw > 0 && vertices[i].rhw < FLT_MAX))
+            return;
     for (int i = 0; i < count; i++)
     {
         /* Whole numbers are the middles of pixels in both pictures. */
@@ -264,6 +271,18 @@ void RendererDrawFan(const GameVertex *vertices, int count)
         scaled[i].x = g_area.left + (vertices[i].x + 0.5f) * g_scale - 0.5f;
         scaled[i].y = g_area.top + (vertices[i].y + 0.5f) * g_scale - 0.5f;
     }
+    /* The smoothing of edges looks up the texture a little outside the shape there, which shows as
+       lines between the pieces of the menu map. Upright rectangles don't need it. */
+    const bool upright = count == 4 && ((vertices[0].x == vertices[3].x && vertices[1].x == vertices[2].x &&
+                                         vertices[0].y == vertices[1].y && vertices[2].y == vertices[3].y) ||
+                                        (vertices[0].x == vertices[1].x && vertices[2].x == vertices[3].x &&
+                                         vertices[0].y == vertices[3].y && vertices[1].y == vertices[2].y));
+    g_device->SetRenderState(D3DRS_MULTISAMPLEANTIALIAS, !upright);
+
+    /* What is left out is a quarter or less of the texture's own alpha, however faint the shape is.
+       Else smoke that fades away gets holes, and is gone before its time. */
+    const DWORD least = (vertices[0].colour >> 24) / 4;
+    g_device->SetRenderState(D3DRS_ALPHAREF, least ? least : 1);
     g_device->DrawPrimitiveUP(D3DPT_TRIANGLEFAN, count - 2, scaled, sizeof(GameVertex));
 }
 
