@@ -88,6 +88,33 @@ double Now()
     return offset + (now.QuadPart - start) * 1000.0 / g_ticksPerSecond;
 }
 
+/* The game's time runs at another speed since a certain moment. */
+static double g_gameBase, g_gameFrom, g_gameSpeed = 1;
+
+double GameNow()
+{
+    return g_gameBase + (Now() - g_gameFrom) * g_gameSpeed;
+}
+
+double GameSpeed()
+{
+    return g_gameSpeed;
+}
+
+void SetGameTime(double time)
+{
+    g_gameBase = time;
+    g_gameFrom = Now();
+}
+
+void SetGameSpeed(double speed)
+{
+    if (speed == g_gameSpeed)
+        return;
+    SetGameTime(GameNow());
+    g_gameSpeed = speed;
+}
+
 static DWORD g_windowsStep;             /* the smallest step of timeGetTime since the last report */
 
 static DWORD WINAPI GameTime()
@@ -131,6 +158,7 @@ void CountPicture(double drawing, double showing)
         g_count.first = g_count.last = now;
         return;
     }
+    DebugCountPicture();
     g_count.pictures++;
     g_count.drawing += drawing;
     g_count.showing += showing;
@@ -151,16 +179,21 @@ void CountPicture(double drawing, double showing)
 
 /* -- standstills -- */
 
-static BOOL WINAPI NextMessage(MSG *message, HWND window, UINT first, UINT last, UINT remove)
+void CountTurn()
 {
     g_lastTurn = GetTickCount();
+}
+
+static BOOL WINAPI NextMessage(MSG *message, HWND window, UINT first, UINT last, UINT remove)
+{
+    CountTurn();
     if (!g_started)
     {
         g_started = true;
         Log("The game has started up");
     }
     FrameTurn();
-    return PeekMessageA(message, window, first, last, remove);
+    return DebugNextMessage(message, window, first, last, remove);
 }
 
 /* Notes where the game's thread is. Nothing may allocate or log while the thread is stopped,

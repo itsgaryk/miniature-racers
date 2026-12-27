@@ -30,6 +30,20 @@ screen the race ran at a steady 60 pictures and 25 steps a second. Tested on 27 
 Wine 9: the menus, Challenge races, a pause, the results, the prize car and the start of driving
 school.
 
+## Debug menu
+
+Tested on 27 December 2026 under Wine 9, with the regression race giving the same times as before:
+
+- A state saved and loaded in a race, in the menus and in a driving lesson, and a race loaded from the
+  front end after the game was closed and started again. The clock and the cars came back exactly.
+- A point and the game won in head to head, a two-player race and a team race with four cars; the game
+  won in Challenge, a time trial and a driving lesson. Each went on to its results.
+- Track select from the front end, in a race and in a time trial; four of the weapons; the computer
+  driving; the last lap; the finish; everything unlocked; the pause, single frames and a quarter of
+  the speed; all of it with pictures between the steps, and the main ones at 25 FPS.
+
+Not tested: real Windows, party play, tournaments, and the menu while the original draws in software.
+
 ## Modes
 
 Every mode except network play was played on 23 December 2026, under Wine 9 and with a computer or a

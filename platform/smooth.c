@@ -72,6 +72,7 @@
 #include "winmain.h"
 #include "winner.h"
 #include "particles.h"
+#include "debug_local.h"
 
 #define KEPT_BLOCKS     16
 #define FARTHEST        600     /* what moves further in one step has jumped to another place */
@@ -446,6 +447,12 @@ static int StartWorld(void)
     return 1;
 }
 
+/* The next race drawn has nothing to do with the last one. */
+void SmoothForget(void)
+{
+    g_smooth.steps = 0;
+}
+
 /* Runs the race for as many ticks as the clock asks for, then draws it. */
 void sub_4484d0(void)
 {
@@ -552,6 +559,7 @@ void sub_4484d0(void)
             {
                 MoveSheets();
                 sub_40f040();
+                DebugDrive();
                 sub_411140();
                 sub_45d9f0();
                 sub_4247e0();

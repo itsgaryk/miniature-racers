@@ -1,4 +1,4 @@
-Miniature Racers for Windows (release candidate 3)
+Miniature Racers for Windows (release candidate 4)
 
 No game data is included. You need your own English copy of Micro Machines V3.
 
@@ -19,6 +19,17 @@ FPS
    second, as it always did, and the pictures in between are new, so its speed
    is the same with every choice. 25 is the original. A screen faster than
    60 Hz can also have its own rate.
+
+Debug menu
+   F12 opens it, in the menus and in a race. The arrow keys choose, Enter does
+   it, F12 or Esc closes it. It saves and loads the state of the game (5
+   places), shows the FPS and what your car does, pauses, goes on one frame at
+   a time (F11) or slower, wins a point or the game, skips to the last lap or
+   the finish, gives weapons, lets the computer drive your car, goes to any
+   track and unlocks everything.
+   A saved state works only with the build that saved it. A race that the menu
+   finished sets no records. Unlocked cars and tracks stay with the characters
+   you save afterwards.
 
 The races are drawn with the 3D card at the resolution you chose. The game's
 own pictures and textures stay as detailed as they were.

@@ -130,9 +130,9 @@ needs `WINEDLLOVERRIDES=ddraw=n,b`.
 | [`importer/`](docs/ASSET_FORMATS.md) | Takes the data files from your own copy of the game |
 | [`AGENTS.md`](AGENTS.md) | How functions are rebuilt and checked |
 | `src/`, `include/` | Rebuilt source and its headers |
-| `platform/` | New code in the game: a stand-in for DirectPlay, so there is no network play yet, and the drawing of races between two steps of the game |
+| `platform/` | New code in the game: a stand-in for DirectPlay, so there is no network play yet, the drawing of races between two steps of the game, and what the debug menu does ([docs/DEBUG_MENU.md](docs/DEBUG_MENU.md)) |
 | `windows/launcher/` | The Windows launcher |
-| `windows/display/` | The replacement for DirectDraw: window modes, resolutions and `mm3.log` |
+| `windows/display/` | The replacement for DirectDraw: window modes, resolutions, the F12 debug menu and `mm3.log` |
 | `tools/release.py` | Builds the Windows package |
 | `config/units.csv` | Which addresses each source file covers |
 | `tools/decomp.py` | Compiles the source and compares it with the original |

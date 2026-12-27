@@ -96,6 +96,8 @@ static void PaintShown(HDC dc)
     }
     const RECT all = {0, 0, size.cx, size.cy};
     FillRect(dc, &all, (HBRUSH)GetStockObject(BLACK_BRUSH));
+    SelectClipRgn(dc, NULL);
+    DebugPaintOver(dc);
 }
 
 static void PaintNothing(HDC)
@@ -667,6 +669,7 @@ extern "C" BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, void *)
         SetProcessDPIAware();   /* else Windows enlarges the window once more on a dense screen */
         StartLog(self);
         LoadSettings(self);
+        DebugStart(self);
         RedirectRegistry();
         WatchProgram();
         WatchTime();

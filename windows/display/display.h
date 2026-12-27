@@ -25,12 +25,19 @@ int FindCallers(const DWORD *stack, int length, DWORD *callers, int most);
 
 void WatchTime();
 void LogIfSlow(const char *name, DWORD start);
-/* Milliseconds, on the same scale as the game's clock */
+/* Milliseconds */
 double Now();
+/* What the game takes for the time: the same, until the debug menu stops it, slows it down or sets it. */
+double GameNow();
+double GameSpeed();
+void SetGameSpeed(double speed);        /* 1 is normal, 0 stands still */
+void SetGameTime(double time);
 /* For the frame rate in mm3.log: a step of the game, and a picture with the time it took to draw and
    to show. */
 void CountStep();
 void CountPicture(double drawing, double showing);
+/* Lets the watch for standstills know that the game waits on purpose. */
+void CountTurn();
 
 /* -- music.cpp: plays music without holding up the game -- */
 
@@ -92,6 +99,11 @@ void TextureRelease(Texture *texture);
 void TextureLoad(Texture *texture, const BYTE *pixels, const PALETTEENTRY *palette);
 void TextureSelect(Texture *texture);
 
+/* Draws a picture of width x height pixels, with alpha, over the 3D picture. There is room for two;
+   the pixels are only read again if they are new. */
+constexpr int PANELS = 2;
+void RendererDrawPanel(int panel, const DWORD *pixels, int left, int top, int width, int height, bool isNew);
+
 /* -- frames.cpp: draws pictures between those of the game -- */
 
 /* What the game draws: recorded, or drawn at once if there are no pictures in between. */
@@ -113,3 +125,18 @@ void FrameTurn();
 void FrameFinish();
 /* The time for the game, which decides when it takes a step. */
 DWORD FrameTime();
+/* Shows the present picture again, because what lies over it has changed. */
+void FrameShowAgain();
+/* The pictures so far have nothing to do with what the game draws next, at this time. */
+void FrameStartAt(double time);
+
+/* -- debug.cpp: the debug menu, F12 -- */
+
+void DebugStart(HMODULE self);
+/* Every turn of the game's main loop. Waits here while the menu is open or the game is paused. Returns
+   whether there is a message for the game. */
+bool DebugNextMessage(MSG *message, HWND window, UINT first, UINT last, UINT remove);
+/* Lies the menu over a picture: with the 3D card, or with Windows. */
+void DebugDrawOver();
+void DebugPaintOver(HDC dc);
+void DebugCountPicture();

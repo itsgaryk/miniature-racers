@@ -71,7 +71,7 @@ static Picture *const g_worldPicture = &g_pictures[3];
 static Picture *g_recording = g_next;
 static States g_now;                    /* the states as the game set them */
 static drawWorld_t g_drawWorld;
-static bool g_enabled = true;
+static bool g_between = true;           /* pictures between those of the game are wanted */
 static int g_rate;                      /* the most pictures a second, or 0 */
 static double g_turnTime;               /* when the next one may come, if g_rate is below the screen's */
 static bool g_jump;                     /* the new picture has nothing to do with the old one */
@@ -88,18 +88,24 @@ static float g_shownPart = 1;
 
 void FramesSetRate(int rate)
 {
-    g_enabled = rate <= 0 || rate > 1000 / STEP;
+    g_between = rate <= 0 || rate > 1000 / STEP;
     g_rate = rate;
+}
+
+/* Whether the drawing is recorded. That also allows it to be shown again. */
+static bool Recording()
+{
+    return RendererRunning();
 }
 
 static bool Smooth()
 {
-    return g_enabled && RendererRunning();
+    return g_between && Recording();
 }
 
 void FrameClear(DWORD colour, bool target, bool depth)
 {
-    if (!Smooth())
+    if (!Recording())
         RendererClear(colour, target, depth);
     else if (g_recording)
         g_recording->commands.push_back({CLEAR, colour, (DWORD)(target | depth << 1), NULL});
@@ -111,7 +117,7 @@ void FrameSetState(DWORD state, DWORD value)
         return;
     g_now.values[state] = value;
     g_now.set[state] = true;
-    if (!Smooth())
+    if (!Recording())
         RendererSetState(state, value);
     else if (g_recording)
         g_recording->commands.push_back({STATE, state, value, NULL});
@@ -120,7 +126,7 @@ void FrameSetState(DWORD state, DWORD value)
 void FrameSelectTexture(Texture *texture)
 {
     g_now.texture = texture;
-    if (!Smooth())
+    if (!Recording())
         TextureSelect(texture);
     else if (g_recording)
         g_recording->commands.push_back({TEXTURE, 0, 0, texture});
@@ -128,7 +134,7 @@ void FrameSelectTexture(Texture *texture)
 
 void FrameDrawFan(const GameVertex *vertices, int count)
 {
-    if (!Smooth())
+    if (!Recording())
         RendererDrawFan(vertices, count);
     else if (g_recording)
     {
@@ -145,7 +151,7 @@ static void RecordAllStates(Picture *picture)
 
 void FrameBeginScene()
 {
-    if (!Smooth())
+    if (!Recording())
         RendererBeginScene();
 }
 
@@ -381,6 +387,7 @@ static void Show(float part)
     }
     else
         Draw(g_new, 0, g_new->commands.size(), part);
+    DebugDrawOver();
     RendererEndScene();
     const double drawn = Now();
     RendererPresent();
@@ -391,7 +398,7 @@ static void Show(float part)
 
 void FrameEndScene()
 {
-    if (!Smooth())
+    if (!Recording())
     {
         RendererEndScene();
         return;
@@ -402,24 +409,30 @@ void FrameEndScene()
     g_next = g_recording = oldest;
     g_new->whole = true;
     g_new->before = g_new->corners;
-    g_jump = !g_old->whole || g_old->hasWorld != g_new->hasWorld || g_texturesLoaded >= NEW_SCREEN;
+    g_jump = !Smooth() || !g_old->whole || g_old->hasWorld != g_new->hasWorld || g_texturesLoaded >= NEW_SCREEN;
     g_texturesLoaded = 0;
     if (!g_jump)
     {
         const size_t split = g_new->hasWorld ? g_new->worldAt : 0, oldSplit = g_old->hasWorld ? g_old->worldAt : 0;
         Match(g_new, split, g_new->commands.size(), g_old, oldSplit, g_old->commands.size());
     }
-    g_shownPart = 0;
+    g_shownPart = Smooth() ? 0 : 1;
     g_next->Clear();
     RecordAllStates(g_next);
 }
 
 bool FrameFlip()
 {
-    if (!Smooth())
+    if (!Recording())
     {
         CountStep();
         return false;
+    }
+    if (!Smooth())
+    {
+        CountStep();
+        Show(1);
+        return true;
     }
     /* The first of a turn shows the picture of the turn before, which FrameTurn has done. */
     if (!g_loop || g_flips++)
@@ -459,9 +472,9 @@ void FrameTurn()
     g_flips = 0;
     if (!Smooth() || !g_new->whole || g_shownPart >= 1)
         return;
-    double now = Now();
+    const double now = Now(), game = GameNow();
     const double refresh = 1000.0 / RendererRefreshRate();
-    if (now - g_stepTime >= STEP && g_shownPart > 0)
+    if (game - g_stepTime >= STEP && g_shownPart > 0)
         return;                 /* the next step comes first */
     /* Showing a picture normally waits for the screen. This is for when it does not. */
     if (now - g_lastStart < refresh * 0.8 - 1)
@@ -474,9 +487,8 @@ void FrameTurn()
         g_turnTime = now - g_turnTime > turn ? now + turn : g_turnTime + turn;
     }
     /* The screen takes the pictures at even times, so they must show even times too. */
-    if (now - g_lastShown < refresh)
-        now = g_lastShown;
-    const double part = (now - g_stepTime) / STEP;
+    const double early = now - g_lastShown < refresh ? (now - g_lastShown) * GameSpeed() : 0;
+    const double part = (game - early - g_stepTime) / STEP;
     Show(g_jump || part >= 1 ? 1 : part < 0 ? 0 : (float)part);
 }
 
@@ -488,7 +500,7 @@ void FrameFinish()
 
 DWORD FrameTime()
 {
-    const double now = Now();
+    const double now = GameNow();
     if (!g_ask || !Smooth())
         return (DWORD)(LONGLONG)now;
     g_ask = false;
@@ -498,4 +510,25 @@ DWORD FrameTime()
     g_stepTime = now - g_stepTime > STEP + TOO_LATE ? floor(now) : g_stepTime + STEP;
     CountStep();
     return (DWORD)(LONGLONG)g_stepTime;
+}
+
+void FrameShowAgain()
+{
+    if (Recording())
+        Show(g_shownPart);
+    else if (HDC dc = GetDC(GameWindow()))
+    {
+        if (g_repaint)
+            g_repaint(dc);
+        ReleaseDC(GameWindow(), dc);
+    }
+}
+
+void FrameStartAt(double time)
+{
+    SetGameTime(time);
+    g_stepTime = floor(time);
+    g_shownPart = 1;
+    for (Picture &picture : g_pictures)
+        picture.whole = false;
 }
