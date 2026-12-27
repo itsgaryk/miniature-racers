@@ -8,6 +8,7 @@
  *     Mode=windowed
  *     Width=1280
  *     Height=960
+ *     Smooth=1     0 shows only the 25 pictures a second that the game makes
  */
 #include <string.h>
 #include <wchar.h>
@@ -43,6 +44,7 @@ void LoadSettings(HMODULE self)
     if (width >= 320 && height >= 240 && width <= 16384 && height <= 16384)
         g_chosen = {width, height};
     g_output = g_chosen;
+    FramesSetEnabled(GetPrivateProfileIntW(L"Display", L"Smooth", 1, path));
     Log("display.ini: %ls, %ld x %ld", text, g_chosen.cx, g_chosen.cy);
 }
 

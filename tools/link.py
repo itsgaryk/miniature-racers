@@ -10,7 +10,7 @@ The program is linked by Visual C++ 4.1's own linker from four parts:
   2. gap.obj, which this tool makes from ~/.mm3/MICRO.ENG: the variables that src/ does not
      define, and the icon
   3. platform/, which is new code and not part of the original: it replaces what today's Windows
-     no longer has
+     no longer has. A function of the game that it defines too is taken from there, not from src/
   4. the libraries: the C runtime, DirectX, Smacker and Windows
 
 Part 2 holds data of the original game, so neither gap.obj nor the program may be committed or
@@ -206,16 +206,28 @@ def compile_source(source):
 
 
 def compile_platform():
-    """Compile the files that replace parts of Windows. Return the names of the objects."""
+    """Compile the files of platform/. Return the names of the objects."""
     objects = []
     for path in sorted(PLATFORM.glob("*.c")):
         name = f"platform_{path.stem}.obj"
         (BUILD / name).unlink(missing_ok=True)
-        _, output = run_tool("cl.exe", *decomp.FLAGS, f"/Fo{name}", f"..\\..\\platform\\{path.name}")
+        _, output = run_tool("cl.exe", *decomp.FLAGS, "/I..\\..\\include", f"/Fo{name}",
+                             f"..\\..\\platform\\{path.name}")
         if not (BUILD / name).exists():
             raise Error(f"{path.name} does not compile\n{output}")
         objects.append(name)
     return objects
+
+
+def drop_replaced(units, replacements):
+    """Take the functions that platform/ defines anew out of the units' objects."""
+    names = set()
+    for name in replacements:
+        obj = Object((BUILD / name).read_bytes())
+        names |= {plain_name(s.name) for s in obj.symbols.values() if s.section > 0 and s.storage == EXTERNAL}
+    for unit in units:
+        path = BUILD / f"{unit}.obj"
+        path.write_bytes(drop_functions(path.read_bytes(), names))
 
 
 class Program:
@@ -596,6 +608,7 @@ def command_build(args):
     (BUILD / "gap.obj").write_bytes(gap.writer.bytes())
     (BUILD / "micro.exe").unlink(missing_ok=True)
     replacements = compile_platform()
+    drop_replaced(units, replacements)
     libraries = [f"Z:{SDK}/lib/{n}".replace("/", "\\") for n in SDK_LIBRARIES]
     (BUILD / "link.rsp").write_text("\n".join([
         "/nologo", "/machine:ix86", "/subsystem:windows,4.0", "/map:micro.map", "/out:micro.exe",

@@ -25,10 +25,12 @@ int FindCallers(const DWORD *stack, int length, DWORD *callers, int most);
 
 void WatchTime();
 void LogIfSlow(const char *name, DWORD start);
-/* Around showing a frame, to count frames and measure them. The first returns the time that the
-   second needs. */
-LONGLONG FrameDrawn();
-void FrameShown(LONGLONG drawn);
+/* Milliseconds, on the same scale as the game's clock */
+double Now();
+/* For the frame rate in mm3.log: a step of the game, and a picture with the time it took to draw and
+   to show. */
+void CountStep();
+void CountPicture(double drawing, double showing);
 
 /* -- music.cpp: plays music without holding up the game -- */
 
@@ -77,6 +79,10 @@ void RendererPresent();
 void RendererSetState(DWORD state, DWORD value);        /* an old render state, by its number */
 void RendererDrawFan(const GameVertex *vertices, int count);
 
+/* Whether it draws now, and how many pictures a second the screen shows. */
+bool RendererRunning();
+int RendererRefreshRate();
+
 struct Texture;
 constexpr int TEXTURE_SIZE = 256;
 
@@ -85,3 +91,25 @@ void TextureRelease(Texture *texture);
 /* Colour 0 becomes transparent when colour keying is on. */
 void TextureLoad(Texture *texture, const BYTE *pixels, const PALETTEENTRY *palette);
 void TextureSelect(Texture *texture);
+
+/* -- frames.cpp: draws pictures between those of the game -- */
+
+/* What the game draws: recorded, or drawn at once if there are no pictures in between. */
+void FrameClear(DWORD colour, bool target, bool depth);
+void FrameBeginScene();
+void FrameEndScene();
+void FrameSetState(DWORD state, DWORD value);
+void FrameSelectTexture(Texture *texture);
+void FrameDrawFan(const GameVertex *vertices, int count);
+void FrameTextureLoaded();
+void FrameTextureGone(Texture *texture);
+/* Returns whether it took care of showing the picture. */
+bool FrameFlip();
+
+void FramesSetEnabled(bool enabled);
+/* Every turn of the game's main loop */
+void FrameTurn();
+/* Before something that takes long: shows the last picture as the game made it. */
+void FrameFinish();
+/* The time for the game, which decides when it takes a step. */
+DWORD FrameTime();

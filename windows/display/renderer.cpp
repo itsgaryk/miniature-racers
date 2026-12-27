@@ -169,6 +169,21 @@ bool RendererStart()
     return false;
 }
 
+bool RendererRunning()
+{
+    return g_device != NULL;
+}
+
+int RendererRefreshRate()
+{
+    D3DDISPLAYMODE mode;
+    static int rate;
+    if (!rate)
+        rate = SUCCEEDED(g_direct3D->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &mode)) && mode.RefreshRate >= 50
+            ? mode.RefreshRate : 60;
+    return rate;
+}
+
 void RendererStop()
 {
     if (g_device)

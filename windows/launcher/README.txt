@@ -1,4 +1,4 @@
-Miniature Racers for Windows (release candidate 2)
+Miniature Racers for Windows (release candidate 3)
 
 No game data is included. You need your own English copy of Micro Machines V3.
 
@@ -16,6 +16,11 @@ Mode
 
 The races are drawn with the 3D card at the resolution you chose. The game's
 own pictures and textures stay as detailed as they were.
+
+The game moves on 25 times a second, as it always did. The pictures in between
+are new, so the screen gets as many as it can show: 60 a second on a 60 Hz
+screen. The speed of the game is unchanged. For the original 25 pictures, add a
+line Smooth=0 to display.ini, below [Display].
 
 The game's files, your saved games and mm3.log are in
 %LOCALAPPDATA%\Miniature Racers (the "Game folder" button opens it). Your copy

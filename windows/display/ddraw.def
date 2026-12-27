@@ -2,3 +2,5 @@ LIBRARY ddraw.dll
 EXPORTS
     DirectDrawCreate
     DirectDrawEnumerateA
+    SmoothWorld
+    SmoothWorldEnd

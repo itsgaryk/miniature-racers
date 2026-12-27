@@ -131,7 +131,10 @@ struct Surface final : IDirectDrawSurface, IDirectDrawSurface3, IDirect3DTexture
             palette->Release();
         g_textures.erase(handle);
         if (texture)
+        {
+            FrameTextureGone(texture);
             TextureRelease(texture);
+        }
     }
 
     COUNTED
@@ -210,15 +213,17 @@ struct Surface final : IDirectDrawSurface, IDirectDrawSurface3, IDirect3DTexture
     {
         if (!(flags & DDBLT_DEPTHFILL))
             return DDERR_UNSUPPORTED;
-        RendererClear(0, false, true);
+        FrameClear(0, false, true);
         return DD_OK;
     }
 
     STDMETHODIMP Flip(IDirectDrawSurface *, DWORD) override
     {
-        const LONGLONG drawn = FrameDrawn();
+        const double start = Now();
+        if (caps & DDSCAPS_3DDEVICE && g_repaint == PaintNothing && FrameFlip())
+            return DD_OK;
         const HRESULT result = Show();
-        FrameShown(drawn);
+        CountPicture(0, Now() - start);
         return result;
     }
     HRESULT Show()
@@ -253,7 +258,10 @@ struct Surface final : IDirectDrawSurface, IDirectDrawSurface3, IDirect3DTexture
     void Refresh()
     {
         if (texture && palette)
+        {
             TextureLoad(texture, pixels.data(), palette->entries);
+            FrameTextureLoaded();
+        }
     }
     STDMETHODIMP Load(IDirect3DTexture2 *from) override
     {
@@ -362,7 +370,7 @@ struct Viewport final : IDirect3DViewport2
     STDMETHODIMP Clear(DWORD, D3DRECT *, DWORD flags) override
     {
         const D3DCOLORVALUE &colour = g_materials[background].diffuse;
-        RendererClear(RGB(colour.b * 255, colour.g * 255, colour.r * 255), flags & D3DCLEAR_TARGET,
+        FrameClear(RGB(colour.b * 255, colour.g * 255, colour.r * 255), flags & D3DCLEAR_TARGET,
                       flags & D3DCLEAR_ZBUFFER);
         return D3D_OK;
     }
@@ -402,12 +410,12 @@ struct Device final : IDirect3DDevice2
     }
     STDMETHODIMP BeginScene() override
     {
-        RendererBeginScene();
+        FrameBeginScene();
         return D3D_OK;
     }
     STDMETHODIMP EndScene() override
     {
-        RendererEndScene();
+        FrameEndScene();
         return D3D_OK;
     }
     STDMETHODIMP SetRenderState(D3DRENDERSTATETYPE state, DWORD value) override
@@ -415,10 +423,10 @@ struct Device final : IDirect3DDevice2
         if (state == D3DRENDERSTATE_TEXTUREHANDLE)
         {
             auto found = g_textures.find(value);
-            TextureSelect(found == g_textures.end() ? NULL : found->second);
+            FrameSelectTexture(found == g_textures.end() ? NULL : found->second);
         }
         else
-            RendererSetState(state, value);
+            FrameSetState(state, value);
         return D3D_OK;
     }
     STDMETHODIMP SetLightState(D3DLIGHTSTATETYPE, DWORD) override { return D3D_OK; }
@@ -427,7 +435,7 @@ struct Device final : IDirect3DDevice2
     {
         if (type != D3DPT_TRIANGLEFAN || format != D3DVT_TLVERTEX)
             return D3DERR_INVALIDVERTEXTYPE;
-        RendererDrawFan((const GameVertex *)vertices, number);
+        FrameDrawFan((const GameVertex *)vertices, number);
         return D3D_OK;
     }
     UNSUPPORTED(GetCaps, (D3DDEVICEDESC *, D3DDEVICEDESC *))

@@ -110,8 +110,9 @@ that come from it are blank, and the launcher fills them in from the player's ow
   them, and starts the game in a window, full screen or borderless full screen at the chosen
   resolution. The files go to `%LOCALAPPDATA%\Miniature Racers`.
 - `ddraw.dll` sits beside the game and takes the place of Windows' DirectDraw. It draws the races
-  with Direct3D 9 at the full resolution and enlarges the 640 x 480 menus. It reads `display.ini`
-  and writes `mm3.log`, which says how the picture is drawn, how many frames a second the game
+  with Direct3D 9 at the full resolution and enlarges the 640 x 480 menus. It also draws pictures between the
+  25 steps a second of the game, as often as the screen refreshes. It reads `display.ini`
+  and writes `mm3.log`, which says how the picture is drawn, how many pictures a second the game
   reaches, and where it stopped if it crashed.
 
 The display layer runs on Windows 11. The launcher has been tried under Wine 9 only, where the game
@@ -129,7 +130,7 @@ needs `WINEDLLOVERRIDES=ddraw=n,b`.
 | [`importer/`](docs/ASSET_FORMATS.md) | Takes the data files from your own copy of the game |
 | [`AGENTS.md`](AGENTS.md) | How functions are rebuilt and checked |
 | `src/`, `include/` | Rebuilt source and its headers |
-| `platform/` | New code that replaces what today's Windows no longer has; so far DirectPlay, so there is no network play yet |
+| `platform/` | New code in the game: a stand-in for DirectPlay, so there is no network play yet, and the drawing of races between two steps of the game |
 | `windows/launcher/` | The Windows launcher |
 | `windows/display/` | The replacement for DirectDraw: window modes, resolutions and `mm3.log` |
 | `tools/release.py` | Builds the Windows package |
