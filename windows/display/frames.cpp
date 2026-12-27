@@ -23,17 +23,22 @@
 static const double STEP = 40;          /* milliseconds between two steps of the game */
 static const double TOO_LATE = 100;     /* the game is not hurried to catch up with more than this */
 static const float FARTHEST = 120;      /* a shape that moves more in one step has jumped */
-static const float NEARBY = 40;         /* the same for a shape whose texture changed too */
+static const float NEARBY = 20;         /* the same for a shape that looks different */
+static const size_t MOST_PAIRS = 4000000; /* of shapes that are compared in one step */
+static const float IN_PLACE = 1.5f;      /* a shape that moves less is still in the same place */
+static const int TOGETHER = 3;          /* shapes that move the same way to count as a group */
+static const size_t MOST_WAYS = 8;
 static const int NEW_SCREEN = 4;        /* textures loaded in one step when all of them change */
 
-enum commandKind_t { CLEAR, STATE, TEXTURE, FAN, ALL_STATES };
+enum commandKind_t { CLEAR, STATE, TEXTURE, FAN, LEAVING, ALL_STATES };
 
 struct Command
 {
     commandKind_t kind;
     DWORD a, b;                 /* CLEAR: colour, 1 for the picture and 2 for depth; STATE: number, value;
-                                   FAN: first corner, corners; ALL_STATES: index in states */
-    Texture *texture;           /* TEXTURE and FAN */
+                                   FAN: first corner, corners; LEAVING: the same, for a shape that only the
+                                   picture before has; ALL_STATES: index in states */
+    Texture *texture;           /* TEXTURE, FAN and LEAVING */
 };
 
 struct States
@@ -185,120 +190,330 @@ struct Key
     bool operator<(const Key &other) const { return memcmp(this, &other, sizeof(*this)) < 0; }
 };
 
-static float Distance(const GameVertex *a, const GameVertex *b, DWORD count)
+struct Way
+{
+    float x, y;
+};
+
+/* How far shapes move together in this step. The first is what most of the picture does, such as the
+   map behind the menus when it scrolls; others are lists and signs that slide in. */
+typedef std::vector<Way> Ways;
+
+/* How far a shape has moved, apart from the scrolling */
+static float Distance(const GameVertex *a, const GameVertex *b, DWORD count, float x, float y)
 {
     float most = 0;
     for (DWORD i = 0; i < count; i++)
     {
-        most = fmaxf(most, fabsf(a[i].x - b[i].x));
-        most = fmaxf(most, fabsf(a[i].y - b[i].y));
+        most = fmaxf(most, fabsf(a[i].x - b[i].x - x));
+        most = fmaxf(most, fabsf(a[i].y - b[i].y - y));
     }
     return most;
 }
 
-static std::map<Key, std::vector<const Command *>> Group(const Picture *picture, size_t first, size_t end,
-                                                         const std::vector<bool> *skip, bool withPlaces)
+/* What a pair of shapes counts for when two pictures are laid side by side; 0 if they can't be the
+   same shape. The same part of a texture counts most, but less the further it is away. Another part
+   in the same place, such as the next digit of a clock or the next picture of an animation, counts
+   for more than what looks the same but is over at the next sign. What moves together with others is
+   in the same place too. moves tells whether the shape can be drawn on the way from one to the other. */
+static float Likeness(const Picture *to, const Command *shape, const Picture *from, const Command *old,
+                      const Ways &ways, bool *moves)
 {
-    std::map<Key, std::vector<const Command *>> groups;
-    for (size_t i = first; i < end; i++)
+    *moves = true;
+    if (shape->b != old->b || shape->b > 8)
+        return 0;
+    const GameVertex *a = &to->corners[shape->a], *b = &from->corners[old->a];
+    bool same = shape->texture == old->texture;
+    for (DWORD i = 0; same && shape->texture && i < shape->b; i++)
+        same = a[i].u == b[i].u && a[i].v == b[i].v;
+    if (same)
     {
-        const Command &command = picture->commands[i];
-        if (command.kind != FAN || command.b > 8 || (skip && (*skip)[i]))
-            continue;
-        Key key;
-        memset(&key, 0, sizeof(key));
-        key.texture = command.texture;
-        key.count = command.b;
-        if (withPlaces && command.texture)
-            for (DWORD c = 0; c < command.b; c++)
-            {
-                key.places[c * 2] = picture->corners[command.a + c].u;
-                key.places[c * 2 + 1] = picture->corners[command.a + c].v;
-            }
-        groups[key].push_back(&command);
+        float distance = Distance(a, b, shape->b, 0, 0);
+        if (distance > FARTHEST)
+            return 0;
+        for (const Way &way : ways)
+            distance = fminf(distance, Distance(a, b, shape->b, way.x, way.y));
+        return 1 - distance / FARTHEST * 0.9f;
     }
-    return groups;
+    float low[2][2] = {{a[0].x, a[0].y}, {b[0].x, b[0].y}}, high[2][2] = {{a[0].x, a[0].y}, {b[0].x, b[0].y}};
+    for (DWORD i = 1; i < shape->b; i++)
+    {
+        const float corner[2][2] = {{a[i].x, a[i].y}, {b[i].x, b[i].y}};
+        for (int s = 0; s < 2; s++)
+            for (int k = 0; k < 2; k++)
+            {
+                low[s][k] = fminf(low[s][k], corner[s][k]);
+                high[s][k] = fmaxf(high[s][k], corner[s][k]);
+            }
+        if (fabsf(a[i].x - b[i].x - (a[0].x - b[0].x)) > 1 || fabsf(a[i].y - b[i].y - (a[0].y - b[0].y)) > 1)
+            *moves = false;
+    }
+    float middle[2];
+    for (int k = 0; k < 2; k++)
+    {
+        const float size = high[0][k] - low[0][k], oldSize = high[1][k] - low[1][k];
+        if (size > oldSize * 2 + 4 || oldSize > size * 2 + 4)
+            return 0;
+        middle[k] = (low[0][k] + high[0][k] - low[1][k] - high[1][k]) / 2;
+    }
+    float distance = fmaxf(fabsf(middle[0]), fabsf(middle[1]));
+    for (const Way &way : ways)
+        distance = fminf(distance, fmaxf(fabsf(middle[0] - way.x), fabsf(middle[1] - way.y)));
+    return distance > NEARBY ? 0 : 0.6f - distance / NEARBY * 0.4f;
+}
+
+/* Lays the shapes of two pictures side by side, and gives for each new one the old one or -1. The
+   game draws in much the same order each time, so the order tells which of several equal shapes is
+   which: these are the pairs in the same order that count for most together. */
+static std::vector<int> Pair(const Picture *to, const std::vector<const Command *> &shapes, const Picture *from,
+                             const std::vector<const Command *> &olds, const Ways &ways)
+{
+    static std::vector<float> best;
+    const size_t rows = shapes.size(), columns = olds.size();
+    std::vector<int> pairs(rows, -1);
+    if (rows * columns > MOST_PAIRS)
+        return pairs;
+    best.assign((rows + 1) * (columns + 1), 0);
+    auto at = [&](size_t i, size_t j) -> float & { return best[i * (columns + 1) + j]; };
+    for (size_t i = rows; i-- > 0;)
+        for (size_t j = columns; j-- > 0;)
+        {
+            bool moves;
+            const float like = Likeness(to, shapes[i], from, olds[j], ways, &moves);
+            at(i, j) = fmaxf(like > 0 ? like + at(i + 1, j + 1) : 0, fmaxf(at(i + 1, j), at(i, j + 1)));
+        }
+    for (size_t i = 0, j = 0; i < rows && j < columns;)
+    {
+        if (at(i, j) == at(i + 1, j))
+            i++;
+        else if (at(i, j) == at(i, j + 1))
+            j++;
+        else
+            pairs[i++] = (int)j++;
+    }
+    return pairs;
+}
+
+/* What a third of the shapes or more have in common is the scrolling. */
+static Way FindScroll(const Picture *to, const std::vector<const Command *> &shapes, const Picture *from,
+                      const std::vector<const Command *> &olds, const std::vector<int> &pairs)
+{
+    std::map<std::pair<long, long>, size_t> counts;
+    Way scroll = {0, 0};
+    size_t most = shapes.size() / 3;
+    for (size_t i = 0; i < shapes.size(); i++)
+    {
+        if (pairs[i] < 0)
+            continue;
+        const GameVertex &a = to->corners[shapes[i]->a], &b = from->corners[olds[pairs[i]]->a];
+        const size_t count = ++counts[{lroundf(a.x - b.x), lroundf(a.y - b.y)}];
+        if (count > most)
+        {
+            most = count;
+            scroll = {a.x - b.x, a.y - b.y};
+        }
+    }
+    return scroll;
+}
+
+static Key KeyOf(const Picture *picture, const Command *shape)
+{
+    Key key;
+    memset(&key, 0, sizeof(key));
+    key.texture = shape->texture;
+    key.count = shape->b;
+    for (DWORD c = 0; c < shape->b; c++)
+    {
+        key.places[c * 2] = picture->corners[shape->a + c].u;
+        key.places[c * 2 + 1] = picture->corners[shape->a + c].v;
+    }
+    return key;
+}
+
+static bool LeavesScreen(const Picture *from, const Command *shape, const Way &scroll)
+{
+    bool left = true, right = true, above = true, below = true;
+    for (DWORD c = shape->a; c < shape->a + shape->b; c++)
+    {
+        const float x = from->corners[c].x + scroll.x, y = from->corners[c].y + scroll.y;
+        left = left && x <= 0;
+        right = right && x >= GAME_WIDTH;
+        above = above && y <= 0;
+        below = below && y >= GAME_HEIGHT;
+    }
+    return shape->b <= 8 && (left || right || above || below);
 }
 
 /* Finds the shapes from one command to another. */
 static void Match(Picture *to, size_t first, size_t end, const Picture *from, size_t fromFirst, size_t fromEnd)
 {
-    std::vector<bool> found(to->commands.size()), used(from->commands.size());
-    auto take = [&](const Command *shape, const Command *old) {
-        found[shape - to->commands.data()] = true;
-        used[old - from->commands.data()] = true;
-        memcpy(&to->before[shape->a], &from->corners[old->a], shape->b * sizeof(GameVertex));
-    };
-    for (bool withPlaces : {true, false})
+    std::vector<const Command *> shapes, olds;
+    for (size_t i = first; i < end; i++)
+        if (to->commands[i].kind == FAN)
+            shapes.push_back(&to->commands[i]);
+    for (size_t i = fromFirst; i < fromEnd; i++)
+        if (from->commands[i].kind == FAN)
+            olds.push_back(&from->commands[i]);
+
+    std::vector<int> pairs = Pair(to, shapes, from, olds, {});
+    const Way scroll = FindScroll(to, shapes, from, olds, pairs);
+    const bool scrolls = scroll.x || scroll.y;
+    std::map<Key, std::vector<size_t>> groups[2];
+    for (size_t i = 0; i < shapes.size(); i++)
+        if (shapes[i]->b <= 8 && shapes[i]->texture)
+            groups[0][KeyOf(to, shapes[i])].push_back(i);
+    for (size_t i = 0; i < olds.size(); i++)
+        if (olds[i]->b <= 8 && olds[i]->texture)
+            groups[1][KeyOf(from, olds[i])].push_back(i);
+
+    /* Shapes that each picture has once show what moves together. */
+    Ways ways = {scroll};
+    std::map<std::pair<long, long>, int> counts;
+    for (const auto &[key, group] : groups[0])
     {
-        const float farthest = withPlaces ? FARTHEST : NEARBY;
-        auto shapes = Group(to, first, end, &found, withPlaces);
-        auto olds = Group(from, fromFirst, fromEnd, &used, withPlaces);
-        for (auto &[key, group] : shapes)
-        {
-            auto same = olds.find(key);
-            if (same == olds.end())
-                continue;
-            std::vector<const Command *> &old = same->second;
-            bool inOrder = old.size() == group.size();
-            for (size_t i = 0; inOrder && i < group.size(); i++)
-                inOrder = Distance(&to->corners[group[i]->a], &from->corners[old[i]->a], key.count) <= farthest;
-            for (size_t i = 0; i < group.size(); i++)
-            {
-                size_t best = old.size();
-                float distance = farthest;
-                for (size_t j = inOrder ? i : 0; j < (inOrder ? i + 1 : old.size()); j++)
+        auto same = groups[1].find(key);
+        if (group.size() != 1 || same == groups[1].end() || same->second.size() != 1)
+            continue;
+        const GameVertex *a = &to->corners[shapes[group[0]]->a], *b = &from->corners[olds[same->second[0]]->a];
+        const Way way = {a->x - b->x, a->y - b->y};
+        if (Distance(a, b, key.count, 0, 0) <= FARTHEST && Distance(a, b, key.count, way.x, way.y) <= 1 &&
+            ++counts[{lroundf(way.x), lroundf(way.y)}] == TOGETHER && ways.size() < MOST_WAYS)
+            ways.push_back(way);
+    }
+
+    /* First what is still in its place, or moved just as the rest did, in any order. */
+    std::vector<bool> used(olds.size());
+    pairs.assign(shapes.size(), -1);
+    for (const auto &[key, group] : groups[0])
+    {
+        auto same = groups[1].find(key);
+        for (size_t i = 0; same != groups[1].end() && i < group.size(); i++)
+            for (size_t old : same->second)
+                if (!used[old] && Distance(&to->corners[shapes[group[i]]->a], &from->corners[olds[old]->a],
+                                           key.count, scroll.x, scroll.y) <= IN_PLACE)
                 {
-                    if (used[old[j] - from->commands.data()])
-                        continue;
-                    const float d = Distance(&to->corners[group[i]->a], &from->corners[old[j]->a], key.count);
-                    if (d <= distance)
-                    {
-                        distance = d;
-                        best = j;
-                    }
+                    pairs[group[i]] = (int)old;
+                    used[old] = true;
+                    break;
                 }
-                if (best < old.size())
-                    take(group[i], old[best]);
+    }
+
+    /* Then the rest, in their order */
+    std::vector<const Command *> restShapes, restOlds;
+    std::vector<size_t> shapeAt, oldAt;
+    for (size_t i = 0; i < shapes.size(); i++)
+        if (pairs[i] < 0)
+        {
+            restShapes.push_back(shapes[i]);
+            shapeAt.push_back(i);
+        }
+    for (size_t i = 0; i < olds.size(); i++)
+        if (!used[i])
+        {
+            restOlds.push_back(olds[i]);
+            oldAt.push_back(i);
+        }
+    const std::vector<int> rest = Pair(to, restShapes, from, restOlds, ways);
+    for (size_t i = 0; i < rest.size(); i++)
+        if (rest[i] >= 0)
+        {
+            pairs[shapeAt[i]] = (int)oldAt[rest[i]];
+            used[oldAt[rest[i]]] = true;
+        }
+
+    /* The sides of a turning model change their order. Those are found by their part of the texture,
+       if only one shape in each picture has it. */
+    for (const auto &[key, group] : groups[0])
+    {
+        auto same = groups[1].find(key);
+        if (group.size() != 1 || same == groups[1].end() || same->second.size() != 1)
+            continue;
+        const size_t shape = group[0], old = same->second[0];
+        if (pairs[shape] < 0 && !used[old] &&
+            Distance(&to->corners[shapes[shape]->a], &from->corners[olds[old]->a], key.count, 0, 0) <= FARTHEST)
+        {
+            pairs[shape] = (int)old;
+            used[old] = true;
+        }
+    }
+
+    /* Where the shapes were. What is new came with the scrolling. */
+    std::map<std::pair<float, float>, const GameVertex *> moved;
+    for (size_t i = 0; i < shapes.size(); i++)
+    {
+        const Command &shape = *shapes[i];
+        bool moves = false;
+        if (pairs[i] >= 0)
+            Likeness(to, &shape, from, olds[pairs[i]], ways, &moves);
+        if (moves)
+            memcpy(&to->before[shape.a], &from->corners[olds[pairs[i]]->a], shape.b * sizeof(GameVertex));
+        for (DWORD c = shape.a; c < shape.a + shape.b; c++)
+        {
+            if (moves)
+                moved[{to->corners[c].x, to->corners[c].y}] = &to->before[c];
+            else
+            {
+                to->before[c].x -= scroll.x;
+                to->before[c].y -= scroll.y;
             }
         }
     }
 
     /* A side of a turning model that was hidden before: its corners belong to other sides too. */
-    std::map<std::pair<float, float>, const GameVertex *> moved;
-    for (size_t i = first; i < end; i++)
-        if (found[i])
-            for (DWORD c = to->commands[i].a; c < to->commands[i].a + to->commands[i].b; c++)
-                moved[{to->corners[c].x, to->corners[c].y}] = &to->before[c];
-    for (size_t i = first; i < end; i++)
+    for (size_t i = 0; i < shapes.size() && !scrolls; i++)
     {
-        const Command &shape = to->commands[i];
-        if (shape.kind != FAN || found[i])
-            continue;
+        const Command &shape = *shapes[i];
         float x = 0, y = 0;
         int known = 0;
-        for (int pass = 0; pass < 2; pass++)
-            for (DWORD c = shape.a; c < shape.a + shape.b; c++)
-            {
-                const GameVertex &corner = to->corners[c];
-                auto other = moved.find({corner.x, corner.y});
-                if (other != moved.end() && pass == 0)
-                {
-                    to->before[c].x = other->second->x;
-                    to->before[c].y = other->second->y;
-                    x += to->before[c].x - corner.x;
-                    y += to->before[c].y - corner.y;
-                    known++;
-                }
-                else if (other == moved.end() && pass == 1 && known >= 2)
-                {
-                    to->before[c].x = corner.x + x / known;
-                    to->before[c].y = corner.y + y / known;
-                }
-            }
-        if (known == 1)
-            memcpy(&to->before[shape.a], &to->corners[shape.a], shape.b * sizeof(GameVertex));
+        if (pairs[i] >= 0)
+            continue;
+        for (DWORD c = shape.a; c < shape.a + shape.b; c++)
+        {
+            auto other = moved.find({to->corners[c].x, to->corners[c].y});
+            if (other == moved.end())
+                continue;
+            x += other->second->x - to->corners[c].x;
+            y += other->second->y - to->corners[c].y;
+            known++;
+        }
+        for (DWORD c = shape.a; known >= 2 && c < shape.a + shape.b; c++)
+        {
+            auto other = moved.find({to->corners[c].x, to->corners[c].y});
+            to->before[c].x = other != moved.end() ? other->second->x : to->corners[c].x + x / known;
+            to->before[c].y = other != moved.end() ? other->second->y : to->corners[c].y + y / known;
+        }
     }
+
+    /* What scrolls off the screen is not in the new picture, but still seen on the way there. */
+    if (!scrolls)
+        return;
+    std::vector<Command> commands(to->commands.begin(), to->commands.begin() + first);
+    std::map<size_t, size_t> partner;       /* command: the old shape that it was */
+    for (size_t i = 0; i < shapes.size(); i++)
+        if (pairs[i] >= 0)
+            partner[shapes[i] - to->commands.data()] = pairs[i];
+    size_t next = 0;
+    for (size_t i = first; i < end; i++)
+    {
+        auto old = partner.find(i);
+        for (; old != partner.end() && next <= old->second; next++)
+        {
+            if (used[next] || !LeavesScreen(from, olds[next], scroll))
+                continue;
+            commands.push_back({LEAVING, (DWORD)to->corners.size(), olds[next]->b, olds[next]->texture});
+            for (DWORD c = 0; c < olds[next]->b; c++)
+            {
+                GameVertex corner = from->corners[olds[next]->a + c];
+                to->before.push_back(corner);
+                corner.x += scroll.x;
+                corner.y += scroll.y;
+                to->corners.push_back(corner);
+            }
+        }
+        commands.push_back(to->commands[i]);
+    }
+    commands.insert(commands.end(), to->commands.begin() + end, to->commands.end());
+    to->commands.swap(commands);
 }
 
 /* -- drawing -- */
@@ -314,8 +529,33 @@ static DWORD Between(DWORD a, DWORD b, float part)
     return colour;
 }
 
+static void DrawBetween(const Picture *picture, const Command &command, float part)
+{
+    const GameVertex *to = &picture->corners[command.a];
+    GameVertex corners[8];
+    if (part >= 1 || command.b > 8 || picture->before.empty())
+    {
+        RendererDrawFan(to, command.b);
+        return;
+    }
+    /* The depth stays that of the new picture: it says what covers what, and two shapes that change
+       places would have the same on the way. */
+    const GameVertex *from = &picture->before[command.a];
+    for (DWORD c = 0; c < command.b; c++)
+    {
+        corners[c] = to[c];
+        corners[c].x = from[c].x + (to[c].x - from[c].x) * part;
+        corners[c].y = from[c].y + (to[c].y - from[c].y) * part;
+        corners[c].rhw = from[c].rhw + (to[c].rhw - from[c].rhw) * part;
+        corners[c].colour = Between(from[c].colour, to[c].colour, part);
+        corners[c].specular = Between(from[c].specular, to[c].specular, part);
+    }
+    RendererDrawFan(corners, command.b);
+}
+
 static void Draw(const Picture *picture, size_t first, size_t end, float part)
 {
+    Texture *texture = NULL;
     for (size_t i = first; i < end; i++)
     {
         const Command &command = picture->commands[i];
@@ -328,7 +568,8 @@ static void Draw(const Picture *picture, size_t first, size_t end, float part)
             RendererSetState(command.a, command.b);
             break;
         case TEXTURE:
-            TextureSelect(command.texture);
+            texture = command.texture;
+            TextureSelect(texture);
             break;
         case ALL_STATES:
         {
@@ -336,32 +577,20 @@ static void Draw(const Picture *picture, size_t first, size_t end, float part)
             for (DWORD state = 0; state < 256; state++)
                 if (states.set[state])
                     RendererSetState(state, states.values[state]);
-            TextureSelect(states.texture);
+            texture = states.texture;
+            TextureSelect(texture);
             break;
         }
-        case FAN:
-        {
-            const GameVertex *to = &picture->corners[command.a];
-            GameVertex corners[8];
-            if (part >= 1 || command.b > 8 || picture->before.empty())
-            {
-                RendererDrawFan(to, command.b);
+        case LEAVING:
+            if (part >= 1)
                 break;
-            }
-            const GameVertex *from = &picture->before[command.a];
-            for (DWORD c = 0; c < command.b; c++)
-            {
-                corners[c] = to[c];
-                corners[c].x = from[c].x + (to[c].x - from[c].x) * part;
-                corners[c].y = from[c].y + (to[c].y - from[c].y) * part;
-                corners[c].z = from[c].z + (to[c].z - from[c].z) * part;
-                corners[c].rhw = from[c].rhw + (to[c].rhw - from[c].rhw) * part;
-                corners[c].colour = Between(from[c].colour, to[c].colour, part);
-                corners[c].specular = Between(from[c].specular, to[c].specular, part);
-            }
-            RendererDrawFan(corners, command.b);
+            TextureSelect(command.texture);
+            DrawBetween(picture, command, part);
+            TextureSelect(texture);
             break;
-        }
+        case FAN:
+            DrawBetween(picture, command, part);
+            break;
         }
     }
 }

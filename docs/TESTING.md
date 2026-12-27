@@ -24,11 +24,24 @@ past the player count were not reached.
 
 ## Pictures between the steps
 
-Release candidate 3 shows more pictures than the 25 a second that the game makes. The regression race
+The game shows more pictures than the 25 a second that the game makes. The regression race
 gives the same times with them and without them (`FrameRate=25` in `display.ini`). On an imitated 60 Hz
 screen the race ran at a steady 60 pictures and 25 steps a second. Tested on 27 December 2026 under
 Wine 9: the menus, Challenge races, a pause, the results, the prize car and the start of driving
 school.
+
+Release candidate 3 flickered. To see that, a copy of `ddraw.dll` was made that saves every picture
+shown, five for each step, and scripts looked for:
+
+- a first picture of a step that differs from the last picture of the step before,
+- places that differ from the pictures before and after while those two agree,
+- colours that come and go for a single picture, which also works while the camera moves,
+- black holes in the menu map.
+
+Checked this way for release candidate 4: the main menu, the screens that follow it up to the
+character and difficulty choice, and about ten seconds of a Challenge race on each of tracks 1, 11, 21, 31,
+41, 51 and 61, with smoke and the claw weapon. Other weapons, two players and the other
+tracks were not checked picture by picture.
 
 ## Debug menu
 
