@@ -10,7 +10,9 @@ The program is linked by Visual C++ 4.1's own linker from four parts:
   2. gap.obj, which this tool makes from ~/.mm3/MICRO.ENG: the variables that src/ does not
      define, and the icon
   3. platform/, which is new code and not part of the original: it replaces what today's Windows
-     no longer has. A function of the game that it defines too is taken from there, not from src/
+     no longer has, and adds what the original never had. A function of the game that it defines
+     too is taken from there, not from src/. A file in platform/inside/ is compiled as the end of
+     the unit of the same name, for what only that unit can reach
   4. the libraries: the C runtime, DirectX, Smacker and Windows
 
 Part 2 holds data of the original game, so neither gap.obj nor the program may be committed or
@@ -62,6 +64,13 @@ MEMORY = 0xC0500080         # uninitialised data, read and write
 # Functions that can't come from the original: its code holds the distance from g_race to
 # g_menuState as a plain number, which is wrong in a program linked anew.
 FIXED_DISTANCE = ["sub_414cc0", "sub_414de0"]
+
+# A saved state (platform/state.c) holds the game's variables and what it allocates. So all units
+# allocate from memory that the state knows, and their variables lie together, except for these
+# units, whose variables belong to Windows: the window, DirectX and the music player.
+ALLOCATION = ["/Dmalloc=StateAlloc", "/Dfree=StateFree"]
+NOT_IN_STATE = ["winmain", "directx", "music"]
+STATE_SECTIONS = {".data": ".data$g", ".bss": ".bss$g"}
 
 
 def run_tool(name, *arguments):
@@ -192,11 +201,14 @@ def compile_source(source):
         if path.suffix == ".cpp":
             # The headers do not say extern "C" yet, and most units that call these are C.
             text = f'extern "C" {{\n{text}}}\n'
+        inside = PLATFORM / "inside" / path.name
+        if inside.exists():
+            text += f'#include "../../platform/inside/{path.name}"\n'
         wrapper = f"{unit}{path.suffix}"
         (BUILD / wrapper).write_text(text)
         (BUILD / f"{unit}.obj").unlink(missing_ok=True)
         extra = next(u["flags"] for u in source.units if u["unit"] == unit).split()
-        _, output = run_tool("cl.exe", *decomp.FLAGS, *extra, "/I..\\..\\include", wrapper)
+        _, output = run_tool("cl.exe", *decomp.FLAGS, *extra, *ALLOCATION, "/I..\\..\\include", wrapper)
         if not (BUILD / f"{unit}.obj").exists():
             raise Error(f"{unit} does not compile\n{output}")
         return (BUILD / f"{unit}.obj").read_bytes()
@@ -228,6 +240,61 @@ def drop_replaced(units, replacements):
     for unit in units:
         path = BUILD / f"{unit}.obj"
         path.write_bytes(drop_functions(path.read_bytes(), names))
+
+
+def set_apart(data):
+    """Move an object's variables to the sections of a saved state.
+
+    Return (the object, {name: size} of the variables for which the linker reserves memory).
+    """
+    data = bytearray(data)
+    table, = struct.unpack_from("<I", data, 8)
+    obj, reserved = Object(bytes(data)), {}
+    for number in obj.sections:
+        at = 20 + (number - 1) * 40
+        name = data[at:at + 8].rstrip(b"\0").decode("latin1")
+        if name in STATE_SECTIONS:
+            data[at:at + 8] = STATE_SECTIONS[name].encode().ljust(8, b"\0")
+    for index, symbol in obj.symbols.items():
+        if symbol.section == 0 and symbol.storage == EXTERNAL and symbol.value:
+            reserved[symbol.name] = symbol.value
+            struct.pack_into("<I", data, table + index * 18 + 8, 0)
+    return bytes(data), reserved
+
+
+def memory_object(sizes, address_of):
+    """Make the object with the variables that set_apart left out, and marks around the state."""
+    writer = ObjectWriter()
+    for section, flags, names in ((".data", DATA, "Data"), (".bss", MEMORY, "Memory")):
+        for part, name in (("$f", "First"), ("$h", "Last")):
+            contents = 16 if flags == MEMORY else bytes(16)
+            number, _ = writer.section(section + part, contents, flags)
+            writer.define(f"_g_state{names}{name}", 0, number)
+    size, places = 0, {}
+    for name in sorted(sizes, key=lambda n: (address_of(plain_name(n)) or 0, n)):
+        size = (size + 15) & ~15
+        places[name] = size
+        size += sizes[name]
+    number, _ = writer.section(STATE_SECTIONS[".bss"], size, MEMORY)
+    for name, place in places.items():
+        writer.define(name, place, number)
+    return writer.bytes()
+
+
+def gather_state(units, address_of):
+    """Put the variables that a saved state holds next to each other. Write state.obj."""
+    sizes, defined = {}, set()
+    for unit in units:
+        path = BUILD / f"{unit}.obj"
+        if unit not in NOT_IN_STATE:
+            data, reserved = set_apart(path.read_bytes())
+            path.write_bytes(data)
+            for name, size in reserved.items():
+                sizes[name] = max(size, sizes.get(name, 0))
+        defined |= {s.name for s in Object(path.read_bytes()).symbols.values()
+                    if s.section > 0 and s.storage == EXTERNAL}
+    sizes = {name: size for name, size in sizes.items() if name not in defined}
+    (BUILD / "state.obj").write_bytes(memory_object(sizes, address_of))
 
 
 class Program:
@@ -609,10 +676,11 @@ def command_build(args):
     (BUILD / "micro.exe").unlink(missing_ok=True)
     replacements = compile_platform()
     drop_replaced(units, replacements)
+    gather_state(units, program.source.address_of)
     libraries = [f"Z:{SDK}/lib/{n}".replace("/", "\\") for n in SDK_LIBRARIES]
     (BUILD / "link.rsp").write_text("\n".join([
         "/nologo", "/machine:ix86", "/subsystem:windows,4.0", "/map:micro.map", "/out:micro.exe",
-        "/nodefaultlib", *(f"{unit}.obj" for unit in units), "gap.obj", *replacements,
+        "/nodefaultlib", *(f"{unit}.obj" for unit in units), "gap.obj", "state.obj", *replacements,
         *libraries, "smackw32.lib", *SYSTEM_LIBRARIES]) + "\n")
     code, messages = run_tool("link.exe", "@link.rsp")
     print(messages, end="")

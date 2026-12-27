@@ -164,7 +164,9 @@ HRESULT CALLBACK sub_441650(GUID *guid, LPSTR description, LPSTR name, D3DDEVICE
 HRESULT CALLBACK sub_441820(DDSURFACEDESC *desc, LPVOID context);
 int sub_441b00(HWND window, HINSTANCE instance, int software);
 
+#ifdef __cplusplus
 extern "C" const DIDATAFORMAT c_dfDIKeyboard;   // 0x004629c0 from dinput.lib
+#endif
 
 extern int g_470b00;                            // no stippled alpha when set
 extern int g_linearFiltering;                   // 0x00470b04

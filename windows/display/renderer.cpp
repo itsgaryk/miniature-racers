@@ -7,6 +7,7 @@
  */
 #include <d3d9.h>
 
+#include <utility>
 #include <vector>
 
 #include <float.h>
@@ -44,6 +45,13 @@ static Texture *g_selected;
 static const DWORD SHARED_STATES[] = {D3DRS_ZENABLE, D3DRS_FILLMODE, D3DRS_SHADEMODE, D3DRS_ZWRITEENABLE,
                                       D3DRS_SRCBLEND, D3DRS_DESTBLEND, D3DRS_CULLMODE, D3DRS_ZFUNC,
                                       D3DRS_DITHERENABLE, D3DRS_ALPHABLENDENABLE, D3DRS_SPECULARENABLE};
+/* what lies over the picture */
+static struct
+{
+    IDirect3DTexture9 *texture;
+    int size;                   /* its sides, a power of two for old cards */
+} g_panels[PANELS];
+
 static DWORD g_states[256];
 static bool g_stateSet[256];
 
@@ -188,6 +196,12 @@ int RendererRefreshRate()
 
 void RendererStop()
 {
+    for (auto &panel : g_panels)
+    {
+        if (panel.texture)
+            panel.texture->Release();
+        panel.texture = NULL;
+    }
     if (g_device)
         g_device->Release();
     g_device = NULL;
@@ -284,6 +298,61 @@ void RendererDrawFan(const GameVertex *vertices, int count)
     const DWORD least = (vertices[0].colour >> 24) / 4;
     g_device->SetRenderState(D3DRS_ALPHAREF, least ? least : 1);
     g_device->DrawPrimitiveUP(D3DPT_TRIANGLEFAN, count - 2, scaled, sizeof(GameVertex));
+}
+
+/* -- what lies over the picture -- */
+
+void RendererDrawPanel(int panel, const DWORD *pixels, int left, int top, int width, int height, bool isNew)
+{
+    if (!g_device || g_lost)
+        return;
+    auto &[texture, size] = g_panels[panel];
+    if (!texture || width > size || height > size)
+    {
+        if (texture)
+            texture->Release();
+        texture = NULL;
+        for (size = 256; size < width || size < height; size *= 2)
+            ;
+        if (FAILED(g_device->CreateTexture(size, size, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, &texture, NULL)))
+            return;
+        isNew = true;
+    }
+    D3DLOCKED_RECT locked;
+    if (isNew && SUCCEEDED(texture->LockRect(0, &locked, NULL, 0)))
+    {
+        for (int y = 0; y < height; y++)
+            memcpy((BYTE *)locked.pBits + y * locked.Pitch, pixels + y * width, width * 4);
+        texture->UnlockRect(0);
+    }
+
+    const float right = left + width - 0.5f, bottom = top + height - 0.5f;
+    const float u = (float)width / size, v = (float)height / size;
+    const GameVertex corners[4] = {{left - 0.5f, top - 0.5f, 0, 1, ~0u, 0, 0, 0},
+                                   {right, top - 0.5f, 0, 1, ~0u, 0, u, 0},
+                                   {right, bottom, 0, 1, ~0u, 0, u, v},
+                                   {left - 0.5f, bottom, 0, 1, ~0u, 0, 0, v}};
+    g_device->SetTexture(0, texture);
+    g_device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
+    g_device->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+    g_device->SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_POINT);
+    g_device->SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_POINT);
+    std::pair<D3DRENDERSTATETYPE, DWORD> states[] = {
+        {D3DRS_ZENABLE, FALSE}, {D3DRS_ZWRITEENABLE, FALSE}, {D3DRS_CULLMODE, D3DCULL_NONE},
+        {D3DRS_FILLMODE, D3DFILL_SOLID}, {D3DRS_ALPHATESTENABLE, FALSE}, {D3DRS_ALPHABLENDENABLE, TRUE},
+        {D3DRS_SRCBLEND, D3DBLEND_SRCALPHA}, {D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA},
+        {D3DRS_SPECULARENABLE, FALSE}, {D3DRS_SCISSORTESTENABLE, FALSE}};
+    for (auto &[state, value] : states)
+    {
+        DWORD before = 0;
+        g_device->GetRenderState(state, &before);
+        g_device->SetRenderState(state, value);
+        value = before;
+    }
+    g_device->DrawPrimitiveUP(D3DPT_TRIANGLEFAN, 2, corners, sizeof(GameVertex));
+    for (auto [state, value] : states)
+        g_device->SetRenderState(state, value);
+    PrepareDevice();
 }
 
 /* ------------------------------------------------------------------------------------------ */
