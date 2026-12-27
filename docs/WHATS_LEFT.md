@@ -1,6 +1,6 @@
 # What's left
 
-As of 27 December 2026, release candidate 2. Totals and counts per area are in the
+As of 27 December 2026, release candidate 3. Totals and counts per area are in the
 [README](../README.md#decomp-progress); this page says what is behind them. The game plays
 with every function from the source here, so the unfinished functions do not hold it up.
 
@@ -9,7 +9,7 @@ with every function from the source here, so the unfinished functions do not hol
 | [Functions that are not byte-identical](#functions-that-are-not-byte-identical) | 37 of 1,417 |
 | [Data still taken from the player's copy](#data-still-taken-from-the-players-copy) | 8 tables and the icon |
 | [Missing from the Windows build](#missing-from-the-windows-build) | Race music, network play |
-| [Not tested yet](#not-tested-yet) | Release candidate 2 on real Windows, and a few rare cases |
+| [Not tested yet](#not-tested-yet) | Release candidate 3 on real Windows, and a few rare cases |
 | [Smaller jobs](#smaller-jobs) | Names, headers |
 
 ## Functions that are not byte-identical
@@ -100,10 +100,11 @@ They can stay like this: the player needs their own copy for the other data file
 
 ## Not tested yet
 
-- **Release candidate 2 on real Windows.** It has a finer clock, which should bring the game from
-  about 21 to the original's 25 frames a second, and it starts the menu music without waiting for the
-  CD player. Both were checked under Wine 9 only. Every 30 seconds `mm3.log` says how many frames a
-  second the game reaches and how long a frame takes.
+- **Release candidate 3 on real Windows.** It draws pictures between the 25 steps a second of the
+  game, as many as the screen shows (`windows/display/frames.cpp`, `platform/smooth.c`). It has a
+  finer clock, which should bring the game from about 21 to the original's 25 steps a second, and it
+  starts the menu music without waiting for the CD player. All were checked under Wine 9 only. Every
+  30 seconds `mm3.log` says how many pictures and steps a second the game reaches.
 - **Slow start on Windows.** An earlier build showed a black window for about 10 seconds at start and
   took 1 to 2 seconds to return to the menu. [PR 26](https://github.com/itsgaryk/miniature-racers/pull/26)
   should fix both, but that has not been confirmed on Windows. `mm3.log` now shows what takes long.

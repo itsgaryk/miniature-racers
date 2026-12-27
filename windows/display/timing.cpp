@@ -77,80 +77,76 @@ static void TimeLoaded(const char *library, const char *import, const char *name
    they keep their speed but jerk. This clock has steps of 1 ms everywhere. */
 static LONGLONG g_ticksPerSecond;
 
-static LONGLONG Ticks()
+double Now()
 {
+    static const DWORD offset = timeGetTime();
+    static LONGLONG start;
     LARGE_INTEGER now;
     QueryPerformanceCounter(&now);
-    return now.QuadPart;
+    if (!start)
+        start = now.QuadPart;
+    return offset + (now.QuadPart - start) * 1000.0 / g_ticksPerSecond;
 }
 
 static DWORD g_windowsStep;             /* the smallest step of timeGetTime since the last report */
 
 static DWORD WINAPI GameTime()
 {
-    static const DWORD offset = timeGetTime();
-    static const LONGLONG start = Ticks();
-    static DWORD lastWindows = offset;
-    static LONGLONG last = start;
+    static DWORD lastWindows = timeGetTime();
+    static double last;
     const DWORD windows = timeGetTime();
-    const LONGLONG now = Ticks();
+    const double now = Now();
     /* The game asks all the time while it waits, so between two such calls the clock only moves by
        one step. */
-    if (windows != lastWindows && (now - last) * 1000 < g_ticksPerSecond &&
-        (!g_windowsStep || windows - lastWindows < g_windowsStep))
+    if (windows != lastWindows && now - last < 1 && (!g_windowsStep || windows - lastWindows < g_windowsStep))
         g_windowsStep = windows - lastWindows;
     lastWindows = windows;
     last = now;
-    return offset + (DWORD)((now - start) * 1000 / g_ticksPerSecond);
+    return FrameTime();
 }
 
 /* -- frames -- */
 
-static const DWORD REPORT_EVERY = 30;   /* seconds */
-static const DWORD LATE = 45;           /* milliseconds between frames that count as too many */
+static const double REPORT_EVERY = 30000;       /* milliseconds */
 
-static LONGLONG g_frameStart;           /* the last turn of the main loop, in ticks */
-
-static double Milliseconds(LONGLONG ticks)
+static struct
 {
-    return ticks * 1000.0 / g_ticksPerSecond;
+    double first, last;
+    double drawing, showing, longest;
+    int pictures, steps;
+} g_count;
+
+void CountStep()
+{
+    g_count.steps++;
 }
 
-void FrameShown(LONGLONG showStart)
+void CountPicture(double drawing, double showing)
 {
-    static LONGLONG first, last, work, show, longest;
-    static int frames, late;
-    const LONGLONG now = Ticks();
-    if (!last || Milliseconds(now - last) >= STANDSTILL)
+    const double now = Now();
+    if (!g_count.last || now - g_count.last >= STANDSTILL)
     {
-        /* the first frame, or one after a load or a video: start counting again */
-        first = last = now;
-        frames = late = 0;
-        work = show = longest = 0;
+        /* the first picture, or one after a load or a video: start counting again */
+        g_count = {};
+        g_count.first = g_count.last = now;
         return;
     }
-    frames++;
-    late += Milliseconds(now - last) >= LATE;
-    work += showStart - g_frameStart;
-    show += now - showStart;
-    if (now - g_frameStart > longest)
-        longest = now - g_frameStart;
-    last = now;
-    if (now - first < REPORT_EVERY * g_ticksPerSecond)
+    g_count.pictures++;
+    g_count.drawing += drawing;
+    g_count.showing += showing;
+    if (now - g_count.last > g_count.longest)
+        g_count.longest = now - g_count.last;
+    g_count.last = now;
+    if (now - g_count.first < REPORT_EVERY)
         return;
-    Log("%.1f frames a second, %d of %d late; %.1f ms to draw one and %.1f ms to show it, at most %.1f ms; "
-        "Windows' clock has steps of %lu ms",
-        frames * 1000.0 / Milliseconds(now - first), late, frames, Milliseconds(work) / frames,
-        Milliseconds(show) / frames, Milliseconds(longest), g_windowsStep);
-    first = now;
-    frames = late = 0;
-    work = show = longest = 0;
+    const double seconds = (now - g_count.first) / 1000;
+    Log("%.1f pictures a second from %.1f steps of the game; %.1f ms to draw one and %.1f ms to show it, "
+        "at most %.1f ms apart; Windows' clock has steps of %lu ms",
+        g_count.pictures / seconds, g_count.steps / seconds, g_count.drawing / g_count.pictures,
+        g_count.showing / g_count.pictures, g_count.longest, g_windowsStep);
+    g_count = {};
+    g_count.first = g_count.last = now;
     g_windowsStep = 0;
-}
-
-LONGLONG FrameDrawn()
-{
-    return Ticks();
 }
 
 /* -- standstills -- */
@@ -158,12 +154,12 @@ LONGLONG FrameDrawn()
 static BOOL WINAPI NextMessage(MSG *message, HWND window, UINT first, UINT last, UINT remove)
 {
     g_lastTurn = GetTickCount();
-    g_frameStart = Ticks();
     if (!g_started)
     {
         g_started = true;
         Log("The game has started up");
     }
+    FrameTurn();
     return PeekMessageA(message, window, first, last, remove);
 }
 

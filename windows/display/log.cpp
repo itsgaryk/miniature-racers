@@ -102,6 +102,7 @@ static void LogMissing(LPCSTR name)
 static HANDLE WINAPI OpenFileLogged(LPCSTR name, DWORD access, DWORD share, LPSECURITY_ATTRIBUTES security,
                                     DWORD creation, DWORD flags, HANDLE other)
 {
+    FrameFinish();
     HANDLE file = CreateFileA(name, access, share, security, creation, flags, other);
     if (file == INVALID_HANDLE_VALUE)
         LogMissing(name);
