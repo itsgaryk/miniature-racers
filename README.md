@@ -9,8 +9,6 @@ will be looked at later.
 
 ## Decomp progress
 
-Work is tracked in the Linear project
-[Micro Machines V3 Decomp](https://linear.app/itsgaryk/project/micro-machines-v3-decomp-39e06cc515ca).
 [What's left](docs/WHATS_LEFT.md) lists the unfinished functions and why each one is unfinished, the
 data that is still borrowed, and what is missing or untested.
 
@@ -139,6 +137,8 @@ needs `WINEDLLOVERRIDES=ddraw=n,b`.
 | `tools/decomp.py` | Compiles the source and compares it with the original |
 | `tests/` | Tests |
 | [`docs/ASSET_FORMATS.md`](docs/ASSET_FORMATS.md) | The original data formats |
+| [`docs/ORIGINAL_GAME.md`](docs/ORIGINAL_GAME.md) | The original disc, program and compiler |
+| [`docs/TESTING.md`](docs/TESTING.md) | What has been played and compared with the original |
 | [`docs/WHATS_LEFT.md`](docs/WHATS_LEFT.md) | What is unfinished, missing or untested |
 | [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | How contributors and agents work in this repository |
 

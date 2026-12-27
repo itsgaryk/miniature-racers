@@ -93,8 +93,10 @@ They can stay like this: the player needs their own copy for the other data file
 
 ## Missing from the Windows build
 
-- **Race music.** The original plays it from the disc. `importer install` can already save the
-  tracks as WAV files, but the launcher doesn't, and nothing plays them yet (DECOMP-275).
+- **Race music.** The original plays it from the disc's audio tracks, so races have none without the
+  disc. `importer install` can already save the tracks as `music/trackNN.wav`, but the launcher
+  doesn't, and nothing plays them yet. The player for them should be optional and kept apart from the
+  byte-matched source. [ASSET_FORMATS.md](ASSET_FORMATS.md#music) says which track belongs where.
 - **Network play.** DirectPlay is replaced by `platform/directplay.c`, which only reports that no
   connection is available. A modern replacement would start there and in `src/comm.c`.
 
@@ -107,9 +109,12 @@ They can stay like this: the player needs their own copy for the other data file
 - **Slow start on Windows.** An earlier build showed a black window for about 10 seconds at start and
   took 1 to 2 seconds to return to the menu. [PR 26](https://github.com/itsgaryk/miniature-racers/pull/26)
   should fix both, but that has not been confirmed on Windows. `mm3.log` now shows what takes long.
+- **Screen settings on Windows.** A real change of screen resolution, and a whole race
+  with the 3D drawing.
 - **Longer games.** A whole Challenge career, complete tournaments, and driving school lessons 2 to 5
   passed by a real player. The other modes were played to their results screen under Wine, before
-  the last functions and the menu memory moved into the source.
+  the last functions and the menu memory moved into the source. [TESTING.md](TESTING.md) says what was
+  played and how.
 - **Rare paths in the functions above.** The side-by-side runs did not reach a few instructions of
   `sub_440ea0`, `sub_4484d0`, `sub_403790`, `sub_4060a0` and `sub_419c00`, or one loop in
   `sub_40bdb0` that never ran. The network lobby ran only on made-up states.
@@ -118,7 +123,10 @@ They can stay like this: the player needs their own copy for the other data file
 
 - Many functions, variables and struct members still have placeholder names (`sub_`, `g_` and `unk_`
   with an address or offset). Rename them when there is evidence, see [AGENTS.md](../AGENTS.md#names).
-- The shared headers don't yet declare the C functions for use from C++ files (DECOMP-274).
+- The shared headers don't yet declare the C functions for use from C++ files. The three C++ units
+  (`directx`, `carstate`, `winmain`) and the C units call each other, so `tools/link.py` compiles each
+  C++ unit inside an `extern "C"` block. Add the declarations to the headers, check that the gate stays
+  green, and remove that workaround. It touches most headers.
 - Some fields of the data files are not understood. They are marked **unknown** in
   [ASSET_FORMATS.md](ASSET_FORMATS.md).
 - Only the English version of the game is supported.
