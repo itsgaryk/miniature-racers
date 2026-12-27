@@ -1,13 +1,16 @@
 /*
- * Plays the game's music from a thread of its own.
+ * Plays the game's music from threads of their own.
  *
  * The game opens Windows' MIDI player when it starts and again for every tune, and waits for it.
  * Today's Windows can take seconds over that, and the game stands still meanwhile. Here the game's
- * commands go into a queue and "succeed" at once, and the thread carries them out in order. If one
+ * commands go into a queue and "succeed" at once, and a thread carries them out in order. If one
  * fails there is no music, as before.
  *
- * Every device belongs to the thread that opened it, so all commands go through the queue. The game
- * gets numbers of our own for the devices, because the real ones are not known yet.
+ * The CD player has a queue and a thread to itself. The game opens it just before the main menu's
+ * tune, and on a computer without a disc drive that can take so long that the menu stays silent.
+ *
+ * Every device belongs to the thread that opened it, so all its commands go through one queue. The
+ * game gets numbers of our own for the devices, because the real ones are not known yet.
  */
 #include <windows.h>
 #include <mmsystem.h>
@@ -27,45 +30,75 @@ struct Command
     std::string type, element;  /* for MCI_OPEN */
     DWORD typeId;
     DWORD from, to, format;     /* for MCI_PLAY and MCI_SET */
+    DWORD asked;                /* when the game gave it */
+};
+
+/* One thread and the commands that wait for it */
+struct Player
+{
+    CRITICAL_SECTION lock;
+    std::deque<Command> queue;
+    HANDLE ready;
+
+    /* used by the thread only */
+    HWND listener;
+    HWND gameWindow;
+    std::map<MCIDEVICEID, MCIDEVICEID> devices;     /* our number: the real one */
+    std::map<MCIDEVICEID, std::string> tunes;       /* our number: its file */
 };
 
 static const DWORD FIRST_DEVICE = 0x100;
 
-static CRITICAL_SECTION g_lock;
-static std::deque<Command> g_queue;
-static HANDLE g_ready;
+static Player g_midi, g_cd;
+
+/* used by the game's thread only */
 static MCIDEVICEID g_lastDevice = FIRST_DEVICE;
+static MCIDEVICEID g_cdDevice;
 
-/* used by the music thread only */
-static HWND g_listener;
-static HWND g_gameWindow;
-static std::map<MCIDEVICEID, MCIDEVICEID> g_devices;    /* our number: the real one */
+/* Whether the game has already stopped a tune that is still waiting to be opened */
+static bool IsStopped(Player &player, MCIDEVICEID device)
+{
+    bool stopped = false;
+    EnterCriticalSection(&player.lock);
+    for (const Command &command : player.queue)
+        stopped |= command.device == device && (command.message == MCI_STOP || command.message == MCI_CLOSE);
+    LeaveCriticalSection(&player.lock);
+    return stopped;
+}
 
-static void Carry(const Command &command)
+static void Carry(Player &player, const Command &command)
 {
     const DWORD start = GetTickCount();
     MCIERROR error;
     if (command.notify)
-        g_gameWindow = command.notify;
+        player.gameWindow = command.notify;
 
     if (command.message == MCI_OPEN)
     {
+        if (IsStopped(player, command.device))
+        {
+            Log("Left out %s: stopped before it could start", command.element.c_str());
+            return;
+        }
         MCI_OPEN_PARMSA open = {};
         open.lpstrDeviceType = command.flags & MCI_OPEN_TYPE_ID && command.typeId ? (LPCSTR)(DWORD_PTR)command.typeId
                                                                                  : command.type.c_str();
         open.lpstrElementName = command.element.c_str();
         error = mciSendCommandA(0, MCI_OPEN, command.flags, (DWORD_PTR)&open);
         if (!error)
-            g_devices[command.device] = open.wDeviceID;
-        LogIfSlow("Opening the music player", start);
+        {
+            player.devices[command.device] = open.wDeviceID;
+            player.tunes[command.device] = command.element;
+        }
+        LogIfSlow(&player == &g_cd ? "Opening the CD player" : "Opening the music player", start);
         if (error)
             Log("The music player did not open %s: error %lu",
                 command.element.empty() ? command.type.c_str() : command.element.c_str(), error);
         return;
     }
 
-    const auto device = g_devices.find(command.device);
-    if (device == g_devices.end())
+    const auto device = player.devices.find(command.device);
+    if (device == player.devices.end())
         return;
     union
     {
@@ -73,7 +106,7 @@ static void Carry(const Command &command)
         MCI_PLAY_PARMS play;
         MCI_SET_PARMS set;
     } parameters = {};
-    parameters.any.dwCallback = (DWORD_PTR)g_listener;
+    parameters.any.dwCallback = (DWORD_PTR)player.listener;
     if (command.message == MCI_PLAY)
     {
         parameters.play.dwFrom = command.from;
@@ -84,9 +117,15 @@ static void Carry(const Command &command)
     error = mciSendCommandA(device->second, command.message, command.flags, (DWORD_PTR)&parameters);
     LogIfSlow(command.message == MCI_PLAY ? "Starting the music" : "A music command", start);
     if (command.message == MCI_CLOSE)
-        g_devices.erase(command.device);
+    {
+        player.devices.erase(command.device);
+        player.tunes.erase(command.device);
+    }
     else if (error)
         Log("Music command 0x%x failed: error %lu", command.message, error);
+    else if (command.message == MCI_PLAY && &player == &g_midi)
+        Log("Playing %s, %lu ms after the game asked", player.tunes[command.device].c_str(),
+            GetTickCount() - command.asked);
 }
 
 /* Passes Windows' "this tune has ended" on to the game, with our number for the device. */
@@ -94,38 +133,42 @@ static LRESULT CALLBACK Listen(HWND window, UINT message, WPARAM wParam, LPARAM 
 {
     if (message != MM_MCINOTIFY)
         return DefWindowProcA(window, message, wParam, lParam);
-    for (const auto &device : g_devices)
+    const auto *player = (const Player *)GetWindowLongPtrA(window, GWLP_USERDATA);
+    for (const auto &device : player->devices)
         if (device.second == (MCIDEVICEID)lParam)
-            PostMessageA(g_gameWindow, message, wParam, device.first);
+            PostMessageA(player->gameWindow, message, wParam, device.first);
     return 0;
 }
 
-static DWORD WINAPI MusicThread(void *)
+static DWORD WINAPI MusicThread(void *parameter)
 {
+    Player &player = *(Player *)parameter;
     WNDCLASSA listener = {};
     listener.lpfnWndProc = Listen;
     listener.hInstance = GetModuleHandleA(NULL);
     listener.lpszClassName = "Music listener";
-    RegisterClassA(&listener);
-    g_listener = CreateWindowA(listener.lpszClassName, "", 0, 0, 0, 0, 0, HWND_MESSAGE, NULL, listener.hInstance, NULL);
+    RegisterClassA(&listener);      /* fails for the second thread, which uses the same class */
+    player.listener = CreateWindowA(listener.lpszClassName, "", 0, 0, 0, 0, 0, HWND_MESSAGE, NULL,
+                                    listener.hInstance, NULL);
+    SetWindowLongPtrA(player.listener, GWLP_USERDATA, (LONG_PTR)&player);
     for (;;)
     {
-        MsgWaitForMultipleObjects(1, &g_ready, FALSE, INFINITE, QS_ALLINPUT);
+        MsgWaitForMultipleObjects(1, &player.ready, FALSE, INFINITE, QS_ALLINPUT);
         MSG message;
         while (PeekMessageA(&message, NULL, 0, 0, PM_REMOVE))
             DispatchMessageA(&message);
         for (;;)
         {
-            EnterCriticalSection(&g_lock);
-            if (g_queue.empty())
+            EnterCriticalSection(&player.lock);
+            if (player.queue.empty())
             {
-                LeaveCriticalSection(&g_lock);
+                LeaveCriticalSection(&player.lock);
                 break;
             }
-            const Command command = g_queue.front();
-            g_queue.pop_front();
-            LeaveCriticalSection(&g_lock);
-            Carry(command);
+            const Command command = player.queue.front();
+            player.queue.pop_front();
+            LeaveCriticalSection(&player.lock);
+            Carry(player, command);
         }
     }
 }
@@ -137,6 +180,7 @@ static MCIERROR WINAPI QueueCommand(MCIDEVICEID device, UINT message, DWORD_PTR 
     command.device = device;
     command.message = message;
     command.flags = flags;
+    command.asked = GetTickCount();
     if (flags & MCI_NOTIFY && parameters)
         command.notify = (HWND)((MCI_GENERIC_PARMS *)parameters)->dwCallback;
     switch (message)
@@ -150,6 +194,9 @@ static MCIERROR WINAPI QueueCommand(MCIDEVICEID device, UINT message, DWORD_PTR 
             command.type = open->lpstrDeviceType;
         if (flags & MCI_OPEN_ELEMENT)
             command.element = open->lpstrElementName;
+        open->wDeviceID = command.device = ++g_lastDevice;
+        if (command.type == "cdaudio")
+            g_cdDevice = command.device;
         break;
     }
     case MCI_PLAY:
@@ -161,19 +208,21 @@ static MCIERROR WINAPI QueueCommand(MCIDEVICEID device, UINT message, DWORD_PTR 
         break;
     }
 
-    EnterCriticalSection(&g_lock);
-    if (message == MCI_OPEN)
-        ((MCI_OPEN_PARMSA *)parameters)->wDeviceID = command.device = ++g_lastDevice;
-    g_queue.push_back(command);
-    LeaveCriticalSection(&g_lock);
-    SetEvent(g_ready);
+    Player &player = command.device == g_cdDevice ? g_cd : g_midi;
+    EnterCriticalSection(&player.lock);
+    player.queue.push_back(command);
+    LeaveCriticalSection(&player.lock);
+    SetEvent(player.ready);
     return 0;
 }
 
 void MoveMusicToThread()
 {
-    InitializeCriticalSection(&g_lock);
-    g_ready = CreateEventA(NULL, FALSE, FALSE, NULL);
-    CloseHandle(CreateThread(NULL, 0, MusicThread, NULL, 0, NULL));
+    for (Player *player : { &g_midi, &g_cd })
+    {
+        InitializeCriticalSection(&player->lock);
+        player->ready = CreateEventA(NULL, FALSE, FALSE, NULL);
+        CloseHandle(CreateThread(NULL, 0, MusicThread, player, 0, NULL));
+    }
     ReplaceImport("winmm.dll", "mciSendCommandA", (void *)QueueCommand);
 }
