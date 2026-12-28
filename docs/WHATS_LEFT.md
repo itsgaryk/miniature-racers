@@ -1,6 +1,6 @@
 # What's left
 
-As of 28 December 2026, release candidate 7. Totals and counts per area are in the
+As of 28 December 2026, release candidate 8. Totals and counts per area are in the
 [README](../README.md#decomp-progress); this page says what is behind them. The game plays
 with every function from the source here, so the unfinished functions do not hold it up.
 
@@ -9,7 +9,7 @@ with every function from the source here, so the unfinished functions do not hol
 | [Functions that are not byte-identical](#functions-that-are-not-byte-identical) | 37 of 1,417 |
 | [Data still taken from the player's copy](#data-still-taken-from-the-players-copy) | 8 tables and the icon |
 | [Missing from the Windows build](#missing-from-the-windows-build) | Race music, network play |
-| [Not tested yet](#not-tested-yet) | Release candidate 7 on real Windows, and a few rare cases |
+| [Not tested yet](#not-tested-yet) | Release candidate 8 on real Windows, and a few rare cases |
 | [Smaller jobs](#smaller-jobs) | Names, headers |
 
 ## Functions that are not byte-identical
@@ -107,8 +107,8 @@ They can stay like this: the player needs their own copy for the other data file
   that Windows has in `gm.dls`. Under Wine the tune starts with the menu. That was tried with
   instruments converted from another set, so how `gm.dls` itself sounds, and how loud, has not
   been heard yet.
-- **Widescreen on real Windows.** Release candidate 7 fills a wide window or screen. Tried under Wine
-  only, at 16:9, 16:10 and 21:9 ([TESTING.md](TESTING.md#widescreen)). A car that is only visible beside
+- **Widescreen on real Windows.** Since release candidate 7 the game fills a wide window or screen.
+  Tried under Wine only, at 16:9, 16:10 and 21:9 ([TESTING.md](TESTING.md#widescreen)). A car that is only visible beside
   the original's 4:3 picture makes no smoke, because that would change the race's random numbers.
 - **Longer play on real Windows.** The game draws pictures between the 25 steps a second of the
   game, as many as the screen shows (`windows/display/frames.cpp`, `platform/smooth.c`). It has a
