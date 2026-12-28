@@ -1,4 +1,4 @@
-Miniature Racers for Windows (release candidate 5)
+Miniature Racers for Windows (release candidate 6)
 
 No game data is included. You need your own English copy of Micro Machines V3.
 
@@ -20,9 +20,20 @@ FPS
    is the same with every choice. 25 is the original. A screen faster than
    60 Hz can also have its own rate.
 
+Keys
+                   Player 1          Player 2
+   Accelerate      Up                Insert
+   Reverse         Down              Delete
+   Turn            Left, Right       2, 3 on the number pad
+   Jump            Z                 End
+   Use weapon      X                 Home
+
+   In the menus the arrow keys move, Enter or X chooses, and Esc or Z goes
+   back. The character choice takes X, not Enter.
+
 Pause
    Esc stops a race and opens the pause screen: Continue, or Main menu. The up
-   and down arrow keys choose and Enter does it; Esc also goes on.
+   and down arrow keys choose and Enter or X does it; Esc also goes on.
 
 Debug menu
    F12 opens it, in the menus and in a race. The arrow keys choose, Enter does
