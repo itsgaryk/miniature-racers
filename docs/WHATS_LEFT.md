@@ -1,6 +1,6 @@
 # What's left
 
-As of 27 December 2026, release candidate 5. Totals and counts per area are in the
+As of 28 December 2026, release candidate 6. Totals and counts per area are in the
 [README](../README.md#decomp-progress); this page says what is behind them. The game plays
 with every function from the source here, so the unfinished functions do not hold it up.
 
@@ -9,7 +9,7 @@ with every function from the source here, so the unfinished functions do not hol
 | [Functions that are not byte-identical](#functions-that-are-not-byte-identical) | 37 of 1,417 |
 | [Data still taken from the player's copy](#data-still-taken-from-the-players-copy) | 8 tables and the icon |
 | [Missing from the Windows build](#missing-from-the-windows-build) | Race music, network play |
-| [Not tested yet](#not-tested-yet) | Release candidate 5 on real Windows, and a few rare cases |
+| [Not tested yet](#not-tested-yet) | Release candidate 6 on real Windows, and a few rare cases |
 | [Smaller jobs](#smaller-jobs) | Names, headers |
 
 ## Functions that are not byte-identical
@@ -107,13 +107,13 @@ They can stay like this: the player needs their own copy for the other data file
   that Windows has in `gm.dls`. Under Wine the tune starts with the menu. That was tried with
   instruments converted from another set, so how `gm.dls` itself sounds, and how loud, has not
   been heard yet.
-- **Release candidate 5 on real Windows.** It draws pictures between the 25 steps a second of the
+- **Release candidate 6 on real Windows.** It draws pictures between the 25 steps a second of the
   game, as many as the screen shows (`windows/display/frames.cpp`, `platform/smooth.c`). It has a
   finer clock, which should bring the game from about 21 to the original's 25 steps a second, and the
   menu music doesn't wait for the CD player. The flickering of release candidate 3 is
-  mended, and F12 opens the debug menu ([DEBUG_MENU.md](DEBUG_MENU.md)). All were checked under Wine 9
-  only. Every
-  30 seconds `mm3.log` says how many pictures and steps a second the game reaches.
+  mended, and F12 opens the debug menu ([DEBUG_MENU.md](DEBUG_MENU.md)). New are
+  the keys, the pause screen and the game's folder beside the launcher. All were checked under Wine 9
+  only. Every 30 seconds `mm3.log` says how many pictures and steps a second the game reaches.
 - **Slow start on Windows.** An earlier build showed a black window for about 10 seconds at start and
   took 1 to 2 seconds to return to the menu. [PR 26](https://github.com/itsgaryk/miniature-racers/pull/26)
   should fix both, but that has not been confirmed on Windows. `mm3.log` now shows what takes long.

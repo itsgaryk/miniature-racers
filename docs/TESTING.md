@@ -43,6 +43,21 @@ character and difficulty choice, and about ten seconds of a Challenge race on ea
 41, 51 and 61, with smoke and the claw weapon. Other weapons, two players and the other
 tracks were not checked picture by picture.
 
+## Keys
+
+`platform/controls.c` gives the first player the arrow keys, Z and X. Tested on 28 December 2026 under
+Wine 9, by holding each key and reading the cars' buttons and speeds:
+
+- A Challenge race: accelerating, reversing, turning and jumping, alone and together, and X
+  using the mallet. The old keys do nothing any more.
+- The pause screen: Up and Down move one step, X and Enter choose.
+- A two-player race: no key of one player moves the other's car.
+- Player Share, where two people share the keyboard: X and the arrows for the first (who always
+  accelerates, as in the original), the original's keys for the second.
+- The menus with X and Z in place of A and Esc, from the front end to a race.
+- With the F12 menu open, the game sees no keys.
+- The regression race still gives the same times.
+
 ## Debug menu
 
 Tested on 27 December 2026 under Wine 9, with the regression race giving the same times as before:
