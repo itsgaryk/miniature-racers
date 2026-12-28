@@ -88,6 +88,23 @@ Wine 9 with real key presses:
 Not tested: real Windows, a joystick, party play, and the original's software drawing. The pause does not stop
 the teacher's voice in a driving lesson.
 
+## Voices and mouths
+
+In the original, a driver's voice is heard 0.2 s after the mouth moves, on the character screen and
+before a race. `smackw32.dll` waits for the sound before it shows a picture, but counts sound as
+played when it goes into a queue of a quarter of a second. `windows/display/smacker.cpp` now tells
+it what has really been heard.
+
+| Voice after picture | Before | Now |
+|---|---|---|
+| The library alone, with a simulated sound card | 214 to 220 ms | 0 to 5 ms |
+| Character screen under Wine, recorded (Jethro, Walter, Cherry) | 330 to 370 ms; the original 390 to 400 ms | 140 to 150 ms |
+| Bonnie before a race under Wine, recorded | 370 ms | 130 to 170 ms |
+
+What remains under Wine comes after the game: Wine's own sound output and the recording. Not tested:
+real Windows. Inside the clips themselves the mouths only follow the words roughly, and in some of
+them they start a little early.
+
 ## Modes
 
 Every mode except network play was played on 23 December 2026, under Wine 9 and with a computer or a
