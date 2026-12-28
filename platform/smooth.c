@@ -8,7 +8,10 @@
    a race goes exactly as it does without this.
 
    sub_4484d0 is the game's own function (src/gamemode.c), split where the drawing starts. Without the
-   display layer it does what it always did. */
+   display layer it does what it always did.
+
+   The same way serves a wide picture (wide.c), also without pictures in between: the race is then drawn
+   again just as it is. */
 #include <string.h>
 #include "car.h"
 #include "carphys.h"
@@ -73,6 +76,7 @@
 #include "winner.h"
 #include "particles.h"
 #include "debug_local.h"
+#include "wide.h"
 
 #define KEPT_BLOCKS     16
 #define FARTHEST        600     /* what moves further in one step has jumped to another place */
@@ -563,6 +567,7 @@ static void __cdecl DrawBetween(float part)
     between = g_smooth.steps >= 2 && part < 1;
     if (between)
         MoveAll(part);
+    WideDrawing();
     g_race.unk_2a0 = -1;        /* models that the drawing would free, which it has done already */
     DrawWorld(between);
     PutBack(g_smooth.now);

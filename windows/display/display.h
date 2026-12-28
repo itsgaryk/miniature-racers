@@ -7,6 +7,8 @@
 /* The game's own picture: everything it draws is in these coordinates. */
 constexpr int GAME_WIDTH = 640;
 constexpr int GAME_HEIGHT = 480;
+/* The widest picture, in hundredths of its height: 21:9 screens are up to 2.4 times as wide as high. */
+constexpr int WIDEST = 240;
 
 /* -- log.cpp: mm3.log -- */
 
@@ -61,6 +63,8 @@ HWND GameWindow();
 SIZE OutputSize();
 /* The largest 4:3 area in the middle of the output. */
 RECT PictureArea();
+/* The same with what the 3D card shows to the left and right of it, on a wider output. */
+RECT WideArea();
 /* Called by the window when it has to be painted again. */
 extern void (*g_repaint)(HDC dc);
 
@@ -96,6 +100,8 @@ void RendererDrawFan(const GameVertex *vertices, int count);
 
 /* Whether it draws now, and how many pictures a second the screen shows. */
 bool RendererRunning();
+/* How many of the game's pixels there are to see on each side of its 640 x 480 picture */
+int RendererMargin();
 int RendererRefreshRate();
 
 struct Texture;

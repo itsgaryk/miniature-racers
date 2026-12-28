@@ -57,9 +57,12 @@ struct Size
         return std::pair(width, height) < std::pair(other.width, other.height);
     }
 };
-/* for the window, which has the shape of the game's picture */
-static const Size WINDOW_SIZES[] = {{640, 480},   {800, 600},   {1024, 768},  {1280, 960}, {1440, 1080},
-                                    {1600, 1200}, {1920, 1440}, {2560, 1920}, {2880, 2160}};
+/* for the window: 4:3 like the original's picture, 16:10, 16:9 and 21:9 */
+static const Size WINDOW_SIZES[] = {{640, 480},   {800, 600},   {1024, 768},  {1280, 720},  {1280, 800},
+                                    {1280, 960},  {1440, 1080}, {1600, 900},  {1600, 1200}, {1680, 1050},
+                                    {1920, 1080}, {1920, 1200}, {1920, 1440}, {2560, 1080}, {2560, 1440},
+                                    {2560, 1600}, {2560, 1920}, {2880, 2160}, {3200, 1800}, {3440, 1440},
+                                    {3840, 1600}};
 
 /* A frame rate in display.ini: as many pictures as the screen can show. */
 static const int FASTEST = 0;
@@ -75,7 +78,7 @@ static fs::path g_earlier;                      /* a game to copy to g_folder, o
 static std::wstring g_note;                     /* about the folders, for after the first check */
 static std::vector<importer::GameFile> g_files;
 static std::vector<Size> g_listed;              /* what the resolution list shows */
-static Size g_windowSize = {1280, 960};         /* the choices, kept while another mode shows its own */
+static Size g_windowSize = {1280, 720};         /* the choices, kept while another mode shows its own */
 static Size g_screenSize;
 static std::vector<int> g_frameRates;           /* what the list of frame rates shows */
 

@@ -1,4 +1,4 @@
-Miniature Racers for Windows (release candidate 6)
+Miniature Racers for Windows (release candidate 7)
 
 No game data is included. You need your own English copy of Micro Machines V3.
 
@@ -11,8 +11,11 @@ No game data is included. You need your own English copy of Micro Machines V3.
 
 Mode
    Window, full screen, or borderless full screen, which always has the
-   screen's own resolution. The picture is 4:3, so a wide screen has black
-   bars beside it.
+   screen's own resolution. A wide window or screen shows more of the race and
+   the menus to the left and right, up to 21:9. The race itself goes just as in
+   the original's 4:3 picture: a car is left behind at the same moment. For the
+   4:3 picture with black bars, put Widescreen=0 in display.ini, which is beside
+   the game.
 
 FPS
    How many pictures a second the game shows. The game moves on 25 times a

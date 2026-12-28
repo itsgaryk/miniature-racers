@@ -11,6 +11,7 @@
 #include <vector>
 
 #include <float.h>
+#include <math.h>
 
 #include "display.h"
 
@@ -46,8 +47,10 @@ static IDirect3D9 *g_direct3D;
 static IDirect3DDevice9 *g_device;
 static D3DPRESENT_PARAMETERS g_parameters;
 static D3DMULTISAMPLE_TYPE g_samples = D3DMULTISAMPLE_NONE;
-static RECT g_area;             /* where the picture goes in the output */
+static RECT g_area;             /* where the game's 640 x 480 pixels go in the output */
+static RECT g_wideArea;         /* the same with what is to be seen beside them */
 static float g_scale = 1.0f;
+static const float NUDGE = 0.02f; /* see RendererDrawFan */
 static bool g_lost;
 static bool g_colourKey;
 static Texture *g_selected;
@@ -127,7 +130,7 @@ static void PrepareDevice()
     g_device->SetRenderState(D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL);
     g_device->SetRenderState(D3DRS_ALPHAREF, 0x40);
     g_device->SetRenderState(D3DRS_SCISSORTESTENABLE, TRUE);
-    g_device->SetScissorRect(&g_area);
+    g_device->SetScissorRect(&g_wideArea);
     g_device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
     g_device->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
     g_device->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
@@ -149,6 +152,7 @@ bool RendererStart()
         return false;
     const SIZE size = OutputSize();
     g_area = PictureArea();
+    g_wideArea = WideArea();
     g_scale = (float)(g_area.right - g_area.left) / GAME_WIDTH;
 
     memset(&g_parameters, 0, sizeof(g_parameters));
@@ -179,7 +183,8 @@ bool RendererStart()
             if (SUCCEEDED(g_direct3D->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, GameWindow(),
                                                    processing | D3DCREATE_FPU_PRESERVE, &g_parameters, &g_device)))
             {
-                Log("Direct3D 9 draws at %ld x %ld, %d samples", size.cx, size.cy, samples);
+                Log("Direct3D 9 draws at %ld x %ld, %d samples, %d more to see on each side", size.cx, size.cy,
+                    samples, RendererMargin());
                 g_lost = false;
                 PrepareDevice();
                 return true;
@@ -193,6 +198,11 @@ bool RendererStart()
 bool RendererRunning()
 {
     return g_device != NULL;
+}
+
+int RendererMargin()
+{
+    return RendererRunning() ? (int)ceilf((g_area.left - g_wideArea.left) / g_scale) : 0;
 }
 
 int RendererRefreshRate()
@@ -296,10 +306,12 @@ void RendererDrawFan(const GameVertex *vertices, int count)
             return;
     for (int i = 0; i < count; i++)
     {
-        /* Whole numbers are the middles of pixels in both pictures. */
+        /* Whole numbers are the middles of pixels in both pictures. The game's textures start there too,
+           so at the original's size each pixel would look up its texture just between two of its
+           pixels. A little to the left and up it is always the right one. */
         scaled[i] = vertices[i];
-        scaled[i].x = g_area.left + (vertices[i].x + 0.5f) * g_scale - 0.5f;
-        scaled[i].y = g_area.top + (vertices[i].y + 0.5f) * g_scale - 0.5f;
+        scaled[i].x = g_area.left + (vertices[i].x + 0.5f) * g_scale - 0.5f - NUDGE;
+        scaled[i].y = g_area.top + (vertices[i].y + 0.5f) * g_scale - 0.5f - NUDGE;
     }
     /* The smoothing of edges looks up the texture a little outside the shape there, which shows as
        lines between the pieces of the menu map. Upright rectangles don't need it. */
