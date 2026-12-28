@@ -111,7 +111,8 @@ that come from it are blank, and the launcher fills them in from the player's ow
   resolution. The files go to a `game` folder beside the launcher, or to
   `%LOCALAPPDATA%\Miniature Racers` if that can't be written to.
 - `ddraw.dll` sits beside the game and takes the place of Windows' DirectDraw. It draws the races
-  with Direct3D 9 at the full resolution and enlarges the 640 x 480 menus. It also draws pictures between the
+  with Direct3D 9 at the full resolution and enlarges the 640 x 480 menus. A wide window or screen shows
+  more to the left and right (`platform/wide.c`). It also draws pictures between the
   25 steps a second of the game, as often as the screen refreshes. It reads `display.ini`
   and writes `mm3.log`, which says how the picture is drawn, how many pictures a second the game
   reaches, and where it stopped if it crashed. It plays the menu music itself, with the instruments

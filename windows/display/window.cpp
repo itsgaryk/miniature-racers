@@ -8,6 +8,7 @@
  *     Mode=windowed
  *     Width=1280
  *     Height=960
+ *     Widescreen=1  0 keeps the original's 4:3 picture, with black bars beside it
  *     FrameRate=0  the most pictures a second: 25 shows only those that the game makes, 0 as many
  *                  as the screen can
  */
@@ -23,6 +24,7 @@ static SIZE g_chosen = {1280, 960};
 static SIZE g_output = {1280, 960};
 static HWND g_window;
 static WNDPROC g_gameProcedure;
+static bool g_wide = true;      /* the picture may be wider than 4:3 */
 static bool g_placing;          /* the window is being moved here, not by the game or the player */
 static bool g_modeChanged;      /* the screen has the resolution of "fullscreen" */
 
@@ -45,6 +47,7 @@ void LoadSettings(HMODULE self)
     if (width >= 320 && height >= 240 && width <= 16384 && height <= 16384)
         g_chosen = {width, height};
     g_output = g_chosen;
+    g_wide = GetPrivateProfileIntW(L"Display", L"Widescreen", 1, path) != 0;
     const int rate = GetPrivateProfileIntW(L"Display", L"FrameRate", 0, path);
     FramesSetRate(rate);
     Log("display.ini: %ls, %ld x %ld, frame rate %d", text, g_chosen.cx, g_chosen.cy, rate);
@@ -77,6 +80,28 @@ RECT PictureArea()
     area.top = (g_output.cy - height) / 2;
     area.right = area.left + width;
     area.bottom = area.top + height;
+    return area;
+}
+
+RECT WideArea()
+{
+    RECT area = PictureArea();
+    if (!g_wide)
+        return area;
+    const int width = area.right - area.left, height = area.bottom - area.top;
+    const int most = MulDiv(height, WIDEST, 100);
+    const int side = ((most < g_output.cx ? most : g_output.cx) - width) / 2;
+    if (side > 0)
+    {
+        area.left -= side;
+        area.right += side;
+    }
+    /* an odd width leaves one line over */
+    if (area.left <= 1 && g_output.cx - area.right <= 1)
+    {
+        area.left = 0;
+        area.right = g_output.cx;
+    }
     return area;
 }
 

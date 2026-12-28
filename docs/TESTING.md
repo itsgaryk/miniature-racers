@@ -43,6 +43,28 @@ character and difficulty choice, and about ten seconds of a Challenge race on ea
 41, 51 and 61, with smoke and the claw weapon. Other weapons, two players and the other
 tracks were not checked picture by picture.
 
+## Widescreen
+
+A wide window or screen shows more on both sides (`platform/wide.c`). Tested on 28 December 2026 under
+Wine 9:
+
+- The regression race gives the same times in a 16:9 window as before. What counts as on the screen
+  for the rules is still the 4:3 picture.
+- In 16:9: the main menu and the menus below it, character choice and name entry, number of players,
+  loading, statistics, driving school up to the teacher, a two-player race, the pause screen, the F12
+  menu, the results, the medals and the line-up. A race on each of the seven settings, with nothing
+  missing at the sides.
+- In 16:10 and 21:9, and at 25 pictures a second: the main menu, a race and the results.
+- Ten seconds of a race on tracks 5 and 61 picture by picture, as above: no flicker and no holes. The
+  sudden changes were the game's own, when the camera goes back to the track.
+- Six menu screens in a 4:3 window beside the build without this: no difference but what moves.
+
+At exactly the original's size, 640 x 480, dark lines used to show between the pieces of the menu map.
+They are gone.
+
+Not tested: real Windows, party play races, tournaments, the winner's screen and the credits in a
+wide picture.
+
 ## Keys
 
 `platform/controls.c` gives the first player the arrow keys, Z and X. Tested on 28 December 2026 under

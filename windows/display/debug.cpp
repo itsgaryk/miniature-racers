@@ -435,7 +435,7 @@ static void FillStatus(Panel &panel)
     if (!panel.shown)
         return;
     Fill(panel, lines, 0);
-    const RECT area = PictureArea();
+    const RECT area = RendererRunning() ? WideArea() : PictureArea();
     panel.left = area.left + g_lineHeight / 2;
     panel.top = area.bottom - panel.height - g_lineHeight / 2;
 }

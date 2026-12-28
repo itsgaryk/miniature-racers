@@ -1,6 +1,6 @@
 # What's left
 
-As of 28 December 2026, release candidate 6. Totals and counts per area are in the
+As of 28 December 2026, release candidate 7. Totals and counts per area are in the
 [README](../README.md#decomp-progress); this page says what is behind them. The game plays
 with every function from the source here, so the unfinished functions do not hold it up.
 
@@ -9,7 +9,7 @@ with every function from the source here, so the unfinished functions do not hol
 | [Functions that are not byte-identical](#functions-that-are-not-byte-identical) | 37 of 1,417 |
 | [Data still taken from the player's copy](#data-still-taken-from-the-players-copy) | 8 tables and the icon |
 | [Missing from the Windows build](#missing-from-the-windows-build) | Race music, network play |
-| [Not tested yet](#not-tested-yet) | Release candidate 6 on real Windows, and a few rare cases |
+| [Not tested yet](#not-tested-yet) | Release candidate 7 on real Windows, and a few rare cases |
 | [Smaller jobs](#smaller-jobs) | Names, headers |
 
 ## Functions that are not byte-identical
@@ -107,13 +107,16 @@ They can stay like this: the player needs their own copy for the other data file
   that Windows has in `gm.dls`. Under Wine the tune starts with the menu. That was tried with
   instruments converted from another set, so how `gm.dls` itself sounds, and how loud, has not
   been heard yet.
-- **Release candidate 6 on real Windows.** It draws pictures between the 25 steps a second of the
+- **Widescreen on real Windows.** Release candidate 7 fills a wide window or screen. Tried under Wine
+  only, at 16:9, 16:10 and 21:9 ([TESTING.md](TESTING.md#widescreen)). A car that is only visible beside
+  the original's 4:3 picture makes no smoke, because that would change the race's random numbers.
+- **Longer play on real Windows.** The game draws pictures between the 25 steps a second of the
   game, as many as the screen shows (`windows/display/frames.cpp`, `platform/smooth.c`). It has a
   finer clock, which should bring the game from about 21 to the original's 25 steps a second, and the
   menu music doesn't wait for the CD player. The flickering of release candidate 3 is
   mended, and F12 opens the debug menu ([DEBUG_MENU.md](DEBUG_MENU.md)). New are
-  the keys, the pause screen and the game's folder beside the launcher. All were checked under Wine 9
-  only. Every 30 seconds `mm3.log` says how many pictures and steps a second the game reaches.
+  the keys, the pause screen and the game's folder beside the launcher. Release candidate 6 was tried
+  on real Windows and worked as expected, but how fast it ran there has not been measured. Every 30 seconds `mm3.log` says how many pictures and steps a second the game reaches.
 - **Voices and mouths on real Windows.** The drivers' voices came 0.2 s after their mouths, in the
   original too. That is mended and was measured under Wine ([TESTING.md](TESTING.md#voices-and-mouths)),
   but a real sound card adds a delay of its own that has not been measured.

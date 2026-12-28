@@ -22,7 +22,8 @@
 
 static const double STEP = 40;          /* milliseconds between two steps of the game */
 static const double TOO_LATE = 100;     /* the game is not hurried to catch up with more than this */
-static const float FARTHEST = 120;      /* a shape that moves more in one step has jumped */
+static const float FARTHEST = 120;      /* a shape that moves more in one step has jumped; see Farthest */
+static const float SIDE_WIDTH = 200;    /* the left and right parts of the picture, for WideSides */
 static const float NEARBY = 20;         /* the same for a shape that looks different */
 static const size_t MOST_PAIRS = 4000000; /* of shapes that are compared in one step */
 static const float IN_PLACE = 1.5f;      /* a shape that moves less is still in the same place */
@@ -81,6 +82,7 @@ static int g_rate;                      /* the most pictures a second, or 0 */
 static double g_turnTime;               /* when the next one may come, if g_rate is below the screen's */
 static bool g_jump;                     /* the new picture has nothing to do with the old one */
 static int g_texturesLoaded;
+static bool g_sides;                    /* see WideSides */
 static int g_flips;                     /* since the last turn of the main loop */
 static bool g_loop;                     /* the main loop runs */
 static bool g_ask;                      /* the next question for the time decides about a step */
@@ -137,6 +139,20 @@ void FrameSelectTexture(Texture *texture)
         g_recording->commands.push_back({TEXTURE, 0, 0, texture});
 }
 
+/* Moves a shape that lies in the left or right part of the game's picture out to the edge. */
+static void MoveToSide(GameVertex *corners, int count)
+{
+    float least = corners[0].x, most = corners[0].x;
+    for (int i = 1; i < count; i++)
+    {
+        least = fminf(least, corners[i].x);
+        most = fmaxf(most, corners[i].x);
+    }
+    const float way = most <= SIDE_WIDTH ? -RendererMargin() : least >= GAME_WIDTH - SIDE_WIDTH ? RendererMargin() : 0;
+    for (int i = 0; i < count; i++)
+        corners[i].x += way;
+}
+
 void FrameDrawFan(const GameVertex *vertices, int count)
 {
     if (!Recording())
@@ -145,6 +161,8 @@ void FrameDrawFan(const GameVertex *vertices, int count)
     {
         g_recording->commands.push_back({FAN, (DWORD)g_recording->corners.size(), (DWORD)count, g_now.texture});
         g_recording->corners.insert(g_recording->corners.end(), vertices, vertices + count);
+        if (g_sides)
+            MoveToSide(g_recording->corners.data() + g_recording->corners.size() - count, count);
     }
 }
 
@@ -199,6 +217,12 @@ struct Way
    map behind the menus when it scrolls; others are lists and signs that slide in. */
 typedef std::vector<Way> Ways;
 
+/* What slides in has a longer way in a wide picture, in the same time. */
+static float Farthest()
+{
+    return FARTHEST * (GAME_WIDTH + 2 * RendererMargin()) / GAME_WIDTH;
+}
+
 /* How far a shape has moved, apart from the scrolling */
 static float Distance(const GameVertex *a, const GameVertex *b, DWORD count, float x, float y)
 {
@@ -229,11 +253,11 @@ static float Likeness(const Picture *to, const Command *shape, const Picture *fr
     if (same)
     {
         float distance = Distance(a, b, shape->b, 0, 0);
-        if (distance > FARTHEST)
+        if (distance > Farthest())
             return 0;
         for (const Way &way : ways)
             distance = fminf(distance, Distance(a, b, shape->b, way.x, way.y));
-        return 1 - distance / FARTHEST * 0.9f;
+        return 1 - distance / Farthest() * 0.9f;
     }
     float low[2][2] = {{a[0].x, a[0].y}, {b[0].x, b[0].y}}, high[2][2] = {{a[0].x, a[0].y}, {b[0].x, b[0].y}};
     for (DWORD i = 1; i < shape->b; i++)
@@ -336,8 +360,8 @@ static bool LeavesScreen(const Picture *from, const Command *shape, const Way &s
     for (DWORD c = shape->a; c < shape->a + shape->b; c++)
     {
         const float x = from->corners[c].x + scroll.x, y = from->corners[c].y + scroll.y;
-        left = left && x <= 0;
-        right = right && x >= GAME_WIDTH;
+        left = left && x <= -RendererMargin();
+        right = right && x >= GAME_WIDTH + RendererMargin();
         above = above && y <= 0;
         below = below && y >= GAME_HEIGHT;
     }
@@ -376,7 +400,7 @@ static void Match(Picture *to, size_t first, size_t end, const Picture *from, si
             continue;
         const GameVertex *a = &to->corners[shapes[group[0]]->a], *b = &from->corners[olds[same->second[0]]->a];
         const Way way = {a->x - b->x, a->y - b->y};
-        if (Distance(a, b, key.count, 0, 0) <= FARTHEST && Distance(a, b, key.count, way.x, way.y) <= 1 &&
+        if (Distance(a, b, key.count, 0, 0) <= Farthest() && Distance(a, b, key.count, way.x, way.y) <= 1 &&
             ++counts[{lroundf(way.x), lroundf(way.y)}] == TOGETHER && ways.size() < MOST_WAYS)
             ways.push_back(way);
     }
@@ -430,7 +454,7 @@ static void Match(Picture *to, size_t first, size_t end, const Picture *from, si
             continue;
         const size_t shape = group[0], old = same->second[0];
         if (pairs[shape] < 0 && !used[old] &&
-            Distance(&to->corners[shapes[shape]->a], &from->corners[olds[old]->a], key.count, 0, 0) <= FARTHEST)
+            Distance(&to->corners[shapes[shape]->a], &from->corners[olds[old]->a], key.count, 0, 0) <= Farthest())
         {
             pairs[shape] = (int)old;
             used[old] = true;
@@ -675,7 +699,8 @@ bool FrameFlip()
    will be asked to. What it draws until SmoothWorldEnd is not needed then. */
 extern "C" int __cdecl SmoothWorld(drawWorld_t draw)
 {
-    if (!Smooth())
+    /* A wide picture shows more than the game draws by itself. */
+    if (!Smooth() && !(Recording() && RendererMargin()))
         return 0;
     g_drawWorld = draw;
     g_next->hasWorld = true;
@@ -690,6 +715,19 @@ extern "C" void __cdecl SmoothWorldEnd()
     g_recording = g_next;
     g_next->worldAt = g_next->commands.size();
     RecordAllStates(g_next);
+}
+
+/* -- a wide picture: platform/wide.c in the game asks -- */
+
+extern "C" int __cdecl WideMargin()
+{
+    return RendererMargin();
+}
+
+/* While this is on, what lies in the left or right part of the 640 x 480 picture moves out to the edge. */
+extern "C" void __cdecl WideSides(int on)
+{
+    g_sides = on;
 }
 
 /* -- time -- */
