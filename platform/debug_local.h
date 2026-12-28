@@ -14,7 +14,20 @@ void DebugDrive(void);
 const char *__cdecl StateWhyNot(void);
 const char *__cdecl StateSave(HANDLE file, DWORD clock);
 const char *__cdecl StateLoad(HANDLE file, DWORD *clock);
+/* Silences what plays while there is a reason to. With goOn, what repeats plays again after the
+   last reason ends; without it, its race is over. */
+#define HOLD_DEBUG      1
+#define HOLD_PAUSE      2
+void StateHoldSound(int reason, int hold, int goOn);
+/* The same for the debug menu */
 void __cdecl StateSetSound(int on);
+
+/* -- pause.c -- */
+
+/* The race has ended while it may have been paused. */
+void PauseForget(void);
+/* A state was loaded, maybe one of a paused race. */
+void PauseLoaded(void);
 
 /* -- smooth.c -- */
 

@@ -266,6 +266,7 @@ static void LeaveRace(void)
     sub_420c90();
     g_race.unk_460 = 0;
     sub_442a20();
+    PauseForget();
     SmoothForget();
 }
 
