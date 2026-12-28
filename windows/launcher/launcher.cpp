@@ -2,7 +2,8 @@
  * The Windows launcher. The player picks their own copy of the game, import.cpp checks and copies
  * it, and Play starts the game in the chosen window mode and resolution.
  *
- * Everything goes to %LOCALAPPDATA%\Miniature Racers, so a new build finds it again: the game's
+ * Everything goes to the folder "game" beside the launcher, or to %LOCALAPPDATA%\Miniature Racers if
+ * nothing can be written there. A game that an earlier launcher keeps elsewhere is copied: the game's
  * files, the program, saved games, launcher.ini with the choices made here, and display.ini, which
  * tells ddraw.dll (windows/display) how to show the game.
  */
@@ -26,6 +27,8 @@ namespace fs = std::filesystem;
 
 static const wchar_t TITLE[] = L"Miniature Racers";
 static const wchar_t READY[] = L"The game's files are complete. Ready to play.";
+static const wchar_t ASK[] = L"Press Import and choose your English copy of Micro Machines V3: the disc image (.cue, "
+                             L".img, .bin or .iso), a zip of it, or any file on the disc itself.";
 
 /* messages from the worker thread */
 enum
@@ -68,6 +71,8 @@ static State g_state;
 static std::thread g_worker;
 static std::atomic<bool> g_cancel;
 static fs::path g_parts, g_folder;              /* beside the launcher, and the game's */
+static fs::path g_earlier;                      /* a game to copy to g_folder, or empty */
+static std::wstring g_note;                     /* about the folders, for after the first check */
 static std::vector<importer::GameFile> g_files;
 static std::vector<Size> g_listed;              /* what the resolution list shows */
 static Size g_windowSize = {1280, 960};         /* the choices, kept while another mode shows its own */
@@ -156,7 +161,7 @@ static std::wstring ReadSetting(const wchar_t *name)
 {
     std::wstring value(MAX_PATH * 4, 0);
     value.resize(GetPrivateProfileStringW(L"Launcher", name, L"", value.data(), value.size(),
-                                          (g_folder / L"launcher.ini").c_str()));
+                                          ((g_earlier.empty() ? g_folder : g_earlier) / L"launcher.ini").c_str()));
     return value;
 }
 
@@ -343,8 +348,7 @@ static void SetState(State state)
 
 static void AskForDisc()
 {
-    SetStatus(L"Press Import and choose your English copy of Micro Machines V3: the disc image (.cue, .img, .bin "
-              L"or .iso), a zip of it, or any file on the disc itself.");
+    SetStatus(ASK);
     SetState(State::NEEDS_DISC);
 }
 
@@ -397,11 +401,14 @@ template <typename Step> static std::wstring Attempt(Step step)
 
 static void CheckFiles()
 {
-    SetStatus(L"Checking the game's files...");
+    SetStatus(g_earlier.empty() ? L"Checking the game's files..." : L"Copying your game and saves to this folder...");
     SetState(State::CHECKING);
-    RunWorker([] {
+    RunWorker([earlier = g_earlier] {
         bool complete = false;
         const std::wstring problem = Attempt([&] {
+            importer::CheckParts(g_parts);
+            if (!earlier.empty())
+                importer::CopyGame(earlier, g_folder, [](double) { return !g_cancel; });
             complete = importer::CheckGame(g_folder, g_files, [](double) { return !g_cancel; });
             if (complete)
                 importer::CompleteProgram(g_parts, g_folder);
@@ -418,6 +425,7 @@ static void StartImport(const fs::path &file)
     SetState(State::IMPORTING);
     RunWorker([file] {
         PostResult(WM_APP_IMPORTED, 0, Attempt([&] {
+                       importer::CheckParts(g_parts);
                        importer::ImportGame(file, g_folder, g_files, ReportProgress());
                        importer::CompleteProgram(g_parts, g_folder);
                    }));
@@ -495,13 +503,19 @@ static void OnResult(UINT message, WPARAM complete, const std::wstring &problem)
     {
         if (complete && problem.empty())
         {
-            SetStatus(READY);
+            if (!g_earlier.empty())
+                g_note += L" Your game and saves were copied from " + g_earlier.wstring() +
+                          L". You can delete that folder.";
+            g_earlier.clear();
+            SetStatus(READY + g_note);
             SetState(State::READY);
             return;
         }
         AskForDisc();
         if (!problem.empty())
             SetStatus(problem);
+        else if (!g_note.empty())
+            SetStatus(ASK + g_note);
     }
     else if (problem.empty())
     {
@@ -570,6 +584,64 @@ static INT_PTR CALLBACK DialogProcedure(HWND dialog, UINT message, WPARAM wParam
     return FALSE;
 }
 
+/* -- folders -- */
+
+static bool CanWriteTo(const fs::path &folder)
+{
+    CreateDirectoryW(folder.c_str(), NULL);
+    HANDLE file = CreateFileW((folder / L"write.tmp").c_str(), GENERIC_WRITE, 0, NULL, CREATE_ALWAYS,
+                              FILE_FLAG_DELETE_ON_CLOSE, NULL);
+    if (file == INVALID_HANDLE_VALUE)
+        return false;
+    CloseHandle(file);
+    return true;
+}
+
+static bool HasGame(const fs::path &folder)
+{
+    std::error_code error;
+    return fs::exists(folder / L"micro.eng", error);
+}
+
+/* The folder of the game that was played last. ddraw.dll writes it there (windows/display/registry.cpp). */
+static fs::path LastPlayed()
+{
+    wchar_t folder[MAX_PATH];
+    DWORD size = sizeof(folder);
+    if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\Toolbox Design\\Micro Machines V3", L"Path", RRF_RT_REG_SZ, NULL,
+                     folder, &size))
+        return {};
+    std::wstring path = folder;
+    while (!path.empty() && (path.back() == L'\\' || path.back() == L'/'))
+        path.pop_back();
+    return path;
+}
+
+static void ChooseFolders(const fs::path &launcher, const fs::path &local)
+{
+    g_parts = launcher / L"files";
+    g_folder = launcher / L"game";
+    if (!CanWriteTo(g_folder))
+    {
+        g_folder = local;
+        CreateDirectoryW(g_folder.c_str(), NULL);
+        g_note = L" The launcher's folder can't be written to, so the game is kept in " + local.wstring() + L".";
+    }
+    if (HasGame(g_folder))
+        return;
+    for (const fs::path &earlier : {LastPlayed(), local})
+    {
+        std::error_code error;
+        /* launcher.ini shows that the folder holds a game that a launcher put there, and nothing else. */
+        if (!earlier.empty() && HasGame(earlier) && fs::exists(earlier / L"launcher.ini", error) &&
+            !fs::equivalent(earlier, g_folder, error))
+        {
+            g_earlier = earlier;
+            return;
+        }
+    }
+}
+
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR, int)
 {
     /* Two launchers would write the same folder. */
@@ -582,13 +654,11 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR, int)
     }
     std::wstring self(32768, 0);
     self.resize(GetModuleFileNameW(NULL, self.data(), self.size()));
-    g_parts = fs::path(self).parent_path() / L"files";
     PWSTR local = NULL;
     if (FAILED(SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, NULL, &local)))
         return 1;
-    g_folder = fs::path(local) / TITLE;
+    ChooseFolders(fs::path(self).parent_path(), fs::path(local) / TITLE);
     CoTaskMemFree(local);
-    CreateDirectoryW(g_folder.c_str(), NULL);
 
     HRSRC list = FindResourceW(instance, MAKEINTRESOURCEW(IDR_FILES), (LPCWSTR)RT_RCDATA);
     g_files = importer::ReadFileList(

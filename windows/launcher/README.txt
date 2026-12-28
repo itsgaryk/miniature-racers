@@ -5,8 +5,8 @@ No game data is included. You need your own English copy of Micro Machines V3.
 1. Extract the whole zip and start "Miniature Racers.exe".
 2. Press Import and choose your copy: the disc image (.cue, .img, .bin or
    .iso), a zip of it, or any file on the disc itself. The launcher checks
-   every file and copies what the game needs. This is done once; later builds
-   find the files again.
+   every file and copies what the game needs. This is done once: a later build
+   copies the game, its settings and your saves from the one you played last.
 3. Choose how the game is shown and press Play.
 
 Mode
@@ -34,9 +34,11 @@ Debug menu
 The races are drawn with the 3D card at the resolution you chose. The game's
 own pictures and textures stay as detailed as they were.
 
-The game's files, your saved games and mm3.log are in
-%LOCALAPPDATA%\Miniature Racers (the "Game folder" button opens it). Your copy
-is only read, never changed. If the game stops or shows nothing, mm3.log says
-how far it got.
+The game's files, your saved games and mm3.log are in the "game" folder beside
+the launcher (the "Game folder" button opens it). You can move the launcher's
+folder with everything in it. If the launcher is somewhere that can't be written
+to, such as Program Files, they are in %LOCALAPPDATA%\Miniature Racers instead.
+Your copy is only read, never changed. If the game stops or shows nothing,
+mm3.log says how far it got.
 
 The race music is not there yet: the original plays it from the disc.

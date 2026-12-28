@@ -163,6 +163,18 @@ class ImportTest(unittest.TestCase):
         (self.game / "a.txt").write_bytes(HELLO[:-1] + b"!")
         self.assertEqual(self.run_driver("check", self.game), (0, "bad"))
 
+    def test_copy_from_another_folder(self):
+        self.check_import(self.write("game.iso", iso_bytes()))
+        for name in ("micro.eng", "launcher.ini", "save.bin", "states/1", "mm3.log", "import.tmp"):
+            self.write("game/" + name, name.encode())
+        new = self.root / "new"
+        self.assertEqual(self.run_driver("copy", self.game, new), (0, ""))
+        self.assertEqual(self.run_driver("check", new), (0, "good"))
+        for name in ("micro.eng", "launcher.ini", "save.bin", "states/1"):
+            self.assertEqual((new / name).read_bytes(), name.encode())
+            self.assertTrue((self.game / name).exists())
+        self.assertFalse((new / "mm3.log").exists() or (new / "import.tmp").exists())
+
     def test_program(self):
         program = b"ours" + ORIGINAL[100:199] + b"?more"
         rest, fill = release.split(program, ORIGINAL, [(4, 100, 100)])

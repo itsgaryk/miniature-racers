@@ -17,6 +17,8 @@ int main(int count, char **arguments)
             importer::ImportGame(arguments[3], arguments[4], files, progress);
         else if (command == "check")
             std::cout << (importer::CheckGame(arguments[3], files, progress) ? "good" : "bad");
+        else if (command == "copy" && count == 5)
+            importer::CopyGame(arguments[3], arguments[4], progress);
         else if (command == "complete" && count == 5)
             importer::CompleteProgram(arguments[3], arguments[4]);
         return 0;
