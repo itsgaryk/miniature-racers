@@ -186,6 +186,14 @@ class ImportTest(unittest.TestCase):
         self.assertEqual(self.run_driver("complete", parts, self.game), (0, ""))
         self.assertEqual((self.game / "micro.exe").read_bytes(), program)
         self.assertEqual((self.game / "ddraw.dll").read_bytes(), b"display")
+        self.assertFalse((self.game / "characters").exists())
+        self.write("files/characters/spi.model", b"new")
+        self.write("files/characters/notes.txt", b"")
+        self.write("game/characters/spi.model", b"old")
+        self.write("game/characters/bon.model", b"another")
+        self.assertEqual(self.run_driver("complete", parts, self.game), (0, ""))
+        self.assertEqual({file.name: file.read_bytes() for file in (self.game / "characters").iterdir()},
+                         {"spi.model": b"new", "bon.model": b"another"})
         for damaged in (fill[:-1], fill[:40], b"", fill.replace(struct.pack("<3I", 4, 100, 100),
                                                                 struct.pack("<3I", 4, 100, 1 << 30))):
             self.write("files/micro.fill", damaged)

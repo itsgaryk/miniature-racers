@@ -132,7 +132,8 @@ them they start a little early.
 `windows/display/models.cpp` can show a 3D model in place of a character's video and of the picture on
 the character choice's film, at the full size of the output. The models are files in a folder
 `characters` beside the game. They are not part of this project: without them the videos play as before.
-The comment at the top of `models.cpp` describes the file.
+The comment at the top of `models.cpp` describes the file. The launcher copies models from
+`files/characters` beside it, if somebody put any there, to the game's folder.
 
 Tried under Wine on 2026-12-28 with one model of 112,450 triangles, on the character choice:
 

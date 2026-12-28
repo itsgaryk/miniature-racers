@@ -52,7 +52,8 @@ void CopyGame(const std::filesystem::path &from, const std::filesystem::path &to
 void CheckParts(const std::filesystem::path &parts);
 
 /* Makes micro.exe in the game's folder out of the parts beside the launcher and the player's
-   MICRO.ENG, and copies ddraw.dll there. Does nothing if they are up to date. */
+   MICRO.ENG, and copies ddraw.dll there, and models of the characters (windows/display/models.cpp) if
+   somebody added a folder of them. Does nothing if they are up to date. */
 void CompleteProgram(const std::filesystem::path &parts, const std::filesystem::path &folder);
 
 std::string Sha1(const std::string &data);

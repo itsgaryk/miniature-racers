@@ -43,7 +43,7 @@ static const int LARGEST = 2048;
 struct Material
 {
     float colour[3];            /* 0 to 255 */
-    float shine, sharpness;     /* of the highlight */
+    float shine, sharpness;     /* of the highlight; a sharpness below 0 is for what casts no shadow */
 };
 
 struct Corner
@@ -430,10 +430,11 @@ static void Pose(const Model &model, const Clip &clip, float position, std::vect
 }
 
 /* How much of the light reaches each corner: 0 to 1 */
-static void CastShadows(const std::vector<DWORD> &triangles, const std::vector<Vector> &places,
+static void CastShadows(const Model &model, const std::vector<Vector> &places,
                         const std::vector<Vector> &normals, const Vector &light, std::vector<float> &lit)
 {
     static std::vector<float> nearest;
+    const std::vector<DWORD> &triangles = model.triangles;
     const float scale = SHADOW_SIZE / SHADOW_REACH;
     const Vector side = Unit({light.z, 0, -light.x});
     const Vector up = {light.y * side.z, light.z * side.x - light.x * side.z, -light.y * side.x};
@@ -445,6 +446,8 @@ static void CastShadows(const std::vector<DWORD> &triangles, const std::vector<V
     nearest.assign(SHADOW_SIZE * SHADOW_SIZE, -1e9f);
     for (size_t i = 0; i < triangles.size(); i += 3)
     {
+        if (model.materials[model.corners[triangles[i]].material].sharpness < 0)
+            continue;
         const Vector &a = seen[triangles[i]], &b = seen[triangles[i + 1]], &c = seen[triangles[i + 2]];
         /* from the first middle of a square inside to the last; most triangles have none */
         const int left = (int)std::max(0.0f, std::min(a.x, std::min(b.x, c.x)) + 0.5f),
@@ -525,7 +528,7 @@ static void DrawModel(IDirect3DDevice9 *device, const Model &model, const Clip &
     };
 
     Pose(model, clip, position, places, normals);
-    CastShadows(model.triangles, places, normals, light, lit);
+    CastShadows(model, places, normals, light, lit);
 
     const DWORD count = (DWORD)places.size(), triangles = (DWORD)model.triangles.size() / 3;
     device->SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR);
@@ -567,7 +570,8 @@ static void DrawModel(IDirect3DDevice9 *device, const Model &model, const Clip &
         const float bright = header.ambient +
                              (1 - header.ambient) * std::max(Dot(normals[i], light), 0.0f) * lit[i];
         const float along = std::max(Dot(normals[i], Unit(light + view)), 0.0f);
-        const float shine = material.shine > 0 ? 255 * material.shine * powf(along, material.sharpness) * lit[i] : 0;
+        const float shine = material.shine > 0 ? 255 * material.shine * lit[i] * powf(along, fabsf(material.sharpness))
+                                               : 0;
         points[i] = project(places[i]);
         points[i].colour = Colour(material.colour[0] * bright, material.colour[1] * bright,
                                   material.colour[2] * bright);

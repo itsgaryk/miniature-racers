@@ -639,6 +639,15 @@ void CompleteProgram(const fs::path &parts, const fs::path &folder)
         throw Problem("micro.eng is missing from the game's folder. Import the game again.");
     WriteIfChanged(folder / "micro.exe", Fill(*part, *fill, *original));
     WriteIfChanged(folder / "ddraw.dll", *display);
+    std::error_code error;
+    for (const auto &entry : fs::directory_iterator(parts / "characters", error))
+        if (entry.path().extension() == ".model")
+        {
+            const auto model = ReadWhole(entry.path());
+            if (!model)
+                throw Problem("Files of the launcher could not be read. Extract the whole zip again.");
+            WriteIfChanged(folder / "characters" / entry.path().filename(), *model);
+        }
 }
 
 }
