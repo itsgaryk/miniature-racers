@@ -138,6 +138,7 @@ def compile_windows(output, sources, *options):
 def make_display():
     folder = WINDOWS / "display"
     compile_windows(BUILD / "ddraw.dll", [*sorted(folder.glob("*.cpp")), folder / "ddraw.def"], "-shared",
+                    "-msse2", "-mfpmath=sse",   # half the time to light the 3D models
                     "-Wl,--enable-stdcall-fixup", "-lgdi32", "-ladvapi32", "-ldxguid", "-lwinmm", "-lole32")
 
 

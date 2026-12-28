@@ -105,6 +105,23 @@ What remains under Wine comes after the game: Wine's own sound output and the re
 real Windows. Inside the clips themselves the mouths only follow the words roughly, and in some of
 them they start a little early.
 
+## 3D models for the characters
+
+`windows/display/models.cpp` can show a 3D model in place of a character's video and of the picture on
+the character choice's film, at the full size of the output. The models are files in a folder
+`characters` beside the game. They are not part of this project: without them the videos play as before.
+The comment at the top of `models.cpp` describes the file.
+
+Tried under Wine on 2026-12-28 with one model of 112,450 triangles, on the character choice:
+
+- the model takes the place of the film's picture and of the video, also while the film slides, at 640 x
+  480, 1280 x 960 and 3840 x 2160
+- lighting it takes the processor about 10 ms for each picture on the slow test computer
+- a character without a model, a missing folder and a broken file show the original pictures
+
+Not tried: real Windows, a card that is lost while a model is shown, and the videos before and after a
+race.
+
 ## Modes
 
 Every mode except network play was played on 23 December 2026, under Wine 9 and with a computer or a

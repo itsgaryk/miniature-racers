@@ -650,6 +650,7 @@ struct DirectDraw final : IDirectDraw, IDirectDraw2
 extern "C" HRESULT WINAPI DirectDrawCreate(GUID *, IDirectDraw **object, IUnknown *)
 {
     MendSmacker();  /* loaded by now, which is not certain in DllMain */
+    ReplaceVideos();
     *object = new DirectDraw;
     return DD_OK;
 }
