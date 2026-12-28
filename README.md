@@ -114,7 +114,8 @@ that come from it are blank, and the launcher fills them in from the player's ow
   with Direct3D 9 at the full resolution and enlarges the 640 x 480 menus. It also draws pictures between the
   25 steps a second of the game, as often as the screen refreshes. It reads `display.ini`
   and writes `mm3.log`, which says how the picture is drawn, how many pictures a second the game
-  reaches, and where it stopped if it crashed.
+  reaches, and where it stopped if it crashed. It plays the menu music itself, with the instruments
+  that come with Windows, because Windows' own MIDI player takes seconds to start.
 
 The display layer runs on Windows 11. The launcher has been tried under Wine 9 only, where the game
 needs `WINEDLLOVERRIDES=ddraw=n,b`.
@@ -133,7 +134,7 @@ needs `WINEDLLOVERRIDES=ddraw=n,b`.
 | `src/`, `include/` | Rebuilt source and its headers |
 | `platform/` | New code in the game: a stand-in for DirectPlay, so there is no network play yet, the drawing of races between two steps of the game, and what the debug menu does ([docs/DEBUG_MENU.md](docs/DEBUG_MENU.md)) |
 | `windows/launcher/` | The Windows launcher |
-| `windows/display/` | The replacement for DirectDraw: window modes, resolutions, the F12 debug menu and `mm3.log` |
+| `windows/display/` | The replacement for DirectDraw: window modes, resolutions, the menu music, the F12 debug menu and `mm3.log` |
 | `tools/release.py` | Builds the Windows package |
 | `config/units.csv` | Which addresses each source file covers |
 | `tools/decomp.py` | Compiles the source and compares it with the original |

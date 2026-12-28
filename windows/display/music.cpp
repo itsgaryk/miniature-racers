@@ -6,6 +6,10 @@
  * commands go into a queue and "succeed" at once, and a thread carries them out in order. If one
  * fails there is no music, as before.
  *
+ * Even so the main menu stayed silent for a while on such a computer. So the tunes are not given to
+ * Windows' MIDI player any more, but to our own (tunes.cpp), which is ready at once. Windows' player
+ * is only used if ours can't start.
+ *
  * The CD player has a queue and a thread to itself. The game opens it just before the main menu's
  * tune, and on a computer without a disc drive that can take so long that the menu stays silent.
  *
@@ -45,6 +49,7 @@ struct Player
     HWND gameWindow;
     std::map<MCIDEVICEID, MCIDEVICEID> devices;     /* our number: the real one */
     std::map<MCIDEVICEID, std::string> tunes;       /* our number: its file */
+    MCIERROR(WINAPI *send)(MCIDEVICEID, UINT, DWORD_PTR, DWORD_PTR);
 };
 
 static const DWORD FIRST_DEVICE = 0x100;
@@ -84,7 +89,7 @@ static void Carry(Player &player, const Command &command)
         open.lpstrDeviceType = command.flags & MCI_OPEN_TYPE_ID && command.typeId ? (LPCSTR)(DWORD_PTR)command.typeId
                                                                                  : command.type.c_str();
         open.lpstrElementName = command.element.c_str();
-        error = mciSendCommandA(0, MCI_OPEN, command.flags, (DWORD_PTR)&open);
+        error = player.send(0, MCI_OPEN, command.flags, (DWORD_PTR)&open);
         if (!error)
         {
             player.devices[command.device] = open.wDeviceID;
@@ -114,7 +119,7 @@ static void Carry(Player &player, const Command &command)
     }
     else if (command.message == MCI_SET)
         parameters.set.dwTimeFormat = command.format;
-    error = mciSendCommandA(device->second, command.message, command.flags, (DWORD_PTR)&parameters);
+    error = player.send(device->second, command.message, command.flags, (DWORD_PTR)&parameters);
     LogIfSlow(command.message == MCI_PLAY ? "Starting the music" : "A music command", start);
     if (command.message == MCI_CLOSE)
     {
@@ -151,6 +156,7 @@ static DWORD WINAPI MusicThread(void *parameter)
     player.listener = CreateWindowA(listener.lpszClassName, "", 0, 0, 0, 0, 0, HWND_MESSAGE, NULL,
                                     listener.hInstance, NULL);
     SetWindowLongPtrA(player.listener, GWLP_USERDATA, (LONG_PTR)&player);
+    player.send = &player == &g_midi && StartTunes() ? TuneCommand : mciSendCommandA;
     for (;;)
     {
         MsgWaitForMultipleObjects(1, &player.ready, FALSE, INFINITE, QS_ALLINPUT);
