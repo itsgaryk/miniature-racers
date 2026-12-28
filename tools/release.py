@@ -148,7 +148,7 @@ def make_launcher():
                     str(folder / "launcher.rc"), str(resources)], check=True)
     compile_windows(BUILD / "Miniature Racers.exe", [*sorted(folder.glob("*.cpp")), resources], "-mwindows",
                     "-municode", "-DUNICODE", "-D_UNICODE", "-lz", "-lcomctl32", "-lcomdlg32", "-lole32",
-                    "-luuid", "-lshell32")
+                    "-luuid", "-lshell32", "-ladvapi32")
 
 
 def main():

@@ -44,6 +44,13 @@ void ImportGame(const std::filesystem::path &source, const std::filesystem::path
 /* Whether all the files are in the game's folder and undamaged. */
 bool CheckGame(const std::filesystem::path &folder, const std::vector<GameFile> &files, const Progress &progress);
 
+/* Copies a game that an earlier launcher keeps in another folder, with its settings and saves.
+   micro.eng comes last, so a copy that was cut short has none. */
+void CopyGame(const std::filesystem::path &from, const std::filesystem::path &to, const Progress &progress);
+
+/* Throws a Problem if the parts beside the launcher are missing, as when it runs inside its zip. */
+void CheckParts(const std::filesystem::path &parts);
+
 /* Makes micro.exe in the game's folder out of the parts beside the launcher and the player's
    MICRO.ENG, and copies ddraw.dll there. Does nothing if they are up to date. */
 void CompleteProgram(const std::filesystem::path &parts, const std::filesystem::path &folder);

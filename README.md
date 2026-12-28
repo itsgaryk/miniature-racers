@@ -108,7 +108,8 @@ that come from it are blank, and the launcher fills them in from the player's ow
 
 - `Miniature Racers.exe` takes the game's files from a disc, a disc image or a zip of one, checks
   them, and starts the game in a window, full screen or borderless full screen at the chosen
-  resolution. The files go to `%LOCALAPPDATA%\Miniature Racers`.
+  resolution. The files go to a `game` folder beside the launcher, or to
+  `%LOCALAPPDATA%\Miniature Racers` if that can't be written to.
 - `ddraw.dll` sits beside the game and takes the place of Windows' DirectDraw. It draws the races
   with Direct3D 9 at the full resolution and enlarges the 640 x 480 menus. It also draws pictures between the
   25 steps a second of the game, as often as the screen refreshes. It reads `display.ini`

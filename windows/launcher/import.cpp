@@ -555,6 +555,27 @@ bool CheckGame(const fs::path &folder, const std::vector<GameFile> &files, const
     return true;
 }
 
+void CopyGame(const fs::path &from, const fs::path &to, const Progress &progress)
+{
+    std::vector<std::pair<int, fs::path>> files;    /* the player's own files are in the first group */
+    for (const auto &entry : fs::recursive_directory_iterator(from))
+    {
+        const fs::path name = entry.path().lexically_relative(from);
+        if (entry.is_regular_file() && name != "import.tmp" && name != "mm3.log")
+            files.push_back({name == "micro.eng" ? 2 : name.has_parent_path() ? 1 : 0, name});
+    }
+    std::sort(files.begin(), files.end());
+    for (size_t i = 0; i < files.size(); i++)
+    {
+        if (!progress((double)i / files.size()))
+            throw Cancelled();
+        const auto data = ReadWhole(from / files[i].second);
+        if (!data)
+            throw Problem("A file of the earlier game could not be read. Close the game if it is still running.");
+        WriteWhole(to / files[i].second, *data);
+    }
+}
+
 /* ------------------------------------------------------------------------------------------ */
 /* The program                                                                                */
 /* ------------------------------------------------------------------------------------------ */
@@ -599,12 +620,21 @@ static std::string Fill(std::string program, const std::string &fill, const std:
     return program;
 }
 
+void CheckParts(const fs::path &parts)
+{
+    std::error_code error;
+    for (const char *name : {"micro.part", "micro.fill", "ddraw.dll"})
+        if (!fs::exists(parts / name, error))
+            throw Problem("Files of the launcher are missing. Extract the whole zip, then start the launcher again.");
+}
+
 void CompleteProgram(const fs::path &parts, const fs::path &folder)
 {
+    CheckParts(parts);
     const auto part = ReadWhole(parts / "micro.part"), fill = ReadWhole(parts / "micro.fill"),
                display = ReadWhole(parts / "ddraw.dll"), original = ReadWhole(folder / "micro.eng");
     if (!part || !fill || !display)
-        throw Problem("Files of the launcher are missing. Extract the whole zip, then start the launcher again.");
+        throw Problem("Files of the launcher could not be read. Extract the whole zip again.");
     if (!original)
         throw Problem("micro.eng is missing from the game's folder. Import the game again.");
     WriteIfChanged(folder / "micro.exe", Fill(*part, *fill, *original));
