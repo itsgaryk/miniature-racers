@@ -57,6 +57,22 @@ Tested on 27 December 2026 under Wine 9, with the regression race giving the sam
 
 Not tested: real Windows, party play, tournaments, and the menu while the original draws in software.
 
+## Pause screen
+
+`platform/pause.c` opens it with Escape, and with the original's P key. Tested on 28 December 2026 under
+Wine 9 with real key presses:
+
+- In a Challenge race, a two-player race and a driving lesson: Escape stops the clock and the
+  picture, Continue and a second Escape go on, and Main menu goes to the main menu, from where another
+  race starts.
+- With the debug menu: Escape closes F12 without opening the pause screen, both pauses at once, a state
+  saved and loaded on the pause screen, and another track chosen while paused.
+- One of the original's cheats, which are entered on this screen. Its buttons don't choose anything.
+- The regression race gives the same times as before.
+
+Not tested: real Windows, a joystick, party play, and the original's software drawing. The pause does not stop
+the teacher's voice in a driving lesson.
+
 ## Modes
 
 Every mode except network play was played on 23 December 2026, under Wine 9 and with a computer or a

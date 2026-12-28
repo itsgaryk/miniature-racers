@@ -148,7 +148,7 @@ typedef struct
 extern char g_stateDataFirst[], g_stateDataLast[], g_stateMemoryFirst[], g_stateMemoryLast[];
 
 static playing_t g_playing[MAX_SOUND_BUFFERS];
-static int g_silent;
+static int g_silent;                    /* why: a HOLD_ for each reason */
 
 static DWORD Build(void)
 {
@@ -192,18 +192,25 @@ static void PlayAgain(const playing_t *playing)
 }
 
 /* Sounds that do not repeat are over by the time the game goes on. */
-void __cdecl StateSetSound(int on)
+void StateHoldSound(int reason, int hold, int goOn)
 {
-    if (on == !g_silent)
-        return;
-    g_silent = !on;
-    if (on)
-        PlayAgain(g_playing);
-    else
+    int before = g_silent;
+
+    g_silent = hold ? g_silent | reason : g_silent & ~reason;
+    if (g_silent && !before)
     {
         NotePlaying(g_playing);
         sub_444110();
     }
+    else if (before && !goOn)
+        memset(g_playing, 0, sizeof(g_playing));
+    else if (before && !g_silent)
+        PlayAgain(g_playing);
+}
+
+void __cdecl StateSetSound(int on)
+{
+    StateHoldSound(HOLD_DEBUG, !on, 1);
 }
 
 const char *__cdecl StateWhyNot(void)
@@ -329,6 +336,9 @@ const char *__cdecl StateLoad(HANDLE file, DWORD *clock)
                (int)(header->background.b * 255 + 0.5f));
     MakeSounds();
     memcpy(g_playing, header->playing, sizeof(g_playing));
+    g_silent &= ~HOLD_PAUSE;
+    if (g_4734ec == MODE_RACE && g_race.unk_124)
+        g_silent |= HOLD_PAUSE;         /* the state was saved on the pause screen */
     if (!g_silent)
         PlayAgain(g_playing);
 
@@ -341,6 +351,7 @@ const char *__cdecl StateLoad(HANDLE file, DWORD *clock)
     if (video && g_4734ec == MODE_RACE && g_race.unk_108)
         sub_45ce60(SCHOOL_VOICE);
 
+    PauseLoaded();
     SmoothForget();
     StartFrame();
     *clock = header->clock;

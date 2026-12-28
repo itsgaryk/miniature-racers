@@ -70,6 +70,8 @@ FIXED_DISTANCE = ["sub_414cc0", "sub_414de0"]
 # units, whose variables belong to Windows: the window, DirectX and the music player.
 ALLOCATION = ["/Dmalloc=StateAlloc", "/Dfree=StateFree"]
 NOT_IN_STATE = ["winmain", "directx", "music"]
+# Of the new code in platform/, only this belongs to the race: the pause screen has icons in it.
+PLATFORM_IN_STATE = ["platform_pause"]
 STATE_SECTIONS = {".data": ".data$g", ".bss": ".bss$g"}
 
 
@@ -284,7 +286,7 @@ def memory_object(sizes, address_of):
 def gather_state(units, address_of):
     """Put the variables that a saved state holds next to each other. Write state.obj."""
     sizes, defined = {}, set()
-    for unit in units:
+    for unit in [*units, *PLATFORM_IN_STATE]:
         path = BUILD / f"{unit}.obj"
         if unit not in NOT_IN_STATE:
             data, reserved = set_apart(path.read_bytes())

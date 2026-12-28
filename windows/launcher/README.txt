@@ -20,6 +20,10 @@ FPS
    is the same with every choice. 25 is the original. A screen faster than
    60 Hz can also have its own rate.
 
+Pause
+   Esc stops a race and opens the pause screen: Continue, or Main menu. The up
+   and down arrow keys choose and Enter does it; Esc also goes on.
+
 Debug menu
    F12 opens it, in the menus and in a race. The arrow keys choose, Enter does
    it, F12 or Esc closes it. It saves and loads the state of the game (5
