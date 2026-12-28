@@ -135,15 +135,17 @@ the character choice's film, at the full size of the output. The models are file
 The comment at the top of `models.cpp` describes the file. The launcher copies models from
 `files/characters` beside it, if somebody put any there, to the game's folder.
 
-Tried under Wine on 2026-12-28 with one model of 112,450 triangles, on the character choice:
+Tried under Wine on 2026-12-28 with models of 86,000 to 120,000 triangles for all eight characters:
 
-- the model takes the place of the film's picture and of the video, also while the film slides, at 640 x
-  480, 1280 x 960 and 3840 x 2160
+- on the character choice the models take the place of the film's pictures and of the videos, also while
+  the film slides, at 3840 x 2160; with one model also at 640 x 480 and 1280 x 960
+- in the line-up before a race and on the results of a won Challenge race they take the place of the
+  portraits and the videos, at 3840 x 2160
+- a head that is thrown back behind the background stays visible
 - lighting it takes the processor about 10 ms for each picture on the slow test computer
 - a character without a model, a missing folder and a broken file show the original pictures
 
-Not tried: real Windows, a card that is lost while a model is shown, and the videos before and after a
-race.
+Not tried: real Windows, a card that is lost while a model is shown, and the results of other modes.
 
 ## Modes
 

@@ -518,8 +518,8 @@ static void DrawModel(IDirect3DDevice9 *device, const Model &model, const Clip &
     const ClipHeader &header = clip.header;
     const Vector light = Unit({header.light[0], header.light[1], header.light[2]});
     const float scaleX = width / header.width, scaleY = height / header.height;
-    /* what lies between is drawn, from half the camera's distance to a little behind the background */
-    const float nearest = 1 / (header.distance / 2), farthest = 1 / (header.distance - header.wall + 1);
+    /* what lies between is drawn: from half the camera's distance to twice as far, behind the background */
+    const float nearest = 1 / (header.distance / 2), farthest = 1 / (header.distance * 2);
     auto project = [&](const Vector &place) {
         const float rhw = 1 / std::max(header.distance - place.z, 1.0f), size = header.distance * rhw;
         return Point{(header.centre[0] + place.x * size) * scaleX - 0.5f,
@@ -553,7 +553,7 @@ static void DrawModel(IDirect3DDevice9 *device, const Model &model, const Clip &
     const DWORD shade = Colour(header.shade * 255, header.shade * 255, header.shade * 255);
     for (DWORD i = 0; i < count; i++)
     {
-        points[i] = project(places[i] + light * ((header.wall - places[i].z) / std::max(light.z, 0.1f)));
+        points[i] = project(places[i] + light * (std::min(header.wall - places[i].z, 0.0f) / std::max(light.z, 0.1f)));
         points[i].z = 0.999f;
         points[i].colour = shade;
     }
@@ -563,6 +563,8 @@ static void DrawModel(IDirect3DDevice9 *device, const Model &model, const Clip &
                                    points.data(), sizeof(Point));
     device->SetRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
 
+    /* The background never covers the model: a head that is thrown back reaches behind it. */
+    device->Clear(0, NULL, D3DCLEAR_ZBUFFER, 0, 1, 0);
     for (DWORD i = 0; i < count; i++)
     {
         const Material &material = model.materials[model.corners[i].material];
