@@ -2,6 +2,7 @@
 #pragma once
 
 #include <windows.h>
+#include <mmsystem.h>
 
 /* The game's own picture: everything it draws is in these coordinates. */
 constexpr int GAME_WIDTH = 640;
@@ -42,6 +43,13 @@ void CountTurn();
 /* -- music.cpp: plays music without holding up the game -- */
 
 void MoveMusicToThread();
+
+/* -- tunes.cpp: our own MIDI player -- */
+
+/* Gets the player ready. Without the instruments or a sound device it can't play. */
+bool StartTunes();
+/* Takes the MIDI commands of mciSendCommand that the game uses. */
+MCIERROR WINAPI TuneCommand(MCIDEVICEID device, UINT message, DWORD_PTR flags, DWORD_PTR parameters);
 
 /* -- window.cpp: the window, the screen mode and display.ini -- */
 

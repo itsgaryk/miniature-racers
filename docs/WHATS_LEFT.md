@@ -102,10 +102,15 @@ They can stay like this: the player needs their own copy for the other data file
 
 ## Not tested yet
 
+- **The menu music on real Windows.** Windows' own MIDI player took 3.6 seconds to open a tune there,
+  every time. So `windows/display/tunes.cpp` and `synth.cpp` now play the tunes, with the instruments
+  that Windows has in `gm.dls`. Under Wine the tune starts with the menu. That was tried with
+  instruments converted from another set, so how `gm.dls` itself sounds, and how loud, has not
+  been heard yet.
 - **Release candidate 5 on real Windows.** It draws pictures between the 25 steps a second of the
   game, as many as the screen shows (`windows/display/frames.cpp`, `platform/smooth.c`). It has a
-  finer clock, which should bring the game from about 21 to the original's 25 steps a second, and it
-  starts the menu music without waiting for the CD player. The flickering of release candidate 3 is
+  finer clock, which should bring the game from about 21 to the original's 25 steps a second, and the
+  menu music doesn't wait for the CD player. The flickering of release candidate 3 is
   mended, and F12 opens the debug menu ([DEBUG_MENU.md](DEBUG_MENU.md)). All were checked under Wine 9
   only. Every
   30 seconds `mm3.log` says how many pictures and steps a second the game reaches.
