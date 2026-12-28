@@ -107,6 +107,10 @@ void TextureRelease(Texture *texture);
 void TextureLoad(Texture *texture, const BYTE *pixels, const PALETTEENTRY *palette);
 void TextureSelect(Texture *texture);
 
+/* models.cpp: finds what models stand in for in a page of textures that was loaded. */
+void FindModelPictures(const Texture *texture, const BYTE *page);
+void ForgetModelPictures(const Texture *texture);
+
 /* Draws a picture of width x height pixels, with alpha, over the 3D picture. There is room for two;
    the pixels are only read again if they are new. */
 constexpr int PANELS = 2;
@@ -137,6 +141,11 @@ DWORD FrameTime();
 void FrameShowAgain();
 /* The pictures so far have nothing to do with what the game draws next, at this time. */
 void FrameStartAt(double time);
+
+/* -- models.cpp: 3D models in place of the characters' videos and pictures -- */
+
+/* Follows the videos that the game plays. */
+void ReplaceVideos();
 
 /* -- debug.cpp: the debug menu, F12 -- */
 

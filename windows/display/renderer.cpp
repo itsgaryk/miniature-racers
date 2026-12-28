@@ -31,6 +31,17 @@ struct Texture
 
 typedef IDirect3D9 *(WINAPI *create_t)(UINT);
 
+/* -- models.cpp -- */
+
+/* Draws the models as they are now, if they have moved. Not between BeginScene and EndScene. Returns
+   whether it changed the settings of the device. scale is the size of a pixel of the game. */
+bool UpdateModelPictures(IDirect3DDevice9 *device, D3DMULTISAMPLE_TYPE samples, float scale);
+/* If a model stands in for the part of the texture that a shape shows, returns the picture of the
+   model, and changes u and v to suit it. */
+IDirect3DTexture9 *ModelPicture(const Texture *texture, GameVertex *vertices, int count);
+/* Before the device is reset or released */
+void ReleaseModelPictures();
+
 static IDirect3D9 *g_direct3D;
 static IDirect3DDevice9 *g_device;
 static D3DPRESENT_PARAMETERS g_parameters;
@@ -196,6 +207,7 @@ int RendererRefreshRate()
 
 void RendererStop()
 {
+    ReleaseModelPictures();
     for (auto &panel : g_panels)
     {
         if (panel.texture)
@@ -225,8 +237,11 @@ void RendererClear(DWORD colour, bool target, bool depth)
 
 void RendererBeginScene()
 {
-    if (g_device && !g_lost)
-        g_device->BeginScene();
+    if (!g_device || g_lost)
+        return;
+    if (UpdateModelPictures(g_device, g_samples, g_scale))
+        PrepareDevice();
+    g_device->BeginScene();
 }
 
 void RendererEndScene()
@@ -248,6 +263,7 @@ void RendererPresent()
     }
     else if (g_device->TestCooperativeLevel() == D3DERR_DEVICENOTRESET)
     {
+        ReleaseModelPictures();
         D3DPRESENT_PARAMETERS parameters = g_parameters;
         if (SUCCEEDED(g_device->Reset(&parameters)))
         {
@@ -297,7 +313,26 @@ void RendererDrawFan(const GameVertex *vertices, int count)
        Else smoke that fades away gets holes, and is gone before its time. */
     const DWORD least = (vertices[0].colour >> 24) / 4;
     g_device->SetRenderState(D3DRS_ALPHAREF, least ? least : 1);
+    IDirect3DTexture9 *model = g_selected ? ModelPicture(g_selected, scaled, count) : NULL;
+    if (!model)
+    {
+        g_device->DrawPrimitiveUP(D3DPT_TRIANGLEFAN, count - 2, scaled, sizeof(GameVertex));
+        return;
+    }
+    const std::pair<D3DSAMPLERSTATETYPE, DWORD> samplers[] = {
+        {D3DSAMP_MAGFILTER, D3DTEXF_LINEAR}, {D3DSAMP_MINFILTER, D3DTEXF_LINEAR},
+        {D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP}, {D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP}};
+    DWORD before[std::size(samplers)] = {};
+    for (size_t i = 0; i < std::size(samplers); i++)
+    {
+        g_device->GetSamplerState(0, samplers[i].first, &before[i]);
+        g_device->SetSamplerState(0, samplers[i].first, samplers[i].second);
+    }
+    g_device->SetTexture(0, model);
     g_device->DrawPrimitiveUP(D3DPT_TRIANGLEFAN, count - 2, scaled, sizeof(GameVertex));
+    for (size_t i = 0; i < std::size(samplers); i++)
+        g_device->SetSamplerState(0, samplers[i].first, before[i]);
+    g_device->SetTexture(0, g_selected->surface);
 }
 
 /* -- what lies over the picture -- */
@@ -381,6 +416,7 @@ void TextureRelease(Texture *texture)
 {
     if (g_selected == texture)
         TextureSelect(NULL);
+    ForgetModelPictures(texture);
     if (texture->surface)
         texture->surface->Release();
     delete[] texture->pixels;
@@ -394,6 +430,7 @@ void TextureLoad(Texture *texture, const BYTE *pixels, const PALETTEENTRY *palet
         colours[i] = D3DCOLOR_ARGB(i ? 255 : 0, palette[i].peRed, palette[i].peGreen, palette[i].peBlue);
     for (int i = 0; i < TEXTURE_SIZE * TEXTURE_SIZE; i++)
         texture->pixels[i] = colours[pixels[i]];
+    FindModelPictures(texture, pixels);
     CopyPixels(texture);
 }
 

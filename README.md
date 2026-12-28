@@ -134,7 +134,7 @@ needs `WINEDLLOVERRIDES=ddraw=n,b`.
 | `src/`, `include/` | Rebuilt source and its headers |
 | `platform/` | New code in the game: a stand-in for DirectPlay, so there is no network play yet, the players' keys (`controls.c`), the drawing of races between two steps of the game, the pause screen, and what the debug menu does ([docs/DEBUG_MENU.md](docs/DEBUG_MENU.md)) |
 | `windows/launcher/` | The Windows launcher |
-| `windows/display/` | The replacement for DirectDraw: window modes, resolutions, the menu music, the F12 debug menu and `mm3.log` |
+| `windows/display/` | The replacement for DirectDraw: window modes, resolutions, the menu music, the F12 debug menu, 3D models for the characters and `mm3.log` |
 | `tools/release.py` | Builds the Windows package |
 | `config/units.csv` | Which addresses each source file covers |
 | `tools/decomp.py` | Compiles the source and compares it with the original |
