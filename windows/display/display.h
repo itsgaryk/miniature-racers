@@ -70,7 +70,7 @@ void RedirectRegistry();
 /* Points the program's import of one Windows function at another. The name may be an ordinal. */
 void ReplaceImport(const char *library, const char *name, void *replacement);
 
-/* -- smacker.cpp: mends a fault in the video library -- */
+/* -- smacker.cpp: mends two faults in the video library -- */
 
 void MendSmacker();
 

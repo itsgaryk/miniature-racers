@@ -114,6 +114,9 @@ They can stay like this: the player needs their own copy for the other data file
   mended, and F12 opens the debug menu ([DEBUG_MENU.md](DEBUG_MENU.md)). New are
   the keys, the pause screen and the game's folder beside the launcher. All were checked under Wine 9
   only. Every 30 seconds `mm3.log` says how many pictures and steps a second the game reaches.
+- **Voices and mouths on real Windows.** The drivers' voices came 0.2 s after their mouths, in the
+  original too. That is mended and was measured under Wine ([TESTING.md](TESTING.md#voices-and-mouths)),
+  but a real sound card adds a delay of its own that has not been measured.
 - **Slow start on Windows.** An earlier build showed a black window for about 10 seconds at start and
   took 1 to 2 seconds to return to the menu. [PR 26](https://github.com/itsgaryk/miniature-racers/pull/26)
   should fix both, but that has not been confirmed on Windows. `mm3.log` now shows what takes long.
