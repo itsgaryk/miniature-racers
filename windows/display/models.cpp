@@ -35,7 +35,9 @@ static const char MAGIC[8] = {'M', 'R', 'M', 'O', 'D', 'E', 'L', '2'};
 static const DWORD MOST = 1 << 20;          /* corners, triangles or pictures in a file that is not broken */
 static const int SHADOW_SIZE = 320;         /* of the shadows that parts of a model cast on each other */
 static const float SHADOW_REACH = 200;      /* how much the shadow map covers */
-static const float SHADOW_SLACK = 1.0f;     /* else a surface shades itself */
+static const float SHADOW_SLACK = 1.0f;     /* else a surface shades itself, */
+static const float SHADOW_LEAN = 1.3f;      /* more so where it leans away from the light, */
+static const float MOST_SLACK = 4.0f;       /* up to this much */
 static const int LARGEST = 2048;
 
 struct Material
@@ -428,8 +430,8 @@ static void Pose(const Model &model, const Clip &clip, float position, std::vect
 }
 
 /* How much of the light reaches each corner: 0 to 1 */
-static void CastShadows(const std::vector<DWORD> &triangles, const std::vector<Vector> &places, const Vector &light,
-                        std::vector<float> &lit)
+static void CastShadows(const std::vector<DWORD> &triangles, const std::vector<Vector> &places,
+                        const std::vector<Vector> &normals, const Vector &light, std::vector<float> &lit)
 {
     static std::vector<float> nearest;
     const float scale = SHADOW_SIZE / SHADOW_REACH;
@@ -471,14 +473,23 @@ static void CastShadows(const std::vector<DWORD> &triangles, const std::vector<V
     for (size_t i = 0; i < places.size(); i++)
     {
         lit[i] = 1;
-        if (!(seen[i].x >= 1 && seen[i].y >= 1 && seen[i].x < SHADOW_SIZE - 1 && seen[i].y < SHADOW_SIZE - 1))
+        if (!(seen[i].x >= 2 && seen[i].y >= 2 && seen[i].x < SHADOW_SIZE - 2 && seen[i].y < SHADOW_SIZE - 2))
             continue;
-        const float *around = &nearest[(int)seen[i].y * SHADOW_SIZE + (int)seen[i].x];
-        int free = 0;
-        for (int dy = -SHADOW_SIZE; dy <= SHADOW_SIZE; dy += SHADOW_SIZE)
-            for (int dx = -1; dx <= 1; dx++)
-                free += around[dy + dx] <= seen[i].z + SHADOW_SLACK;
-        lit[i] = free / 9.0f;
+        const float facing = Dot(normals[i], light);
+        if (facing <= 0)
+            continue;           /* no light on it anyway */
+        const float lean = std::sqrt(std::max(0.0f, 1 - facing * facing)) / facing;
+        const float limit = seen[i].z + std::min(SHADOW_SLACK + SHADOW_LEAN * lean, MOST_SLACK);
+        /* three squares each way around the corner, those at the ends counted in part */
+        const int x = (int)(seen[i].x - 0.5f), y = (int)(seen[i].y - 0.5f);
+        const float right = seen[i].x - 0.5f - x, below = seen[i].y - 0.5f - y;
+        const float across[4] = {1 - right, 1, 1, right}, down[4] = {1 - below, 1, 1, below};
+        float free = 0;
+        for (int row = 0; row < 4; row++)
+            for (int column = 0; column < 4; column++)
+                if (nearest[(y + row - 1) * SHADOW_SIZE + x + column - 1] <= limit)
+                    free += down[row] * across[column];
+        lit[i] = free / 9;
     }
 }
 
@@ -514,7 +525,7 @@ static void DrawModel(IDirect3DDevice9 *device, const Model &model, const Clip &
     };
 
     Pose(model, clip, position, places, normals);
-    CastShadows(model.triangles, places, light, lit);
+    CastShadows(model.triangles, places, normals, light, lit);
 
     const DWORD count = (DWORD)places.size(), triangles = (DWORD)model.triangles.size() / 3;
     device->SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR);
